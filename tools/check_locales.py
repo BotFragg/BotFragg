@@ -33,6 +33,7 @@ PREFIXES = {
     "error",
     "group",
     "help",
+    "join",
     "link",
     "links",
     "loadout",

@@ -27,7 +27,7 @@ from ..localization import BotFraggTranslator
 from ..services.accounts import count_registered_users
 from ..services.http import HTTPFailure
 from ..views import timestamp
-from ..views.ui import embed, error, translated, view
+from ..views.ui import embed, error, link_buttons, translated, view
 
 log = logging.getLogger(__name__)
 
@@ -36,8 +36,9 @@ GITHUB_REPOSITORY_URL = "https://github.com/BotFragg/BotFragg"
 GITHUB_COMMIT_URL = f"{GITHUB_REPOSITORY_URL}/commit/{{}}"
 PUBLIC_INVITE_URL = "https://discord.com/oauth2/authorize?client_id=808657534025072651"
 PUBLIC_WEBSITE_URL = "https://botfragg.imkks.fyi/"
+KO_FI_URL = "https://ko-fi.com/kumkashree"
 DONATION_URLS = (
-    ("donate-kofi-button", "https://ko-fi.com/kumkashree"),
+    ("donate-kofi-button", KO_FI_URL),
     ("donate-github-button", "https://github.com/sponsors/BotFragg"),
 )
 GITHUB_CACHE_SECONDS = 1800
@@ -343,15 +344,7 @@ class ExtraCog(commands.Cog):
             )
             if url
         )
-        return view(
-            *(
-                discord.ui.Button(
-                    label=self.bot.translator.text(locale, key),
-                    url=url,
-                )
-                for key, url in links
-            )
-        )
+        return link_buttons(self.bot.translator, locale, links)
 
     @staticmethod
     def _help_category(

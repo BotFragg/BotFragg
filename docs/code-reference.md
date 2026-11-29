@@ -81,7 +81,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/monitoring.py](../src/monitoring.py) | Formats plain-text log lines and strips sensitive data from console and Discord logs. |
 | [src/cogs/__init__.py](../src/cogs/__init__.py) | Defines the Discord cog package. |
 | [src/cogs/dev.py](../src/cogs/dev.py) | Implements owner-only maintenance, announcement, cache-refresh, and user/server diagnostic controls. |
-| [src/cogs/events.py](../src/cogs/events.py) | Records command analytics and reports guild lifecycle events. |
+| [src/cogs/events.py](../src/cogs/events.py) | Records command analytics, reports guild lifecycle events, and welcomes new guilds in their system channel. |
 | [src/cogs/extra.py](../src/cogs/extra.py) | Implements utility commands and persistent shard status. |
 | [src/cogs/tasks.py](../src/cogs/tasks.py) | Runs scheduled alerts and refreshes and optionally forwards filtered logs to Discord. |
 | [src/cogs/valorant/__init__.py](../src/cogs/valorant/__init__.py) | Defines the VALORANT cog package. |
@@ -134,7 +134,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/views/components.py](../src/views/components.py) | Implements restart-safe, owner-restricted buttons and select menus. |
 | [src/views/notices.py](../src/views/notices.py) | Delivers pending dev announcements after an interaction callback. |
 | [src/views/shop.py](../src/views/shop.py) | Shares shop cards, account/skin selectors, and Night Market presentation between commands and background notifications. |
-| [src/views/ui.py](../src/views/ui.py) | Shares embed, view, error, translation, skin-video, and privacy-aware account-name helpers. |
+| [src/views/ui.py](../src/views/ui.py) | Shares embed, link-button, view, error, translation, skin-video, and privacy-aware account-name helpers. |
 | [src/views/video_menus.py](../src/views/video_menus.py) | Runs the two-step level/chroma video menus shared by the shop and loadout commands and holds their action and message-key configuration. |
 
 ## Tests

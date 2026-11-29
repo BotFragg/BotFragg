@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 
 import discord
@@ -11,7 +12,8 @@ from discord.ext import commands
 from ..bot import BotFraggBot
 from ..services.http import DISCORD_HTTP_ERRORS
 from ..views import timestamp
-from ..views.ui import embed
+from ..views.ui import embed, link_buttons
+from .extra import GITHUB_REPOSITORY_URL, KO_FI_URL, PUBLIC_WEBSITE_URL
 
 log = logging.getLogger(__name__)
 guild_log = logging.getLogger(f"{__name__}.guild")
@@ -23,6 +25,8 @@ class EventsCog(commands.Cog):
     def __init__(self, bot: BotFraggBot) -> None:
         """Bind event handlers to the running bot instance."""
         self.bot = bot
+        self._mentions: dict[str, str] | None = None
+        self._mentions_lock = asyncio.Lock()
 
     @commands.Cog.listener()
     async def on_app_command_completion(
@@ -36,10 +40,11 @@ class EventsCog(commands.Cog):
 
     @commands.Cog.listener()
     async def on_guild_join(self, guild: discord.Guild) -> None:
-        """Send a summary to the channel configured for guild joins."""
+        """Welcome the guild in its system channel and log the join."""
         await self._log_guild_event(
             guild, self.bot.config.guild_join_log_channel_id, "I've joined a guild!"
         )
+        await self._welcome(guild)
 
     @commands.Cog.listener()
     async def on_guild_remove(self, guild: discord.Guild) -> None:
@@ -91,6 +96,84 @@ class EventsCog(commands.Cog):
             )
         except DISCORD_HTTP_ERRORS:
             guild_log.warning("Could not deliver guild event log", exc_info=True)
+
+    async def _welcome(self, guild: discord.Guild) -> None:
+        """Post the onboarding card to the guild's system channel when allowed."""
+        channel = guild.system_channel
+        member = guild.me
+        if channel is None or member is None:
+            return
+        permissions = channel.permissions_for(member)
+        if not (permissions.send_messages and permissions.embed_links):
+            return
+        locale = guild.preferred_locale
+        translator = self.bot.translator
+        mentions = await self._command_mentions()
+
+        def command(name: str) -> str:
+            """Return a clickable command mention, or its plain fallback."""
+            return mentions.get(name) or f"/{name}"
+
+        support_url = self.bot.config.support_url
+        sections = [
+            translator.text(locale, "join-intro"),
+            translator.text(locale, "join-pitch"),
+            translator.text(locale, "join-setup", login=command("login")),
+            translator.text(
+                locale,
+                "join-commands",
+                login=command("login"),
+                account=command("account"),
+                shop=command("shop"),
+                alert=command("alert"),
+            ),
+            translator.text(locale, "join-help", help=command("help")),
+        ]
+        if support_url:
+            sections.append(
+                translator.text(locale, "join-feedback", support=support_url)
+            )
+        sections.extend(
+            (
+                translator.text(locale, "join-donate", donate=command("donate")),
+                translator.text(locale, "join-star", github=GITHUB_REPOSITORY_URL),
+                translator.text(locale, "join-thanks"),
+            )
+        )
+        card = embed("\n\n".join(sections), title=translator.text(locale, "join-title"))
+        links = []
+        if support_url:
+            links.append(("link-support", support_url))
+        links.extend(
+            (
+                ("link-website", self.bot.config.website_url or PUBLIC_WEBSITE_URL),
+                ("donate-kofi-button", KO_FI_URL),
+                ("join-github-button", GITHUB_REPOSITORY_URL),
+            )
+        )
+        buttons = link_buttons(translator, locale, links)
+        try:
+            await channel.send(embed=card, view=buttons)
+        except DISCORD_HTTP_ERRORS:
+            guild_log.warning("Could not deliver the welcome card", exc_info=True)
+
+    async def _command_mentions(self) -> dict[str, str]:
+        """Fetch and cache clickable command mentions for the welcome card."""
+        if self._mentions is not None:
+            return self._mentions
+        async with self._mentions_lock:
+            if self._mentions is not None:
+                return self._mentions
+            try:
+                commands = await self.bot.tree.fetch_commands()
+            except DISCORD_HTTP_ERRORS:
+                guild_log.warning(
+                    "Could not fetch command mentions for the welcome card",
+                    exc_info=True,
+                )
+                return {}
+            self._mentions = {command.name: command.mention for command in commands}
+            return self._mentions
 
 
 async def setup(bot: BotFraggBot) -> None:

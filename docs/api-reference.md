@@ -246,7 +246,7 @@ Discord event listeners for analytics and guild notifications.
 
 **Scope:** `src/cogs/events.py` · `module`
 
-[Source](../src/cogs/events.py#L20)
+[Source](../src/cogs/events.py#L22)
 
 Record successful commands and report configured Discord lifecycle events.
 
@@ -254,7 +254,7 @@ Record successful commands and report configured Discord lifecycle events.
 
 **Scope:** `src/cogs/events.py` · `EventsCog`
 
-[Source](../src/cogs/events.py#L23)
+[Source](../src/cogs/events.py#L25)
 
 Bind event handlers to the running bot instance.
 
@@ -262,7 +262,7 @@ Bind event handlers to the running bot instance.
 
 **Scope:** `src/cogs/events.py` · `EventsCog`
 
-[Source](../src/cogs/events.py#L28)
+[Source](../src/cogs/events.py#L32)
 
 Log completed commands; the command tree coordinates analytics with deletion.
 
@@ -270,15 +270,15 @@ Log completed commands; the command tree coordinates analytics with deletion.
 
 **Scope:** `src/cogs/events.py` · `EventsCog`
 
-[Source](../src/cogs/events.py#L38)
+[Source](../src/cogs/events.py#L42)
 
-Send a summary to the channel configured for guild joins.
+Welcome the guild in its system channel and log the join.
 
 ### `async def on_guild_remove(self, guild: discord.Guild) -> None`
 
 **Scope:** `src/cogs/events.py` · `EventsCog`
 
-[Source](../src/cogs/events.py#L45)
+[Source](../src/cogs/events.py#L50)
 
 Send a summary to the channel configured for guild departures.
 
@@ -286,15 +286,31 @@ Send a summary to the channel configured for guild departures.
 
 **Scope:** `src/cogs/events.py` · `EventsCog`
 
-[Source](../src/cogs/events.py#L51)
+[Source](../src/cogs/events.py#L56)
 
 Resolve a configured messageable channel and send a guild summary.
+
+### `async def _welcome(self, guild: discord.Guild) -> None`
+
+**Scope:** `src/cogs/events.py` · `EventsCog`
+
+[Source](../src/cogs/events.py#L100)
+
+Post the onboarding card to the guild's system channel when allowed.
+
+### `async def _command_mentions(self) -> dict[str, str]`
+
+**Scope:** `src/cogs/events.py` · `EventsCog`
+
+[Source](../src/cogs/events.py#L160)
+
+Fetch and cache clickable command mentions for the welcome card.
 
 ### `async def setup(bot: BotFraggBot) -> None`
 
 **Scope:** `src/cogs/events.py` · `module`
 
-[Source](../src/cogs/events.py#L96)
+[Source](../src/cogs/events.py#L179)
 
 Register the Discord event-listener cog with the bot.
 
@@ -306,7 +322,7 @@ General BotFragg commands for status, links, help, and shard health.
 
 **Scope:** `src/cogs/extra.py` · `module`
 
-[Source](../src/cogs/extra.py#L51)
+[Source](../src/cogs/extra.py#L52)
 
 Provide public utility commands and the persistent shard-status message.
 
@@ -314,7 +330,7 @@ Provide public utility commands and the persistent shard-status message.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L54)
+[Source](../src/cogs/extra.py#L55)
 
 Store the bot and record when this cog started for the info command.
 
@@ -322,7 +338,7 @@ Store the bot and record when this cog started for the info command.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L75)
+[Source](../src/cogs/extra.py#L76)
 
 Start shard-status updates when their destination is configured.
 
@@ -330,7 +346,7 @@ Start shard-status updates when their destination is configured.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L80)
+[Source](../src/cogs/extra.py#L81)
 
 Cancel and await the shard-status task during extension shutdown.
 
@@ -338,7 +354,7 @@ Cancel and await the shard-status task during extension shutdown.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L94)
+[Source](../src/cogs/extra.py#L95)
 
 Report Discord gateway latency and a live database probe duration.
 
@@ -346,7 +362,7 @@ Report Discord gateway latency and a live database probe duration.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L131)
+[Source](../src/cogs/extra.py#L132)
 
 Show recent public updates and BotFragg runtime information.
 
@@ -354,7 +370,7 @@ Show recent public updates and BotFragg runtime information.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L248)
+[Source](../src/cogs/extra.py#L249)
 
 Fetch and cache five public commits, formatting them per request locale.
 
@@ -362,7 +378,7 @@ Fetch and cache five public commits, formatting them per request locale.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L333)
+[Source](../src/cogs/extra.py#L334)
 
 Build public links, defaulting the website to the project site.
 
@@ -370,7 +386,7 @@ Build public links, defaulting the website to the project site.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L357)
+[Source](../src/cogs/extra.py#L350)
 
 Use each command's cog module to place it in a help category.
 
@@ -378,7 +394,7 @@ Use each command's cog module to place it in a help category.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L377)
+[Source](../src/cogs/extra.py#L370)
 
 Return Discord-formatted mentions for all synced commands and subcommands.
 
@@ -386,7 +402,7 @@ Return Discord-formatted mentions for all synced commands and subcommands.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L404)
+[Source](../src/cogs/extra.py#L397)
 
 List registered slash commands by category in the embed description.
 
@@ -394,7 +410,7 @@ List registered slash commands by category in the embed description.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L475)
+[Source](../src/cogs/extra.py#L468)
 
 Show the invite, project website, and any configured support or vote link.
 
@@ -402,7 +418,7 @@ Show the invite, project website, and any configured support or vote link.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L496)
+[Source](../src/cogs/extra.py#L489)
 
 Show the project's Ko-fi and GitHub Sponsors links as buttons.
 
@@ -410,7 +426,7 @@ Show the project's Ko-fi and GitHub Sponsors links as buttons.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L520)
+[Source](../src/cogs/extra.py#L513)
 
 Measure the shard-status job and preserve its existing retry behavior.
 
@@ -418,7 +434,7 @@ Measure the shard-status job and preserve its existing retry behavior.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L525)
+[Source](../src/cogs/extra.py#L518)
 
 Update or recreate the persistent embed containing per-shard health.
 
@@ -426,7 +442,7 @@ Update or recreate the persistent embed containing per-shard health.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L573)
+[Source](../src/cogs/extra.py#L566)
 
 Wait for Discord readiness before the first shard-status update.
 
@@ -434,7 +450,7 @@ Wait for Discord readiness before the first shard-status update.
 
 **Scope:** `src/cogs/extra.py` · `module`
 
-[Source](../src/cogs/extra.py#L578)
+[Source](../src/cogs/extra.py#L571)
 
 Register the general utility cog with the bot.
 
@@ -4876,7 +4892,7 @@ VALORANT cog presentation helpers for names, views, embeds, and errors.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L19)
+[Source](../src/views/ui.py#L20)
 
 Keyword arguments for an embed response with optional controls.
 
@@ -4884,7 +4900,7 @@ Keyword arguments for an embed response with optional controls.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L32)
+[Source](../src/views/ui.py#L33)
 
 Mask a Riot ID while keeping enough for its owner to recognise it.
 
@@ -4892,7 +4908,7 @@ Mask a Riot ID while keeping enough for its owner to recognise it.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L42)
+[Source](../src/views/ui.py#L43)
 
 Return a markdown-safe Riot ID, masking it when the user hides it.
 
@@ -4900,7 +4916,7 @@ Return a markdown-safe Riot ID, masking it when the user hides it.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L47)
+[Source](../src/views/ui.py#L48)
 
 Reload an owned account and return it with its hide flag and display label.
 
@@ -4908,7 +4924,7 @@ Reload an owned account and return it with its hide flag and display label.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L60)
+[Source](../src/views/ui.py#L61)
 
 Format account-name matches for Discord's bounded autocomplete menu.
 
@@ -4916,15 +4932,23 @@ Format account-name matches for Discord's bounded autocomplete menu.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L71)
+[Source](../src/views/ui.py#L72)
 
 Create a persistent view containing the supplied Discord components.
+
+### `def link_buttons(translator: BotFraggTranslator, locale: discord.Locale | str | None, links: Iterable[tuple[str, str]]) -> discord.ui.View`
+
+**Scope:** `src/views/ui.py` · `module`
+
+[Source](../src/views/ui.py#L80)
+
+Build a persistent view of localized link buttons.
 
 ### `def embed(message: str | None = None, *, colour: int = RED, title: str | None = None) -> discord.Embed`
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L79)
+[Source](../src/views/ui.py#L94)
 
 Build a standard BotFragg embed with optional description, title, and colour.
 
@@ -4932,7 +4956,7 @@ Build a standard BotFragg embed with optional description, title, and colour.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L86)
+[Source](../src/views/ui.py#L101)
 
 Format one message using the caller's Discord locale.
 
@@ -4940,7 +4964,7 @@ Format one message using the caller's Discord locale.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L93)
+[Source](../src/views/ui.py#L108)
 
 Build an embed from catalog message IDs and the caller's locale.
 
@@ -4948,7 +4972,7 @@ Build an embed from catalog message IDs and the caller's locale.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L112)
+[Source](../src/views/ui.py#L127)
 
 Send a private error embed using the interaction's available response path.
 
@@ -4956,7 +4980,7 @@ Send a private error embed using the interaction's available response path.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L127)
+[Source](../src/views/ui.py#L142)
 
 Log an unexpected interaction failure and send a private generic response.
 
@@ -4964,7 +4988,7 @@ Log an unexpected interaction failure and send a private generic response.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L138)
+[Source](../src/views/ui.py#L153)
 
 Resolve one equipped cosmetic, ignoring metadata failures.
 
@@ -4972,7 +4996,7 @@ Resolve one equipped cosmetic, ignoring metadata failures.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L150)
+[Source](../src/views/ui.py#L165)
 
 List playable levels and chromas within Discord's select-menu limit.
 
@@ -4980,7 +5004,7 @@ List playable levels and chromas within Discord's select-menu limit.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L184)
+[Source](../src/views/ui.py#L199)
 
 Return the display name and inspect video for one level or chroma.
 
@@ -4988,7 +5012,7 @@ Return the display name and inspect video for one level or chroma.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L218)
+[Source](../src/views/ui.py#L233)
 
 Format a timestamp as a Discord inline timestamp using the requested style.
 

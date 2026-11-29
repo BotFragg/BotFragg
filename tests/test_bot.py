@@ -450,6 +450,129 @@ async def test_guild_log_transport_failure_does_not_escape(monkeypatch):
     )
 
 
+class _WelcomeChannel:
+    """Capture welcome sends and grant the permissions the card needs."""
+
+    def __init__(self, *, allowed: bool = True, fail: bool = False) -> None:
+        self.allowed = allowed
+        self.fail = fail
+        self.sent: list[dict[str, object]] = []
+
+    def permissions_for(self, _member: object) -> SimpleNamespace:
+        """Return the permissions needed to post the card."""
+        return SimpleNamespace(send_messages=self.allowed, embed_links=self.allowed)
+
+    async def send(self, **kwargs: object) -> None:
+        """Record one welcome message, or fail like a dropped connection."""
+        if self.fail:
+            raise aiohttp.ServerDisconnectedError("synthetic")
+        self.sent.append(kwargs)
+
+
+def _welcome_bot(
+    *, support_url: str | None = "https://support.example"
+) -> SimpleNamespace:
+    """Build a bot with the command mentions the welcome card needs."""
+    commands = [
+        SimpleNamespace(name=name, mention=f"</{name}:1>")
+        for name in ("login", "account", "shop", "alert", "help", "donate")
+    ]
+    return SimpleNamespace(
+        translator=TEST_TRANSLATOR,
+        config=SimpleNamespace(
+            support_url=support_url,
+            website_url=None,
+            guild_join_log_channel_id=None,
+        ),
+        tree=SimpleNamespace(fetch_commands=AsyncMock(return_value=commands)),
+    )
+
+
+def _welcome_guild(channel: object | None) -> SimpleNamespace:
+    """Build a guild whose system channel is the supplied double."""
+    return SimpleNamespace(
+        id=1,
+        system_channel=channel,
+        me=object(),
+        preferred_locale=discord.Locale.american_english,
+    )
+
+
+async def test_guild_join_posts_the_welcome_card() -> None:
+    """A new guild gets the onboarding embed with command and resource links."""
+    channel = _WelcomeChannel()
+
+    await EventsCog(_welcome_bot()).on_guild_join(_welcome_guild(channel))
+
+    assert len(channel.sent) == 1
+    card = channel.sent[0]["embed"]
+    assert card.title == "Thanks for adding BotFragg!"
+    assert "</login:1>" in card.description
+    assert "[support server](https://support.example)" in card.description
+    assert "Thanks for giving it a try" in card.description
+    buttons = channel.sent[0]["view"].children
+    assert [button.url for button in buttons] == [
+        "https://support.example",
+        "https://botfragg.imkks.fyi/",
+        "https://ko-fi.com/kumkashree",
+        "https://github.com/BotFragg/BotFragg",
+    ]
+
+
+async def test_guild_join_welcome_skips_without_a_system_channel() -> None:
+    """A guild without a system channel gets no welcome message."""
+    bot = _welcome_bot()
+
+    await EventsCog(bot).on_guild_join(_welcome_guild(None))
+
+    bot.tree.fetch_commands.assert_not_awaited()
+
+
+async def test_guild_join_welcome_skips_without_permissions() -> None:
+    """A read-only system channel must not receive the card."""
+    channel = _WelcomeChannel(allowed=False)
+
+    await EventsCog(_welcome_bot()).on_guild_join(_welcome_guild(channel))
+
+    assert channel.sent == []
+
+
+async def test_guild_join_welcome_drops_the_support_link_when_unset() -> None:
+    """Without SUPPORT_URL the card keeps its other links."""
+    channel = _WelcomeChannel()
+
+    await EventsCog(_welcome_bot(support_url=None)).on_guild_join(
+        _welcome_guild(channel)
+    )
+
+    assert "support server" not in channel.sent[0]["embed"].description
+    assert len(channel.sent[0]["view"].children) == 3
+
+
+async def test_guild_join_welcome_falls_back_to_plain_command_names() -> None:
+    """A failed mention lookup must not stop the welcome card."""
+    channel = _WelcomeChannel()
+    bot = _welcome_bot()
+    bot.tree.fetch_commands = AsyncMock(
+        side_effect=aiohttp.ServerDisconnectedError("synthetic")
+    )
+
+    await EventsCog(bot).on_guild_join(_welcome_guild(channel))
+
+    description = channel.sent[0]["embed"].description
+    assert "</login" not in description
+    assert "with /login," in description
+
+
+async def test_guild_join_welcome_send_failure_does_not_escape() -> None:
+    """A dropped connection while sending the card must not raise."""
+    channel = _WelcomeChannel(fail=True)
+
+    await EventsCog(_welcome_bot()).on_guild_join(_welcome_guild(channel))
+
+    assert channel.sent == []
+
+
 async def test_botinfo_retries_soon_after_a_failed_fetch(monkeypatch):
     """A failed commit lookup must not be cached for the full window."""
     from src.cogs.extra import GITHUB_RETRY_SECONDS, ExtraCog

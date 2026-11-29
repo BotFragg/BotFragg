@@ -98,6 +98,22 @@ ping-title = 🏓 Pong
 ping-websocket-latency = Websocket latency
 ping-database-latency = Database latency
 
+join-title = Thanks for adding BotFragg!
+join-intro = Hey, glad to have you here.
+join-pitch = Check your VALORANT shop, switch between linked accounts, and get a DM when a skin you're waiting for shows up — all without leaving Discord.
+join-setup = Link your Riot account once with { $login }, and you're set.
+join-commands = **Here's what you can do:**
+    { $login } — Connect your Riot account
+    { $account } — Switch between linked accounts
+    { $shop } — See what's in your shop today
+    { $alert } — Get a DM when a skin you're waiting for appears
+join-help = { $help } shows every command.
+join-feedback = Questions, feedback, or a bug? The [support server]({ $support }) is the place.
+join-donate = If you'd like to support the project, { $donate } keeps development going.
+join-star = And if BotFragg has been useful, a ⭐ on [GitHub]({ $github }) would mean a lot — it helps more VALORANT players find it.
+join-thanks = Thanks for giving it a try. Good luck with your shop! ❤️
+join-github-button = GitHub
+
 botinfo-title = About { $name }
 botinfo-description = BotFragg is a VALORANT companion for viewing your shop, balance, battlepass progress, and alerts.
 botinfo-recent-commits = Recent commits

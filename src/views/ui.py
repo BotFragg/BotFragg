@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from collections.abc import Iterable
 from datetime import UTC, datetime
 from typing import Any, NotRequired, TypedDict
 
@@ -74,6 +75,20 @@ def view(*items: discord.ui.Item) -> discord.ui.View:
     for item in items:
         result.add_item(item)
     return result
+
+
+def link_buttons(
+    translator: BotFraggTranslator,
+    locale: discord.Locale | str | None,
+    links: Iterable[tuple[str, str]],
+) -> discord.ui.View:
+    """Build a persistent view of localized link buttons."""
+    return view(
+        *(
+            discord.ui.Button(label=translator.text(locale, key), url=url)
+            for key, url in links
+        )
+    )
 
 
 def embed(
