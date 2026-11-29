@@ -67,8 +67,6 @@ class AccountsCog(commands.Cog):
             username = _account_display_name(
                 account.username or translator.text(locale, "account-no-username"),
                 hide_ign=hide_ign,
-                translator=translator,
-                locale=locale,
             )
             if account.puuid == current_account_id:
                 username = f"**{username}**"
@@ -143,12 +141,7 @@ class AccountsCog(commands.Cog):
         if not target:
             await error(interaction, "account-not-found")
             return
-        username = _account_display_name(
-            target.username,
-            hide_ign=target.user.hide_ign,
-            translator=self.bot.translator,
-            locale=interaction.locale,
-        )
+        username = _account_display_name(target.username, hide_ign=target.user.hide_ign)
         if already_selected:
             await error(interaction, "account-already-selected", username=username)
             return

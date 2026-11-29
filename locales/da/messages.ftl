@@ -19,7 +19,6 @@ common-unknown = Ukendt
 common-xp = XP
 common-yes = Ja
 
-account-hidden = Konto
 account-already-selected = **{ $username }** er allerede din aktive konto.
 account-no-username = [Intet brugernavn]
 account-not-found = Denne konto blev ikke fundet blandt dine tilknyttede konti.
@@ -261,7 +260,6 @@ shop-night-market-button = Natmarked
 shop-featured-bundles-button = Fremhævede pakker
 shop-accessory-button = Tilbehørsbutik
 shop-skin-button = Skinbutik
-shop-account-label = Konto { $number }
 shop-account-select-placeholder = Skift konto
 shop-skin-select-placeholder = Vælg et skin for at se dets videoer
 shop-available-until = Tilgængelig indtil { $timestamp }

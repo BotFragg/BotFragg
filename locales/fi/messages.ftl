@@ -19,7 +19,6 @@ common-unknown = Tuntematon
 common-xp = XP
 common-yes = Kyllä
 
-account-hidden = Tili
 account-already-selected = **{ $username }** on jo aktiivinen tilisi.
 account-no-username = [Käyttäjänimi puuttuu]
 account-not-found = Tiliä ei löytynyt yhdistetyistä tileistäsi.
@@ -261,7 +260,6 @@ shop-night-market-button = Yömarkkinat
 shop-featured-bundles-button = Esillä olevat paketit
 shop-accessory-button = Lisävarustekauppa
 shop-skin-button = Skinikauppa
-shop-account-label = Tili { $number }
 shop-account-select-placeholder = Vaihda tiliä
 shop-skin-select-placeholder = Valitse skini nähdäksesi sen videot
 shop-available-until = Saatavilla { $timestamp } asti

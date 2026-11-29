@@ -64,7 +64,9 @@ class LogoutCog(commands.Cog):
             embed=localized_embed(
                 interaction,
                 "logout-success",
-                description_args={"username": target.username},
+                description_args={
+                    "username": discord.utils.escape_markdown(target.username)
+                },
             ),
             ephemeral=True,
         )

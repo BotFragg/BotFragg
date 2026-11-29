@@ -19,7 +19,6 @@ common-unknown = Bilinmiyor
 common-xp = XP
 common-yes = Evet
 
-account-hidden = Hesap
 account-already-selected = **{ $username }** zaten etkin hesabınız.
 account-no-username = [Kullanıcı adı yok]
 account-not-found = Bu hesap, bağlı hesaplarınız arasında bulunamadı.
@@ -261,7 +260,6 @@ shop-night-market-button = Gece Pazarı
 shop-featured-bundles-button = Öne çıkan paketler
 shop-accessory-button = Aksesuar mağazası
 shop-skin-button = Kaplama mağazası
-shop-account-label = Hesap { $number }
 shop-account-select-placeholder = Hesap değiştir
 shop-skin-select-placeholder = Videolarını görmek için bir kaplama seçin
 shop-available-until = { $timestamp } tarihine kadar kullanılabilir

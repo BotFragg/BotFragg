@@ -670,7 +670,7 @@ Render one bounded account page and mark the currently selected entry.
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L90)
+[Source](../src/cogs/valorant/accounts.py#L88)
 
 Build owner-scoped previous and next controls when multiple pages exist.
 
@@ -678,7 +678,7 @@ Build owner-scoped previous and next controls when multiple pages exist.
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L120)
+[Source](../src/cogs/valorant/accounts.py#L118)
 
 Switch the caller's active account using an autocomplete selection.
 
@@ -686,7 +686,7 @@ Switch the caller's active account using an autocomplete selection.
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L178)
+[Source](../src/cogs/valorant/accounts.py#L171)
 
 Show the caller's accounts privately when their name-hiding preference is on.
 
@@ -694,7 +694,7 @@ Show the caller's accounts privately when their name-hiding preference is on.
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L209)
+[Source](../src/cogs/valorant/accounts.py#L202)
 
 Refresh an account page privately when an old public list now hides names.
 
@@ -702,7 +702,7 @@ Refresh an account page privately when an old public list now hides names.
 
 **Scope:** `src/cogs/valorant/accounts.py` · `module`
 
-[Source](../src/cogs/valorant/accounts.py#L251)
+[Source](../src/cogs/valorant/accounts.py#L244)
 
 Register the linked-account commands and component handlers.
 
@@ -1234,7 +1234,7 @@ Redeem the submitted callback and privately report the login result.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginModal`
 
-[Source](../src/cogs/valorant/login.py#L73)
+[Source](../src/cogs/valorant/login.py#L77)
 
 Report unexpected login-form failures without exposing their details.
 
@@ -1242,7 +1242,7 @@ Report unexpected login-form failures without exposing their details.
 
 **Scope:** `src/cogs/valorant/login.py` · `module`
 
-[Source](../src/cogs/valorant/login.py#L84)
+[Source](../src/cogs/valorant/login.py#L88)
 
 Start Riot sign-in and open the callback URL entry modal.
 
@@ -1250,7 +1250,7 @@ Start Riot sign-in and open the callback URL entry modal.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L87)
+[Source](../src/cogs/valorant/login.py#L91)
 
 Bind the bot and register the persistent login-modal action.
 
@@ -1258,7 +1258,7 @@ Bind the bot and register the persistent login-modal action.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L99)
+[Source](../src/cogs/valorant/login.py#L103)
 
 Start a nonce-bound login; account creation limits belong to auth.
 
@@ -1266,7 +1266,7 @@ Start a nonce-bound login; account creation limits belong to auth.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L135)
+[Source](../src/cogs/valorant/login.py#L139)
 
 Open the modal where the caller pastes Riot's redirect URL.
 
@@ -1274,7 +1274,7 @@ Open the modal where the caller pastes Riot's redirect URL.
 
 **Scope:** `src/cogs/valorant/login.py` · `module`
 
-[Source](../src/cogs/valorant/login.py#L140)
+[Source](../src/cogs/valorant/login.py#L144)
 
 Register the Riot login command and modal handler.
 
@@ -1318,7 +1318,7 @@ Clear Riot credentials for one linked account while preserving its settings.
 
 **Scope:** `src/cogs/valorant/logout.py` · `LogoutCog`
 
-[Source](../src/cogs/valorant/logout.py#L88)
+[Source](../src/cogs/valorant/logout.py#L90)
 
 Permanently delete the caller's records and clear cached storefronts.
 
@@ -1326,7 +1326,7 @@ Permanently delete the caller's records and clear cached storefronts.
 
 **Scope:** `src/cogs/valorant/logout.py` · `module`
 
-[Source](../src/cogs/valorant/logout.py#L116)
+[Source](../src/cogs/valorant/logout.py#L118)
 
 Register the account logout and personal data deletion commands.
 
@@ -4880,19 +4880,27 @@ VALORANT cog presentation helpers for names, views, embeds, and errors.
 
 Keyword arguments for an embed response with optional controls.
 
-### `def _account_display_name(username: str, *, hide_ign: bool, translator: BotFraggTranslator, locale: discord.Locale | str) -> str`
+### `def _mask_ign(username: str) -> str`
 
 **Scope:** `src/views/ui.py` · `module`
 
 [Source](../src/views/ui.py#L32)
 
-Return a generic account label when the user has chosen to hide their name.
+Mask a Riot ID while keeping enough for its owner to recognise it.
 
-### `async def account_viewer(interaction: discord.Interaction[Any], account: Account, translator: BotFraggTranslator) -> tuple[Account, bool, str] | None`
+### `def _account_display_name(username: str, *, hide_ign: bool) -> str`
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L45)
+[Source](../src/views/ui.py#L42)
+
+Return a markdown-safe Riot ID, masking it when the user hides it.
+
+### `async def account_viewer(interaction: discord.Interaction[Any], account: Account) -> tuple[Account, bool, str] | None`
+
+**Scope:** `src/views/ui.py` · `module`
+
+[Source](../src/views/ui.py#L47)
 
 Reload an owned account and return it with its hide flag and display label.
 
@@ -4900,7 +4908,7 @@ Reload an owned account and return it with its hide flag and display label.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L68)
+[Source](../src/views/ui.py#L60)
 
 Format account-name matches for Discord's bounded autocomplete menu.
 
@@ -4908,7 +4916,7 @@ Format account-name matches for Discord's bounded autocomplete menu.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L79)
+[Source](../src/views/ui.py#L71)
 
 Create a persistent view containing the supplied Discord components.
 
@@ -4916,7 +4924,7 @@ Create a persistent view containing the supplied Discord components.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L87)
+[Source](../src/views/ui.py#L79)
 
 Build a standard BotFragg embed with optional description, title, and colour.
 
@@ -4924,7 +4932,7 @@ Build a standard BotFragg embed with optional description, title, and colour.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L94)
+[Source](../src/views/ui.py#L86)
 
 Format one message using the caller's Discord locale.
 
@@ -4932,7 +4940,7 @@ Format one message using the caller's Discord locale.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L101)
+[Source](../src/views/ui.py#L93)
 
 Build an embed from catalog message IDs and the caller's locale.
 
@@ -4940,7 +4948,7 @@ Build an embed from catalog message IDs and the caller's locale.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L120)
+[Source](../src/views/ui.py#L112)
 
 Send a private error embed using the interaction's available response path.
 
@@ -4948,7 +4956,7 @@ Send a private error embed using the interaction's available response path.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L135)
+[Source](../src/views/ui.py#L127)
 
 Log an unexpected interaction failure and send a private generic response.
 
@@ -4956,7 +4964,7 @@ Log an unexpected interaction failure and send a private generic response.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L146)
+[Source](../src/views/ui.py#L138)
 
 Resolve one equipped cosmetic, ignoring metadata failures.
 
@@ -4964,7 +4972,7 @@ Resolve one equipped cosmetic, ignoring metadata failures.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L158)
+[Source](../src/views/ui.py#L150)
 
 List playable levels and chromas within Discord's select-menu limit.
 
@@ -4972,15 +4980,15 @@ List playable levels and chromas within Discord's select-menu limit.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L192)
+[Source](../src/views/ui.py#L184)
 
 Return the display name and inspect video for one level or chroma.
 
-### `def timestamp(value: int | float | datetime, style: str = 'R') -> str`
+### `def timestamp(value: int | float | datetime, style: discord.utils.TimestampStyle = 'R') -> str`
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L226)
+[Source](../src/views/ui.py#L218)
 
 Format a timestamp as a Discord inline timestamp using the requested style.
 

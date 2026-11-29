@@ -15,7 +15,7 @@ from ..services.shop import (
     ShopData,
 )
 from ..views import OwnedActionButton, OwnedSelect, timestamp
-from .ui import embed, view
+from .ui import _mask_ign, embed, view
 from .video_menus import SHOP_VIDEO_MENU
 
 TIER_COLOURS = {
@@ -159,7 +159,7 @@ def add_account_selector(
                 options=[
                     discord.SelectOption(
                         label=(
-                            translator.text(locale, "shop-account-label", number=index)
+                            f"{index}. {_mask_ign(item.username)}"
                             if hide_ign
                             else item.username
                         )[:100],

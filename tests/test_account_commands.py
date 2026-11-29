@@ -16,6 +16,7 @@ from src.cogs.valorant.accounts import AccountsCog
 from src.localization import BotFraggTranslator
 from src.models import Account, User
 from src.services.accounts import delete_user_data, select_account
+from src.views.ui import _account_display_name
 from tests.helpers import (
     TEST_LOCALE,
     TEST_TRANSLATOR,
@@ -349,7 +350,15 @@ async def test_account_switch_hides_name_when_preference_enabled(
     assert response.deferred == [{"thinking": True, "ephemeral": False}]
     sent = followup.sent[0]["embed"]
     assert "SecretName" not in sent.description
-    assert "Account" in sent.description
+    assert _account_display_name("SecretName#NA", hide_ign=True) in sent.description
+
+
+def test_hidden_account_keeps_a_partial_riot_id() -> None:
+    """Verify hidden names stay recognisable and visible names are escaped."""
+    assert _account_display_name("KumKaShree#0001", hide_ign=True) == (
+        "Ku" + r"\*" * 8 + "#" + r"\*" * 2 + "01"
+    )
+    assert _account_display_name("A_B*C#NA", hide_ign=False) == r"A\_B\*C#NA"
 
 
 def test_accounts_layout_marks_selected_account() -> None:

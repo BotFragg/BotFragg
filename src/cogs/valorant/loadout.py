@@ -74,7 +74,7 @@ class LoadoutCog(commands.Cog):
         if not account:
             await error(interaction, "error-not-registered")
             return
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             return
         account, _, username = viewer

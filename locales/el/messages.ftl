@@ -19,7 +19,6 @@ common-unknown = Άγνωστο
 common-xp = XP
 common-yes = Ναι
 
-account-hidden = Λογαριασμός
 account-already-selected = Ο **{ $username }** είναι ήδη ο ενεργός λογαριασμός σας.
 account-no-username = [Χωρίς όνομα χρήστη]
 account-not-found = Αυτός ο λογαριασμός δεν βρέθηκε στους συνδεδεμένους λογαριασμούς σας.
@@ -261,7 +260,6 @@ shop-night-market-button = Νυχτερινή Αγορά
 shop-featured-bundles-button = Προτεινόμενα πακέτα
 shop-accessory-button = Κατάστημα αξεσουάρ
 shop-skin-button = Κατάστημα skin
-shop-account-label = Λογαριασμός { $number }
 shop-account-select-placeholder = Αλλαγή λογαριασμού
 shop-skin-select-placeholder = Επιλέξτε skin για να δείτε τα βίντεό του
 shop-available-until = Διαθέσιμο έως { $timestamp }

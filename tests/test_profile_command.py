@@ -18,7 +18,7 @@ from src.services.catalog import (
 )
 from src.services.matches import MatchesUnavailable, MatchSummary, PlayerStats
 from src.services.profile import LEVEL_XP_TARGET, PlayerProfile, ProfileUnavailable
-from src.views.ui import RED
+from src.views.ui import RED, _account_display_name
 from tests.helpers import (
     TEST_LOCALE,
     TEST_TRANSLATOR,
@@ -205,13 +205,13 @@ async def test_hidden_name_still_renders_the_card(monkeypatch):
     """The hide-name preference must replace the account label."""
     bot = build_bot()
 
+    hidden = _account_display_name("KumKaShree#Shree", hide_ign=True)
     followup = await run(
         monkeypatch,
         bot,
-        viewer=(ACCOUNT, True, _text("account-hidden")),
+        viewer=(ACCOUNT, True, hidden),
     )
 
-    hidden = _text("account-hidden")
     assert followup.sent[0]["embed"].description.startswith(f"**{hidden}**")
 
 
@@ -410,7 +410,7 @@ async def test_own_profile_ignores_the_sharing_setting(monkeypatch):
 async def test_a_foreign_profile_uses_the_targets_hide_name_setting(monkeypatch):
     """The target's own privacy settings, not the viewer's, decide the label."""
     bot = build_bot()
-    hidden = _text("account-hidden")
+    hidden = _account_display_name("KumKaShree#Shree", hide_ign=True)
 
     followup = await run(
         monkeypatch,

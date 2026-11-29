@@ -19,7 +19,6 @@ common-unknown = Ismeretlen
 common-xp = XP
 common-yes = Igen
 
-account-hidden = Fiók
 account-already-selected = **{ $username }** már az aktív fiókod.
 account-no-username = [Nincs felhasználónév]
 account-not-found = Ez a fiók nem található a kapcsolt fiókjaid között.
@@ -261,7 +260,6 @@ shop-night-market-button = Éjszakai Piac
 shop-featured-bundles-button = Kiemelt csomagok
 shop-accessory-button = Kiegészítőbolt
 shop-skin-button = Skinbolt
-shop-account-label = { $number }. fiók
 shop-account-select-placeholder = Fiókváltás
 shop-skin-select-placeholder = Válassz egy skint a videóinak megtekintéséhez
 shop-available-until = { $timestamp } időpontig érhető el

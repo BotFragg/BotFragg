@@ -19,7 +19,6 @@ common-unknown = Không xác định
 common-xp = XP
 common-yes = Có
 
-account-hidden = Tài khoản
 account-already-selected = **{ $username }** đã là tài khoản đang hoạt động của bạn.
 account-no-username = [Không có tên người dùng]
 account-not-found = Không tìm thấy tài khoản này trong các tài khoản đã liên kết.
@@ -261,7 +260,6 @@ shop-night-market-button = Chợ Đêm
 shop-featured-bundles-button = Gói nổi bật
 shop-accessory-button = Cửa hàng phụ kiện
 shop-skin-button = Cửa hàng skin
-shop-account-label = Tài khoản { $number }
 shop-account-select-placeholder = Chuyển tài khoản
 shop-skin-select-placeholder = Chọn skin để xem video
 shop-available-until = Khả dụng đến { $timestamp }

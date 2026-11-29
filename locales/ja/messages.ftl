@@ -19,7 +19,6 @@ common-unknown = 不明
 common-xp = XP
 common-yes = はい
 
-account-hidden = アカウント
 account-already-selected = **{ $username }** はすでにアクティブなアカウントです。
 account-no-username = [ユーザー名なし]
 account-not-found = このアカウントは連携済みアカウントに見つかりませんでした。
@@ -261,7 +260,6 @@ shop-night-market-button = ナイトマーケット
 shop-featured-bundles-button = 注目のバンドル
 shop-accessory-button = アクセサリーストア
 shop-skin-button = スキンストア
-shop-account-label = アカウント { $number }
 shop-account-select-placeholder = アカウントを切り替え
 shop-skin-select-placeholder = 動画を見るスキンを選択
 shop-available-until = { $timestamp } まで購入可能

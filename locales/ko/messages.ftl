@@ -19,7 +19,6 @@ common-unknown = 알 수 없음
 common-xp = XP
 common-yes = 예
 
-account-hidden = 계정
 account-already-selected = **{ $username }** 계정이 이미 활성화되어 있습니다.
 account-no-username = [사용자 이름 없음]
 account-not-found = 연동된 계정에서 이 계정을 찾을 수 없습니다.
@@ -261,7 +260,6 @@ shop-night-market-button = 야시장
 shop-featured-bundles-button = 추천 번들
 shop-accessory-button = 액세서리 상점
 shop-skin-button = 스킨 상점
-shop-account-label = 계정 { $number }
 shop-account-select-placeholder = 계정 전환
 shop-skin-select-placeholder = 영상을 볼 스킨을 선택하세요
 shop-available-until = { $timestamp }까지 구매 가능

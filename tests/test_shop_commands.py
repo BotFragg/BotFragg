@@ -37,6 +37,7 @@ from src.services.shop import (
 from src.views import OwnedSelect
 from src.views import shop as shop_views
 from src.views.shop import add_skin_selector, offer_cards
+from src.views.ui import _account_display_name
 from tests.helpers import (
     TEST_LOCALE,
     TEST_TRANSLATOR,
@@ -186,7 +187,7 @@ async def test_shop_rechecks_privacy_and_original_account(
         header = sent["embeds"][0].description
         if change == "hide":
             assert "SecretName" not in header
-            assert "Account" in header
+            assert _account_display_name("SecretName#NA", hide_ign=True) in header
         else:
             assert "SecretName" in header
         assert not sent.get("ephemeral", False)
@@ -861,8 +862,30 @@ async def test_shop_account_selector_hides_names_when_requested() -> None:
 
     selector = controls.children[0]
     assert [option.label for option in selector.item.options] == [
-        "Account 1",
-        "Account 2",
+        "1. Se*******#**",
+        "2. Se*******#**",
+    ]
+
+
+def test_shop_account_selector_keeps_visible_names_plain() -> None:
+    """Verify visible names stay raw in the plain-text select labels."""
+    controls = discord.ui.View(timeout=None)
+    shop_views.add_account_selector(
+        controls,
+        123,
+        "daily",
+        "one",
+        accounts=[
+            SimpleNamespace(puuid="one", username="Hide_on_Bush#NA1"),
+            SimpleNamespace(puuid="two", username="Smoke_Show#EU1"),
+        ],
+        translator=TEST_TRANSLATOR,
+        locale=TEST_LOCALE,
+    )
+
+    assert [option.label for option in controls.children[0].item.options] == [
+        "Hide_on_Bush#NA1",
+        "Smoke_Show#EU1",
     ]
 
 
@@ -923,7 +946,8 @@ async def test_shop_hides_full_in_game_name_when_preference_enabled(
     await ShopCog.shop.callback(cog, interaction, None)
 
     assert response.deferred == [{"thinking": True, "ephemeral": False}]
-    assert rendered == {"username": "Account", "hide_ign": True}
+    expected = _account_display_name("SecretName#NA", hide_ign=True)
+    assert rendered == {"username": expected, "hide_ign": True}
 
 
 async def test_shop_deletion_cleanup_waits_for_storefront_headers_in_flight() -> None:
@@ -1164,7 +1188,7 @@ async def test_balance_uses_the_interaction_locale(monkeypatch):
         """Return the test account without touching the database."""
         return account
 
-    async def account_viewer(_interaction, _account, _translator):
+    async def account_viewer(_interaction, _account):
         """Return the prepared account and its display name."""
         return account, False, "One#NA"
 

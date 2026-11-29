@@ -19,7 +19,6 @@ common-unknown = Neznámé
 common-xp = ZK
 common-yes = Ano
 
-account-hidden = Účet
 account-already-selected = **{ $username }** je již váš aktivní účet.
 account-no-username = [Bez uživatelského jména]
 account-not-found = Tento účet nebyl mezi vašimi propojenými účty nalezen.
@@ -261,7 +260,6 @@ shop-night-market-button = Noční trh
 shop-featured-bundles-button = Doporučené balíčky
 shop-accessory-button = Obchod s doplňky
 shop-skin-button = Obchod se skiny
-shop-account-label = Účet { $number }
 shop-account-select-placeholder = Přepnout účet
 shop-skin-select-placeholder = Vyberte skin a zobrazte si jeho videa
 shop-available-until = Dostupné do { $timestamp }

@@ -92,7 +92,7 @@ class ProfileCog(commands.Cog):
                 "profile-user-not-registered" if foreign else "error-not-registered",
             )
             return
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             release()
             return

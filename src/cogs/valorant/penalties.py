@@ -60,7 +60,7 @@ class PenaltiesCog(commands.Cog):
         edit: bool,
     ) -> None:
         """Reload the owned account and render or edit one penalties page."""
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             return
         account, _, player = viewer

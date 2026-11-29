@@ -272,7 +272,7 @@ class TasksCog(commands.Cog):
                     locale,
                     message,
                     skin=skin_name,
-                    username=alert.account.username,
+                    username=discord.utils.escape_markdown(alert.account.username),
                     timestamp=timestamp(offer.expires),
                 )
                 + "\n"
@@ -334,7 +334,7 @@ class TasksCog(commands.Cog):
                 self.bot.translator.text(
                     locale,
                     "shop-daily-header",
-                    username=account.username,
+                    username=discord.utils.escape_markdown(account.username),
                     timestamp=timestamp(shop.expires),
                 ),
                 shop.offers,

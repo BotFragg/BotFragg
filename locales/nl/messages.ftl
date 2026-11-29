@@ -19,7 +19,6 @@ common-unknown = Onbekend
 common-xp = XP
 common-yes = Ja
 
-account-hidden = Account
 account-already-selected = **{ $username }** is al je actieve account.
 account-no-username = [Geen gebruikersnaam]
 account-not-found = Dit account staat niet bij je gekoppelde accounts.
@@ -261,7 +260,6 @@ shop-night-market-button = Nachtmarkt
 shop-featured-bundles-button = Uitgelichte bundels
 shop-accessory-button = Accessoirewinkel
 shop-skin-button = Skinwinkel
-shop-account-label = Account { $number }
 shop-account-select-placeholder = Account wisselen
 shop-skin-select-placeholder = Selecteer een skin om de video's ervan te bekijken
 shop-available-until = Beschikbaar tot { $timestamp }

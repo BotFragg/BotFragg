@@ -19,7 +19,6 @@ common-unknown = Inconnu
 common-xp = XP
 common-yes = Oui
 
-account-hidden = Compte
 account-already-selected = **{ $username }** est déjà ton compte actif.
 account-no-username = [Sans nom d’utilisateur]
 account-not-found = Ce compte ne figure pas parmi tes comptes associés.
@@ -261,7 +260,6 @@ shop-night-market-button = Marché nocturne
 shop-featured-bundles-button = Packs à la une
 shop-accessory-button = Boutique d’accessoires
 shop-skin-button = Boutique de skins
-shop-account-label = Compte { $number }
 shop-account-select-placeholder = Changer de compte
 shop-skin-select-placeholder = Sélectionne un skin pour voir ses vidéos
 shop-available-until = Disponible jusqu’au { $timestamp }

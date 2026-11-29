@@ -19,7 +19,6 @@ common-unknown = ไม่ทราบ
 common-xp = XP
 common-yes = ใช่
 
-account-hidden = บัญชี
 account-already-selected = **{ $username }** เป็นบัญชีที่ใช้งานอยู่แล้ว
 account-no-username = [ไม่มีชื่อผู้ใช้]
 account-not-found = ไม่พบบัญชีนี้ในบัญชีที่เชื่อมโยงของคุณ
@@ -261,7 +260,6 @@ shop-night-market-button = ตลาดกลางคืน
 shop-featured-bundles-button = บันเดิลแนะนำ
 shop-accessory-button = ร้านค้าอุปกรณ์เสริม
 shop-skin-button = ร้านค้าสกิน
-shop-account-label = บัญชี { $number }
 shop-account-select-placeholder = สลับบัญชี
 shop-skin-select-placeholder = เลือกสกินเพื่อดูวิดีโอ
 shop-available-until = วางจำหน่ายถึง { $timestamp }

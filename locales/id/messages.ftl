@@ -19,7 +19,6 @@ common-unknown = Tidak diketahui
 common-xp = XP
 common-yes = Ya
 
-account-hidden = Akun
 account-already-selected = **{ $username }** sudah menjadi akun aktif Anda.
 account-no-username = [Tanpa nama pengguna]
 account-not-found = Akun ini tidak ditemukan di antara akun yang Anda tautkan.
@@ -261,7 +260,6 @@ shop-night-market-button = Pasar Malam
 shop-featured-bundles-button = Paket unggulan
 shop-accessory-button = Toko aksesori
 shop-skin-button = Toko skin
-shop-account-label = Akun { $number }
 shop-account-select-placeholder = Ganti akun
 shop-skin-select-placeholder = Pilih skin untuk melihat videonya
 shop-available-until = Tersedia sampai { $timestamp }

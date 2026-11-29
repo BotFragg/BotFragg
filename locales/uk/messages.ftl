@@ -19,7 +19,6 @@ common-unknown = Невідомо
 common-xp = XP
 common-yes = Так
 
-account-hidden = Акаунт
 account-already-selected = **{ $username }** уже є вашим активним акаунтом.
 account-no-username = [Немає імені користувача]
 account-not-found = Цього акаунта не знайдено серед ваших пов'язаних акаунтів.
@@ -261,7 +260,6 @@ shop-night-market-button = Нічний ринок
 shop-featured-bundles-button = Представлені набори
 shop-accessory-button = Крамниця аксесуарів
 shop-skin-button = Крамниця скінів
-shop-account-label = Акаунт { $number }
 shop-account-select-placeholder = Перемкнути акаунт
 shop-skin-select-placeholder = Виберіть скін, щоб переглянути його відео
 shop-available-until = Доступно до { $timestamp }

@@ -60,7 +60,11 @@ class LoginModal(discord.ui.Modal):
                 embed=localized_embed(
                     interaction,
                     "login-success",
-                    description_args={"username": result.account.username},
+                    description_args={
+                        "username": discord.utils.escape_markdown(
+                            result.account.username
+                        )
+                    },
                 ),
                 ephemeral=True,
             )

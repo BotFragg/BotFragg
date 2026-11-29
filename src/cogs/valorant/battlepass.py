@@ -69,7 +69,7 @@ class BattlepassCog(commands.Cog):
             await error(interaction, exc)
             return
         filled_bar, empty_bar = await self.bot.emoji_service.battlepass_bars()
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             return
         account, _, username = viewer

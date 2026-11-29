@@ -19,7 +19,6 @@ common-unknown = Nepoznato
 common-xp = XP
 common-yes = Da
 
-account-hidden = Račun
 account-already-selected = **{ $username }** već je tvoj aktivni račun.
 account-no-username = [Nema korisničkog imena]
 account-not-found = Ovaj račun nije pronađen među povezanim računima.
@@ -261,7 +260,6 @@ shop-night-market-button = Noćna tržnica
 shop-featured-bundles-button = Istaknuti paketi
 shop-accessory-button = Trgovina dodacima
 shop-skin-button = Trgovina skinovima
-shop-account-label = Račun { $number }
 shop-account-select-placeholder = Promijeni račun
 shop-skin-select-placeholder = Odaberi skin za pregled njegovih videozapisa
 shop-available-until = Dostupno do { $timestamp }

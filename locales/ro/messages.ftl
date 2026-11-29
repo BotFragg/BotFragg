@@ -19,7 +19,6 @@ common-unknown = Necunoscut
 common-xp = XP
 common-yes = Da
 
-account-hidden = Cont
 account-already-selected = **{ $username }** este deja contul tău activ.
 account-no-username = [Fără nume de utilizator]
 account-not-found = Acest cont nu a fost găsit printre conturile tale conectate.
@@ -261,7 +260,6 @@ shop-night-market-button = Piața nocturnă
 shop-featured-bundles-button = Pachete recomandate
 shop-accessory-button = Magazinul de accesorii
 shop-skin-button = Magazinul de skinuri
-shop-account-label = Contul { $number }
 shop-account-select-placeholder = Schimbă contul
 shop-skin-select-placeholder = Selectează un skin pentru a-i vedea videoclipurile
 shop-available-until = Disponibil până la { $timestamp }

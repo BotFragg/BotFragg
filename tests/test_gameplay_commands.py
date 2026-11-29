@@ -11,6 +11,7 @@ import pytest
 
 from src.cogs.valorant.battlepass import BattlepassCog
 from src.models import Account, User
+from src.views.ui import _account_display_name
 from tests.helpers import (
     TEST_LOCALE,
     TEST_TRANSLATOR,
@@ -78,7 +79,7 @@ async def test_battlepass_hides_name_when_preference_enabled(
 
     assert interaction.response.deferred == [{"thinking": True, "ephemeral": False}]
     card = interaction.followup.sent[0]["embed"]
-    assert card.title == "Account"
+    assert card.title == _account_display_name("SecretName#NA", hide_ign=True)
     assert "SecretName" not in card.title
 
 

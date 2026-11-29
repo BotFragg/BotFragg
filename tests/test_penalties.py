@@ -6,6 +6,7 @@ import pytest
 
 from src.cogs.valorant.penalties import PenaltiesCog
 from src.models import Account, User
+from src.views.ui import _account_display_name
 from tests.helpers import (
     RecordingFollowup,
     RecordingResponse,
@@ -89,7 +90,8 @@ async def test_penalties_command_shows_five_private_rows_and_hides_ign(
         "Infraction 3",
         "Infraction 4",
     ]
-    assert "Account" in (card.description or "")
+    hidden = _account_display_name("SecretName#NA", hide_ign=True)
+    assert hidden in (card.description or "")
     assert "SecretName" not in str(card.to_dict())
     assert "Queue restriction" in card.fields[0].value
     assert "QUEUE_DODGING" in card.fields[0].value

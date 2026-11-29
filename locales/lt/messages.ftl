@@ -19,7 +19,6 @@ common-unknown = Nežinoma
 common-xp = XP
 common-yes = Taip
 
-account-hidden = Paskyra
 account-already-selected = **{ $username }** jau yra tavo aktyvi paskyra.
 account-no-username = [Nėra naudotojo vardo]
 account-not-found = Ši paskyra nerasta tarp susietų paskyrų.
@@ -261,7 +260,6 @@ shop-night-market-button = Naktinis turgus
 shop-featured-bundles-button = Siūlomi rinkiniai
 shop-accessory-button = Priedų parduotuvė
 shop-skin-button = Išvaizdų parduotuvė
-shop-account-label = { $number } paskyra
 shop-account-select-placeholder = Keisti paskyrą
 shop-skin-select-placeholder = Pasirink ginklo išvaizdą ir peržiūrėk jos vaizdo įrašus
 shop-available-until = Pasiekiama iki { $timestamp }

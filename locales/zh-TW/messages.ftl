@@ -19,7 +19,6 @@ common-unknown = 未知
 common-xp = XP
 common-yes = 是
 
-account-hidden = 帳號
 account-already-selected = **{ $username }** 已是你的使用中帳號。
 account-no-username = [無使用者名稱]
 account-not-found = 在你的已連結帳號中找不到此帳號。
@@ -261,7 +260,6 @@ shop-night-market-button = 夜市
 shop-featured-bundles-button = 精選組合包
 shop-accessory-button = 配件商店
 shop-skin-button = 造型商店
-shop-account-label = 帳號 { $number }
 shop-account-select-placeholder = 切換帳號
 shop-skin-select-placeholder = 選擇造型以查看其影片
 shop-available-until = 販售至 { $timestamp }

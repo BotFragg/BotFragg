@@ -369,7 +369,7 @@ class AlertsCog(commands.Cog):
                     interaction.locale,
                     "alert-test-message",
                     skin=self._skin_display_name(skin, interaction.locale),
-                    username=alert.account.username,
+                    username=discord.utils.escape_markdown(alert.account.username),
                     timestamp=timestamp(shop.expires),
                 ),
             )

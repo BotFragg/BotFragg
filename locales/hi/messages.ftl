@@ -19,7 +19,6 @@ common-unknown = अज्ञात
 common-xp = XP
 common-yes = हाँ
 
-account-hidden = खाता
 account-already-selected = **{ $username }** पहले से ही आपका सक्रिय खाता है।
 account-no-username = [कोई यूज़रनेम नहीं]
 account-not-found = यह खाता आपके जुड़े खातों में नहीं मिला।
@@ -261,7 +260,6 @@ shop-night-market-button = नाइट मार्केट
 shop-featured-bundles-button = फ़ीचर्ड बंडल
 shop-accessory-button = एक्सेसरी शॉप
 shop-skin-button = स्किन शॉप
-shop-account-label = खाता { $number }
 shop-account-select-placeholder = खाता बदलें
 shop-skin-select-placeholder = वीडियो देखने के लिए स्किन चुनें
 shop-available-until = { $timestamp } तक उपलब्ध

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from datetime import datetime
+from datetime import UTC, datetime
 from typing import Any, NotRequired, TypedDict
 
 import discord
@@ -29,23 +29,24 @@ RED = 0xFD4553
 log = logging.getLogger(__name__)
 
 
-def _account_display_name(
-    username: str,
-    *,
-    hide_ign: bool,
-    translator: BotFraggTranslator,
-    locale: discord.Locale | str,
-) -> str:
-    """Return a generic account label when the user has chosen to hide their name."""
-    if not hide_ign:
-        return username
-    return translator.text(locale, "account-hidden")
+def _mask_ign(username: str) -> str:
+    """Mask a Riot ID while keeping enough for its owner to recognise it."""
+    name, separator, tag = username.partition("#")
+    name = name[:2] + "*" * (len(name) - 2) if len(name) > 2 else "*" * len(name)
+    if not separator:
+        return name
+    tag = "*" * (len(tag) - 2) + tag[-2:] if len(tag) > 2 else "*" * len(tag)
+    return f"{name}#{tag}"
+
+
+def _account_display_name(username: str, *, hide_ign: bool) -> str:
+    """Return a markdown-safe Riot ID, masking it when the user hides it."""
+    return discord.utils.escape_markdown(_mask_ign(username) if hide_ign else username)
 
 
 async def account_viewer(
     interaction: discord.Interaction[Any],
     account: Account,
-    translator: BotFraggTranslator,
 ) -> tuple[Account, bool, str] | None:
     """Reload an owned account and return it with its hide flag and display label."""
     fresh = await account.persisted_row().select_related("user").get_or_none()
@@ -53,16 +54,7 @@ async def account_viewer(
         await error(interaction, "error-account-unavailable")
         return None
     hide_ign = fresh.user.hide_ign
-    return (
-        fresh,
-        hide_ign,
-        _account_display_name(
-            fresh.username,
-            hide_ign=hide_ign,
-            translator=translator,
-            locale=interaction.locale,
-        ),
-    )
+    return fresh, hide_ign, _account_display_name(fresh.username, hide_ign=hide_ign)
 
 
 def account_autocomplete_choices(
@@ -223,7 +215,11 @@ def skin_video(
     return " ".join(display_name.split()), video
 
 
-def timestamp(value: int | float | datetime, style: str = "R") -> str:
+def timestamp(
+    value: int | float | datetime,
+    style: discord.utils.TimestampStyle = "R",
+) -> str:
     """Format a timestamp as a Discord inline timestamp using the requested style."""
-    seconds = int(value.timestamp()) if isinstance(value, datetime) else int(value)
-    return f"<t:{seconds}:{style}>"
+    if not isinstance(value, datetime):
+        value = datetime.fromtimestamp(value, UTC)
+    return discord.utils.format_dt(value, style)

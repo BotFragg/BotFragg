@@ -100,7 +100,7 @@ class ShopCog(commands.Cog):
         accounts = (
             await list_accounts(target.id) if target.id == interaction.user.id else []
         )
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             return
         account, hide_ign, username = viewer
@@ -571,7 +571,7 @@ class ShopCog(commands.Cog):
                 except HTTPFailure as exc:
                     await error(interaction, exc)
                     return
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             return
         account, hide_ign, username = viewer
@@ -794,7 +794,7 @@ class NightMarketCog(commands.Cog):
             return
         vp = await self.bot.emoji_service.currency("vp") or "VP"
         accounts = await list_accounts(interaction.user.id)
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             return
         account, hide_ign, username = viewer
@@ -842,7 +842,7 @@ class BalanceCog(commands.Cog):
             key: await self.bot.emoji_service.currency(key) or key.upper()
             for key in ("vp", "rp", "kc")
         }
-        viewer = await account_viewer(interaction, account, self.bot.translator)
+        viewer = await account_viewer(interaction, account)
         if viewer is None:
             return
         account, _, username = viewer
