@@ -1550,7 +1550,7 @@ Commands for skin shops, featured bundles, and balances.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L51)
+[Source](../src/cogs/valorant/shop.py#L52)
 
 Show shops and bundles for the caller's linked account.
 
@@ -1558,7 +1558,7 @@ Show shops and bundles for the caller's linked account.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L54)
+[Source](../src/cogs/valorant/shop.py#L55)
 
 Bind the bot and register persistent shop-mode and account actions.
 
@@ -1566,7 +1566,7 @@ Bind the bot and register persistent shop-mode and account actions.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L78)
+[Source](../src/cogs/valorant/shop.py#L79)
 
 Show a shop after rechecking its original account and current privacy.
 
@@ -1574,7 +1574,7 @@ Show a shop after rechecking its original account and current privacy.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L154)
+[Source](../src/cogs/valorant/shop.py#L155)
 
 Render daily shop cards and controls without further preparation waits.
 
@@ -1582,7 +1582,7 @@ Render daily shop cards and controls without further preparation waits.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L241)
+[Source](../src/cogs/valorant/shop.py#L242)
 
 Show the selected account's current featured bundle offers and controls.
 
@@ -1590,7 +1590,7 @@ Show the selected account's current featured bundle offers and controls.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L261)
+[Source](../src/cogs/valorant/shop.py#L262)
 
 Build current featured bundles with shop-style cards and controls.
 
@@ -1598,7 +1598,7 @@ Build current featured bundles with shop-style cards and controls.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L360)
+[Source](../src/cogs/valorant/shop.py#L361)
 
 Resolve static bundle metadata or provide a safe live-offer fallback.
 
@@ -1606,7 +1606,7 @@ Resolve static bundle metadata or provide a safe live-offer fallback.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L374)
+[Source](../src/cogs/valorant/shop.py#L375)
 
 Format only Riot-supplied VP totals, retaining exact discount values.
 
@@ -1614,7 +1614,7 @@ Format only Riot-supplied VP totals, retaining exact discount values.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L395)
+[Source](../src/cogs/valorant/shop.py#L396)
 
 Render one live bundle item in the shop's card, tier, and price style.
 
@@ -1622,7 +1622,7 @@ Render one live bundle item in the shop's card, tier, and price style.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L463)
+[Source](../src/cogs/valorant/shop.py#L464)
 
 Render a bundle summary and up to nine shop-style item cards.
 
@@ -1630,15 +1630,23 @@ Render a bundle summary and up to nine shop-style item cards.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L529)
+[Source](../src/cogs/valorant/shop.py#L530)
 
 Render the selected daily, Night Market, accessory, or bundle mode.
+
+### `def _accessory_embeds(self, locale: discord.Locale, username: str, expires: int | None, offers: Sequence[AccessoryOffer], currency: str) -> list[discord.Embed]`
+
+**Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
+
+[Source](../src/cogs/valorant/shop.py#L633)
+
+Build accessory cards with localized prices and an owned-items note.
 
 ### `async def shop_bundle(self, interaction: discord.Interaction, payload: str) -> None`
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L669)
+[Source](../src/cogs/valorant/shop.py#L685)
 
 Revalidate a selected featured bundle against the caller's account and view.
 
@@ -1646,7 +1654,7 @@ Revalidate a selected featured bundle against the caller's account and view.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L721)
+[Source](../src/cogs/valorant/shop.py#L737)
 
 Open a private level/chroma menu for a skin offered in this message.
 
@@ -1654,7 +1662,7 @@ Open a private level/chroma menu for a skin offered in this message.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L732)
+[Source](../src/cogs/valorant/shop.py#L748)
 
 Privately return a selected video only when it belongs to that skin.
 
@@ -1662,7 +1670,7 @@ Privately return a selected video only when it belongs to that skin.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L745)
+[Source](../src/cogs/valorant/shop.py#L761)
 
 Validate the selected account and reopen the corresponding shop mode.
 
@@ -1670,7 +1678,7 @@ Validate the selected account and reopen the corresponding shop mode.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L761)
+[Source](../src/cogs/valorant/shop.py#L777)
 
 Display discounted Night Market offers for the selected Riot account.
 
@@ -1678,7 +1686,7 @@ Display discounted Night Market offers for the selected Riot account.
 
 **Scope:** `src/cogs/valorant/shop.py` · `NightMarketCog`
 
-[Source](../src/cogs/valorant/shop.py#L764)
+[Source](../src/cogs/valorant/shop.py#L780)
 
 Bind the shared shop, account, and emoji services.
 
@@ -1686,7 +1694,7 @@ Bind the shared shop, account, and emoji services.
 
 **Scope:** `src/cogs/valorant/shop.py` · `NightMarketCog`
 
-[Source](../src/cogs/valorant/shop.py#L775)
+[Source](../src/cogs/valorant/shop.py#L791)
 
 Fetch and render Night Market offers or report that none are active.
 
@@ -1694,7 +1702,7 @@ Fetch and render Night Market offers or report that none are active.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L815)
+[Source](../src/cogs/valorant/shop.py#L831)
 
 Display the selected account's three VALORANT wallet balances.
 
@@ -1702,7 +1710,7 @@ Display the selected account's three VALORANT wallet balances.
 
 **Scope:** `src/cogs/valorant/shop.py` · `BalanceCog`
 
-[Source](../src/cogs/valorant/shop.py#L818)
+[Source](../src/cogs/valorant/shop.py#L834)
 
 Bind the shared shop and user-preference services.
 
@@ -1710,7 +1718,7 @@ Bind the shared shop and user-preference services.
 
 **Scope:** `src/cogs/valorant/shop.py` · `BalanceCog`
 
-[Source](../src/cogs/valorant/shop.py#L829)
+[Source](../src/cogs/valorant/shop.py#L845)
 
 Fetch and display VP, Radianite, and Kingdom Credit balances.
 
@@ -1718,7 +1726,7 @@ Fetch and display VP, Radianite, and Kingdom Credit balances.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L883)
+[Source](../src/cogs/valorant/shop.py#L899)
 
 Register the shop, Night Market, and wallet-balance cogs.
 
@@ -4496,11 +4504,27 @@ Return a fresh or unexpired cached storefront for the linked account.
 
 Fetch, repair claims, normalize all shop offers, and cache the result.
 
+### `def _night_market(self, raw: dict[str, Any], now: int, fallback_expires: int) -> tuple[list[Offer], int | None, bool]`
+
+**Scope:** `src/services/shop.py` · `ShopService`
+
+[Source](../src/services/shop.py#L228)
+
+Parse Night Market offers and flag any entry the catalog could not resolve.
+
+### `def _featured_bundles(self, raw: dict[str, Any], now: int) -> list[FeaturedBundle]`
+
+**Scope:** `src/services/shop.py` · `ShopService`
+
+[Source](../src/services/shop.py#L266)
+
+Parse featured bundles and their account-specific item pricing.
+
 ### `async def _storefront_request(self, account: Account, headers: dict[str, str]) -> HTTPResult`
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L319)
+[Source](../src/services/shop.py#L333)
 
 Request one regional storefront with a shared transient failure cooldown.
 
@@ -4508,7 +4532,7 @@ Request one regional storefront with a shared transient failure cooldown.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L350)
+[Source](../src/services/shop.py#L364)
 
 Return VP, Radianite, and Kingdom Credit balances for an account.
 
@@ -4516,7 +4540,7 @@ Return VP, Radianite, and Kingdom Credit balances for an account.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L379)
+[Source](../src/services/shop.py#L393)
 
 Resolve the storefront's accessory rewards and their Kingdom Credit prices.
 
@@ -4524,7 +4548,7 @@ Resolve the storefront's accessory rewards and their Kingdom Credit prices.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L406)
+[Source](../src/services/shop.py#L420)
 
 Extract the raw single-item store offers across Riot response shapes.
 
@@ -4532,7 +4556,7 @@ Extract the raw single-item store offers across Riot response shapes.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L413)
+[Source](../src/services/shop.py#L427)
 
 Build a skin-offer-to-VP-price lookup from the storefront payload.
 
@@ -4540,7 +4564,7 @@ Build a skin-offer-to-VP-price lookup from the storefront payload.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L428)
+[Source](../src/services/shop.py#L442)
 
 Raised when Riot does not return a usable storefront or wallet.
 
@@ -4548,7 +4572,7 @@ Raised when Riot does not return a usable storefront or wallet.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L432)
+[Source](../src/services/shop.py#L446)
 
 Parse an integer only when it meets the requested minimum.
 
@@ -4556,7 +4580,7 @@ Parse an integer only when it meets the requested minimum.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L443)
+[Source](../src/services/shop.py#L457)
 
 Treat malformed optional mappings as absent.
 
@@ -4564,7 +4588,7 @@ Treat malformed optional mappings as absent.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L448)
+[Source](../src/services/shop.py#L462)
 
 Keep only mapping entries from an optional Riot list.
 
@@ -4572,7 +4596,7 @@ Keep only mapping entries from an optional Riot list.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L457)
+[Source](../src/services/shop.py#L471)
 
 Return a price only when the source entry explicitly uses VALORANT Points.
 

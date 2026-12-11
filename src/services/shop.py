@@ -190,19 +190,58 @@ class ShopService:
         ]
         if len(offers) != len(offer_ids):
             raise ShopUnavailable("Skin catalog is incomplete")
+        night_market, night_expires, night_market_incomplete = self._night_market(
+            raw, now, expires
+        )
+        featured_bundles = self._featured_bundles(raw, now)
+        accessory = _mapping(raw.get("AccessoryStore"))
+        accessory_duration = _int_at_least(
+            accessory.get("AccessoryStoreRemainingDurationInSeconds"), 0
+        )
+        accessory_expires = (
+            now + accessory_duration if accessory_duration is not None else None
+        )
+        cache_expiries = [expires]
+        if accessory_expires is not None:
+            cache_expiries.append(accessory_expires)
+        if night_expires is not None:
+            cache_expiries.append(night_expires)
+        cache_expiries.extend(
+            offer.expires for offer in featured_bundles if offer.expires is not None
+        )
+        data = ShopData(
+            offers=offers,
+            accessory=_rows(accessory.get("AccessoryStoreOffers")),
+            night_market=night_market,
+            expires=expires,
+            night_market_expires=night_expires,
+            featured_bundles=featured_bundles,
+            cache_expires=min(cache_expiries),
+            night_market_incomplete=night_market_incomplete,
+            accessory_expires=accessory_expires,
+        )
+        self.catalog.update_prices(prices)
+        if self.config.use_shop_cache and not night_market_incomplete:
+            self._cache[account.puuid] = data
+        return data
+
+    def _night_market(
+        self, raw: dict[str, Any], now: int, fallback_expires: int
+    ) -> tuple[list[Offer], int | None, bool]:
+        """Parse Night Market offers and flag any entry the catalog could not resolve."""
         bonus = _mapping(raw.get("BonusStore"))
         night_duration = _int_at_least(
             bonus.get("BonusStoreRemainingDurationInSeconds"), 0
         )
         night_expires = now + night_duration if night_duration is not None else None
-        night_market: list[Offer] = []
+        offers: list[Offer] = []
         night_offers = _rows(bonus.get("BonusStoreOffers"))
-        night_market_incomplete = bool(night_offers) and night_expires is None
+        incomplete = bool(night_offers) and night_expires is None
         for entry in night_offers:
             offer = _mapping(entry.get("Offer"))
             skin = self.catalog.get_skin(str(offer.get("OfferID") or ""))
             if offer.get("OfferID") and skin is None:
-                night_market_incomplete = True
+                incomplete = True
             price = _vp_price(offer.get("Cost"), VP_UUID)
             discounted = _vp_price(entry.get("DiscountCosts"), VP_UUID)
             percent = _int_at_least(entry.get("DiscountPercent", 0), 0)
@@ -213,15 +252,19 @@ class ShopService:
                 and percent is not None
                 and percent <= 100
             ):
-                night_market.append(
+                offers.append(
                     Offer(
                         skin,
                         price,
-                        night_expires or expires,
+                        night_expires or fallback_expires,
                         discounted,
                         percent,
                     )
                 )
+        return offers, night_expires, incomplete
+
+    def _featured_bundles(self, raw: dict[str, Any], now: int) -> list[FeaturedBundle]:
+        """Parse featured bundles and their account-specific item pricing."""
         featured = _mapping(raw.get("FeaturedBundle"))
         bundle_remaining = _int_at_least(
             featured.get("BundlesRemainingDurationInSeconds"), 0
@@ -285,36 +328,7 @@ class ShopService:
                     expires=min(expiry_candidates) if expiry_candidates else None,
                 )
             )
-        accessory = _mapping(raw.get("AccessoryStore"))
-        accessory_duration = _int_at_least(
-            accessory.get("AccessoryStoreRemainingDurationInSeconds"), 0
-        )
-        accessory_expires = (
-            now + accessory_duration if accessory_duration is not None else None
-        )
-        cache_expiries = [expires]
-        if accessory_expires is not None:
-            cache_expiries.append(accessory_expires)
-        if night_expires is not None:
-            cache_expiries.append(night_expires)
-        cache_expiries.extend(
-            offer.expires for offer in featured_bundles if offer.expires is not None
-        )
-        data = ShopData(
-            offers=offers,
-            accessory=_rows(accessory.get("AccessoryStoreOffers")),
-            night_market=night_market,
-            expires=expires,
-            night_market_expires=night_expires,
-            featured_bundles=featured_bundles,
-            cache_expires=min(cache_expiries),
-            night_market_incomplete=night_market_incomplete,
-            accessory_expires=accessory_expires,
-        )
-        self.catalog.update_prices(prices)
-        if self.config.use_shop_cache and not night_market_incomplete:
-            self._cache[account.puuid] = data
-        return data
+        return featured_bundles
 
     async def _storefront_request(
         self, account: Account, headers: dict[str, str]

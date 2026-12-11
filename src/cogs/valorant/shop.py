@@ -22,6 +22,7 @@ from ...services.auth import AuthenticationRequired
 from ...services.catalog import Bundle
 from ...services.http import HTTPFailure
 from ...services.shop import (
+    AccessoryOffer,
     FeaturedBundle,
     FeaturedBundleItem,
     ShopData,
@@ -599,50 +600,13 @@ class ShopCog(commands.Cog):
                 mode=mode,
             )
         elif mode == "accessory":
-            embeds = [
-                embed(
-                    self.bot.translator.text(
-                        interaction.locale,
-                        "shop-accessory-header",
-                        username=username,
-                        timestamp=(
-                            timestamp(data.accessory_expires)
-                            if data.accessory_expires is not None
-                            else self.bot.translator.text(
-                                interaction.locale, "common-unknown"
-                            )
-                        ),
-                    ),
-                )
-            ]
-            for accessory_offer in accessory_offers:
-                item = accessory_offer.item
-                title_text = item.title_text_for(interaction.locale)
-                detail = f"`{title_text}`\n\n" if title_text else ""
-                card = embed(
-                    detail
-                    + self.bot.translator.text(
-                        interaction.locale,
-                        "shop-price",
-                        currency=currency,
-                        price=accessory_offer.price,
-                    ),
-                    title=item.name_for(interaction.locale)
-                    or self.bot.translator.text(interaction.locale, "common-unknown"),
-                )
-                if item.icon:
-                    if self.bot.config.link_item_image:
-                        card.url = item.icon
-                    card.set_thumbnail(url=item.icon)
-                embeds.append(card)
-            if len(embeds) == 1:
-                embeds[0].description = (
-                    (embeds[0].description or "")
-                    + "\n\n"
-                    + self.bot.translator.text(
-                        interaction.locale, "shop-accessory-all-owned"
-                    )
-                )
+            embeds = self._accessory_embeds(
+                interaction.locale,
+                username,
+                data.accessory_expires,
+                accessory_offers,
+                currency,
+            )
             controls = view()
             add_account_selector(
                 controls,
@@ -665,6 +629,58 @@ class ShopCog(commands.Cog):
                 )
             )
         await interaction.edit_original_response(embeds=embeds, view=controls)
+
+    def _accessory_embeds(
+        self,
+        locale: discord.Locale,
+        username: str,
+        expires: int | None,
+        offers: Sequence[AccessoryOffer],
+        currency: str,
+    ) -> list[discord.Embed]:
+        """Build accessory cards with localized prices and an owned-items note."""
+        expiry = (
+            timestamp(expires)
+            if expires is not None
+            else self.bot.translator.text(locale, "common-unknown")
+        )
+        cards = [
+            embed(
+                self.bot.translator.text(
+                    locale,
+                    "shop-accessory-header",
+                    username=username,
+                    timestamp=expiry,
+                )
+            )
+        ]
+        for offer in offers:
+            item = offer.item
+            title_text = item.title_text_for(locale)
+            detail = f"`{title_text}`\n\n" if title_text else ""
+            card = embed(
+                detail
+                + self.bot.translator.text(
+                    locale,
+                    "shop-price",
+                    currency=currency,
+                    price=offer.price,
+                ),
+                title=item.name_for(locale)
+                or self.bot.translator.text(locale, "common-unknown"),
+            )
+            if item.icon:
+                if self.bot.config.link_item_image:
+                    card.url = item.icon
+                card.set_thumbnail(url=item.icon)
+            cards.append(card)
+        if len(cards) == 1:
+            cards[0].description = (
+                (cards[0].description or "")
+                + "\n\n"
+                + self.bot.translator.text(locale, "shop-accessory-all-owned")
+            )
+        return cards
 
     async def shop_bundle(self, interaction: discord.Interaction, payload: str) -> None:
         """Revalidate a selected featured bundle against the caller's account and view."""
