@@ -13,6 +13,8 @@ class User(Model):
 
     id = fields.BigIntField(primary_key=True)
     current_account_id = fields.CharField(max_length=64, null=True)
+    # Last locale seen on a successful command; background DMs only. Live
+    # responses must use interaction.locale.
     locale = fields.CharField(max_length=16, default="en-US")
     daily_shop_enabled = fields.BooleanField(default=False)
     night_market_alerts_enabled = fields.BooleanField(default=True)

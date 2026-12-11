@@ -2290,7 +2290,7 @@ Store Discord preferences and the selected linked VALORANT account.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L28)
+[Source](../src/models/entities.py#L30)
 
 Store a user's Riot identity and encrypted authentication payload.
 
@@ -2298,7 +2298,7 @@ Store a user's Riot identity and encrypted authentication payload.
 
 **Scope:** `src/models/entities.py` · `Account`
 
-[Source](../src/models/entities.py#L31)
+[Source](../src/models/entities.py#L33)
 
 Scope access to this account's original owner and creation time.
 
@@ -2306,7 +2306,7 @@ Scope access to this account's original owner and creation time.
 
 **Scope:** `src/models/entities.py` · `Account`
 
-[Source](../src/models/entities.py#L51)
+[Source](../src/models/entities.py#L53)
 
 Index the owner column used by every account lookup.
 
@@ -2314,7 +2314,7 @@ Index the owner column used by every account lookup.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L57)
+[Source](../src/models/entities.py#L59)
 
 Store a skin alert belonging to one linked Riot account.
 
@@ -2322,7 +2322,7 @@ Store a skin alert belonging to one linked Riot account.
 
 **Scope:** `src/models/entities.py` · `Alert`
 
-[Source](../src/models/entities.py#L60)
+[Source](../src/models/entities.py#L62)
 
 Scope access to this alert and its account's original identity.
 
@@ -2330,7 +2330,7 @@ Scope access to this alert and its account's original identity.
 
 **Scope:** `src/models/entities.py` · `Alert`
 
-[Source](../src/models/entities.py#L77)
+[Source](../src/models/entities.py#L79)
 
 Prevent duplicate alerts for the same account and skin.
 
@@ -2338,7 +2338,7 @@ Prevent duplicate alerts for the same account and skin.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L83)
+[Source](../src/models/entities.py#L85)
 
 Record the live offer window an account was already alerted about.
 
@@ -2349,7 +2349,7 @@ alert within the same offer window does not repeat the notification.
 
 **Scope:** `src/models/entities.py` · `AlertNotification`
 
-[Source](../src/models/entities.py#L97)
+[Source](../src/models/entities.py#L99)
 
 Keep one live offer marker per account and skin.
 
@@ -2357,7 +2357,7 @@ Keep one live offer marker per account and skin.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L103)
+[Source](../src/models/entities.py#L105)
 
 Store a completed command and its optional guild and channel context.
 
@@ -2365,7 +2365,7 @@ Store a completed command and its optional guild and channel context.
 
 **Scope:** `src/models/entities.py` · `CommandInvocation`
 
-[Source](../src/models/entities.py#L114)
+[Source](../src/models/entities.py#L116)
 
 Index creation time so retention can prune old analytics efficiently.
 
@@ -2373,7 +2373,7 @@ Index creation time so retention can prune old analytics efficiently.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L120)
+[Source](../src/models/entities.py#L122)
 
 Map each configured Discord channel to its persistent status message.
 
@@ -2381,7 +2381,7 @@ Map each configured Discord channel to its persistent status message.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L127)
+[Source](../src/models/entities.py#L129)
 
 Store the singleton maintenance mode and its operator audit details.
 
@@ -2389,7 +2389,7 @@ Store the singleton maintenance mode and its operator audit details.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L137)
+[Source](../src/models/entities.py#L139)
 
 Retain an operator-published announcement for private delivery.
 
@@ -2397,7 +2397,7 @@ Retain an operator-published announcement for private delivery.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L146)
+[Source](../src/models/entities.py#L148)
 
 Record that a Discord user has read a specific announcement.
 
@@ -2405,7 +2405,7 @@ Record that a Discord user has read a specific announcement.
 
 **Scope:** `src/models/entities.py` · `DevAnnouncementRead`
 
-[Source](../src/models/entities.py#L154)
+[Source](../src/models/entities.py#L156)
 
 Allow one read marker per user and announcement with indexed lookups.
 
