@@ -154,6 +154,7 @@ alerts-remove-button = Értesítés eltávolítása
 alerts-credentials-expired = Nem sikerült ellenőrizni az értesítéseidet. A bejelentkezéshez használd a `/bejelentkezes` parancsot.
 test-alerts-dm-failed = Nem sikerült elküldeni a tesztértesítést. Ellenőrizd, hogy engedélyezve vannak-e a privát üzenetek.
 test-alerts-sent = Tesztértesítés elküldve.
+test-alerts-generic-message = Ez egy tesztértesítés a BotFraggtól. Ha ezt látod, a privát üzenetek működnek.
 
 alert-notification = **{ $skin }** **{ $username }** napi boltjában van, és { $timestamp } időpontig érhető el.
 
@@ -170,6 +171,7 @@ login-security-notice = Csak az URL-t illeszd be. Soha ne oszd meg a jelszavadat
 login-source-notice = A BotFragg nyílt forráskódú: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - lásd a [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) fájlt az adatkezelésről. Ha hasznosnak találod a BotFraggot, adj egy csillagot a tárolónak.
 login-button = Bejelentkezés a Riotba
 login-paste-button = URL beillesztése
+login-open-shop-button = Boltom megnyitása
 login-account-limit = Legfeljebb { $max_accounts } fiókot kapcsolhatsz össze.
 login-account-already-linked = Ez a Riot-fiók már egy másik Discord-felhasználóhoz van kapcsolva.
 login-code-missing = Nem található hitelesítési kód az URL-ben.
@@ -254,6 +256,7 @@ setting-share-shop = Mások is használhassák a `/bolt` parancsot a fiókommal
 shop-user-not-sharing = Ez a felhasználó nincs regisztrálva, vagy nem osztotta meg a boltját.
 shop-daily-header = **{ $username }** napi boltja (frissül: { $timestamp })
 shop-night-market-header = **{ $username }** Éjszakai Piaca (véget ér: { $timestamp })
+shop-night-market-summary = Teljes megtakarítás: { $currency } **{ $total }** · Legjobb kedvezmény: **{ $percent }%**
 shop-accessory-header = **{ $username }** kiegészítőboltja (frissül: { $timestamp })
 shop-night-market-button = Éjszakai Piac
 shop-featured-bundles-button = Kiemelt csomagok

@@ -154,6 +154,7 @@ alerts-remove-button = Uyarıyı kaldır
 alerts-credentials-expired = Uyarılarınız kontrol edilemedi. Tekrar giriş yapmak için `/giriş-yap` komutunu kullanın.
 test-alerts-dm-failed = Test uyarısı gönderilemedi. Özel mesajlarınızın açık olduğundan emin olun.
 test-alerts-sent = Test uyarısı gönderildi.
+test-alerts-generic-message = Bu, BotFragg'den bir test uyarısıdır. Bunu okuyabiliyorsanız özel mesajlar çalışıyor demektir.
 
 alert-notification = **{ $skin }**, **{ $username }** adlı kullanıcının günlük mağazasında { $timestamp } tarihine kadar mevcut.
 
@@ -170,6 +171,7 @@ login-security-notice = Yalnızca URL'yi yapıştırın. Şifrenizi veya doğrul
 login-source-notice = BotFragg açık kaynak: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) dosyasına bakın: verileriniz nasıl işleniyor? BotFragg işinize yarıyorsa depoya yıldız vermeyi düşünün.
 login-button = Riot'ta oturum aç
 login-paste-button = URL'yi yapıştır
+login-open-shop-button = Mağazamı aç
 login-account-limit = En fazla { $max_accounts } hesap bağlanabilir.
 login-account-already-linked = Bu Riot hesabı başka bir Discord kullanıcısına zaten bağlı.
 login-code-missing = URL'de yetkilendirme kodu bulunamadı.
@@ -254,6 +256,7 @@ setting-share-shop = Diğer kullanıcıların hesabımla `/mağaza` komutunu kul
 shop-user-not-sharing = Kullanıcı kayıtlı değil veya mağazasını paylaşmamış.
 shop-daily-header = **{ $username }** için günlük mağaza (yenilenme: { $timestamp })
 shop-night-market-header = **{ $username }** için Gece Pazarı (sona erme: { $timestamp })
+shop-night-market-summary = Toplam tasarruf: { $currency } **{ $total }** · En iyi indirim: **{ $percent }%**
 shop-accessory-header = **{ $username }** için aksesuar mağazası (yenilenme: { $timestamp })
 shop-night-market-button = Gece Pazarı
 shop-featured-bundles-button = Öne çıkan paketler

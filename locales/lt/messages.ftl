@@ -154,6 +154,7 @@ alerts-remove-button = Pašalinti pranešimą
 alerts-credentials-expired = Nepavyko patikrinti tavo pranešimų. Naudok `/prisijungti`, kad prisijungtum iš naujo.
 test-alerts-dm-failed = Nepavyko išsiųsti bandomojo pranešimo. Įsitikink, kad leidžiamos privačios žinutės.
 test-alerts-sent = Bandomasis pranešimas išsiųstas.
+test-alerts-generic-message = Tai bandomasis BotFragg pranešimas. Jei matai šį pranešimą, privačios žinutės veikia.
 
 alert-notification = **{ $skin }** yra naudotojo **{ $username }** dienos parduotuvėje ir bus pasiekiama iki { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Įklijuok tik URL. Niekada nesidalyk slaptažodžiu ar p
 login-source-notice = BotFragg yra atvirojo kodo: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - žr. [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md), kaip tvarkomi jūsų duomenys. Jei BotFragg jums naudingas, apsvarstykite galimybę pažymėti saugyklą žvaigždute.
 login-button = Prisijungti prie „Riot“
 login-paste-button = Įklijuoti URL
+login-open-shop-button = Atidaryti mano parduotuvę
 login-account-limit = Gali susieti daugiausia { $max_accounts } paskyras.
 login-account-already-linked = Ši „Riot“ paskyra jau susieta su kitu „Discord“ naudotoju.
 login-code-missing = URL nerastas autorizavimo kodas.
@@ -254,6 +256,7 @@ setting-share-shop = Leisti kitiems naudoti `/parduotuve` su mano paskyra
 shop-user-not-sharing = Šis naudotojas neužsiregistravęs arba nebendrino savo parduotuvės.
 shop-daily-header = Naudotojo **{ $username }** dienos parduotuvė (atnaujinama { $timestamp })
 shop-night-market-header = Naudotojo **{ $username }** naktinis turgus (baigiasi { $timestamp })
+shop-night-market-summary = Iš viso sutaupyta: { $currency } **{ $total }** · Geriausia nuolaida: **{ $percent }%**
 shop-accessory-header = Naudotojo **{ $username }** priedų parduotuvė (atnaujinama { $timestamp })
 shop-night-market-button = Naktinis turgus
 shop-featured-bundles-button = Siūlomi rinkiniai

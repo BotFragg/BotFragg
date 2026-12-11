@@ -154,6 +154,7 @@ alerts-remove-button = Αφαίρεση ειδοποίησης
 alerts-credentials-expired = Δεν ήταν δυνατός ο έλεγχος των ειδοποιήσεών σας. Συνδεθείτε ξανά με την εντολή `/σύνδεση`.
 test-alerts-dm-failed = Δεν ήταν δυνατή η παράδοση της δοκιμαστικής ειδοποίησης. Βεβαιωθείτε ότι έχετε ενεργοποιήσει τα προσωπικά μηνύματα.
 test-alerts-sent = Η δοκιμαστική ειδοποίηση στάλθηκε.
+test-alerts-generic-message = Αυτή είναι μια δοκιμαστική ειδοποίηση από το BotFragg. Αν μπορείτε να τη διαβάσετε, τα προσωπικά μηνύματα λειτουργούν.
 
 alert-notification = Το skin **{ $skin }** είναι διαθέσιμο στο ημερήσιο κατάστημα του λογαριασμού **{ $username }** έως { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Επικολλήστε μόνο το URL. Μη μοιρ�
 login-source-notice = Το BotFragg είναι ανοιχτού κώδικα: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - δείτε το [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) για το πώς χειρίζονται τα δεδομένα σας. Αν το BotFragg σας φαίνεται χρήσιμο, σκεφτείτε να βάλετε αστέρι στο αποθετήριο.
 login-button = Σύνδεση στη Riot
 login-paste-button = Επικόλληση URL
+login-open-shop-button = Άνοιγμα καταστήματος
 login-account-limit = Επιτρέπονται έως { $max_accounts } λογαριασμοί.
 login-account-already-linked = Αυτός ο λογαριασμός Riot είναι ήδη συνδεδεμένος με άλλον χρήστη του Discord.
 login-code-missing = Δεν βρέθηκε κωδικός εξουσιοδότησης στο URL.
@@ -254,6 +256,7 @@ setting-share-shop = Να επιτρέπεται σε άλλους να χρησ
 shop-user-not-sharing = Αυτός ο χρήστης δεν είναι εγγεγραμμένος ή δεν έχει κοινοποιήσει το κατάστημά του.
 shop-daily-header = Ημερήσιο κατάστημα του λογαριασμού **{ $username }** (ανανεώνεται { $timestamp })
 shop-night-market-header = Νυχτερινή Αγορά του λογαριασμού **{ $username }** (λήγει { $timestamp })
+shop-night-market-summary = Συνολική εξοικονόμηση: { $currency } **{ $total }** · Καλύτερη έκπτωση: **{ $percent }%**
 shop-accessory-header = Κατάστημα αξεσουάρ του λογαριασμού **{ $username }** (ανανεώνεται { $timestamp })
 shop-night-market-button = Νυχτερινή Αγορά
 shop-featured-bundles-button = Προτεινόμενα πακέτα

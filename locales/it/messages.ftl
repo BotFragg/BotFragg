@@ -154,6 +154,7 @@ alerts-remove-button = Rimuovi avviso
 alerts-credentials-expired = Non è stato possibile controllare i tuoi avvisi. Usa `/accedi` per effettuare di nuovo l’accesso.
 test-alerts-dm-failed = Non è stato possibile inviare il messaggio privato di prova. Verifica che i tuoi messaggi privati siano abilitati.
 test-alerts-sent = Avviso di prova inviato.
+test-alerts-generic-message = Questo è un avviso di prova di BotFragg. Se riesci a leggere questo messaggio, i messaggi privati funzionano.
 
 alert-notification = **{ $skin }** è nel negozio giornaliero di **{ $username }** e sarà disponibile fino al { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Incolla solo l’URL. Non condividere mai la password o 
 login-source-notice = BotFragg è open source: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - vedi [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) per sapere come vengono trattati i tuoi dati. Se BotFragg ti è utile, valuta di mettere una stella al repository.
 login-button = Accedi a Riot
 login-paste-button = Incolla URL
+login-open-shop-button = Apri il mio negozio
 login-account-limit = Puoi collegare al massimo { $max_accounts } account.
 login-account-already-linked = Questo account Riot è già collegato a un altro utente Discord.
 login-code-missing = Nell’URL non è stato trovato alcun codice di autorizzazione.
@@ -254,6 +256,7 @@ setting-share-shop = Consenti agli altri di usare `/negozio` con il mio account
 shop-user-not-sharing = Questo utente non è registrato o non ha condiviso il proprio negozio.
 shop-daily-header = Negozio giornaliero di **{ $username }** (si aggiorna il { $timestamp })
 shop-night-market-header = Mercato Notturno di **{ $username }** (termina il { $timestamp })
+shop-night-market-summary = Risparmio totale: { $currency } **{ $total }** · Miglior sconto: **{ $percent }%**
 shop-accessory-header = Negozio accessori di **{ $username }** (si aggiorna il { $timestamp })
 shop-night-market-button = Mercato Notturno
 shop-featured-bundles-button = Pacchetti in evidenza

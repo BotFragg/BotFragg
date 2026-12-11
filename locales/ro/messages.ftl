@@ -154,6 +154,7 @@ alerts-remove-button = Elimină alerta
 alerts-credentials-expired = Alertele tale nu au putut fi verificate. Folosește `/conectare` pentru a te autentifica din nou.
 test-alerts-dm-failed = Alerta de test nu a putut fi trimisă. Asigură-te că mesajele directe sunt activate.
 test-alerts-sent = Alerta de test a fost trimisă.
+test-alerts-generic-message = Aceasta este o alertă de test de la BotFragg. Dacă poți citi acest mesaj, mesajele directe funcționează.
 
 alert-notification = **{ $skin }** se află în magazinul zilnic al contului **{ $username }** și va fi disponibil până la { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Lipește doar URL-ul. Nu partaja niciodată parola sau c
 login-source-notice = BotFragg este open source: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - vezi [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) pentru modul în care sunt tratate datele tale. Dacă BotFragg îți este util, ia în calcul să dai o stea repository-ului.
 login-button = Conectare la Riot
 login-paste-button = Lipește URL-ul
+login-open-shop-button = Deschide magazinul meu
 login-account-limit = Poți conecta maximum { $max_accounts } conturi.
 login-account-already-linked = Acest cont Riot este deja conectat la un alt utilizator Discord.
 login-code-missing = URL-ul nu conține niciun cod de autorizare.
@@ -254,6 +256,7 @@ setting-share-shop = Permite altora să folosească `/magazin` cu contul meu
 shop-user-not-sharing = Acest utilizator nu este înregistrat sau nu și-a partajat magazinul.
 shop-daily-header = Magazinul zilnic al contului **{ $username }** (se reîmprospătează { $timestamp })
 shop-night-market-header = Piața nocturnă pentru **{ $username }** (se încheie { $timestamp })
+shop-night-market-summary = Economii totale: { $currency } **{ $total }** · Cea mai bună reducere: **{ $percent }%**
 shop-accessory-header = Magazinul de accesorii pentru **{ $username }** (se reîmprospătează { $timestamp })
 shop-night-market-button = Piața nocturnă
 shop-featured-bundles-button = Pachete recomandate

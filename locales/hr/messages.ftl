@@ -154,6 +154,7 @@ alerts-remove-button = Ukloni obavijest
 alerts-credentials-expired = Obavijesti nije bilo moguće provjeriti. Upotrijebi `/prijava` za ponovnu prijavu.
 test-alerts-dm-failed = Testnu obavijest nije bilo moguće poslati. Provjeri jesu li ti omogućene privatne poruke.
 test-alerts-sent = Testna obavijest je poslana.
+test-alerts-generic-message = Ovo je testna obavijest od BotFragga. Ako ovo možeš pročitati, privatne poruke rade.
 
 alert-notification = **{ $skin }** nalazi se u dnevnoj trgovini korisnika **{ $username }** i bit će dostupan do { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Zalijepi samo URL. Nikada ne dijeli lozinku ni verifikac
 login-source-notice = BotFragg je otvorenog koda: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - pogledajte [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) kako se obrađuju vaši podaci. Ako vam je BotFragg koristan, razmislite o zvjezdici na repozitoriju.
 login-button = Prijava na Riot
 login-paste-button = Zalijepi URL
+login-open-shop-button = Otvori moju trgovinu
 login-account-limit = Možeš povezati najviše { $max_accounts } računa.
 login-account-already-linked = Ovaj Riot račun već je povezan s drugim Discord korisnikom.
 login-code-missing = URL ne sadrži autorizacijski kod.
@@ -254,6 +256,7 @@ setting-share-shop = Dopusti drugima da koriste `/trgovina` s mojim računom
 shop-user-not-sharing = Ovaj korisnik nije registriran ili nije podijelio svoju trgovinu.
 shop-daily-header = Dnevna trgovina korisnika **{ $username }** (obnavlja se { $timestamp })
 shop-night-market-header = Noćna tržnica korisnika **{ $username }** (završava { $timestamp })
+shop-night-market-summary = Ukupna ušteda: { $currency } **{ $total }** · Najbolji popust: **{ $percent }%**
 shop-accessory-header = Trgovina dodacima korisnika **{ $username }** (obnavlja se { $timestamp })
 shop-night-market-button = Noćna tržnica
 shop-featured-bundles-button = Istaknuti paketi

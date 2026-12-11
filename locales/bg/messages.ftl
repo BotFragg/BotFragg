@@ -154,6 +154,7 @@ alerts-remove-button = Премахни известие
 alerts-credentials-expired = Известията ви не можаха да бъдат проверени. Влезте отново с командата `/вход`.
 test-alerts-dm-failed = Тестовото известие не можа да бъде изпратено. Уверете се, че личните ви съобщения са разрешени.
 test-alerts-sent = Тестовото известие е изпратено.
+test-alerts-generic-message = Това е тестово известие от BotFragg. Ако го четете, личните съобщения работят.
 
 alert-notification = Скинът **{ $skin }** е в дневния магазин на акаунта **{ $username }** и ще бъде наличен до { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Поставете само URL адреса. Никог
 login-source-notice = BotFragg е с отворен код: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - вижте [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) за това как се обработват данните ви. Ако BotFragg ви е полезен, обмислете да дадете звезда на хранилището.
 login-button = Вход в Riot
 login-paste-button = Постави URL
+login-open-shop-button = Отвори магазина ми
 login-account-limit = Разрешени са най-много { $max_accounts } акаунта.
 login-account-already-linked = Този Riot акаунт вече е свързан с друг потребител в Discord.
 login-code-missing = В URL адреса не е намерен код за оторизация.
@@ -254,6 +256,7 @@ setting-share-shop = Позволи на други да използват `/м
 shop-user-not-sharing = Този потребител не е регистриран или не е споделил магазина си.
 shop-daily-header = Дневен магазин за **{ $username }** (обновява се { $timestamp })
 shop-night-market-header = Нощен пазар за **{ $username }** (приключва { $timestamp })
+shop-night-market-summary = Обща икономия: { $currency } **{ $total }** · Най-добра отстъпка: **{ $percent }%**
 shop-accessory-header = Магазин за аксесоари за **{ $username }** (обновява се { $timestamp })
 shop-night-market-button = Нощен пазар
 shop-featured-bundles-button = Актуални пакети

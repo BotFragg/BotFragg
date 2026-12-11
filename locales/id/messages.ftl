@@ -154,6 +154,7 @@ alerts-remove-button = Hapus notifikasi
 alerts-credentials-expired = Notifikasi Anda tidak dapat diperiksa. Gunakan `/masuk` untuk masuk kembali.
 test-alerts-dm-failed = Notifikasi tes tidak dapat dikirim. Pastikan pesan langsung Anda diaktifkan.
 test-alerts-sent = Notifikasi tes berhasil dikirim.
+test-alerts-generic-message = Ini adalah notifikasi tes dari BotFragg. Jika Anda dapat membaca ini, pesan langsung berfungsi.
 
 alert-notification = **{ $skin }** ada di toko harian **{ $username }** dan tersedia sampai { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Tempel URL saja. Jangan pernah membagikan kata sandi ata
 login-source-notice = BotFragg adalah sumber terbuka: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - lihat [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) untuk cara data Anda ditangani. Jika BotFragg bermanfaat, pertimbangkan memberi bintang pada repositori.
 login-button = Masuk ke Riot
 login-paste-button = Tempel URL
+login-open-shop-button = Buka toko saya
 login-account-limit = Anda hanya dapat menautkan maksimal { $max_accounts } akun.
 login-account-already-linked = Akun Riot ini sudah ditautkan ke pengguna Discord lain.
 login-code-missing = Kode otorisasi tidak ditemukan di URL.
@@ -254,6 +256,7 @@ setting-share-shop = Izinkan orang lain menggunakan `/toko` dengan akun saya
 shop-user-not-sharing = Pengguna ini belum terdaftar atau belum membagikan tokonya.
 shop-daily-header = Toko harian **{ $username }** (diperbarui pada { $timestamp })
 shop-night-market-header = Pasar Malam **{ $username }** (berakhir pada { $timestamp })
+shop-night-market-summary = Total hemat: { $currency } **{ $total }** · Diskon terbaik: **{ $percent }%**
 shop-accessory-header = Toko aksesori **{ $username }** (diperbarui pada { $timestamp })
 shop-night-market-button = Pasar Malam
 shop-featured-bundles-button = Paket unggulan

@@ -154,6 +154,7 @@ alerts-remove-button = Xóa cảnh báo
 alerts-credentials-expired = Không thể kiểm tra cảnh báo. Dùng `/đăng-nhập` để đăng nhập lại.
 test-alerts-dm-failed = Không thể gửi cảnh báo thử nghiệm. Hãy đảm bảo bạn đã bật tin nhắn trực tiếp.
 test-alerts-sent = Đã gửi cảnh báo thử nghiệm.
+test-alerts-generic-message = Đây là cảnh báo thử nghiệm từ BotFragg. Nếu bạn đọc được tin nhắn này, tin nhắn trực tiếp đang hoạt động.
 
 alert-notification = **{ $skin }** có trong cửa hàng hằng ngày của **{ $username }** đến { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Chỉ dán URL. Tuyệt đối không chia sẻ mật kh
 login-source-notice = BotFragg là mã nguồn mở: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - xem [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) để biết dữ liệu của bạn được xử lý thế nào. Nếu BotFragg hữu ích với bạn, hãy cân nhắc gắn sao cho kho lưu trữ.
 login-button = Đăng nhập vào Riot
 login-paste-button = Dán URL
+login-open-shop-button = Mở cửa hàng của tôi
 login-account-limit = Bạn chỉ được liên kết tối đa { $max_accounts } tài khoản.
 login-account-already-linked = Tài khoản Riot này đã được liên kết với một người dùng Discord khác.
 login-code-missing = Không tìm thấy mã ủy quyền trong URL.
@@ -254,6 +256,7 @@ setting-share-shop = Cho phép người khác dùng `/cửa-hàng` với tài kh
 shop-user-not-sharing = Người dùng chưa đăng ký hoặc chưa chia sẻ cửa hàng.
 shop-daily-header = Cửa hàng hằng ngày của **{ $username }** (làm mới lúc { $timestamp })
 shop-night-market-header = Chợ Đêm của **{ $username }** (kết thúc lúc { $timestamp })
+shop-night-market-summary = Tổng tiết kiệm: { $currency } **{ $total }** · Giảm giá tốt nhất: **{ $percent }%**
 shop-accessory-header = Cửa hàng phụ kiện của **{ $username }** (làm mới lúc { $timestamp })
 shop-night-market-button = Chợ Đêm
 shop-featured-bundles-button = Gói nổi bật

@@ -154,6 +154,7 @@ alerts-remove-button = 알림 삭제
 alerts-credentials-expired = 알림을 확인할 수 없습니다. `/로그인`으로 다시 로그인하세요.
 test-alerts-dm-failed = 테스트 알림을 전달할 수 없습니다. 다이렉트 메시지가 허용되어 있는지 확인하세요.
 test-alerts-sent = 테스트 알림을 보냈습니다.
+test-alerts-generic-message = BotFragg의 테스트 알림입니다. 이 메시지가 보인다면 다이렉트 메시지가 정상적으로 작동합니다.
 
 alert-notification = **{ $username }** 님의 일일 상점에 **{ $skin }** 스킨이 등장했습니다. { $timestamp }까지 구매할 수 있습니다.
 
@@ -170,6 +171,7 @@ login-security-notice = URL만 붙여넣으세요. 비밀번호나 인증 코드
 login-source-notice = BotFragg는 오픈 소스입니다: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - 데이터 처리 방식은 [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md)에서 확인할 수 있습니다. BotFragg가 유용하다면 저장소에 별을 눌러 주세요.
 login-button = Riot에 로그인
 login-paste-button = URL 붙여넣기
+login-open-shop-button = 내 상점 열기
 login-account-limit = 계정은 최대 { $max_accounts }개까지 허용됩니다.
 login-account-already-linked = 이 Riot 계정은 이미 다른 Discord 사용자와 연동되어 있습니다.
 login-code-missing = URL에서 인증 코드를 찾을 수 없습니다.
@@ -254,6 +256,7 @@ setting-share-shop = 다른 사람이 내 계정으로 /상점을 사용하도�
 shop-user-not-sharing = 이 사용자는 등록되지 않았거나 상점을 공유하지 않았습니다.
 shop-daily-header = **{ $username }** 님의 일일 상점 ({ $timestamp } 갱신)
 shop-night-market-header = **{ $username }** 님의 야시장 ({ $timestamp } 종료)
+shop-night-market-summary = 총 절약액: { $currency } **{ $total }** · 최고 할인: **{ $percent }%**
 shop-accessory-header = **{ $username }** 님의 액세서리 상점 ({ $timestamp } 갱신)
 shop-night-market-button = 야시장
 shop-featured-bundles-button = 추천 번들

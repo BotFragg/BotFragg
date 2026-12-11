@@ -154,6 +154,7 @@ alerts-remove-button = Fjern notifikation
 alerts-credentials-expired = Dine notifikationer kunne ikke kontrolleres. Brug `/log-ind` til at logge ind igen.
 test-alerts-dm-failed = Testnotifikationen kunne ikke sendes. Sørg for, at du kan modtage private beskeder.
 test-alerts-sent = Testnotifikation sendt.
+test-alerts-generic-message = Dette er en testnotifikation fra BotFragg. Hvis du kan læse dette, virker private beskeder.
 
 alert-notification = **{ $skin }** er i **{ $username }**s daglige butik og kan købes indtil { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Indsæt kun URL'en. Del aldrig din adgangskode eller din
 login-source-notice = BotFragg er åben kildekode: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - se [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) for, hvordan dine data håndteres. Hvis BotFragg er nyttig for dig, så overvej at give repoet en stjerne.
 login-button = Log ind på Riot
 login-paste-button = Indsæt URL
+login-open-shop-button = Åbn min butik
 login-account-limit = Du kan højst have { $max_accounts } konti tilknyttet.
 login-account-already-linked = Denne Riot-konto er allerede tilknyttet en anden Discord-bruger.
 login-code-missing = Der blev ikke fundet nogen godkendelseskode i URL'en.
@@ -254,6 +256,7 @@ setting-share-shop = Tillad andre at bruge `/butik` med min konto
 shop-user-not-sharing = Denne bruger er ikke registreret eller har ikke delt sin butik.
 shop-daily-header = Dagens butik for **{ $username }** (fornyes { $timestamp })
 shop-night-market-header = Natmarkedet for **{ $username }** (slutter { $timestamp })
+shop-night-market-summary = Samlet besparelse: { $currency } **{ $total }** · Bedste rabat: **{ $percent }%**
 shop-accessory-header = Tilbehørsbutikken for **{ $username }** (fornyes { $timestamp })
 shop-night-market-button = Natmarked
 shop-featured-bundles-button = Fremhævede pakker

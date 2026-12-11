@@ -154,6 +154,7 @@ alerts-remove-button = 移除通知
 alerts-credentials-expired = 無法檢查你的通知。使用 `/登入` 重新登入。
 test-alerts-dm-failed = 測試通知無法送達，請確認你已開啟私訊功能。
 test-alerts-sent = 測試通知已送出。
+test-alerts-generic-message = 這是來自 BotFragg 的測試通知。如果你能看到這則訊息，代表私訊功能正常。
 
 alert-notification = **{ $skin }** 出現在 **{ $username }** 的每日商店，將販售至 { $timestamp }。
 
@@ -170,6 +171,7 @@ login-security-notice = 請只貼上網址。切勿分享你的密碼或驗證�
 login-source-notice = BotFragg 是開源專案：[BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) — 資料處理方式請見 [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md)。如果 BotFragg 對你有幫助，歡迎給儲存庫一顆星。
 login-button = 登入 Riot
 login-paste-button = 貼上網址
+login-open-shop-button = 開啟我的商店
 login-account-limit = 最多允許 { $max_accounts } 個帳號。
 login-account-already-linked = 此 Riot 帳號已連結至其他 Discord 使用者。
 login-code-missing = 網址中找不到授權碼。
@@ -254,6 +256,7 @@ setting-share-shop = 允許他人使用我的帳號執行 /商店
 shop-user-not-sharing = 此使用者未註冊或未分享其商店。
 shop-daily-header = **{ $username }** 的每日商店（{ $timestamp } 更新）
 shop-night-market-header = **{ $username }** 的夜市（{ $timestamp } 結束）
+shop-night-market-summary = 共節省：{ $currency } **{ $total }** · 最佳折扣：**{ $percent }%**
 shop-accessory-header = **{ $username }** 的配件商店（{ $timestamp } 更新）
 shop-night-market-button = 夜市
 shop-featured-bundles-button = 精選組合包

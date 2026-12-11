@@ -154,6 +154,7 @@ alerts-remove-button = Odebrat upozornění
 alerts-credentials-expired = Upozornění se nepodařilo zkontrolovat. Přihlaste se znovu pomocí příkazu `/přihlásit`.
 test-alerts-dm-failed = Testovací upozornění se nepodařilo doručit. Zkontrolujte, zda máte povolené soukromé zprávy.
 test-alerts-sent = Testovací upozornění bylo odesláno.
+test-alerts-generic-message = Toto je testovací upozornění od BotFragg. Pokud ho čtete, soukromé zprávy fungují.
 
 alert-notification = Skin **{ $skin }** se nachází v denním obchodě hráče **{ $username }** a bude dostupný do { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Vložte pouze URL. Nikdy nesdělujte své heslo ani ově
 login-source-notice = BotFragg je open source: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - viz [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) pro informace o zpracování vašich dat. Pokud je vám BotFragg užitečný, zvažte hvězdičku u repozitáře.
 login-button = Přihlásit se k Riot účtu
 login-paste-button = Vložit URL
+login-open-shop-button = Otevřít můj obchod
 login-account-limit = Můžete propojit nejvýše { $max_accounts } účtů.
 login-account-already-linked = Tento účet Riot je již propojen s jiným uživatelem Discordu.
 login-code-missing = V URL nebyl nalezen autorizační kód.
@@ -254,6 +256,7 @@ setting-share-shop = Povolit ostatním používat příkaz `/obchod` s mým úč
 shop-user-not-sharing = Tento uživatel není registrován nebo svůj obchod nesdílí.
 shop-daily-header = Denní obchod hráče **{ $username }** (obnoví se { $timestamp })
 shop-night-market-header = Noční trh hráče **{ $username }** (končí { $timestamp })
+shop-night-market-summary = Celková úspora: { $currency } **{ $total }** · Nejlepší sleva: **{ $percent }%**
 shop-accessory-header = Obchod s doplňky hráče **{ $username }** (obnoví se { $timestamp })
 shop-night-market-button = Noční trh
 shop-featured-bundles-button = Doporučené balíčky

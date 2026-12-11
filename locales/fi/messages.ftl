@@ -154,6 +154,7 @@ alerts-remove-button = Poista hälytys
 alerts-credentials-expired = Hälytyksiäsi ei voitu tarkistaa. Kirjaudu uudelleen komennolla `/kirjaudu`.
 test-alerts-dm-failed = Testihälytystä ei voitu lähettää. Varmista, että yksityisviestit ovat käytössä.
 test-alerts-sent = Testihälytys lähetetty.
+test-alerts-generic-message = Tämä on BotFraggin testihälytys. Jos voit lukea tämän, yksityisviestit toimivat.
 
 alert-notification = **{ $skin }** on käyttäjän **{ $username }** päivän kaupassa ja saatavilla { $timestamp } asti.
 
@@ -170,6 +171,7 @@ login-security-notice = Liitä vain URL. Älä koskaan jaa salasanaasi tai vahvi
 login-source-notice = BotFragg on avointa lähdekoodia: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - katso [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md), miten tietojasi käsitellään. Jos BotFragg on sinulle hyödyllinen, harkitse tähden antamista repositoriolle.
 login-button = Kirjaudu Riot-tilille
 login-paste-button = Liitä URL
+login-open-shop-button = Avaa kauppani
 login-account-limit = Enintään { $max_accounts } tiliä sallitaan.
 login-account-already-linked = Tämä Riot-tili on jo yhdistetty toiselle Discord-käyttäjälle.
 login-code-missing = URL-osoitteesta ei löytynyt valtuutuskoodia.
@@ -254,6 +256,7 @@ setting-share-shop = Salli muiden käyttää `/kauppa`-komentoa tililläni
 shop-user-not-sharing = Käyttäjää ei ole rekisteröity tai hän ei ole jakanut kauppaansa.
 shop-daily-header = Käyttäjän **{ $username }** päivän kauppa (päivittyy { $timestamp })
 shop-night-market-header = Käyttäjän **{ $username }** yömarkkinat (päättyy { $timestamp })
+shop-night-market-summary = Säästöt yhteensä: { $currency } **{ $total }** · Paras alennus: **{ $percent }%**
 shop-accessory-header = Käyttäjän **{ $username }** lisävarustekauppa (päivittyy { $timestamp })
 shop-night-market-button = Yömarkkinat
 shop-featured-bundles-button = Esillä olevat paketit

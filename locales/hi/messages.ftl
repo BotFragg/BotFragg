@@ -154,6 +154,7 @@ alerts-remove-button = अलर्ट हटाएँ
 alerts-credentials-expired = आपके अलर्ट जाँचे नहीं जा सके। दोबारा साइन इन करने के लिए `/लॉगिन` का उपयोग करें।
 test-alerts-dm-failed = टेस्ट अलर्ट नहीं भेजा जा सका। सुनिश्चित करें कि आपके डायरेक्ट मैसेज चालू हैं।
 test-alerts-sent = टेस्ट अलर्ट भेज दिया गया।
+test-alerts-generic-message = यह BotFragg की ओर से एक टेस्ट अलर्ट है। अगर आप इसे पढ़ सकते हैं, तो डायरेक्ट मैसेज काम कर रहे हैं।
 
 alert-notification = **{ $skin }** **{ $username }** की रोज़ाना शॉप में है और { $timestamp } तक उपलब्ध रहेगी।
 
@@ -170,6 +171,7 @@ login-security-notice = केवल URL पेस्ट करें। अप�
 login-source-notice = BotFragg ओपन सोर्स है: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - आपका डेटा कैसे संभाला जाता है यह जानने के लिए [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) देखें। अगर BotFragg आपके लिए उपयोगी है, तो रेपो को स्टार करने पर विचार करें।
 login-button = Riot में लॉग इन करें
 login-paste-button = URL पेस्ट करें
+login-open-shop-button = मेरी शॉप खोलें
 login-account-limit = अधिकतम { $max_accounts } खातों की अनुमति है।
 login-account-already-linked = यह Riot खाता पहले से ही किसी दूसरे Discord यूज़र से जुड़ा है।
 login-code-missing = URL में कोई प्राधिकरण कोड नहीं मिला।
@@ -254,6 +256,7 @@ setting-share-shop = दूसरों को मेरे खाते से 
 shop-user-not-sharing = यह यूज़र पंजीकृत नहीं है या उसने अपनी शॉप साझा नहीं की है।
 shop-daily-header = **{ $username }** के लिए रोज़ाना की शॉप ({ $timestamp } पर रीफ़्रेश होगी)
 shop-night-market-header = **{ $username }** के लिए नाइट मार्केट ({ $timestamp } को समाप्त होगा)
+shop-night-market-summary = कुल बचत: { $currency } **{ $total }** · सबसे अच्छी छूट: **{ $percent }%**
 shop-accessory-header = **{ $username }** के लिए एक्सेसरी शॉप ({ $timestamp } पर रीफ़्रेश होगी)
 shop-night-market-button = नाइट मार्केट
 shop-featured-bundles-button = फ़ीचर्ड बंडल

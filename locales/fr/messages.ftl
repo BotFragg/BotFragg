@@ -154,6 +154,7 @@ alerts-remove-button = Supprimer l’alerte
 alerts-credentials-expired = Impossible de vérifier tes alertes. Utilise `/connexion` pour te reconnecter.
 test-alerts-dm-failed = Le message privé de test n’a pas pu être envoyé. Vérifie que tu autorises les messages privés.
 test-alerts-sent = Alerte de test envoyée.
+test-alerts-generic-message = Ceci est une alerte de test de BotFragg. Si tu peux lire ce message, les messages privés fonctionnent.
 
 alert-notification = **{ $skin }** est dans la boutique quotidienne de **{ $username }** et sera disponible jusqu’au { $timestamp }.
 
@@ -170,6 +171,7 @@ login-security-notice = Colle uniquement l’URL. Ne partage jamais ton mot de p
 login-source-notice = BotFragg est open source : [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - voir [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) pour savoir comment vos données sont traitées. Si BotFragg vous est utile, pensez à mettre une étoile au dépôt.
 login-button = Se connecter à Riot
 login-paste-button = Coller l’URL
+login-open-shop-button = Ouvrir ma boutique
 login-account-limit = Tu peux associer jusqu’à { $max_accounts } comptes.
 login-account-already-linked = Ce compte Riot est déjà associé à un autre utilisateur Discord.
 login-code-missing = Aucun code d’autorisation n’a été trouvé dans l’URL.
@@ -254,6 +256,7 @@ setting-share-shop = Autoriser les autres à utiliser `/boutique` avec mon compt
 shop-user-not-sharing = Cet utilisateur n’est pas inscrit ou n’a pas partagé sa boutique.
 shop-daily-header = Boutique quotidienne de **{ $username }** (actualisation le { $timestamp })
 shop-night-market-header = Marché nocturne de **{ $username }** (se termine le { $timestamp })
+shop-night-market-summary = Économies totales : { $currency } **{ $total }** · Meilleure réduction : **{ $percent }%**
 shop-accessory-header = Boutique d’accessoires de **{ $username }** (actualisation le { $timestamp })
 shop-night-market-button = Marché nocturne
 shop-featured-bundles-button = Packs à la une

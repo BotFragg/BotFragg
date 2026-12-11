@@ -154,6 +154,7 @@ alerts-remove-button = アラートを削除
 alerts-credentials-expired = アラートを確認できませんでした。`/ログイン` で再度ログインしてください。
 test-alerts-dm-failed = テストアラートを送信できませんでした。ダイレクトメッセージが有効になっていることを確認してください。
 test-alerts-sent = テストアラートを送信しました。
+test-alerts-generic-message = これは BotFragg からのテストアラートです。このメッセージが読めれば、ダイレクトメッセージは正常に届いています。
 
 alert-notification = **{ $skin }** が **{ $username }** のデイリーストアに登場しています。{ $timestamp } まで購入できます。
 
@@ -170,6 +171,7 @@ login-security-notice = URLのみを貼り付けてください。パスワー�
 login-source-notice = BotFraggはオープンソースです: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - データの取り扱いについては [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md) をご覧ください。BotFraggが役に立つ場合は、リポジトリへのスターを検討してください。
 login-button = Riotにログイン
 login-paste-button = URLを貼り付け
+login-open-shop-button = ショップを開く
 login-account-limit = アカウントは最大 { $max_accounts } 件まで連携できます。
 login-account-already-linked = このRiotアカウントはすでに別のDiscordユーザーに連携されています。
 login-code-missing = URLに認証コードが見つかりませんでした。
@@ -254,6 +256,7 @@ setting-share-shop = 他のユーザーが自分のアカウントで `/スト�
 shop-user-not-sharing = このユーザーは未登録か、ストアを共有していません。
 shop-daily-header = **{ $username }** のデイリーストア（{ $timestamp } に更新）
 shop-night-market-header = **{ $username }** のナイトマーケット（{ $timestamp } に終了）
+shop-night-market-summary = 合計節約額: { $currency } **{ $total }** · 最大割引: **{ $percent }%**
 shop-accessory-header = **{ $username }** のアクセサリーストア（{ $timestamp } に更新）
 shop-night-market-button = ナイトマーケット
 shop-featured-bundles-button = 注目のバンドル

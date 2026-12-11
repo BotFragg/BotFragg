@@ -154,6 +154,7 @@ alerts-remove-button = Benachrichtigung entfernen
 alerts-credentials-expired = Deine Benachrichtigungen konnten nicht überprüft werden. Verwende `/anmelden`, um dich erneut anzumelden.
 test-alerts-dm-failed = Die Testbenachrichtigung konnte nicht gesendet werden. Stelle sicher, dass du Direktnachrichten empfangen kannst.
 test-alerts-sent = Testbenachrichtigung gesendet.
+test-alerts-generic-message = Dies ist eine Testbenachrichtigung von BotFragg. Wenn du das lesen kannst, funktionieren Direktnachrichten.
 
 alert-notification = **{ $skin }** ist im täglichen Shop von **{ $username }** und bis { $timestamp } verfügbar.
 
@@ -170,6 +171,7 @@ login-security-notice = Füge nur die URL ein. Teile niemals dein Passwort oder 
 login-source-notice = BotFragg ist Open Source: [BotFragg/BotFragg](https://github.com/BotFragg/BotFragg) - siehe [PRIVACY.md](https://github.com/BotFragg/BotFragg/blob/main/PRIVACY.md), wie deine Daten behandelt werden. Wenn dir BotFragg hilft, gib dem Repository gern einen Stern.
 login-button = Bei Riot anmelden
 login-paste-button = URL einfügen
+login-open-shop-button = Meinen Shop öffnen
 login-account-limit = Du kannst höchstens { $max_accounts } Konten verknüpfen.
 login-account-already-linked = Dieses Riot-Konto ist bereits mit einem anderen Discord-Nutzer verknüpft.
 login-code-missing = In der URL wurde kein Autorisierungscode gefunden.
@@ -254,6 +256,7 @@ setting-share-shop = Anderen erlauben, mit meinem Konto `/shop` zu verwenden
 shop-user-not-sharing = Dieser Nutzer ist nicht registriert oder hat seinen Shop nicht freigegeben.
 shop-daily-header = Täglicher Shop für **{ $username }** (Aktualisierung: { $timestamp })
 shop-night-market-header = Nachtmarkt für **{ $username }** (Ende: { $timestamp })
+shop-night-market-summary = Gesamtersparnis: { $currency } **{ $total }** · Bester Rabatt: **{ $percent }%**
 shop-accessory-header = Zubehör-Shop für **{ $username }** (Aktualisierung: { $timestamp })
 shop-night-market-button = Nachtmarkt
 shop-featured-bundles-button = Vorgestellte Pakete
