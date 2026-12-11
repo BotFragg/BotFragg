@@ -1258,7 +1258,7 @@ Redeem the submitted callback and privately report the login result.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginModal`
 
-[Source](../src/cogs/valorant/login.py#L77)
+[Source](../src/cogs/valorant/login.py#L86)
 
 Report unexpected login-form failures without exposing their details.
 
@@ -1266,7 +1266,7 @@ Report unexpected login-form failures without exposing their details.
 
 **Scope:** `src/cogs/valorant/login.py` · `module`
 
-[Source](../src/cogs/valorant/login.py#L88)
+[Source](../src/cogs/valorant/login.py#L97)
 
 Start Riot sign-in and open the callback URL entry modal.
 
@@ -1274,7 +1274,7 @@ Start Riot sign-in and open the callback URL entry modal.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L91)
+[Source](../src/cogs/valorant/login.py#L100)
 
 Bind the bot and register the persistent login-modal action.
 
@@ -1282,7 +1282,7 @@ Bind the bot and register the persistent login-modal action.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L103)
+[Source](../src/cogs/valorant/login.py#L112)
 
 Start a nonce-bound login; account creation limits belong to auth.
 
@@ -1290,7 +1290,7 @@ Start a nonce-bound login; account creation limits belong to auth.
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L139)
+[Source](../src/cogs/valorant/login.py#L148)
 
 Open the modal where the caller pastes Riot's redirect URL.
 
@@ -1298,7 +1298,7 @@ Open the modal where the caller pastes Riot's redirect URL.
 
 **Scope:** `src/cogs/valorant/login.py` · `module`
 
-[Source](../src/cogs/valorant/login.py#L144)
+[Source](../src/cogs/valorant/login.py#L153)
 
 Register the Riot login command and modal handler.
 

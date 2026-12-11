@@ -66,6 +66,15 @@ class LoginModal(discord.ui.Modal):
                         )
                     },
                 ),
+                view=view(
+                    OwnedActionButton(
+                        "shop_mode",
+                        interaction.user.id,
+                        f"daily,{result.account.puuid}",
+                        label=translated(interaction, "login-open-shop-button"),
+                        style=discord.ButtonStyle.primary,
+                    )
+                ),
                 ephemeral=True,
             )
         finally:

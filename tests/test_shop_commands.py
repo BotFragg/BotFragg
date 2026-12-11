@@ -747,6 +747,16 @@ async def test_nightmarket_command_includes_skin_and_account_menus(
 
     assert response.deferred == [{"thinking": True, "ephemeral": False}]
     embeds = interaction.followup.sent[-1]["embeds"]
+    assert (
+        bot.translator.text(
+            TEST_LOCALE,
+            "shop-night-market-summary",
+            currency="VP",
+            total=775,
+            percent=44,
+        )
+        in embeds[0].description
+    )
     assert embeds[1].url == "https://example.com/prime.png"
     controls = interaction.followup.sent[-1]["view"]
     assert [child.item.custom_id.split(":")[1] for child in controls.children] == [

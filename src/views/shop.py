@@ -188,13 +188,33 @@ def night_market_view(
     """Render Night Market offers and controls without further preparation waits."""
     locale = interaction.locale
     expires = data.night_market_expires or data.expires
+    header = bot.translator.text(
+        locale,
+        "shop-night-market-header",
+        username=username,
+        timestamp=timestamp(expires),
+    )
+    if data.night_market:
+        savings = sum(
+            offer.price - offer.discount_price
+            for offer in data.night_market
+            if offer.discount_price is not None
+        )
+        best = max(offer.discount_percent or 0 for offer in data.night_market)
+        header = "\n".join(
+            (
+                header,
+                bot.translator.text(
+                    locale,
+                    "shop-night-market-summary",
+                    currency=vp,
+                    total=savings,
+                    percent=best,
+                ),
+            )
+        )
     cards = offer_cards(
-        bot.translator.text(
-            locale,
-            "shop-night-market-header",
-            username=username,
-            timestamp=timestamp(expires),
-        ),
+        header,
         data.night_market,
         vp,
         link_item_image=bot.config.link_item_image,

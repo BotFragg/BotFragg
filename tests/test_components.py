@@ -13,10 +13,11 @@ import pytest
 from tortoise.exceptions import DBConnectionError
 
 from src.cogs.valorant.login import LoginModal
+from src.services.auth import AuthResult
 from src.views import OwnedActionButton, OwnedSelect
 from src.views.components import ACTION_RE, SELECT_RE
 from src.views.ui import BLUE, info, unexpected_error
-from tests.helpers import TEST_TRANSLATOR, _localized_interaction
+from tests.helpers import TEST_TRANSLATOR, _localized_bot, _localized_interaction
 
 
 @pytest.mark.parametrize("deferred", [False, True])
@@ -42,6 +43,33 @@ async def test_info_reports_a_benign_outcome_without_an_error_colour(deferred):
         interaction.locale, "alert-already-exists", skin="Synthetic"
     )
     assert sent["ephemeral"] is True
+
+
+async def test_login_success_offers_the_owner_a_shop_button() -> None:
+    """A successful login should offer the owner one button to open their shop."""
+    result = AuthResult(
+        True,
+        account=SimpleNamespace(puuid="synthetic-puuid", username="Player#TEST"),
+    )
+    bot = _localized_bot(
+        auth=SimpleNamespace(redeem_callback=AsyncMock(return_value=result))
+    )
+    interaction = _localized_interaction(
+        user=SimpleNamespace(id=101),
+        response=SimpleNamespace(defer=AsyncMock(), is_done=lambda: True),
+        followup=SimpleNamespace(send=AsyncMock()),
+    )
+
+    await LoginModal(bot, interaction.locale).on_submit(interaction)
+
+    sent = interaction.followup.send.await_args.kwargs
+    assert sent["ephemeral"] is True
+    assert len(sent["view"].children) == 1
+    button = sent["view"].children[0].item
+    assert button.custom_id == "botfragg:shop_mode:101:daily,synthetic-puuid"
+    assert button.label == TEST_TRANSLATOR.text(
+        interaction.locale, "login-open-shop-button"
+    )
 
 
 @pytest.mark.parametrize("kind", ["button", "select", "modal"])

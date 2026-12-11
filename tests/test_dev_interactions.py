@@ -308,7 +308,9 @@ def _login_modal() -> LoginModal:
             redeem_callback=AsyncMock(
                 return_value=SimpleNamespace(
                     success=True,
-                    account=SimpleNamespace(username="Example"),
+                    account=SimpleNamespace(
+                        puuid="synthetic-puuid", username="Example"
+                    ),
                     error_key=None,
                     error_arguments={},
                 )
