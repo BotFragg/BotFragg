@@ -25,6 +25,8 @@ data/
 .ruff_cache/
 .mypy_cache/
 pytest-of-*/
+.coverage
+.coverage.*
 
 # Private working notes
 /tasks/
