@@ -41,7 +41,7 @@ jobs:
       - run: uv run --frozen mypy
       - run: uv run --frozen python tools/check_locales.py
       - run: uv run --frozen python tools/generate_api_reference.py --check
-      - run: uv run --frozen pytest -q
+      - run: uv run --frozen pytest -q --cov=src --cov-report=term-missing
       - run: uv run --frozen python -m compileall -q src tests
       # Keep in sync with the actionlint rev in .pre-commit-config.yaml.
       - name: Lint workflows

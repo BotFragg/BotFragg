@@ -24,6 +24,7 @@ dev = [
     "mypy>=2.4.0",
     "pytest>=8.4.0",
     "pytest-asyncio>=1.1.0",
+    "pytest-cov>=7.1.0",
     "ruff>=0.14.0",
 ]
 
@@ -49,6 +50,14 @@ exclude = ["tasks/**", ".uv-cache/**", "**/__pycache__/**", "**/*.py[oc]"]
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
+
+[tool.coverage.run]
+source = ["src"]
+omit = ["src/migrations/*"]
+
+[tool.coverage.report]
+show_missing = true
+skip_covered = true
 
 [tool.mypy]
 files = ["src"]

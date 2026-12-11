@@ -29,14 +29,16 @@ uv run --frozen ruff format --check .
 uv run --frozen mypy
 uv run --frozen python tools/check_locales.py
 uv run --frozen python tools/generate_api_reference.py --check
-uv run --frozen pytest -q
+uv run --frozen pytest -q --cov=src --cov-report=term-missing
 uv run --frozen python -m compileall -q src tests
 ```
 
 - Focused test: `uv run --frozen pytest tests/test_auth.py::test_name -q`.
 - PostgreSQL tests silently skip unless `BOTFRAGG_TEST_POSTGRES_URL` is set; CI
   also sets `BOTFRAGG_REQUIRE_POSTGRES=1`. Without them a local run never
-  exercises row locking, migrations, or restore checks. Setup steps are in
+  exercises row locking, migrations, or restore checks. Start the optional test
+  database with `docker compose --profile test-db up -d --wait test-db`; it is
+  never part of the default `docker compose up`. Setup steps are in
   `CONTRIBUTING.md`.
 - Async tests need no decorator (`asyncio_mode = auto`). Command and service
   tests use `tests.helpers` (`_localized_bot`, `_localized_interaction`,

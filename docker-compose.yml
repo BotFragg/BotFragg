@@ -7,5 +7,24 @@ services:
     volumes:
       - bot-data:/app/data
 
+  # Disposable database for the PostgreSQL test suite. Never started by
+  # `docker compose up`; run `docker compose --profile test-db up -d --wait test-db`.
+  test-db:
+    image: postgres:17
+    profiles: ["test-db"]
+    environment:
+      POSTGRES_DB: botfragg_test
+      POSTGRES_USER: postgres
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:${BOTFRAGG_TEST_DB_PORT:-54329}:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d botfragg_test"]
+      interval: 2s
+      timeout: 3s
+      retries: 15
+    tmpfs:
+      - /var/lib/postgresql/data
+
 volumes:
   bot-data:

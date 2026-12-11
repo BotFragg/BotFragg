@@ -25,32 +25,50 @@ Use Python 3.14 and [uv](https://docs.astral.sh/uv/).
    tests still skip locally unless `BOTFRAGG_TEST_POSTGRES_URL` is set, as
    described below.
 
+   For statement coverage, run `uv run --frozen pytest -q --cov=src --cov-report=term-missing`. CI runs the same coverage command.
+
 Mypy checks every application module, including bodies of unannotated functions.
 
 ## PostgreSQL verification
 
 CI provisions PostgreSQL 17 and sets `BOTFRAGG_REQUIRE_POSTGRES=1`, so its
 database checks cannot silently skip. Locally, SQLite checks always run and
-PostgreSQL checks skip unless a disposable database is provided. To run the
-full suite, start a localhost-only disposable database:
+PostgreSQL checks skip unless a disposable database is provided.
+
+The Compose file ships an optional `test-db` service that is not part of the
+default `docker compose up`. Start it only when you need the PostgreSQL suite:
 
 ```sh
-docker run --rm --name botfragg-test-postgres -e POSTGRES_DB=botfragg_test -e POSTGRES_HOST_AUTH_METHOD=trust -p 127.0.0.1:55432:5432 postgres:17
+docker compose --profile test-db up -d --wait test-db
+export BOTFRAGG_TEST_POSTGRES_URL="postgres://postgres@127.0.0.1:54329/botfragg_test"
+export BOTFRAGG_REQUIRE_POSTGRES=1
+uv run --frozen pytest -q
+docker compose --profile test-db down
 ```
 
-In another terminal, set the test environment and run pytest. PowerShell:
+PowerShell:
 
 ```powershell
-$env:BOTFRAGG_TEST_POSTGRES_URL = "postgres://postgres@127.0.0.1:55432/botfragg_test"
+docker compose --profile test-db up -d --wait test-db
+$env:BOTFRAGG_TEST_POSTGRES_URL = "postgres://postgres@127.0.0.1:54329/botfragg_test"
 $env:BOTFRAGG_REQUIRE_POSTGRES = "1"
 uv run --frozen pytest -q
-docker stop botfragg-test-postgres
+docker compose --profile test-db down
 Remove-Item Env:BOTFRAGG_TEST_POSTGRES_URL, Env:BOTFRAGG_REQUIRE_POSTGRES
 ```
 
-This trust-authenticated instance is disposable and bound only to localhost;
-use an isolated development machine. Each PostgreSQL test creates and drops
-its own schema. Tests cover row locking, migrations, constraints, data deletion,
+Set `BOTFRAGG_TEST_DB_PORT` before `docker compose up` to override the host
+port, then use that port in `BOTFRAGG_TEST_POSTGRES_URL`. The service stores its
+data in memory (`tmpfs`), so stopping it discards the database. It is
+trust-authenticated and bound only to localhost; use an isolated development
+machine.
+
+You can also point `BOTFRAGG_TEST_POSTGRES_URL` at another disposable
+PostgreSQL 17 database, such as a dedicated Supabase test project. Each
+PostgreSQL test creates and drops its own schema. Never use production
+credentials or a database that holds data you care about.
+
+Tests cover row locking, migrations, constraints, data deletion,
 rollback/reapply, and read-only recovery verification. Never point these test
 variables at production. Test modules are grouped by behavior; preserve the
 existing regression cases when moving responsibilities.
