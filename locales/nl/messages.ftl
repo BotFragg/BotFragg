@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Je meldingen
 alerts-remove-button = Melding verwijderen
 alerts-credentials-expired = Je meldingen konden niet worden gecontroleerd. Gebruik `/inloggen` om opnieuw aan te melden.
-test-alerts-needs-active-alert = Maak eerst een melding aan voordat je een test uitvoert.
 test-alerts-dm-failed = De testmelding kon niet worden bezorgd. Controleer of privéberichten zijn ingeschakeld.
 test-alerts-sent = Testmelding verzonden.
 

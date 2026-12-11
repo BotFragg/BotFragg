@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = 你的通知
 alerts-remove-button = 移除通知
 alerts-credentials-expired = 無法檢查你的通知。使用 `/登入` 重新登入。
-test-alerts-needs-active-alert = 請先建立一則通知再進行測試。
 test-alerts-dm-failed = 測試通知無法送達，請確認你已開啟私訊功能。
 test-alerts-sent = 測試通知已送出。
 

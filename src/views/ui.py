@@ -27,6 +27,7 @@ class EmbedMessage(TypedDict):
 
 
 RED = 0xFD4553
+BLUE = 0x5865F2
 log = logging.getLogger(__name__)
 
 
@@ -124,6 +125,15 @@ def localized_embed(
     )
 
 
+async def _respond(interaction: discord.Interaction, text: str, *, colour: int) -> None:
+    """Send a private embed through whichever interaction response path is open."""
+    card = embed(text, colour=colour)
+    if interaction.response.is_done():
+        await interaction.followup.send(embed=card, ephemeral=True)
+    else:
+        await interaction.response.send_message(embed=card, ephemeral=True)
+
+
 async def error(
     interaction: discord.Interaction, message: str | Exception, **arguments: object
 ) -> None:
@@ -132,11 +142,18 @@ async def error(
         message = "error-riot-login-expired"
     elif isinstance(message, Exception):
         message = "error-riot-services-unavailable"
-    message = translated(interaction, message, **arguments)
-    if interaction.response.is_done():
-        await interaction.followup.send(embed=embed(message), ephemeral=True)
-    else:
-        await interaction.response.send_message(embed=embed(message), ephemeral=True)
+    await _respond(
+        interaction, translated(interaction, message, **arguments), colour=RED
+    )
+
+
+async def info(
+    interaction: discord.Interaction, message: str, **arguments: object
+) -> None:
+    """Send a private informational embed for a benign, non-failure outcome."""
+    await _respond(
+        interaction, translated(interaction, message, **arguments), colour=BLUE
+    )
 
 
 async def unexpected_error(

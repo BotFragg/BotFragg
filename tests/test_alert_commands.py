@@ -148,3 +148,50 @@ async def test_alert_command_rejects_junk_and_accepts_uuid_or_exact_name() -> No
     by_name = interaction()
     await AlertsCog.alert.callback(cog, by_name, second.name.lower())
     assert await Alert.exists(account_id=account.puuid, skin_uuid=second.uuid)
+
+
+@pytest.mark.usefixtures("backend_database")
+async def test_testalerts_without_alert_sends_a_generic_dm() -> None:
+    """DM delivery should be testable before the first alert exists."""
+    bot = _localized_bot(register_component=lambda *args: None)
+    interaction = _localized_interaction(
+        user=NS(id=101, send=AsyncMock()),
+        response=NS(defer=AsyncMock(), is_done=lambda: True),
+        followup=NS(send=AsyncMock()),
+    )
+
+    await AlertsCog.testalerts.callback(AlertsCog(bot), interaction)
+
+    assert interaction.user.send.await_args.kwargs["embed"].description == (
+        bot.translator.text(interaction.locale, "test-alerts-generic-message")
+    )
+    assert interaction.followup.send.await_args.kwargs["embed"].description == (
+        bot.translator.text(interaction.locale, "test-alerts-sent")
+    )
+
+
+@pytest.mark.usefixtures("backend_database")
+async def test_alert_views_are_private() -> None:
+    """Creating and listing alerts must not reveal a watchlist to the channel."""
+    owner = await User.create(id=101, current_account_id="synthetic")
+    await Account.create(puuid="synthetic", user=owner, username="Player#TEST")
+    skin = Skin(str(UUID(int=1)), "offer", "Synthetic", None, None)
+    bot = _localized_bot(
+        register_component=lambda *args: None,
+        config=NS(alerts_per_page=10),
+        catalog=NS(
+            get_skin=lambda _: skin,
+            search_skins=lambda *args, **kwargs: [],
+        ),
+        emoji_service=NS(
+            skin_name=lambda name, _tier: name,
+            skin_emoji=lambda _tier: "",
+        ),
+    )
+    cog = AlertsCog(bot)
+    created = _localized_interaction(user=NS(id=owner.id))
+    await AlertsCog.alert.callback(cog, created, skin.uuid)
+    listed = _localized_interaction(user=NS(id=owner.id))
+    await AlertsCog.alerts.callback(cog, listed)
+    assert created.response.defer.await_args.kwargs["ephemeral"] is True
+    assert listed.response.defer.await_args.kwargs["ephemeral"] is True

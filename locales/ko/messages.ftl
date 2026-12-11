@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = 내 알림
 alerts-remove-button = 알림 삭제
 alerts-credentials-expired = 알림을 확인할 수 없습니다. `/로그인`으로 다시 로그인하세요.
-test-alerts-needs-active-alert = 테스트를 실행하려면 먼저 알림을 생성하세요.
 test-alerts-dm-failed = 테스트 알림을 전달할 수 없습니다. 다이렉트 메시지가 허용되어 있는지 확인하세요.
 test-alerts-sent = 테스트 알림을 보냈습니다.
 

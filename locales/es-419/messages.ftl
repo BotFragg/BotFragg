@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Tus alertas
 alerts-remove-button = Eliminar alerta
 alerts-credentials-expired = No se pudieron comprobar tus alertas. Usa `/iniciar-sesion` para iniciar sesión de nuevo.
-test-alerts-needs-active-alert = Crea una alerta antes de hacer una prueba.
 test-alerts-dm-failed = No se pudo enviar la alerta de prueba. Comprueba que tienes habilitados los mensajes directos.
 test-alerts-sent = Alerta de prueba enviada.
 

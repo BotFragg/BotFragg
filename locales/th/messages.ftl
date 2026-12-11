@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = การแจ้งเตือนของคุณ
 alerts-remove-button = ลบการแจ้งเตือน
 alerts-credentials-expired = ไม่สามารถตรวจสอบการแจ้งเตือนของคุณได้ ใช้ `/เข้าสู่ระบบ` เพื่อลงชื่อเข้าใช้อีกครั้ง
-test-alerts-needs-active-alert = สร้างการแจ้งเตือนก่อนทดสอบ
 test-alerts-dm-failed = ไม่สามารถส่งการแจ้งเตือนทดสอบได้ ตรวจสอบว่าเปิดข้อความส่วนตัวไว้แล้ว
 test-alerts-sent = ส่งการแจ้งเตือนทดสอบแล้ว
 

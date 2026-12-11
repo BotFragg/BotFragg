@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Varslene dine
 alerts-remove-button = Fjern varsel
 alerts-credentials-expired = Varslene dine kunne ikke kontrolleres. Bruk `/logg-inn` for å logge inn på nytt.
-test-alerts-needs-active-alert = Opprett et varsel før du tester.
 test-alerts-dm-failed = Testvarselet kunne ikke sendes. Kontroller at private meldinger er aktivert.
 test-alerts-sent = Testvarsel sendt.
 

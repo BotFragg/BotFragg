@@ -30,6 +30,15 @@ from .extra import ExtraCog
 
 log = logging.getLogger(__name__)
 
+
+def _dm_locale(user: User | None) -> discord.Locale:
+    """Return the user's saved Discord locale, falling back to English if unknown."""
+    try:
+        return discord.Locale(user.locale) if user else discord.Locale.american_english
+    except ValueError:
+        return discord.Locale.american_english
+
+
 PRESENCE_TEXTS: tuple[tuple[discord.ActivityType, str], ...] = (
     (discord.ActivityType.playing, "ranked at 3 AM"),
     (discord.ActivityType.playing, "hide and seek on Ascent"),
@@ -232,11 +241,12 @@ class TasksCog(commands.Cog):
                 )
             }
         failures = 0
+        locale = _dm_locale(user)
         for alert, offer in matches:
             current = surviving.get(alert.id)
             if current is None:
                 continue
-            if await self._send_alert(target, current, offer):
+            if await self._send_alert(target, current, offer, locale):
                 await retry_lookup(
                     partial(mark_alert_notified, account, current, offer.expires)
                 )
@@ -251,10 +261,10 @@ class TasksCog(commands.Cog):
         target: discord.User | discord.Member,
         alert: Alert,
         offer: Offer,
+        locale: discord.Locale,
     ) -> bool:
         """DM an owner-scoped skin alert and report whether delivery succeeded."""
         try:
-            locale = discord.Locale.american_english
             skin_name = self.bot.emoji_service.skin_name(
                 offer.skin.name_for(locale)
                 or self.bot.translator.text(locale, "alert-unknown-skin"),
@@ -313,7 +323,6 @@ class TasksCog(commands.Cog):
     ) -> bool:
         """DM the selected account's daily shop and report delivery success."""
         try:
-            locale = discord.Locale.american_english
             vp = await self.bot.emoji_service.currency("vp") or "VP"
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not deliver daily shop notification", exc_info=True)
@@ -329,6 +338,7 @@ class TasksCog(commands.Cog):
         ):
             return True
         account = current
+        locale = _dm_locale(current.user)
         try:
             cards = offer_cards(
                 self.bot.translator.text(
@@ -365,11 +375,11 @@ class TasksCog(commands.Cog):
             return False
         return True
 
-    async def _credentials_expired(self, user_id: int) -> int:
+    async def _credentials_expired(self, user: User) -> int:
         """Notify a user that credentials expired and return the delivery failure count."""
         try:
-            target = self.bot.get_user(user_id) or await self.bot.fetch_user(user_id)
-            locale = discord.Locale.american_english
+            target = self.bot.get_user(user.id) or await self.bot.fetch_user(user.id)
+            locale = _dm_locale(user)
             await target.send(
                 embed=embed(
                     self.bot.translator.text(locale, "alerts-credentials-expired")

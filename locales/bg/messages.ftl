@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Известията ви
 alerts-remove-button = Премахни известие
 alerts-credentials-expired = Известията ви не можаха да бъдат проверени. Влезте отново с командата `/вход`.
-test-alerts-needs-active-alert = Създайте известие, преди да стартирате тест.
 test-alerts-dm-failed = Тестовото известие не можа да бъде изпратено. Уверете се, че личните ви съобщения са разрешени.
 test-alerts-sent = Тестовото известие е изпратено.
 

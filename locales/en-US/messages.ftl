@@ -189,7 +189,7 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Your Alerts
 alerts-remove-button = Remove alert
 alerts-credentials-expired = Your alerts could not be checked. Use `/login` to sign in again.
-test-alerts-needs-active-alert = Create an alert before running a test.
+test-alerts-generic-message = This is a test alert from BotFragg. If you can read this, alert DMs are working.
 test-alerts-dm-failed = The test alert could not be delivered. Ensure your direct messages are enabled.
 test-alerts-sent = Test alert sent.
 

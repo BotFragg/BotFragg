@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Dina aviseringar
 alerts-remove-button = Ta bort avisering
 alerts-credentials-expired = Dina aviseringar kunde inte kontrolleras. Logga in igen med `/logga-in`.
-test-alerts-needs-active-alert = Skapa en avisering innan du kör ett test.
 test-alerts-dm-failed = Testaviseringen kunde inte skickas. Kontrollera att dina direktmeddelanden är aktiverade.
 test-alerts-sent = Testavisering skickad.
 

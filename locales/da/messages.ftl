@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Dine notifikationer
 alerts-remove-button = Fjern notifikation
 alerts-credentials-expired = Dine notifikationer kunne ikke kontrolleres. Brug `/log-ind` til at logge ind igen.
-test-alerts-needs-active-alert = Opret en notifikation, før du tester.
 test-alerts-dm-failed = Testnotifikationen kunne ikke sendes. Sørg for, at du kan modtage private beskeder.
 test-alerts-sent = Testnotifikation sendt.
 

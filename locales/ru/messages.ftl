@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Ваши оповещения
 alerts-remove-button = Удалить оповещение
 alerts-credentials-expired = Не удалось проверить оповещения. Войдите снова с помощью команды `/вход`.
-test-alerts-needs-active-alert = Перед запуском проверки создайте оповещение.
 test-alerts-dm-failed = Не удалось доставить тестовое оповещение. Проверьте, разрешены ли личные сообщения.
 test-alerts-sent = Тестовое оповещение отправлено.
 

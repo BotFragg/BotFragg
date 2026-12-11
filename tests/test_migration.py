@@ -181,6 +181,38 @@ async def test_night_market_alerts_are_enabled_for_existing_users(migration_url)
         await Tortoise.close_connections()
 
 
+async def test_user_locale_is_backfilled_with_english(migration_url):
+    """Upgrading gives existing users a locale instead of a NULL or missing column."""
+    apps = TORTOISE_CONFIG["apps"]
+    await Tortoise.init(
+        config={
+            "connections": {"default": migration_url},
+            "apps": apps,
+            "use_tz": True,
+            "timezone": "UTC",
+        }
+    )
+    try:
+        executor = MigrationExecutor(connections.get("default"), apps)
+        await executor.migrate([MigrationTarget("models", "0012_add_dev_notices")])
+        client = connections.get("default")
+        # Write through SQL: the live model has columns this schema predates.
+        await client.execute_script(
+            'INSERT INTO "user" '
+            "(id, daily_shop_enabled, hide_ign, others_can_view_shop, "
+            "created_at, updated_at) VALUES "
+            "(101, FALSE, FALSE, TRUE, '2026-01-01 00:00:00+00', "
+            "'2026-01-01 00:00:00+00')"
+        )
+        await executor.migrate()
+        rows = await client.execute_query_dict(
+            'SELECT locale FROM "user" WHERE id = 101'
+        )
+        assert rows[0]["locale"] == "en-US"
+    finally:
+        await Tortoise.close_connections()
+
+
 @pytest.mark.parametrize(
     ("message", "raises"),
     [
@@ -386,6 +418,13 @@ def test_native_initial_migration_matches_current_models() -> None:
     )
     assert read_model.options["unique_together"] == (("user_id", "announcement_id"),)
     assert [index.fields for index in read_model.options["indexes"]] == [["user_id"]]
+
+    locale_module = importlib.import_module("src.migrations.0013_add_user_locale")
+    assert locale_module.Migration.dependencies == [("models", "0012_add_dev_notices")]
+    assert [
+        (type(operation).__name__, operation.name)
+        for operation in locale_module.Migration.operations
+    ] == [("AddField", "locale")]
 
 
 async def test_connect_database_uses_passed_settings(

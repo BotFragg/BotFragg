@@ -13,6 +13,7 @@ from discord.ext import commands
 from .config import Settings
 from .database import close_database, connect_database
 from .localization import BotFraggTranslator
+from .services.accounts import record_user_locale
 from .services.analytics import command_analytics, record_command_invocation
 from .services.auth import AuthService
 from .services.catalog import CatalogService
@@ -107,6 +108,10 @@ class BotFraggCommandTree(app_commands.CommandTree["BotFraggBot"]):
                 )
             except Exception:
                 log.exception("Could not record command analytics")
+            try:
+                await record_user_locale(interaction.user.id, interaction.locale.value)
+            except Exception:
+                log.exception("Could not record the user locale")
 
     @staticmethod
     def _command_name(data: Mapping[str, object]) -> str:

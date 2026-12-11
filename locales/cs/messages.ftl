@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Vaše upozornění
 alerts-remove-button = Odebrat upozornění
 alerts-credentials-expired = Upozornění se nepodařilo zkontrolovat. Přihlaste se znovu pomocí příkazu `/přihlásit`.
-test-alerts-needs-active-alert = Před spuštěním testu nejprve vytvořte upozornění.
 test-alerts-dm-failed = Testovací upozornění se nepodařilo doručit. Zkontrolujte, zda máte povolené soukromé zprávy.
 test-alerts-sent = Testovací upozornění bylo odesláno.
 

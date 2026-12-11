@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Alertele tale
 alerts-remove-button = Elimină alerta
 alerts-credentials-expired = Alertele tale nu au putut fi verificate. Folosește `/conectare` pentru a te autentifica din nou.
-test-alerts-needs-active-alert = Creează o alertă înainte de a testa trimiterea.
 test-alerts-dm-failed = Alerta de test nu a putut fi trimisă. Asigură-te că mesajele directe sunt activate.
 test-alerts-sent = Alerta de test a fost trimisă.
 

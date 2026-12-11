@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Deine Benachrichtigungen
 alerts-remove-button = Benachrichtigung entfernen
 alerts-credentials-expired = Deine Benachrichtigungen konnten nicht überprüft werden. Verwende `/anmelden`, um dich erneut anzumelden.
-test-alerts-needs-active-alert = Erstelle eine Benachrichtigung, bevor du einen Test ausführst.
 test-alerts-dm-failed = Die Testbenachrichtigung konnte nicht gesendet werden. Stelle sicher, dass du Direktnachrichten empfangen kannst.
 test-alerts-sent = Testbenachrichtigung gesendet.
 

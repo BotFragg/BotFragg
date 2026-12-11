@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Tes alertes
 alerts-remove-button = Supprimer l’alerte
 alerts-credentials-expired = Impossible de vérifier tes alertes. Utilise `/connexion` pour te reconnecter.
-test-alerts-needs-active-alert = Crée une alerte avant de lancer un test.
 test-alerts-dm-failed = Le message privé de test n’a pas pu être envoyé. Vérifie que tu autorises les messages privés.
 test-alerts-sent = Alerte de test envoyée.
 

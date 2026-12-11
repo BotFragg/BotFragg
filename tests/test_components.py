@@ -15,8 +15,33 @@ from tortoise.exceptions import DBConnectionError
 from src.cogs.valorant.login import LoginModal
 from src.views import OwnedActionButton, OwnedSelect
 from src.views.components import ACTION_RE, SELECT_RE
-from src.views.ui import unexpected_error
-from tests.helpers import _localized_interaction
+from src.views.ui import BLUE, info, unexpected_error
+from tests.helpers import TEST_TRANSLATOR, _localized_interaction
+
+
+@pytest.mark.parametrize("deferred", [False, True])
+async def test_info_reports_a_benign_outcome_without_an_error_colour(deferred):
+    """A benign no-op should render as info on either response path."""
+    response = SimpleNamespace(
+        is_done=Mock(return_value=deferred),
+        send_message=AsyncMock(),
+    )
+    interaction = _localized_interaction(
+        response=response, followup=SimpleNamespace(send=AsyncMock())
+    )
+
+    await info(interaction, "alert-already-exists", skin="Synthetic")
+
+    sent = (
+        interaction.followup.send.await_args.kwargs
+        if deferred
+        else response.send_message.await_args.kwargs
+    )
+    assert sent["embed"].colour.value == BLUE
+    assert sent["embed"].description == TEST_TRANSLATOR.text(
+        interaction.locale, "alert-already-exists", skin="Synthetic"
+    )
+    assert sent["ephemeral"] is True
 
 
 @pytest.mark.parametrize("kind", ["button", "select", "modal"])

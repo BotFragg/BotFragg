@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Tvoje obavijesti
 alerts-remove-button = Ukloni obavijest
 alerts-credentials-expired = Obavijesti nije bilo moguće provjeriti. Upotrijebi `/prijava` za ponovnu prijavu.
-test-alerts-needs-active-alert = Postavi obavijest prije pokretanja testa.
 test-alerts-dm-failed = Testnu obavijest nije bilo moguće poslati. Provjeri jesu li ti omogućene privatne poruke.
 test-alerts-sent = Testna obavijest je poslana.
 

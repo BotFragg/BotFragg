@@ -34,7 +34,7 @@ from src.services.shop import (
     ShopData,
     ShopService,
 )
-from src.views import OwnedSelect
+from src.views import OwnedSelect, timestamp
 from src.views import shop as shop_views
 from src.views.shop import add_skin_selector, offer_cards
 from src.views.ui import _account_display_name
@@ -814,7 +814,7 @@ async def test_daily_shop_dm_includes_skin_video_menu() -> None:
 
     target = Target()
     owner = await User.create(
-        id=123, daily_shop_enabled=True, current_account_id="daily"
+        id=123, daily_shop_enabled=True, current_account_id="daily", locale="de"
     )
     account = await Account.create(puuid="daily", user=owner, username="Player#NA")
     bot = _localized_bot(
@@ -839,6 +839,12 @@ async def test_daily_shop_dm_includes_skin_video_menu() -> None:
         if child.item.custom_id.startswith("botfragg_select:shop_skin:")
     )
     assert [option.value for option in selector.item.options] == ["skin"]
+    assert sent["embeds"][0].description == bot.translator.text(
+        discord.Locale.german,
+        "shop-daily-header",
+        username="Player#NA",
+        timestamp=timestamp(4_000_000_000),
+    )
 
 
 async def test_shop_account_selector_hides_names_when_requested() -> None:

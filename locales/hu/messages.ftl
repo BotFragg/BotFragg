@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Értesítéseid
 alerts-remove-button = Értesítés eltávolítása
 alerts-credentials-expired = Nem sikerült ellenőrizni az értesítéseidet. A bejelentkezéshez használd a `/bejelentkezes` parancsot.
-test-alerts-needs-active-alert = Teszt futtatása előtt hozz létre egy értesítést.
 test-alerts-dm-failed = Nem sikerült elküldeni a tesztértesítést. Ellenőrizd, hogy engedélyezve vannak-e a privát üzenetek.
 test-alerts-sent = Tesztértesítés elküldve.
 

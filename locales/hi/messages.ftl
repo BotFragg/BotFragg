@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = आपके अलर्ट
 alerts-remove-button = अलर्ट हटाएँ
 alerts-credentials-expired = आपके अलर्ट जाँचे नहीं जा सके। दोबारा साइन इन करने के लिए `/लॉगिन` का उपयोग करें।
-test-alerts-needs-active-alert = टेस्ट चलाने से पहले एक अलर्ट बनाएँ।
 test-alerts-dm-failed = टेस्ट अलर्ट नहीं भेजा जा सका। सुनिश्चित करें कि आपके डायरेक्ट मैसेज चालू हैं।
 test-alerts-sent = टेस्ट अलर्ट भेज दिया गया।
 

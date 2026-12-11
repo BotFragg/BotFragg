@@ -58,6 +58,15 @@ async def update_user_preference(discord_id: int, field: str, enabled: bool) -> 
     return bool(updated) or await User.exists(id=discord_id)
 
 
+async def record_user_locale(discord_id: int, locale: str) -> None:
+    """Store the caller's Discord locale for background direct messages."""
+    await (
+        User.filter(id=discord_id)
+        .exclude(locale=locale)
+        .update(locale=locale, updated_at=timezone.now())
+    )
+
+
 async def selected_account(
     discord_id: int,
     *,

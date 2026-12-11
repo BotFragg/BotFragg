@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = アラート一覧
 alerts-remove-button = アラートを削除
 alerts-credentials-expired = アラートを確認できませんでした。`/ログイン` で再度ログインしてください。
-test-alerts-needs-active-alert = テストを実行する前にアラートを作成してください。
 test-alerts-dm-failed = テストアラートを送信できませんでした。ダイレクトメッセージが有効になっていることを確認してください。
 test-alerts-sent = テストアラートを送信しました。
 

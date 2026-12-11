@@ -289,6 +289,7 @@ async def test_command_tree_records_only_successful_commands(monkeypatch, case):
         else discord.InteractionType.application_command,
         data={"name": "localized-name"},
         user=NS(id=104),
+        locale=discord.Locale.american_english,
         command=None
         if case == "missing"
         else NS(
@@ -329,6 +330,7 @@ async def test_command_tree_suppresses_completion_after_concurrent_deletion(
         type=discord.InteractionType.application_command,
         data={"name": "shop"},
         user=NS(id=105),
+        locale=discord.Locale.american_english,
         guild_id=None,
         channel_id=None,
         command=NS(qualified_name="shop"),

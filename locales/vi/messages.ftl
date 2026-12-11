@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Cảnh báo của bạn
 alerts-remove-button = Xóa cảnh báo
 alerts-credentials-expired = Không thể kiểm tra cảnh báo. Dùng `/đăng-nhập` để đăng nhập lại.
-test-alerts-needs-active-alert = Hãy tạo cảnh báo trước khi chạy thử.
 test-alerts-dm-failed = Không thể gửi cảnh báo thử nghiệm. Hãy đảm bảo bạn đã bật tin nhắn trực tiếp.
 test-alerts-sent = Đã gửi cảnh báo thử nghiệm.
 

@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = 你的提醒
 alerts-remove-button = 移除提醒
 alerts-credentials-expired = 无法检查你的提醒。请使用 `/登录` 重新登录。
-test-alerts-needs-active-alert = 请先创建提醒，再运行测试。
 test-alerts-dm-failed = 测试提醒未能送达。请确保已开启私信。
 test-alerts-sent = 测试提醒已发送。
 

@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Tavo pranešimai
 alerts-remove-button = Pašalinti pranešimą
 alerts-credentials-expired = Nepavyko patikrinti tavo pranešimų. Naudok `/prisijungti`, kad prisijungtum iš naujo.
-test-alerts-needs-active-alert = Prieš bandymą sukurk bent vieną pranešimą.
 test-alerts-dm-failed = Nepavyko išsiųsti bandomojo pranešimo. Įsitikink, kad leidžiamos privačios žinutės.
 test-alerts-sent = Bandomasis pranešimas išsiųstas.
 

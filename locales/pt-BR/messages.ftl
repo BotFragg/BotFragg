@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Seus alertas
 alerts-remove-button = Remover alerta
 alerts-credentials-expired = Não foi possível verificar seus alertas. Use `/entrar` para fazer login novamente.
-test-alerts-needs-active-alert = Crie um alerta antes de executar um teste.
 test-alerts-dm-failed = Não foi possível enviar o alerta de teste. Verifique se suas mensagens diretas estão habilitadas.
 test-alerts-sent = Alerta de teste enviado.
 

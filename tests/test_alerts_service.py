@@ -613,7 +613,7 @@ async def test_daily_summary_separates_credentials_and_delivery_failures(dry_run
         notice.assert_not_awaited()
     else:
         delivery.assert_awaited_once()
-        notice.assert_awaited_once_with(user.id)
+        assert notice.await_args.args[0].id == user.id
 
 
 @pytest.mark.parametrize("dry_run", [False, True])
@@ -657,7 +657,10 @@ async def test_expired_login_notice_is_once_per_user_per_run(
             notice.assert_not_awaited()
             delivery.assert_not_awaited()
         else:
-            assert sorted(call.args[0] for call in notice.await_args_list) == [101, 102]
+            assert sorted(call.args[0].id for call in notice.await_args_list) == [
+                101,
+                102,
+            ]
             delivery.assert_awaited_once()
             assert delivery.await_args.args[2].puuid == "valid"
         notice.reset_mock()
@@ -739,9 +742,9 @@ async def test_daily_alert_run_preserves_selection_summary_and_batches_alert_pre
         )
         return 0
 
-    async def on_credentials_expired(user_id):
+    async def on_credentials_expired(user):
         """Capture expired-credential callback invocations."""
-        outcomes.append(("credentials", user_id))
+        outcomes.append(("credentials", user.id))
         return 0
 
     summary = await run_daily_alerts(
@@ -889,9 +892,9 @@ async def test_daily_alert_run_keeps_send_and_delay_order(
         timeline.append(("send", user_id, account.puuid))
         return 0
 
-    async def on_credentials_expired(user_id):
+    async def on_credentials_expired(user):
         """Capture expired-credential callback invocations."""
-        timeline.append(("credentials", user_id))
+        timeline.append(("credentials", user.id))
         return 0
 
     async def record_delay(seconds: float) -> None:
@@ -956,9 +959,9 @@ async def test_daily_alert_auth_http_5xx_does_not_request_relogin() -> None:
         """Fail the test if an unexpected notification callback is invoked."""
         return 0
 
-    async def on_credentials_expired(user_id: int) -> int:
+    async def on_credentials_expired(user: User) -> int:
         """Capture expired-credential callback invocations."""
-        credential_notices.append(user_id)
+        credential_notices.append(user.id)
         return 0
 
     auth = AuthService(

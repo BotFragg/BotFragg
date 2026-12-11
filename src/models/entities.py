@@ -13,6 +13,7 @@ class User(Model):
 
     id = fields.BigIntField(primary_key=True)
     current_account_id = fields.CharField(max_length=64, null=True)
+    locale = fields.CharField(max_length=16, default="en-US")
     daily_shop_enabled = fields.BooleanField(default=False)
     night_market_alerts_enabled = fields.BooleanField(default=True)
     hide_ign = fields.BooleanField(default=False)

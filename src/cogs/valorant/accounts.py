@@ -22,6 +22,7 @@ from ...views.ui import (
     account_autocomplete_choices,
     embed,
     error,
+    info,
     translated,
     view,
 )
@@ -143,7 +144,7 @@ class AccountsCog(commands.Cog):
             return
         username = _account_display_name(target.username, hide_ign=target.user.hide_ign)
         if already_selected:
-            await error(interaction, "account-already-selected", username=username)
+            await info(interaction, "account-already-selected", username=username)
             return
         number = next(
             index

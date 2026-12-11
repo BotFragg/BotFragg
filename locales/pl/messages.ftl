@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Twoje alerty
 alerts-remove-button = Usuń alert
 alerts-credentials-expired = Nie udało się sprawdzić alertów. Użyj `/zaloguj`, aby zalogować się ponownie.
-test-alerts-needs-active-alert = Przed testem utwórz alert.
 test-alerts-dm-failed = Nie udało się dostarczyć alertu testowego. Upewnij się, że wiadomości prywatne są włączone.
 test-alerts-sent = Wysłano alert testowy.
 

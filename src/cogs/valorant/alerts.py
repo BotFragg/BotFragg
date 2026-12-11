@@ -16,7 +16,7 @@ from ...services.catalog import Skin
 from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailure
 from ...services.shop import ShopUnavailable
 from ...views import OwnedActionButton, timestamp
-from ...views.ui import EmbedMessage, embed, error, translated, view
+from ...views.ui import EmbedMessage, embed, error, info, translated, view
 
 # Marks a remove payload that refreshes from an alert ID instead of a page number.
 # It must not contain ':' because persistent custom IDs cannot carry one.
@@ -67,7 +67,7 @@ class AlertsCog(commands.Cog):
     @app_commands.autocomplete(skin=skin_autocomplete)
     async def alert(self, interaction: discord.Interaction, skin: str) -> None:
         """Create a skin alert for the caller's active account and show a remove control."""
-        await interaction.response.defer(thinking=True)
+        await interaction.response.defer(thinking=True, ephemeral=True)
         account = await selected_account(interaction.user.id)
         if not account:
             await error(interaction, "error-not-registered")
@@ -88,7 +88,7 @@ class AlertsCog(commands.Cog):
             await error(interaction, "error-not-registered")
             return
         if not created:
-            await error(
+            await info(
                 interaction,
                 "alert-already-exists",
                 skin=self._skin_display_name(item, interaction.locale),
@@ -114,7 +114,7 @@ class AlertsCog(commands.Cog):
     )
     async def alerts(self, interaction: discord.Interaction) -> None:
         """Show the caller's paginated alerts and owner-bound management controls."""
-        await interaction.response.defer(thinking=True)
+        await interaction.response.defer(thinking=True, ephemeral=True)
         if not await selected_account(interaction.user.id):
             await error(interaction, "error-not-registered")
             return
@@ -331,12 +331,21 @@ class AlertsCog(commands.Cog):
         ),
     )
     async def testalerts(self, interaction: discord.Interaction) -> None:
-        """Check login and shop availability, then send the caller a test alert DM."""
+        """Send a test DM, using the caller's live alert when one exists."""
         await interaction.response.defer(thinking=True, ephemeral=True)
-        account = await selected_account(interaction.user.id)
         alert = await first_alert(interaction.user.id)
-        if not account or not alert:
-            await error(interaction, "test-alerts-needs-active-alert")
+        if alert is None:
+            try:
+                await interaction.user.send(
+                    embed=embed(translated(interaction, "test-alerts-generic-message"))
+                )
+            except DISCORD_HTTP_ERRORS:
+                await error(interaction, "test-alerts-dm-failed")
+                return
+            await interaction.followup.send(
+                embed=embed(translated(interaction, "test-alerts-sent")),
+                ephemeral=True,
+            )
             return
         try:
             auth = await self.bot.auth.ensure(alert.account)

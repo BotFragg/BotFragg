@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = I tuoi avvisi
 alerts-remove-button = Rimuovi avviso
 alerts-credentials-expired = Non è stato possibile controllare i tuoi avvisi. Usa `/accedi` per effettuare di nuovo l’accesso.
-test-alerts-needs-active-alert = Crea un avviso prima di eseguire un test.
 test-alerts-dm-failed = Non è stato possibile inviare il messaggio privato di prova. Verifica che i tuoi messaggi privati siano abilitati.
 test-alerts-sent = Avviso di prova inviato.
 

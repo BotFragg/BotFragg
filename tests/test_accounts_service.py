@@ -18,10 +18,25 @@ from src.services.accounts import (
     daily_shop_user_ids,
     delete_user_data,
     get_user,
+    record_user_locale,
     select_account,
     selected_account,
     update_user_preference,
 )
+
+
+async def test_record_user_locale_updates_only_existing_rows(database):
+    """A command stores the locale; unregistered users are never created."""
+    await User.create(id=101)
+
+    await record_user_locale(101, "de")
+    assert (await User.get(id=101)).locale == "de"
+
+    await record_user_locale(101, "de")
+    assert (await User.get(id=101)).locale == "de"
+
+    await record_user_locale(202, "fr")
+    assert not await User.exists(id=202)
 
 
 async def test_stale_account_selection_does_not_break_recreated_user(database):

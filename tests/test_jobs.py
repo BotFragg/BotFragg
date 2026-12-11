@@ -21,7 +21,7 @@ from tortoise.exceptions import DBConnectionError
 
 from src.cogs import extra as extra_module
 from src.cogs.extra import ExtraCog
-from src.cogs.tasks import PRESENCE_TEXTS, TasksCog
+from src.cogs.tasks import PRESENCE_TEXTS, TasksCog, _dm_locale
 from src.models import Account, Alert, AlertNotification, CommandInvocation, User
 from src.services import alerts as alert_service
 from src.services.accounts import delete_user_data
@@ -874,10 +874,74 @@ async def test_task_notifications_handle_http_errors_while_fetching_user(
         ],
         False,
     )
-    notice_failures = await TasksCog._credentials_expired(cog, user_id)
+    notice_failures = await TasksCog._credentials_expired(
+        cog, NS(id=user_id, locale="en-US")
+    )
 
     assert fetched_ids == [user_id, user_id]
     assert delivery_failures == 1 and notice_failures == 1
+
+
+def test_dm_locale_uses_the_saved_value_and_falls_back() -> None:
+    """A saved locale wins; unknown or missing values fall back to English."""
+    assert _dm_locale(NS(locale="de")) is discord.Locale.german
+    assert _dm_locale(NS(locale="not-a-locale")) is discord.Locale.american_english
+    assert _dm_locale(None) is discord.Locale.american_english
+
+
+async def test_expired_credentials_dm_uses_the_saved_locale() -> None:
+    """The expired-session notice should follow the stored Discord locale."""
+    sent: dict[str, object] = {}
+
+    class Target:
+        """Capture the notice DM."""
+
+        async def send(self, **kwargs: object) -> None:
+            """Store the DM arguments."""
+            sent.update(kwargs)
+
+    bot = _localized_bot(get_user=lambda _: Target())
+    cog = SimpleNamespace(bot=bot)
+
+    failures = await TasksCog._credentials_expired(cog, NS(id=101, locale="de"))
+
+    assert failures == 0
+    assert sent["embed"].description == bot.translator.text(
+        discord.Locale.german, "alerts-credentials-expired"
+    )
+
+
+async def test_alert_dm_uses_the_saved_locale() -> None:
+    """A skin alert DM should render in the stored Discord locale."""
+    sent: dict[str, object] = {}
+
+    class Target:
+        """Capture the alert DM."""
+
+        async def send(self, **kwargs: object) -> None:
+            """Store the DM arguments."""
+            sent.update(kwargs)
+
+    skin = Skin(str(UUID(int=1)), "offer", "Prime Vandal", None, None)
+    bot = _localized_bot(
+        emoji_service=NS(
+            currency=AsyncMock(return_value="VP"),
+            skin_name=lambda name, _tier: name,
+        ),
+        config=NS(link_item_image=False),
+    )
+    alert = NS(id=1, account=NS(username="Player#TEST", user_id=101))
+
+    delivered = await TasksCog._send_alert(
+        SimpleNamespace(bot=bot),
+        Target(),
+        alert,
+        Offer(skin, 1775, 4_000_000_000),
+        discord.Locale.german,
+    )
+
+    assert delivered
+    assert "im täglichen Shop" in sent["embed"].description
 
 
 async def test_extra_cog_awaits_cancelled_background_loop() -> None:

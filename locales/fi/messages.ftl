@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Hälytyksesi
 alerts-remove-button = Poista hälytys
 alerts-credentials-expired = Hälytyksiäsi ei voitu tarkistaa. Kirjaudu uudelleen komennolla `/kirjaudu`.
-test-alerts-needs-active-alert = Luo hälytys ennen testausta.
 test-alerts-dm-failed = Testihälytystä ei voitu lähettää. Varmista, että yksityisviestit ovat käytössä.
 test-alerts-sent = Testihälytys lähetetty.
 

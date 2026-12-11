@@ -262,7 +262,7 @@ ShopOutcomeHandler = Callable[
     Awaitable[int],
 ]
 
-CredentialsExpiredHandler = Callable[[int], Awaitable[int]]
+CredentialsExpiredHandler = Callable[[User], Awaitable[int]]
 
 
 async def retry_lookup[T](operation: Callable[[], Awaitable[T]]) -> T:
@@ -359,7 +359,7 @@ async def run_daily_alerts(
                     and await retry_lookup(account.persisted_row().exists)
                 ):
                     # Await into a local: `+= await f()` races with other workers.
-                    expired = await on_credentials_expired(user_id)
+                    expired = await on_credentials_expired(account.user)
                     summary["delivery_failures"] += expired
                     notified_expired = True
                 continue

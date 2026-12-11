@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Notifikasi Anda
 alerts-remove-button = Hapus notifikasi
 alerts-credentials-expired = Notifikasi Anda tidak dapat diperiksa. Gunakan `/masuk` untuk masuk kembali.
-test-alerts-needs-active-alert = Buat notifikasi sebelum menjalankan tes.
 test-alerts-dm-failed = Notifikasi tes tidak dapat dikirim. Pastikan pesan langsung Anda diaktifkan.
 test-alerts-sent = Notifikasi tes berhasil dikirim.
 

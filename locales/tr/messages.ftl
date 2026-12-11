@@ -152,7 +152,6 @@ alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Uyarılarınız
 alerts-remove-button = Uyarıyı kaldır
 alerts-credentials-expired = Uyarılarınız kontrol edilemedi. Tekrar giriş yapmak için `/giriş-yap` komutunu kullanın.
-test-alerts-needs-active-alert = Testi çalıştırmadan önce bir uyarı oluşturun.
 test-alerts-dm-failed = Test uyarısı gönderilemedi. Özel mesajlarınızın açık olduğundan emin olun.
 test-alerts-sent = Test uyarısı gönderildi.
 
