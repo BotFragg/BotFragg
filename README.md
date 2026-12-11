@@ -124,7 +124,10 @@ the [upgrade notes](docs/operations.md#upgrade-notes).
    docker compose up -d --build
    ```
 
-The Compose service runs database migrations before starting the bot. The included Compose file does not provision PostgreSQL, so you must supply your own instance.
+The Compose service runs database migrations before starting the bot. The
+default Compose services do not provision the bot's PostgreSQL database, so you
+must supply your own instance. The optional `test-db` profile is only for the
+test suite.
 
 ### Prebuilt container image
 
