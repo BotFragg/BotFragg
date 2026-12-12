@@ -136,7 +136,7 @@ async def test_vote_command_shows_the_configured_link() -> None:
     await ExtraCog.vote.callback(ExtraCog(_extra_bot(vote_url)), interaction)
 
     sent = interaction.followup.sent[0]
-    assert sent["embed"].title == TEST_TRANSLATOR.text(TEST_LOCALE, "vote-title")
+    assert sent["embed"].title == TEST_TRANSLATOR.text(TEST_LOCALE, "link-vote")
     assert sent["view"].children[0].url == vote_url
     assert sent["ephemeral"] is True
     assert interaction.response.deferred == [{"thinking": True, "ephemeral": True}]

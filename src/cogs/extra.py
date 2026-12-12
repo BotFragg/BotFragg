@@ -495,7 +495,7 @@ class ExtraCog(commands.Cog):
             return
         card = embed(
             translated(interaction, "vote-description"),
-            title=translated(interaction, "vote-title"),
+            title=translated(interaction, "link-vote"),
         )
         await interaction.followup.send(
             embed=card,

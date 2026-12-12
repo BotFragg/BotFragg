@@ -383,3 +383,10 @@ loadout-group-other = Другое
 loadout-empty = Нет надетых тематических скинов
 loadout-video-placeholder = Осмотреть надетый скин
 loadout-video-selection-invalid = Это видео больше недоступно. Запустите `/loadout` снова.
+
+# top.gg vote
+command-vote-name = голосовать
+command-vote-description = Голосуйте за BotFragg на top.gg
+vote-description = Голосуйте каждые 12 часов, чтобы больше игроков смогли найти BotFragg.
+vote-not-configured = Голосование не настроено для этого бота.
+join-vote = Голосуйте за BotFragg на top.gg, чтобы больше игроков смогли его найти.

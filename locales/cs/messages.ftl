@@ -383,3 +383,10 @@ loadout-group-other = Ostatní
 loadout-empty = Nemáš vybavené žádné tématické skiny
 loadout-video-placeholder = Prohlédnout vybavený skin
 loadout-video-selection-invalid = Toto video už není dostupné. Spusť `/loadout` znovu.
+
+# top.gg vote
+command-vote-name = hlasuj
+command-vote-description = Hlasuj pro BotFragg na top.gg
+vote-description = Hlasuj každých 12 hodin a pomoz více hráčům najít BotFragg.
+vote-not-configured = Hlasování není pro tohoto bota nastaveno.
+join-vote = Hlasuj pro BotFragg na top.gg, aby ho našlo více hráčů.

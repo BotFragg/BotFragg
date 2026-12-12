@@ -376,3 +376,10 @@ loadout-group-other = अन्य
 loadout-empty = कोई थीम वाली स्किन लैस नहीं है
 loadout-video-placeholder = लैस स्किन का निरीक्षण करें
 loadout-video-selection-invalid = यह वीडियो अब उपलब्ध नहीं है। `/लोडआउट` फिर से चलाएँ।
+
+# top.gg vote
+command-vote-name = वोट
+command-vote-description = top.gg पर BotFragg को वोट दें
+vote-description = हर 12 घंटे में वोट करें और अधिक खिलाड़ियों को BotFragg खोजने में मदद करें।
+vote-not-configured = इस बॉट के लिए वोट सेट नहीं है।
+join-vote = अधिक खिलाड़ियों को इसे खोजने में मदद करने के लिए top.gg पर BotFragg को वोट दें।

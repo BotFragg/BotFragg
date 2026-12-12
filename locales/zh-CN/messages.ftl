@@ -372,3 +372,10 @@ loadout-group-other = 其他
 loadout-empty = 未装备主题皮肤
 loadout-video-placeholder = 检视已装备的皮肤
 loadout-video-selection-invalid = 此视频已不可用。请重新运行 `/配装`。
+
+# top.gg vote
+command-vote-name = 投票
+command-vote-description = 在 top.gg 上为 BotFragg 投票
+vote-description = 每 12 小时投票一次，帮助更多玩家发现 BotFragg。
+vote-not-configured = 此机器人未配置投票。
+join-vote = 在 top.gg 上为 BotFragg 投票，帮助更多玩家发现它。

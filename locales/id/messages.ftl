@@ -374,3 +374,10 @@ loadout-group-other = Lainnya
 loadout-empty = Tidak ada skin tematik yang dipakai
 loadout-video-placeholder = Periksa skin yang dipakai
 loadout-video-selection-invalid = Video ini tidak tersedia lagi. Jalankan `/loadout` lagi.
+
+# top.gg vote
+command-vote-name = vote
+command-vote-description = Beri suara untuk BotFragg di top.gg
+vote-description = Beri suara setiap 12 jam agar lebih banyak pemain menemukan BotFragg.
+vote-not-configured = Pemungutan suara tidak diatur untuk bot ini.
+join-vote = Beri suara untuk BotFragg di top.gg agar lebih banyak pemain menemukannya.

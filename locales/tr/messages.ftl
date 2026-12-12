@@ -371,3 +371,10 @@ loadout-group-other = Diğer
 loadout-empty = Kuşanılmış temalı kaplama yok
 loadout-video-placeholder = Kuşanılmış bir kaplamayı incele
 loadout-video-selection-invalid = Bu video artık mevcut değil. `/loadout` komutunu yeniden çalıştır.
+
+# top.gg vote
+command-vote-name = oy-ver
+command-vote-description = top.gg üzerinde BotFragg'a oy ver
+vote-description = Daha fazla oyuncunun BotFragg'ı bulmasına yardımcı olmak için her 12 saatte bir oy ver.
+vote-not-configured = Bu bot için oylama yapılandırılmamış.
+join-vote = Daha fazla oyuncunun bulmasına yardımcı olmak için top.gg üzerinde BotFragg'a oy ver.

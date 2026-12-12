@@ -383,3 +383,10 @@ loadout-group-other = Kita
 loadout-empty = Nėra aprengtų teminių skinų
 loadout-video-placeholder = Peržiūrėti aprengtą skiną
 loadout-video-selection-invalid = Šis vaizdo įrašas nebepasiekiamas. Paleisk `/loadout` dar kartą.
+
+# top.gg vote
+command-vote-name = balsuok
+command-vote-description = Balsuok už BotFragg top.gg
+vote-description = Balsuok kas 12 valandų, kad daugiau žaidėjų rastų BotFragg.
+vote-not-configured = Balsavimas šiam botui nesukonfigūruotas.
+join-vote = Balsuok už BotFragg top.gg, kad jį rastų daugiau žaidėjų.

@@ -372,3 +372,10 @@ loadout-group-other = 기타
 loadout-empty = 장착한 테마 스킨이 없습니다
 loadout-video-placeholder = 장착한 스킨 검사하기
 loadout-video-selection-invalid = 이 영상은 더 이상 사용할 수 없습니다. `/장비`를 다시 실행하세요.
+
+# top.gg vote
+command-vote-name = 투표
+command-vote-description = top.gg에서 BotFragg에 투표하세요
+vote-description = 12시간마다 투표해 더 많은 플레이어가 BotFragg를 찾을 수 있게 도와주세요.
+vote-not-configured = 이 봇에는 투표가 설정되어 있지 않습니다.
+join-vote = top.gg에서 BotFragg에 투표해 더 많은 플레이어가 찾을 수 있게 도와주세요.

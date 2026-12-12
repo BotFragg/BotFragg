@@ -375,3 +375,10 @@ loadout-group-other = Autres
 loadout-empty = Aucun skin thématique équipé
 loadout-video-placeholder = Inspecter un skin équipé
 loadout-video-selection-invalid = Cette vidéo n'est plus disponible. Relance `/loadout`.
+
+# top.gg vote
+command-vote-name = vote
+command-vote-description = Votez pour BotFragg sur top.gg
+vote-description = Votez toutes les 12 heures pour aider plus de joueurs à trouver BotFragg.
+vote-not-configured = Le vote n'est pas configuré pour ce bot.
+join-vote = Votez pour BotFragg sur top.gg pour aider plus de joueurs à le trouver.

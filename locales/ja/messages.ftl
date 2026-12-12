@@ -372,3 +372,10 @@ loadout-group-other = その他
 loadout-empty = テーマスキンは装備されていません
 loadout-video-placeholder = 装備中のスキンを選択
 loadout-video-selection-invalid = この動画はもう利用できません。`/ロードアウト` をもう一度実行してください。
+
+# top.gg vote
+command-vote-name = 投票
+command-vote-description = top.ggでBotFraggに投票
+vote-description = 12時間ごとに投票して、より多くのプレイヤーがBotFraggを見つけられるようにしましょう。
+vote-not-configured = このボットでは投票が設定されていません。
+join-vote = top.ggでBotFraggに投票して、より多くのプレイヤーに見つけてもらいましょう。

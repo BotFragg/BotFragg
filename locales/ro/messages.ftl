@@ -379,3 +379,10 @@ loadout-group-other = Altele
 loadout-empty = Niciun skin tematic echipat
 loadout-video-placeholder = Inspectează un skin echipat
 loadout-video-selection-invalid = Acest videoclip nu mai este disponibil. Rulează din nou `/loadout`.
+
+# top.gg vote
+command-vote-name = votează
+command-vote-description = Votează pentru BotFragg pe top.gg
+vote-description = Votează la fiecare 12 ore pentru a ajuta mai mulți jucători să găsească BotFragg.
+vote-not-configured = Votarea nu este configurată pentru acest bot.
+join-vote = Votează pentru BotFragg pe top.gg pentru a ajuta mai mulți jucători să îl găsească.

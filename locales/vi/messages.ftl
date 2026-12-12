@@ -371,3 +371,10 @@ loadout-group-other = Khác
 loadout-empty = Chưa trang bị skin chủ đề nào
 loadout-video-placeholder = Xem skin đang trang bị
 loadout-video-selection-invalid = Video này không còn khả dụng. Chạy lại `/loadout`.
+
+# top.gg vote
+command-vote-name = bình-chọn
+command-vote-description = Bình chọn cho BotFragg trên top.gg
+vote-description = Bình chọn mỗi 12 giờ để giúp nhiều người chơi tìm thấy BotFragg hơn.
+vote-not-configured = Tính năng bình chọn chưa được thiết lập cho bot này.
+join-vote = Bình chọn cho BotFragg trên top.gg để giúp nhiều người chơi tìm thấy nó hơn.

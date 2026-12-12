@@ -384,3 +384,10 @@ loadout-group-other = Інше
 loadout-empty = Немає екіпірованих тематичних скінів
 loadout-video-placeholder = Оглянути екіпірований скін
 loadout-video-selection-invalid = Це відео більше недоступне. Запустіть `/екіпірування` знову.
+
+# top.gg vote
+command-vote-name = голосувати
+command-vote-description = Голосуйте за BotFragg на top.gg
+vote-description = Голосуйте кожні 12 годин, щоб більше гравців могли знайти BotFragg.
+vote-not-configured = Голосування не налаштовано для цього бота.
+join-vote = Голосуйте за BotFragg на top.gg, щоб більше гравців могли його знайти.

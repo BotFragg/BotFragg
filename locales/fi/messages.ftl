@@ -375,3 +375,10 @@ loadout-group-other = Muut
 loadout-empty = Teemaskineja ei ole varustettu
 loadout-video-placeholder = Tarkastele varustettua skiniä
 loadout-video-selection-invalid = Tämä video ei ole enää saatavilla. Suorita `/loadout` uudelleen.
+
+# top.gg vote
+command-vote-name = äänestä
+command-vote-description = Äänestä BotFraggia top.gg:ssä
+vote-description = Äänestä 12 tunnin välein, jotta useammat pelaajat löytävät BotFraggin.
+vote-not-configured = Äänestystä ei ole määritetty tälle botille.
+join-vote = Äänestä BotFraggia top.gg:ssä, jotta useammat pelaajat löytävät sen.

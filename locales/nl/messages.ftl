@@ -375,3 +375,10 @@ loadout-group-other = Overig
 loadout-empty = Geen thematische skins uitgerust
 loadout-video-placeholder = Bekijk een uitgeruste skin
 loadout-video-selection-invalid = Deze video is niet meer beschikbaar. Voer `/loadout` opnieuw uit.
+
+# top.gg vote
+command-vote-name = stem
+command-vote-description = Stem op BotFragg op top.gg
+vote-description = Stem elke 12 uur om meer spelers BotFragg te laten vinden.
+vote-not-configured = Stemmen is niet ingesteld voor deze bot.
+join-vote = Stem op BotFragg op top.gg om meer spelers hem te laten vinden.

@@ -379,3 +379,10 @@ loadout-group-other = Ostalo
 loadout-empty = Nema opremljenih tematskih skinova
 loadout-video-placeholder = Pregledaj opremljeni skin
 loadout-video-selection-invalid = Ovaj video više nije dostupan. Ponovno pokreni `/loadout`.
+
+# top.gg vote
+command-vote-name = glasaj
+command-vote-description = Glasaj za BotFragg na top.gg
+vote-description = Glasaj svakih 12 sati kako bi više igrača pronašlo BotFragg.
+vote-not-configured = Glasanje nije postavljeno za ovog bota.
+join-vote = Glasaj za BotFragg na top.gg kako bi ga više igrača pronašlo.

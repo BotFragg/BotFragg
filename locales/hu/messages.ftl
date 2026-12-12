@@ -375,3 +375,10 @@ loadout-group-other = Egyéb
 loadout-empty = Nincs felszerelt tematikus skin
 loadout-video-placeholder = Felszerelt skin megtekintése
 loadout-video-selection-invalid = Ez a videó már nem elérhető. Futtasd újra a `/loadout` parancsot.
+
+# top.gg vote
+command-vote-name = szavazz
+command-vote-description = Szavazz a BotFraggra a top.gg-n
+vote-description = Szavazz 12 óránként, hogy több játékos megtalálja a BotFraggot.
+vote-not-configured = A szavazás nincs beállítva ehhez a bothoz.
+join-vote = Szavazz a BotFraggra a top.gg-n, hogy több játékos megtalálja.

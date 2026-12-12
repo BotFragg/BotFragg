@@ -375,3 +375,10 @@ loadout-group-other = Άλλα
 loadout-empty = Δεν έχεις εξοπλισμένα θεματικά σκιν
 loadout-video-placeholder = Δες ένα εξοπλισμένο σκιν
 loadout-video-selection-invalid = Αυτό το βίντεο δεν είναι πλέον διαθέσιμο. Εκτέλεσε ξανά `/loadout`.
+
+# top.gg vote
+command-vote-name = ψήφισε
+command-vote-description = Ψήφισε το BotFragg στο top.gg
+vote-description = Ψήφιζε κάθε 12 ώρες για να βοηθήσεις περισσότερους παίκτες να βρουν το BotFragg.
+vote-not-configured = Η ψηφοφορία δεν έχει ρυθμιστεί για αυτό το bot.
+join-vote = Ψήφισε το BotFragg στο top.gg για να βοηθήσεις περισσότερους παίκτες να το βρουν.

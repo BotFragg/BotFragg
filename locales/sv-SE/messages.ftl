@@ -375,3 +375,10 @@ loadout-group-other = Övrigt
 loadout-empty = Inga temaskins är utrustade
 loadout-video-placeholder = Granska en utrustad skin
 loadout-video-selection-invalid = Den här videon är inte längre tillgänglig. Kör `/loadout` igen.
+
+# top.gg vote
+command-vote-name = rösta
+command-vote-description = Rösta på BotFragg på top.gg
+vote-description = Rösta var 12:e timme för att hjälpa fler spelare att hitta BotFragg.
+vote-not-configured = Röstning är inte konfigurerad för den här boten.
+join-vote = Rösta på BotFragg på top.gg för att hjälpa fler spelare att hitta den.

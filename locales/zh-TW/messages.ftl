@@ -372,3 +372,10 @@ loadout-group-other = 其他
 loadout-empty = 未裝備主題造型
 loadout-video-placeholder = 檢視已裝備的造型
 loadout-video-selection-invalid = 此影片已無法取得。請重新執行 `/裝備`。
+
+# top.gg vote
+command-vote-name = 投票
+command-vote-description = 在 top.gg 上為 BotFragg 投票
+vote-description = 每 12 小時投票一次，幫助更多玩家發現 BotFragg。
+vote-not-configured = 此機器人未設定投票。
+join-vote = 在 top.gg 上為 BotFragg 投票，幫助更多玩家發現它。

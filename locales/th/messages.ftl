@@ -372,3 +372,10 @@ loadout-group-other = อื่น ๆ
 loadout-empty = ไม่ได้ติดตั้งสกินเฉพาะธีม
 loadout-video-placeholder = ตรวจดูสกินที่ติดตั้งอยู่
 loadout-video-selection-invalid = วิดีโอนี้ไม่พร้อมใช้งานแล้ว รัน `/ชุดอุปกรณ์` อีกครั้ง
+
+# top.gg vote
+command-vote-name = โหวต
+command-vote-description = โหวตให้ BotFragg บน top.gg
+vote-description = โหวตทุก 12 ชั่วโมงเพื่อช่วยให้ผู้เล่นมากขึ้นค้นพบ BotFragg
+vote-not-configured = บอทนี้ยังไม่ได้ตั้งค่าการโหวต
+join-vote = โหวตให้ BotFragg บน top.gg เพื่อช่วยให้ผู้เล่นมากขึ้นค้นพบ

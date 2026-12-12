@@ -375,3 +375,10 @@ loadout-group-other = Andet
 loadout-empty = Ingen tema-skins udstyret
 loadout-video-placeholder = Se et udstyret skin
 loadout-video-selection-invalid = Denne video er ikke længere tilgængelig. Kør `/loadout` igen.
+
+# top.gg vote
+command-vote-name = stem
+command-vote-description = Stem på BotFragg på top.gg
+vote-description = Stem hver 12. time for at hjælpe flere spillere med at finde BotFragg.
+vote-not-configured = Afstemning er ikke konfigureret for denne bot.
+join-vote = Stem på BotFragg på top.gg for at hjælpe flere spillere med at finde den.
