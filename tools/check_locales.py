@@ -53,6 +53,7 @@ PREFIXES = {
     "staff",
     "status",
     "test",
+    "vote",
 }
 DYNAMIC_MESSAGE_IDS = {
     "error-riot-services-unavailable",

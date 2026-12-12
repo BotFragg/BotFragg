@@ -314,6 +314,7 @@ async def test_initial_release_command_contract(
         "botinfo",
         "help",
         "links",
+        "vote",
         "dev",
     }
 
@@ -481,6 +482,7 @@ def _welcome_bot(
         translator=TEST_TRANSLATOR,
         config=SimpleNamespace(
             support_url=support_url,
+            vote_url=None,
             website_url=None,
             guild_join_log_channel_id=None,
         ),

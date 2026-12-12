@@ -115,6 +115,7 @@ class EventsCog(commands.Cog):
             return mentions.get(name) or f"/{name}"
 
         support_url = self.bot.config.support_url
+        vote_url = self.bot.config.vote_url
         sections = [
             translator.text(locale, "join-intro"),
             translator.text(locale, "join-pitch"),
@@ -133,6 +134,8 @@ class EventsCog(commands.Cog):
             sections.append(
                 translator.text(locale, "join-feedback", support=support_url)
             )
+        if vote_url:
+            sections.append(translator.text(locale, "join-vote"))
         sections.extend(
             (
                 translator.text(locale, "join-donate", donate=command("donate")),
@@ -144,6 +147,8 @@ class EventsCog(commands.Cog):
         links = []
         if support_url:
             links.append(("link-support", support_url))
+        if vote_url:
+            links.append(("link-vote", vote_url))
         links.extend(
             (
                 ("link-website", self.bot.config.website_url or PUBLIC_WEBSITE_URL),

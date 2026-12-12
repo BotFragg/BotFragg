@@ -23,6 +23,7 @@ from ..services.alerts import mark_alert_notified, retry_lookup, run_daily_alert
 from ..services.analytics import prune_command_analytics
 from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailure
 from ..services.shop import Offer, ShopData
+from ..services.topgg import post_stats
 from ..views import OwnedActionButton, timestamp
 from ..views.shop import _price_line, add_skin_selector, offer_cards
 from ..views.ui import embed, view
@@ -137,6 +138,8 @@ class TasksCog(commands.Cog):
         HEALTH_PATH.unlink(missing_ok=True)
         self.daily_alerts.start()
         self.version_refresh.start()
+        if self.bot.config.topgg_token:
+            self.topgg_stats.start()
         self.analytics_retention.start()
         self.rotate_presence.start()
         if self.bot.config.log_channel_id:
@@ -153,6 +156,7 @@ class TasksCog(commands.Cog):
             self.rotate_presence,
             self.log_flush,
             self.health_watch,
+            self.topgg_stats,
         )
         loop_tasks = [loop.get_task() for loop in loops]
         for loop in loops:
@@ -208,6 +212,24 @@ class TasksCog(commands.Cog):
             cutoff = datetime.now(UTC) - timedelta(days=days)
             removed = await prune_command_analytics(cutoff)
             log.info(f"removed {removed} analytics rows older than {days} days")
+
+    @tasks.loop(minutes=30)
+    async def topgg_stats(self) -> None:
+        """Post the guild and shard counts to top.gg while a token is configured."""
+        token = self.bot.config.topgg_token
+        user = self.bot.user
+        if not token or user is None:
+            return
+        try:
+            await post_stats(
+                self.bot.riot_http,
+                token=token,
+                bot_id=user.id,
+                server_count=len(self.bot.guilds),
+                shard_count=self.bot.shard_count,
+            )
+        except HTTPFailure:
+            log.warning("Could not post top.gg stats", exc_info=True)
 
     async def _deliver_daily_alert_result(
         self,
@@ -554,6 +576,7 @@ class TasksCog(commands.Cog):
         self._presence_order = order
         self._presence_turn = 0
 
+    @topgg_stats.before_loop
     @rotate_presence.before_loop
     @daily_alerts.before_loop
     @version_refresh.before_loop

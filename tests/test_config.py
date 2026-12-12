@@ -120,6 +120,19 @@ def test_settings_reject_invalid_http_links_without_echoing_value(
     assert value not in str(raised.value)
 
 
+def test_topgg_token_is_optional_and_stripped(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Top.gg stays disabled unless a token is configured."""
+    monkeypatch.setenv("APP_ENV", "test")
+    monkeypatch.delenv("TOPGG_TOKEN", raising=False)
+    assert Settings.from_env(require_secrets=False).topgg_token is None
+
+    credential = "synthetic-topgg"
+    monkeypatch.setenv("TOPGG_TOKEN", credential)
+    assert Settings.from_env(require_secrets=False).topgg_token == credential
+
+
 def test_production_requires_database_url(monkeypatch: pytest.MonkeyPatch) -> None:
     """Verify that production requires database URL."""
     monkeypatch.setenv("APP_ENV", "production")

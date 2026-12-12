@@ -80,6 +80,8 @@ command-shop-name = shop
 command-shop-description = View your daily shop
 command-testalerts-name = testalerts
 command-testalerts-description = Verify that alert DMs can be delivered
+command-vote-name = vote
+command-vote-description = Vote for BotFragg on top.gg
 
 option-account-account-name = account
 option-account-account-description = Linked VALORANT account to switch to
@@ -109,6 +111,7 @@ join-commands = **Here's what you can do:**
     { $alert } — Get a DM when a skin you're waiting for appears
 join-help = { $help } shows every command.
 join-feedback = Questions, feedback, or a bug? The [support server]({ $support }) is the place.
+join-vote = Vote for BotFragg on top.gg to help more players find it.
 join-donate = If you'd like to support the project, { $donate } keeps development going.
 join-star = And if BotFragg has been useful, a ⭐ on [GitHub]({ $github }) would mean a lot — it helps more VALORANT players find it.
 join-thanks = Thanks for giving it a try. Good luck with your shop! ❤️
@@ -153,6 +156,9 @@ donate-github-button = GitHub Sponsors
 link-invite = Invite BotFragg
 link-support = Support server
 link-vote = Vote for BotFragg
+vote-title = Vote for BotFragg
+vote-description = Votes help more players find BotFragg. You can vote every 12 hours.
+vote-not-configured = Voting is not configured for this bot.
 link-website = Website
 link-github = GitHub repository
 

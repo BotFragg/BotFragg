@@ -73,6 +73,12 @@ def _optional_url(name: str) -> str | None:
     return value
 
 
+def _optional_str(name: str) -> str | None:
+    """Return a stripped optional string setting, or None when unset."""
+    value = os.getenv(name, "").strip()
+    return value or None
+
+
 def _time(name: str, default: str) -> time:
     """Parse an HH:MM or HH:MM:SS setting as a UTC wall-clock time."""
     raw = os.getenv(name, default)
@@ -118,6 +124,7 @@ class Settings:
     alert_time_utc: time
     user_agent_interval_minutes: int
     log_flush_interval_seconds: int
+    topgg_token: str | None = field(default=None, repr=False)
 
     @classmethod
     def from_env(cls, *, require_secrets: bool = True) -> Settings:
@@ -189,6 +196,7 @@ class Settings:
             alert_time_utc=_time("ALERT_TIME_UTC", "00:00:10"),
             user_agent_interval_minutes=_int("USER_AGENT_INTERVAL_MINUTES", 15, 1),
             log_flush_interval_seconds=_int("LOG_FLUSH_INTERVAL_SECONDS", 10, 1),
+            topgg_token=_optional_str("TOPGG_TOKEN"),
         )
 
 

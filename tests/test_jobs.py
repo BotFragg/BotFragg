@@ -809,7 +809,7 @@ async def test_tasks_cog_awaits_cancelled_background_loops(
             self.task.cancel()
 
     monkeypatch.setattr("src.cogs.tasks.HEALTH_PATH", tmp_path / "health.json")
-    loops = [Loop(asyncio.create_task(worker())) for _ in range(6)]
+    loops = [Loop(asyncio.create_task(worker())) for _ in range(7)]
     await asyncio.sleep(0)
     cog = SimpleNamespace(
         daily_alerts=loops[0],
@@ -818,12 +818,13 @@ async def test_tasks_cog_awaits_cancelled_background_loops(
         rotate_presence=loops[3],
         log_flush=loops[4],
         health_watch=loops[5],
+        topgg_stats=loops[6],
         discord_log_handler=logging.NullHandler(),
     )
 
     await TasksCog.cog_unload(cog)
 
-    assert finished == 6
+    assert finished == 7
     assert all(loop.get_task().done() for loop in loops)
 
 

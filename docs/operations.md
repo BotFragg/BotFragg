@@ -10,7 +10,8 @@ job includes its last successful completion, last failure, cumulative failure
 count, elapsed seconds for its latest attempt, running state, and overdue state.
 Cancelled attempts do not count as successful. Disabled log delivery and
 shard-status jobs are omitted, and the cosmetic presence rotation is not tracked
-because a missed tick has no user-visible impact.
+because a missed tick has no user-visible impact. The optional top.gg stats post
+is also untracked, since a missed update only leaves the public listing stale.
 
 ```sh
 docker compose ps

@@ -481,6 +481,33 @@ class ExtraCog(commands.Cog):
         await interaction.followup.send(embed=card, view=controls)
 
     @app_commands.command(
+        name=app_commands.locale_str("vote", key="command-vote-name"),
+        description=app_commands.locale_str(
+            "Vote for BotFragg on top.gg", key="command-vote-description"
+        ),
+    )
+    async def vote(self, interaction: discord.Interaction) -> None:
+        """Show the configured top.gg vote link."""
+        await interaction.response.defer(thinking=True, ephemeral=True)
+        vote_url = self.bot.config.vote_url
+        if not vote_url:
+            await error(interaction, "vote-not-configured")
+            return
+        card = embed(
+            translated(interaction, "vote-description"),
+            title=translated(interaction, "vote-title"),
+        )
+        await interaction.followup.send(
+            embed=card,
+            view=link_buttons(
+                self.bot.translator,
+                interaction.locale,
+                [("link-vote", vote_url)],
+            ),
+            ephemeral=True,
+        )
+
+    @app_commands.command(
         name=app_commands.locale_str("donate", key="command-donate-name"),
         description=app_commands.locale_str(
             "Support BotFragg's development", key="command-donate-description"

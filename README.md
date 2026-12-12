@@ -153,7 +153,10 @@ Optional settings:
 
 - `SUPPORT_URL` shows your support server in the `/links` command. The official
   server is at <https://botfragg.imkks.fyi/support>.
-- `VOTE_URL` shows a voting link in the `/links` command.
+- `VOTE_URL` enables `/vote` and the vote buttons in `/help`, `/links`, and
+  the guild join card.
+- `TOPGG_TOKEN` posts the server and shard counts to top.gg every 30 minutes.
+  Leave it unset to disable posting.
 - `WEBSITE_URL` overrides the Website button in the `/links` command. It defaults
   to <https://botfragg.imkks.fyi/>.
 

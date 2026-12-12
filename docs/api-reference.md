@@ -302,7 +302,7 @@ Post the onboarding card to the guild's system channel when allowed.
 
 **Scope:** `src/cogs/events.py` · `EventsCog`
 
-[Source](../src/cogs/events.py#L160)
+[Source](../src/cogs/events.py#L165)
 
 Fetch and cache clickable command mentions for the welcome card.
 
@@ -310,7 +310,7 @@ Fetch and cache clickable command mentions for the welcome card.
 
 **Scope:** `src/cogs/events.py` · `module`
 
-[Source](../src/cogs/events.py#L179)
+[Source](../src/cogs/events.py#L184)
 
 Register the Discord event-listener cog with the bot.
 
@@ -414,11 +414,19 @@ List registered slash commands by category in the embed description.
 
 Show the invite, project website, and any configured support or vote link.
 
-### `async def donate(self, interaction: discord.Interaction) -> None`
+### `async def vote(self, interaction: discord.Interaction) -> None`
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
 [Source](../src/cogs/extra.py#L489)
+
+Show the configured top.gg vote link.
+
+### `async def donate(self, interaction: discord.Interaction) -> None`
+
+**Scope:** `src/cogs/extra.py` · `ExtraCog`
+
+[Source](../src/cogs/extra.py#L516)
 
 Show the project's Ko-fi and GitHub Sponsors links as buttons.
 
@@ -426,7 +434,7 @@ Show the project's Ko-fi and GitHub Sponsors links as buttons.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L513)
+[Source](../src/cogs/extra.py#L540)
 
 Measure the shard-status job and preserve its existing retry behavior.
 
@@ -434,7 +442,7 @@ Measure the shard-status job and preserve its existing retry behavior.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L518)
+[Source](../src/cogs/extra.py#L545)
 
 Update or recreate the persistent embed containing per-shard health.
 
@@ -442,7 +450,7 @@ Update or recreate the persistent embed containing per-shard health.
 
 **Scope:** `src/cogs/extra.py` · `ExtraCog`
 
-[Source](../src/cogs/extra.py#L566)
+[Source](../src/cogs/extra.py#L593)
 
 Wait for Discord readiness before the first shard-status update.
 
@@ -450,7 +458,7 @@ Wait for Discord readiness before the first shard-status update.
 
 **Scope:** `src/cogs/extra.py` · `module`
 
-[Source](../src/cogs/extra.py#L571)
+[Source](../src/cogs/extra.py#L598)
 
 Register the general utility cog with the bot.
 
@@ -462,7 +470,7 @@ Background loops for daily alerts, upstream refresh, and Discord log delivery.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L34)
+[Source](../src/cogs/tasks.py#L35)
 
 Return the user's saved Discord locale, falling back to English if unknown.
 
@@ -470,7 +478,7 @@ Return the user's saved Discord locale, falling back to English if unknown.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L76)
+[Source](../src/cogs/tasks.py#L77)
 
 Buffer privacy-filtered plain log lines for periodic Discord delivery.
 
@@ -478,7 +486,7 @@ Buffer privacy-filtered plain log lines for periodic Discord delivery.
 
 **Scope:** `src/cogs/tasks.py` · `DiscordLogHandler`
 
-[Source](../src/cogs/tasks.py#L79)
+[Source](../src/cogs/tasks.py#L80)
 
 Create a bounded log buffer using BotFragg's privacy-aware formatter.
 
@@ -486,7 +494,7 @@ Create a bounded log buffer using BotFragg's privacy-aware formatter.
 
 **Scope:** `src/cogs/tasks.py` · `DiscordLogHandler`
 
-[Source](../src/cogs/tasks.py#L85)
+[Source](../src/cogs/tasks.py#L86)
 
 Format a log record into the buffer or delegate failures to logging.
 
@@ -494,7 +502,7 @@ Format a log record into the buffer or delegate failures to logging.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L93)
+[Source](../src/cogs/tasks.py#L94)
 
 Own periodic application jobs and stop them cleanly when unloaded.
 
@@ -502,7 +510,7 @@ Own periodic application jobs and stop them cleanly when unloaded.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L96)
+[Source](../src/cogs/tasks.py#L97)
 
 Set job intervals from settings and prepare the optional log handler.
 
@@ -510,7 +518,7 @@ Set job intervals from settings and prepare the optional log handler.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L135)
+[Source](../src/cogs/tasks.py#L136)
 
 Start background loops and attach the log handler when configured.
 
@@ -518,7 +526,7 @@ Start background loops and attach the log handler when configured.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L147)
+[Source](../src/cogs/tasks.py#L150)
 
 Cancel and await all active loops, then detach the root log handler.
 
@@ -526,7 +534,7 @@ Cancel and await all active loops, then detach the root log handler.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L171)
+[Source](../src/cogs/tasks.py#L175)
 
 Run the daily shop and skin-alert job.
 
@@ -534,7 +542,7 @@ Run the daily shop and skin-alert job.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L183)
+[Source](../src/cogs/tasks.py#L187)
 
 Process eligible users' shops and return counts for the completed run.
 
@@ -542,15 +550,23 @@ Process eligible users' shops and return counts for the completed run.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L204)
+[Source](../src/cogs/tasks.py#L208)
 
 Delete command analytics older than the configured retention window.
+
+### `async def topgg_stats(self) -> None`
+
+**Scope:** `src/cogs/tasks.py` · `TasksCog`
+
+[Source](../src/cogs/tasks.py#L217)
+
+Post the guild and shard counts to top.gg while a token is configured.
 
 ### `async def _deliver_daily_alert_result(self, user_id: int, user: User | None, account: Account, shop: ShopData, matches: list[tuple[Alert, Offer]], send_daily_shop: bool) -> int`
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L212)
+[Source](../src/cogs/tasks.py#L234)
 
 Deliver matching alerts and the optional daily shop; count failed DMs.
 
@@ -558,7 +574,7 @@ Deliver matching alerts and the optional daily shop; count failed DMs.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L259)
+[Source](../src/cogs/tasks.py#L281)
 
 DM an owner-scoped skin alert and report whether delivery succeeded.
 
@@ -566,7 +582,7 @@ DM an owner-scoped skin alert and report whether delivery succeeded.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L317)
+[Source](../src/cogs/tasks.py#L339)
 
 DM the selected account's daily shop and report delivery success.
 
@@ -574,7 +590,7 @@ DM the selected account's daily shop and report delivery success.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L378)
+[Source](../src/cogs/tasks.py#L400)
 
 Notify a user that credentials expired and return the delivery failure count.
 
@@ -582,7 +598,7 @@ Notify a user that credentials expired and return the delivery failure count.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L396)
+[Source](../src/cogs/tasks.py#L418)
 
 Refresh the Riot client version, the catalog, and the game metadata.
 
@@ -590,7 +606,7 @@ Refresh the Riot client version, the catalog, and the game metadata.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L416)
+[Source](../src/cogs/tasks.py#L438)
 
 Measure log delivery, preserving the queue after Discord failures.
 
@@ -598,7 +614,7 @@ Measure log delivery, preserving the queue after Discord failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L421)
+[Source](../src/cogs/tasks.py#L443)
 
 Send buffered log lines to Discord and requeue them after delivery failures.
 
@@ -606,7 +622,7 @@ Send buffered log lines to Discord and requeue them after delivery failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L469)
+[Source](../src/cogs/tasks.py#L491)
 
 Publish Discord, database, and scheduled-job health for Docker and operators.
 
@@ -614,7 +630,7 @@ Publish Discord, database, and scheduled-job health for Docker and operators.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L520)
+[Source](../src/cogs/tasks.py#L542)
 
 Rotate the bot's presence through the shuffled status texts.
 
@@ -622,7 +638,7 @@ Rotate the bot's presence through the shuffled status texts.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L530)
+[Source](../src/cogs/tasks.py#L552)
 
 Return the next text, cycling activity types so each stays balanced.
 
@@ -630,7 +646,7 @@ Return the next text, cycling activity types so each stays balanced.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L542)
+[Source](../src/cogs/tasks.py#L564)
 
 Shuffle each type's texts and choose a fresh rotating type order.
 
@@ -638,7 +654,7 @@ Shuffle each type's texts and choose a fresh rotating type order.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L563)
+[Source](../src/cogs/tasks.py#L586)
 
 Wait for Discord readiness before starting any background job.
 
@@ -646,7 +662,7 @@ Wait for Discord readiness before starting any background job.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L568)
+[Source](../src/cogs/tasks.py#L591)
 
 Register the background-task cog with the bot.
 
@@ -1818,11 +1834,19 @@ Return a bounded optional positive integer setting, or ``None`` when blank.
 
 Validate and return an optional absolute HTTP(S) URL without userinfo.
 
-### `def _time(name: str, default: str) -> time`
+### `def _optional_str(name: str) -> str | None`
 
 **Scope:** `src/config.py` · `module`
 
 [Source](../src/config.py#L76)
+
+Return a stripped optional string setting, or None when unset.
+
+### `def _time(name: str, default: str) -> time`
+
+**Scope:** `src/config.py` · `module`
+
+[Source](../src/config.py#L82)
 
 Parse an HH:MM or HH:MM:SS setting as a UTC wall-clock time.
 
@@ -1830,7 +1854,7 @@ Parse an HH:MM or HH:MM:SS setting as a UTC wall-clock time.
 
 **Scope:** `src/config.py` · `module`
 
-[Source](../src/config.py#L88)
+[Source](../src/config.py#L94)
 
 Immutable runtime configuration populated from environment variables.
 
@@ -1838,7 +1862,7 @@ Immutable runtime configuration populated from environment variables.
 
 **Scope:** `src/config.py` · `Settings`
 
-[Source](../src/config.py#L123)
+[Source](../src/config.py#L130)
 
 Load settings, validate URLs and limits, and optionally require secrets.
 
@@ -4627,6 +4651,22 @@ Keep only mapping entries from an optional Riot list.
 [Source](../src/services/shop.py#L471)
 
 Return a price only when the source entry explicitly uses VALORANT Points.
+
+## `src/services/topgg.py`
+
+Post bot statistics to top.gg when an API token is configured.
+
+### `async def post_stats(http: HTTPClient, *, token: str, bot_id: int, server_count: int, shard_count: int | None = None) -> None`
+
+**Scope:** `src/services/topgg.py` · `module`
+
+[Source](../src/services/topgg.py#L10)
+
+Post the guild and shard counts to top.gg.
+
+
+**Raises**
+- **`HTTPFailure`** — If top.gg rejects the request or the transport fails.
 
 ## `src/services/valorant_status.py`
 

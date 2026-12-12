@@ -129,6 +129,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/services/http.py](../src/services/http.py) | Provides shared Riot HTTP requests, URL redaction, and rate-limit handling. |
 | [src/services/riot_values.py](../src/services/riot_values.py) | Shares numeric and identifier parsing for Riot and VALORANT-API values. |
 | [src/services/shop.py](../src/services/shop.py) | Retrieves and normalizes account-scoped skin, bundle, accessory, Night Market, and wallet data. |
+| [src/services/topgg.py](../src/services/topgg.py) | Posts optional guild and shard counts to top.gg when a token is configured. |
 | [src/services/valorant_status.py](../src/services/valorant_status.py) | Fetches, parses, and briefly caches Riot's public VALORANT status feed. |
 | [src/views/__init__.py](../src/views/__init__.py) | Re-exports common timestamps and persistent interactive controls. |
 | [src/views/components.py](../src/views/components.py) | Implements restart-safe, owner-restricted buttons and select menus. |
@@ -183,4 +184,5 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_shop_service.py](../tests/test_shop_service.py) | Storefront and wallet validation, caching, expiry, and concurrent requests. |
 | [tests/test_recovery.py](../tests/test_recovery.py) | PostgreSQL read-only restore verification, key rejection, and migration-history checks. |
 | [tests/test_status_commands.py](../tests/test_status_commands.py) | Region selection, rendering, and error handling for `/status`. |
+| [tests/test_topgg.py](../tests/test_topgg.py) | Optional top.gg vote links and stats posting. |
 | [tests/test_valorant_status.py](../tests/test_valorant_status.py) | Status feed parsing, cache expiry, and failure handling. |
