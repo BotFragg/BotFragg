@@ -97,7 +97,6 @@ class BotFraggCommandTree(app_commands.CommandTree["BotFraggBot"]):
                 return
             if command.qualified_name == "deletedata":
                 return
-            await self.client.dev_notices.deliver(interaction)
             try:
                 await record_command_invocation(
                     command=command.qualified_name,
@@ -112,6 +111,7 @@ class BotFraggCommandTree(app_commands.CommandTree["BotFraggBot"]):
                 await record_user_locale(interaction.user.id, interaction.locale.value)
             except Exception:
                 log.exception("Could not record the user locale")
+            await self.client.dev_notices.deliver(interaction)
 
     @staticmethod
     def _command_name(data: Mapping[str, object]) -> str:

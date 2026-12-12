@@ -543,6 +543,40 @@ async def test_tree_delivers_after_a_successful_command(
     assert await CommandInvocation.filter(user_id=42, command="ping").exists()
 
 
+@pytest.mark.usefixtures("backend_database")
+async def test_command_is_logged_before_the_announcement_is_delivered(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Analytics must not depend on the best-effort announcement delivery."""
+    notices = DevNotices(_bot())
+    await notices.publish("Patch incoming", created_by=7)
+    client = SimpleNamespace(
+        http=object(),
+        _connection=SimpleNamespace(_command_tree=None),
+        dev_notices=notices,
+        dispatch=AsyncMock(),
+    )
+    tree = BotFraggCommandTree(client)
+    monkeypatch.setattr(discord.app_commands.CommandTree, "_call", AsyncMock())
+    interaction, _ = _tree_interaction(done=True)
+    interaction.command = SimpleNamespace(qualified_name="ping")
+    logged_at_delivery: list[bool] = []
+    deliver = notices.deliver
+
+    async def observe(interaction: SimpleNamespace) -> None:
+        """Record whether analytics already exists when delivery starts."""
+        logged_at_delivery.append(
+            await CommandInvocation.filter(user_id=42, command="ping").exists()
+        )
+        await deliver(interaction)
+
+    monkeypatch.setattr(notices, "deliver", observe)
+
+    await tree._call(interaction)
+
+    assert logged_at_delivery == [True]
+
+
 async def test_tree_skips_delivery_after_a_failed_command(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
