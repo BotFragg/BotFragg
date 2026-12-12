@@ -1,5 +1,36 @@
 # Changelog
 
+## [2.2.0](https://github.com/BotFragg/BotFragg/compare/v2.1.0...v2.2.0) (2026-12-12)
+
+
+### Added
+
+* **accounts:** mask hidden Riot IDs and escape displayed names ([75bbb94](https://github.com/BotFragg/BotFragg/commit/75bbb94b72598dd94d2e6b52c7a3aae09510aa16))
+* **alerts:** localize background DMs and polish alert UX ([5967c91](https://github.com/BotFragg/BotFragg/commit/5967c91e5ecf48ad1394c93deaace0c2dbc3bfab))
+* **dev:** add dev notice persistence ([3d091e5](https://github.com/BotFragg/BotFragg/commit/3d091e55b883d6d76e2bacea83d3e4b49b52bfae))
+* **dev:** add owner-only dev commands ([a472b49](https://github.com/BotFragg/BotFragg/commit/a472b49a9219ef3736bc4976f7f64253b78c0b56))
+* **dev:** add the dev notices service and command gate ([6be9bab](https://github.com/BotFragg/BotFragg/commit/6be9bab48ad038a822c99831d957d00a4685e442))
+* **dev:** gate components, views, and modals ([a331bb6](https://github.com/BotFragg/BotFragg/commit/a331bb6da669bff5eccee57c27c5053ff6d151b0))
+* **dev:** localize dev notice messages ([84e45a6](https://github.com/BotFragg/BotFragg/commit/84e45a6d7fc6e1fd102e83683c3eabf26bcfec0e))
+* **events:** add a welcome card for new guilds ([4080bf8](https://github.com/BotFragg/BotFragg/commit/4080bf8368fe4e46e70388752b9058cdd399ff01))
+* **i18n:** translate the new login and Night Market strings ([8820932](https://github.com/BotFragg/BotFragg/commit/882093265456af0ef906529a890f15dc22412113))
+* **i18n:** translate the top.gg vote strings ([7727006](https://github.com/BotFragg/BotFragg/commit/772700657138951281714c21bb71a03c793438e0))
+* **links:** add the project website button ([882c662](https://github.com/BotFragg/BotFragg/commit/882c6629c2e8f80ab68aa6ab18ff3b17fd9d32e0))
+* **links:** use the fixed bot invite URL ([decf4c5](https://github.com/BotFragg/BotFragg/commit/decf4c5035cce7cb414afc2b39c9345fc5162699))
+* **topgg:** add vote links and optional stats posting ([20fcc2e](https://github.com/BotFragg/BotFragg/commit/20fcc2ef22cc9a6763b11ea63f0d6a6b15696f39))
+* **ux:** open the shop after login and summarize Night Market savings ([f2d79cc](https://github.com/BotFragg/BotFragg/commit/f2d79ccc1a24f5602a9a7d7337c142f49771fe1d))
+
+
+### Fixed
+
+* **dev:** log commands before delivering announcements ([16ab064](https://github.com/BotFragg/BotFragg/commit/16ab064abf6e1bc391bc7e373c98b528b3d9ba75))
+* **localization:** avoid deprecated Fluent resource loader ([104cbc4](https://github.com/BotFragg/BotFragg/commit/104cbc4d28c57160ece6dc9639a93576f5d89b8f))
+
+
+### Changed
+
+* **shop:** extract storefront and accessory card helpers ([fbcb6a4](https://github.com/BotFragg/BotFragg/commit/fbcb6a492f3d96b6706f97364844b31af8b88d59))
+
 ## [2.1.0](https://github.com/BotFragg/BotFragg/compare/v2.0.0...v2.1.0) (2026-11-16)
 
 
