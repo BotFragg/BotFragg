@@ -577,6 +577,27 @@ async def test_command_is_logged_before_the_announcement_is_delivered(
     assert logged_at_delivery == [True]
 
 
+@pytest.mark.usefixtures("database")
+async def test_locale_write_failure_does_not_skip_the_announcement(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A locale write failure must not suppress the pending announcement."""
+    tree, notices = _tree()
+    monkeypatch.setattr(discord.app_commands.CommandTree, "_call", AsyncMock())
+    interaction, _ = _tree_interaction()
+    interaction.command = SimpleNamespace(qualified_name="ping")
+
+    async def fail(_user_id: int, _locale: str) -> None:
+        raise RuntimeError("synthetic locale failure")
+
+    monkeypatch.setattr("src.bot.record_user_locale", fail)
+
+    await tree._call(interaction)
+
+    notices.deliver.assert_awaited_once_with(interaction)
+    assert await CommandInvocation.filter(user_id=42, command="ping").exists()
+
+
 async def test_tree_skips_delivery_after_a_failed_command(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:

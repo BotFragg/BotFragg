@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from datetime import time as utc_time
 from types import SimpleNamespace as NS
 from unittest.mock import AsyncMock
@@ -106,6 +107,21 @@ async def test_topgg_stats_posts_the_current_counts(monkeypatch) -> None:
         server_count=2,
         shard_count=2,
     )
+
+
+async def test_topgg_stats_logs_and_survives_a_failed_post(monkeypatch, caplog) -> None:
+    """A top.gg failure is logged instead of escaping the task loop."""
+    monkeypatch.setattr(
+        "src.cogs.tasks.post_stats",
+        AsyncMock(side_effect=HTTPFailure("synthetic top.gg failure")),
+    )
+    bot = _task_bot(topgg_token=CREDENTIAL)
+    cog = TasksCog(bot)
+
+    with caplog.at_level(logging.WARNING):
+        await cog.topgg_stats()
+
+    assert "Could not post top.gg stats" in caplog.text
 
 
 def _extra_bot(vote_url: str | None) -> NS:
