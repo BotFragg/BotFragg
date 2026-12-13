@@ -31,6 +31,8 @@ from src.models import (
     DevAnnouncement,
     DevAnnouncementRead,
     DevMaintenance,
+    ModerationEvent,
+    ModerationTarget,
     User,
 )
 from src.services.accounts import delete_user_data
@@ -38,11 +40,13 @@ from src.services.analytics import command_analytics
 from src.services.auth import AuthService
 from src.services.catalog import Skin
 from src.services.crypto import AuthVault
+from src.services.moderation import ModerationService
 from tests.helpers import (
     RecordingFollowup,
     RecordingResponse,
     _localized_bot,
     _localized_interaction,
+    _text,
     _user,
 )
 
@@ -116,7 +120,7 @@ async def test_pending_account_responses_reject_deleted_or_recreated_accounts(
             await mutate()
         return "#", "."
 
-    async def storefront(_account):
+    async def storefront(_account, **_kwargs):
         await mutate()
         return NS(expires=4_000_000_000)
 
@@ -159,7 +163,7 @@ async def test_manual_alert_rechecks_original_alert_and_current_account_name(cha
     skin = Skin(str(UUID(int=1)), "offer", "Synthetic", None, None)
     alert = await Alert.create(account=account, skin_uuid=skin.uuid)
 
-    async def storefront(_account):
+    async def storefront(_account, **_kwargs):
         if change == "rename":
             await Account.filter(puuid=account.puuid).update(
                 username="CurrentName#TEST"
@@ -226,9 +230,11 @@ async def test_failed_deletion_retries_only_deadlocks_and_preserves_all_data(
 
 @pytest.mark.usefixtures("database")
 async def test_delete_data_without_riot_profile():
-    await CommandInvocation.create(command="shop", user_id=101)
+    user = await User.create(id=101)
+    await CommandInvocation.create(command="shop", user_id=user.id)
     assert await delete_user_data(101)
-    assert not await CommandInvocation.exists(user_id=101)
+    assert not await User.exists(id=101)
+    assert await CommandInvocation.exists(user_id=101)
     assert not await delete_user_data(101)
 
 
@@ -373,6 +379,7 @@ async def test_deletedata_invalidates_pending_login(database):
         auth=auth,
         translator=BotFraggTranslator(),
         shop=NS(clear_cached_storefront=AsyncMock()),
+        config=NS(analytics_retention_days=90),
     )
     interaction = _localized_interaction(user=_user(101), client=bot)
     await LogoutCog.deletedata.callback(LogoutCog(bot), interaction, True)
@@ -416,6 +423,7 @@ async def test_inflight_login_cannot_recreate_deleted_data(database):
         auth=auth,
         translator=BotFraggTranslator(),
         shop=NS(clear_cached_storefront=AsyncMock()),
+        config=NS(analytics_retention_days=90),
     )
     interaction = _localized_interaction(user=_user(101), client=bot)
     await LogoutCog.deletedata.callback(LogoutCog(bot), interaction, True)
@@ -434,8 +442,8 @@ async def test_inflight_login_cannot_recreate_deleted_data(database):
 
 
 @pytest.mark.usefixtures("database")
-async def test_delete_user_data_removes_personal_records() -> None:
-    """Verify that delete user data removes personal records."""
+async def test_delete_user_data_keeps_operational_command_logs() -> None:
+    """Account data is deleted; command logs remain for the configured window."""
     user = await User.create(id=901)
     account = await Account.create(puuid="delete-me", user=user, username="Delete#NA")
     await Alert.create(
@@ -447,7 +455,48 @@ async def test_delete_user_data_removes_personal_records() -> None:
     assert not await User.exists(id=user.id)
     assert not await Account.exists(puuid=account.puuid)
     assert not await Alert.exists(account_id=account.puuid)
-    assert not await CommandInvocation.exists(user_id=user.id)
+    assert await CommandInvocation.exists(user_id=user.id)
+
+
+@pytest.mark.usefixtures("database")
+async def test_delete_user_data_keeps_moderation_state_and_history() -> None:
+    """Deleting account data leaves bans and their audit events untouched."""
+    moderation = ModerationService()
+    await User.create(id=902)
+    await moderation.ban("user", 902, "Abuse", 9)
+
+    assert await delete_user_data(902)
+
+    assert not await User.exists(id=902)
+    target = await ModerationTarget.get(target_type="user", target_id=902)
+    assert (target.active, target.reason) == (True, "Abuse")
+    events = await ModerationEvent.filter(target_type="user", target_id=902)
+    assert [(event.action, event.reason) for event in events] == [("ban", "Abuse")]
+
+
+async def test_deletedata_no_data_reports_the_retention_window(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The no-data reply still states the command-log and moderation retention."""
+    monkeypatch.setattr(
+        "src.cogs.valorant.logout.list_accounts", AsyncMock(return_value=[])
+    )
+    monkeypatch.setattr(
+        "src.cogs.valorant.logout.delete_user_data", AsyncMock(return_value=False)
+    )
+    bot = _localized_bot(
+        config=SimpleNamespace(analytics_retention_days=30),
+        auth=AuthService(SimpleNamespace(), SimpleNamespace(), SimpleNamespace()),
+    )
+    interaction = _localized_interaction(
+        user=_user(123), response=RecordingResponse(), followup=RecordingFollowup()
+    )
+
+    await LogoutCog.deletedata.callback(LogoutCog(bot), interaction, True)
+
+    assert interaction.followup.sent[0]["embed"].description == _text(
+        "deletedata-no-data", days=30
+    )
 
 
 async def test_deletedata_clears_cached_shops_after_database_delete(
@@ -487,6 +536,7 @@ async def test_deletedata_clears_cached_shops_after_database_delete(
                 auth=AuthService(
                     SimpleNamespace(), SimpleNamespace(), SimpleNamespace()
                 ),
+                config=SimpleNamespace(analytics_retention_days=90),
             )
         ),
         interaction,
@@ -501,6 +551,30 @@ async def test_deletedata_clears_cached_shops_after_database_delete(
         ("clear", "first"),
         ("clear", "second"),
     ]
+
+
+async def test_deletedata_confirmation_uses_configured_retention(monkeypatch):
+    """The confirmation reports the operator's analytics retention window."""
+    monkeypatch.setattr(
+        "src.cogs.valorant.logout.list_accounts", AsyncMock(return_value=[])
+    )
+    monkeypatch.setattr(
+        "src.cogs.valorant.logout.delete_user_data", AsyncMock(return_value=True)
+    )
+    bot = _localized_bot(
+        config=SimpleNamespace(analytics_retention_days=30),
+        shop=SimpleNamespace(clear_cached_storefront=AsyncMock()),
+        auth=AuthService(SimpleNamespace(), SimpleNamespace(), SimpleNamespace()),
+    )
+    interaction = _localized_interaction(
+        user=_user(123), response=RecordingResponse(), followup=RecordingFollowup()
+    )
+
+    await LogoutCog.deletedata.callback(LogoutCog(bot), interaction, True)
+
+    assert interaction.followup.sent[0]["embed"].description == _text(
+        "deletedata-success", days=30
+    )
 
 
 @pytest.mark.asyncio

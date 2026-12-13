@@ -1,4 +1,4 @@
-"""Commands for clearing Riot credentials or deleting all stored user data."""
+"""Commands for clearing Riot credentials or deleting stored account data."""
 
 from __future__ import annotations
 
@@ -12,7 +12,7 @@ from ...views.ui import account_autocomplete_choices, error, localized_embed
 
 
 class LogoutCog(commands.Cog):
-    """Let users disconnect Riot credentials or erase their BotFragg records."""
+    """Let users disconnect Riot credentials or delete their account data."""
 
     def __init__(self, bot: BotFraggBot) -> None:
         """Bind the bot's account, authentication, and storefront services."""
@@ -88,7 +88,7 @@ class LogoutCog(commands.Cog):
         )
     )
     async def deletedata(self, interaction: discord.Interaction, confirm: bool) -> None:
-        """Permanently delete the caller's records and clear cached storefronts."""
+        """Permanently delete the caller's account data and clear cached storefronts."""
         await interaction.response.defer(thinking=True, ephemeral=True)
         if not confirm:
             await error(
@@ -102,7 +102,11 @@ class LogoutCog(commands.Cog):
             ]
             deleted = await delete_user_data(interaction.user.id)
         if not deleted:
-            await error(interaction, "deletedata-no-data")
+            await error(
+                interaction,
+                "deletedata-no-data",
+                days=self.bot.config.analytics_retention_days,
+            )
             return
         for account_id in account_ids:
             await self.bot.shop.clear_cached_storefront(account_id)
@@ -110,11 +114,12 @@ class LogoutCog(commands.Cog):
             embed=localized_embed(
                 interaction,
                 "deletedata-success",
+                description_args={"days": self.bot.config.analytics_retention_days},
             ),
             ephemeral=True,
         )
 
 
 async def setup(bot: BotFraggBot) -> None:
-    """Register the account logout and personal data deletion commands."""
+    """Register the account logout and account-data deletion commands."""
     await bot.add_cog(LogoutCog(bot))

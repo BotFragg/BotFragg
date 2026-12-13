@@ -67,7 +67,7 @@ async def test_deletion_waits_for_an_active_analytics_insert(monkeypatch):
         assert not deleting.done()
         resume.set()
         await asyncio.gather(recording, deleting)
-    assert not await CommandInvocation.exists(user_id=102)
+    assert await CommandInvocation.filter(user_id=102).count() == 1
 
 
 @pytest.mark.usefixtures("database")

@@ -24,6 +24,8 @@ from src.models import (
     DevAnnouncement,
     DevAnnouncementRead,
     DevMaintenance,
+    ModerationEvent,
+    ModerationTarget,
     ShardStatusMessage,
     User,
 )
@@ -73,6 +75,14 @@ async def test_migrations_apply_write_delete_and_rollback(migration_url):
             await DevAnnouncementRead.create(
                 user_id=101, announcement_id=announcement.id
             )
+        await ModerationTarget.create(target_type="user", target_id=101, updated_by=101)
+        with pytest.raises(IntegrityError):
+            await ModerationTarget.create(
+                target_type="user", target_id=101, updated_by=101
+            )
+        await ModerationEvent.create(
+            target_type="user", target_id=101, action="ban", actor_id=101
+        )
         await CommandInvocation.create(user_id=user.id, command="synthetic")
         large = await CommandInvocation.create(
             id=2**31, user_id=user.id, command="synthetic-large"
@@ -81,14 +91,18 @@ async def test_migrations_apply_write_delete_and_rollback(migration_url):
         await ShardStatusMessage.create(channel_id=101, message_id=201)
         assert await account.persisted_row().exists()
         assert await delete_user_data(user.id)
-        for model in (
-            User,
-            Account,
-            Alert,
-            AlertNotification,
-            CommandInvocation,
-        ):
+        for model in (User, Account, Alert, AlertNotification):
             assert not await model.exists()
+        assert await CommandInvocation.exists(user_id=user.id)
+        assert await ModerationTarget.exists(target_type="user", target_id=101)
+        assert await ModerationEvent.exists(target_type="user", target_id=101)
+        # The retention check above keeps these rows. Clear the large id and its
+        # sequence before the schema rollback; the guard has its own unit test.
+        await CommandInvocation.all().delete()
+        if url.startswith("postgres"):
+            await connections.get("default").execute_query(
+                "ALTER SEQUENCE commandinvocation_id_seq RESTART WITH 1"
+            )
         await executor.migrate([MigrationTarget("models", "0003_add_suggestions")])
         await executor.migrate()
         await ShardStatusMessage.create(channel_id=102, message_id=202)
@@ -425,6 +439,32 @@ def test_native_initial_migration_matches_current_models() -> None:
         (type(operation).__name__, operation.name)
         for operation in locale_module.Migration.operations
     ] == [("AddField", "locale")]
+
+    moderation_module = importlib.import_module("src.migrations.0014_add_moderation")
+    assert moderation_module.Migration.dependencies == [
+        ("models", "0013_add_user_locale")
+    ]
+    assert [
+        (type(operation).__name__, operation.name)
+        for operation in moderation_module.Migration.operations
+    ] == [
+        ("CreateModel", "ModerationEvent"),
+        ("CreateModel", "ModerationTarget"),
+    ]
+    target_model = next(
+        operation
+        for operation in moderation_module.Migration.operations
+        if operation.name == "ModerationTarget"
+    )
+    assert target_model.options["unique_together"] == (("target_type", "target_id"),)
+    event_model = next(
+        operation
+        for operation in moderation_module.Migration.operations
+        if operation.name == "ModerationEvent"
+    )
+    assert [index.fields for index in event_model.options["indexes"]] == [
+        ["target_type", "target_id", "created_at"]
+    ]
 
 
 async def test_connect_database_uses_passed_settings(

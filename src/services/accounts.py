@@ -1,4 +1,4 @@
-"""Persistence operations for user preferences, Riot accounts, and personal-data deletion."""
+"""Persistence operations for user preferences, Riot accounts, and account-data deletion."""
 
 from __future__ import annotations
 
@@ -10,7 +10,6 @@ from tortoise.transactions import in_transaction
 
 from ..models import (
     Account,
-    CommandInvocation,
     DevAnnouncementRead,
     User,
 )
@@ -196,16 +195,18 @@ async def select_account(discord_id: int, account: Account) -> None:
 
 
 async def delete_user_data(discord_id: int) -> bool:
-    """Delete the user's stored BotFragg records and all linked Riot accounts."""
+    """Delete the user's account data, keeping operational analytics.
+
+    Riot accounts, alerts, preferences, and announcement read state are removed.
+    Command analytics and moderation records are operational and audit history,
+    so they stay until their own retention or operator action removes them.
+    """
     async with deleting_analytics(discord_id):
         attempts = 0
         while True:
             try:
                 async with in_transaction():
-                    removed = await CommandInvocation.filter(
-                        user_id=discord_id
-                    ).delete()
-                    removed += await DevAnnouncementRead.filter(
+                    removed = await DevAnnouncementRead.filter(
                         user_id=discord_id
                     ).delete()
                     removed += await User.filter(id=discord_id).delete()
