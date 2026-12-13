@@ -41,6 +41,7 @@ PREFIXES = {
     "logout",
     "mission",
     "missions",
+    "moderation",
     "option",
     "penalties",
     "ping",

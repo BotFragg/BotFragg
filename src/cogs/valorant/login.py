@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 from typing import Any
+from weakref import WeakValueDictionary
 
 import discord
 from discord import app_commands
@@ -11,9 +13,22 @@ from discord.ext import commands
 
 from ...bot import BotFraggBot
 from ...views import OwnedActionButton
-from ...views.ui import embed, localized_embed, translated, unexpected_error, view
+from ...views.ui import (
+    embed,
+    localized_embed,
+    quota_error,
+    translated,
+    unexpected_error,
+    view,
+)
 
 log = logging.getLogger(__name__)
+_login_locks: WeakValueDictionary[int, asyncio.Lock] = WeakValueDictionary()
+
+
+def _login_lock(user_id: int) -> asyncio.Lock:
+    """Serialize one user's login submissions so quota checks stay atomic."""
+    return _login_locks.setdefault(user_id, asyncio.Lock())
 
 
 class LoginModal(discord.ui.Modal):
@@ -34,49 +49,60 @@ class LoginModal(discord.ui.Modal):
         self.add_item(self.callback_url)
 
     async def interaction_check(self, interaction: discord.Interaction[Any]) -> bool:
-        """Block this modal while dev maintenance is enabled."""
+        """Block this modal while maintenance or a moderation ban applies."""
         return await interaction.client.dev_notices.allow(interaction)
 
     async def on_submit(self, interaction: discord.Interaction[Any]) -> None:
         """Redeem the submitted callback and privately report the login result."""
         try:
             await interaction.response.defer(ephemeral=True, thinking=True)
-            result = await self.bot.auth.redeem_callback(
-                interaction.user.id, str(self.callback_url)
-            )
-            if not result.success or result.account is None:
+            async with _login_lock(interaction.user.id):
+                retry = self.bot.quotas.retry_after(
+                    interaction.user.id, "login_attempt"
+                )
+                if retry is None:
+                    retry = self.bot.quotas.retry_after(interaction.user.id, "login")
+                if retry is not None:
+                    await quota_error(interaction, retry)
+                    return
+                result = await self.bot.auth.redeem_callback(
+                    interaction.user.id, str(self.callback_url)
+                )
+                if not result.success or result.account is None:
+                    self.bot.quotas.record(interaction.user.id, "login_attempt")
+                    await interaction.followup.send(
+                        embed=embed(
+                            translated(
+                                interaction,
+                                result.error_key or "login-failed",
+                                **result.error_arguments,
+                            )
+                        ),
+                        ephemeral=True,
+                    )
+                    return
+                self.bot.quotas.record(interaction.user.id, "login")
                 await interaction.followup.send(
-                    embed=embed(
-                        translated(
-                            interaction,
-                            result.error_key or "login-failed",
-                            **result.error_arguments,
+                    embed=localized_embed(
+                        interaction,
+                        "login-success",
+                        description_args={
+                            "username": discord.utils.escape_markdown(
+                                result.account.username
+                            )
+                        },
+                    ),
+                    view=view(
+                        OwnedActionButton(
+                            "shop_mode",
+                            interaction.user.id,
+                            f"daily,{result.account.puuid}",
+                            label=translated(interaction, "login-open-shop-button"),
+                            style=discord.ButtonStyle.primary,
                         )
                     ),
                     ephemeral=True,
                 )
-                return
-            await interaction.followup.send(
-                embed=localized_embed(
-                    interaction,
-                    "login-success",
-                    description_args={
-                        "username": discord.utils.escape_markdown(
-                            result.account.username
-                        )
-                    },
-                ),
-                view=view(
-                    OwnedActionButton(
-                        "shop_mode",
-                        interaction.user.id,
-                        f"daily,{result.account.puuid}",
-                        label=translated(interaction, "login-open-shop-button"),
-                        style=discord.ButtonStyle.primary,
-                    )
-                ),
-                ephemeral=True,
-            )
         finally:
             try:
                 await interaction.client.dev_notices.deliver(interaction)

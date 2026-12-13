@@ -25,9 +25,11 @@ from .services.gameplay import GameplayService
 from .services.http import HTTPClient
 from .services.matches import MatchesService
 from .services.profile import ProfileService
+from .services.quotas import CommandQuota
 from .services.shop import ShopService
 from .services.valorant_status import StatusService
 from .views import OwnedActionButton, OwnedSelect
+from .views.ui import quota_error
 
 log = logging.getLogger(__name__)
 ComponentHandler = Callable[[discord.Interaction, str], Awaitable[None]]
@@ -77,13 +79,22 @@ class BotFraggCommandTree(app_commands.CommandTree["BotFraggBot"]):
     async def interaction_check(
         self, interaction: discord.Interaction[BotFraggBot], /
     ) -> bool:
-        """Allow the interaction unless persisted maintenance blocks it."""
+        """Allow the interaction unless maintenance or a login quota blocks it."""
         if interaction.type is discord.InteractionType.autocomplete:
             return True
         data = interaction.data
         if isinstance(data, dict) and data.get("name") == "deletedata":
             return True
-        return await self.client.dev_notices.allow(interaction)
+        if not await self.client.dev_notices.allow(interaction):
+            return False
+        # Peek only: /login later records a completed login, so opening the URL
+        # repeatedly does not spend the quota.
+        if isinstance(data, dict) and data.get("name") == "login":
+            retry = self.client.quotas.retry_after(interaction.user.id, "login")
+            if retry is not None:
+                await quota_error(interaction, retry)
+                return False
+        return True
 
     async def _call(self, interaction: discord.Interaction[BotFraggBot]) -> None:
         """Record command executions and deliver pending dev notices afterwards."""
@@ -184,9 +195,12 @@ class BotFraggBot(commands.AutoShardedBot):
         self.riot_http = HTTPClient(config)
         self.emoji_service = ApplicationEmojiService(self)
         self.vault = AuthVault(config.token_encryption_key)
+        self.quotas = CommandQuota()
         self.auth = AuthService(config, self.riot_http, self.vault)
         self.catalog = CatalogService(self.riot_http)
-        self.shop = ShopService(config, self.riot_http, self.auth, self.catalog)
+        self.shop = ShopService(
+            config, self.riot_http, self.auth, self.catalog, quotas=self.quotas
+        )
         self.gameplay = GameplayService(self.riot_http, self.auth, self.catalog)
         self.crosshair = CrosshairService(self.auth, self.riot_http)
         self.valorant_status = StatusService(self.riot_http)

@@ -11,6 +11,7 @@ from unittest.mock import AsyncMock, Mock
 import discord
 
 from src.localization import BotFraggTranslator
+from src.services.quotas import CommandQuota
 
 
 def _fake_access_token(expires_in: int = 3600) -> str:
@@ -44,6 +45,23 @@ class _NoopNotices:
 
     async def deliver(self, _interaction: object) -> None:
         """Deliver nothing."""
+
+
+class _NoopModeration:
+    """Stand in for the moderation service in tests that do not exercise it."""
+
+    async def load(self) -> None:
+        """Load nothing."""
+
+    async def refresh_if_stale(self, max_age: float = 30.0) -> None:
+        """Refresh nothing."""
+
+    async def reload(self) -> None:
+        """Reload nothing."""
+
+    def is_banned(self, _user_id: int | None, _guild_id: int | None) -> bool:
+        """Report that no user or server is banned."""
+        return False
 
 
 def _text(
@@ -125,7 +143,9 @@ def _followup(**overrides: object) -> SimpleNamespace:
 
 
 def _localized_bot(**attributes: object) -> SimpleNamespace:
-    """Build a fake bot with the runtime translator used by command cogs."""
+    """Build a fake bot with the runtime translator and empty quotas."""
+    attributes.setdefault("quotas", CommandQuota())
+    attributes.setdefault("moderation", _NoopModeration())
     return SimpleNamespace(translator=TEST_TRANSLATOR, **attributes)
 
 
@@ -136,7 +156,7 @@ def _localized_interaction(**attributes: object) -> SimpleNamespace:
     response = attributes.pop("response", None) or _response(done=True)
     followup = attributes.pop("followup", None) or _followup()
     client = attributes.pop("client", None) or SimpleNamespace(
-        translator=TEST_TRANSLATOR, dev_notices=_NoopNotices()
+        translator=TEST_TRANSLATOR, dev_notices=_NoopNotices(), quotas=CommandQuota()
     )
     edit_original_response = (
         attributes.pop("edit_original_response", None) or AsyncMock()

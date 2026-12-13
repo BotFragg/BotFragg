@@ -116,7 +116,7 @@ async def test_public_response_rechecks_final_account_state(
         featured_bundles=[featured],
     )
 
-    async def storefront(_account):
+    async def storefront(_account, **_kwargs):
         await mutate("fetch")
         return data
 

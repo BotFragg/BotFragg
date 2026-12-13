@@ -26,6 +26,7 @@ from src.services.catalog import (
     CatalogService,
     Skin,
 )
+from src.services.quotas import QuotaExceeded
 from src.services.shop import (
     KC_UUID,
     FeaturedBundle,
@@ -159,7 +160,7 @@ async def test_shop_rechecks_privacy_and_original_account(
                 puuid=account.puuid, user=recipient, username="Replacement#NA"
             )
 
-    async def storefront(_account):
+    async def storefront(_account, **_kwargs):
         if stage == "storefront":
             await change_privacy()
         return ShopData([], [], [], 4_000_000_000, None)
@@ -441,7 +442,7 @@ async def test_bundles_command_renders_live_prices_and_tiered_skin_names(
     class Shop:
         """Return the configured live bundle data."""
 
-        async def storefront(self, _account):
+        async def storefront(self, _account, **_kwargs):
             """Return the fixture's one featured bundle."""
             return data
 
@@ -511,7 +512,7 @@ async def test_bundles_reports_missing_account_and_empty_featured_list(
     class Shop:
         """Return a storefront without active bundle offers."""
 
-        async def storefront(self, _account):
+        async def storefront(self, _account, **_kwargs):
             """Return a storefront with no active featured bundles."""
             return ShopData([], [], [], 4_000_000_000, None)
 
@@ -726,7 +727,7 @@ async def test_nightmarket_command_includes_skin_and_account_menus(
     class Shop:
         """Return the fixture storefront for command rendering."""
 
-        async def storefront(self, _account: object) -> ShopData:
+        async def storefront(self, _account: object, **_kwargs) -> ShopData:
             """Return the configured Night Market data."""
             return data
 
@@ -926,7 +927,7 @@ async def test_shop_hides_full_in_game_name_when_preference_enabled(
     class Shop:
         """Return deterministic storefront data and record account lookups for alert and command assertions."""
 
-        async def storefront(self, _account: object) -> ShopData:
+        async def storefront(self, _account: object, **_kwargs) -> ShopData:
             """Return the configured storefront fixture for the requested account."""
             return ShopData([], [], [], 1, None)
 
@@ -1041,7 +1042,7 @@ async def test_accessory_shop_renders_catalog_item_and_own_expiry(
     class Shop:
         """Return deterministic storefront data and record account lookups for alert and command assertions."""
 
-        async def storefront(self, _account):
+        async def storefront(self, _account, **_kwargs):
             """Return the configured storefront fixture for the requested account."""
             return data
 
@@ -1256,3 +1257,83 @@ async def test_offer_prices_use_the_interaction_locale():
     )
 
     assert cards[1].description == "VP **1.775**"
+
+
+async def test_user_initiated_shop_commands_pass_the_quota_user(monkeypatch):
+    """Every command that may fetch a storefront charges the caller's quota."""
+    account = SimpleNamespace(puuid="synthetic", username="Example#NA")
+    account.persisted_row = lambda: SimpleNamespace(exists=AsyncMock(return_value=True))
+    data = ShopData([], [], [], 4_000_000_000, None)
+    storefront = AsyncMock(return_value=data)
+    bot = _localized_bot(
+        register_component=lambda *_args: None,
+        config=SimpleNamespace(link_item_image=False),
+        shop=SimpleNamespace(storefront=storefront),
+        emoji_service=SimpleNamespace(currency=AsyncMock(return_value="VP")),
+    )
+    monkeypatch.setattr(
+        shop_module, "selected_account", AsyncMock(return_value=account)
+    )
+    monkeypatch.setattr(shop_module, "get_user", AsyncMock(return_value=None))
+    monkeypatch.setattr(
+        shop_module, "account_for_user", AsyncMock(return_value=account)
+    )
+    monkeypatch.setattr(shop_module, "list_accounts", AsyncMock(return_value=[account]))
+    monkeypatch.setattr(
+        shop_module,
+        "account_viewer",
+        AsyncMock(return_value=(account, False, "Example#NA")),
+    )
+    monkeypatch.setattr(
+        shop_module.ShopCog,
+        "shop_view",
+        lambda *_args, **_kwargs: ([], discord.ui.View(timeout=None)),
+    )
+    monkeypatch.setattr(
+        shop_module.ShopCog,
+        "featured_bundles_view",
+        AsyncMock(return_value=([], discord.ui.View(timeout=None))),
+    )
+    interaction = _localized_interaction(
+        user=SimpleNamespace(id=42),
+        response=RecordingResponse(done=True),
+        followup=RecordingFollowup(),
+    )
+    cog = ShopCog(bot)
+    night_market = NightMarketCog(bot)
+
+    operations = (
+        (cog.shop.callback, (cog, interaction)),
+        (cog.bundles.callback, (cog, interaction)),
+        (cog.shop_mode, (interaction, "bundles,synthetic")),
+        (cog.shop_account, (interaction, "daily|synthetic")),
+        (night_market.nightmarket.callback, (night_market, interaction)),
+    )
+    for function, arguments in operations:
+        await function(*arguments)
+        assert storefront.await_args_list[-1].kwargs["quota_user_id"] == 42
+
+
+async def test_shop_mode_reports_a_storefront_quota_block_privately(monkeypatch):
+    """A component click must catch QuotaExceeded before generic dispatch does."""
+    account = SimpleNamespace(puuid="synthetic")
+    monkeypatch.setattr(
+        shop_module, "account_for_user", AsyncMock(return_value=account)
+    )
+    bot = _localized_bot(
+        register_component=lambda *_args: None,
+        shop=NS(storefront=AsyncMock(side_effect=QuotaExceeded(120))),
+    )
+    interaction = _localized_interaction(
+        user=SimpleNamespace(id=42),
+        response=RecordingResponse(done=True),
+        followup=RecordingFollowup(),
+    )
+
+    await ShopCog(bot).shop_mode(interaction, "night,synthetic")
+
+    sent = interaction.followup.sent[0]
+    assert sent["ephemeral"] is True
+    assert sent["embed"].description.startswith(
+        "You are using BotFragg too quickly. Try again <t:"
+    )

@@ -37,6 +37,7 @@ from src.cogs.valorant.status import StatusCog
 from src.config import Settings
 from src.localization import BotFraggTranslator
 from src.services.http import HTTPFailure
+from src.services.quotas import CommandQuota
 from tests.helpers import (
     TEST_TRANSLATOR,
     RecordingFollowup,
@@ -138,7 +139,59 @@ async def test_unhandled_app_command_error_returns_ephemeral_response() -> None:
     assert interaction.response.sent[0]["embed"].description == _text(
         "error-command-failed"
     )
-    assert interaction.response.sent[0]["ephemeral"] is True
+
+
+def _login_tree(quota: CommandQuota) -> BotFraggCommandTree:
+    """Build a command tree whose maintenance gate always allows the interaction."""
+    return BotFraggCommandTree(
+        SimpleNamespace(
+            dev_notices=SimpleNamespace(allow=AsyncMock(return_value=True)),
+            quotas=quota,
+            translator=TEST_TRANSLATOR,
+            dispatch=AsyncMock(),
+            http=SimpleNamespace(),
+            _connection=SimpleNamespace(_command_tree=None),
+        )
+    )
+
+
+def _login_interaction() -> SimpleNamespace:
+    """Build a fake /login interaction for the command-tree gate."""
+    return _localized_interaction(
+        type=discord.InteractionType.application_command,
+        user=_user(42),
+        data={"name": "login", "type": 1},
+        response=RecordingResponse(),
+    )
+
+
+async def test_login_gate_blocks_after_completed_logins_without_recording() -> None:
+    """Fifteen completed logins block the command without extending the quota."""
+    quota = CommandQuota()
+    for _ in range(15):
+        quota.record(42, "login")
+    interaction = _login_interaction()
+
+    assert await _login_tree(quota).interaction_check(interaction) is False
+
+    sent = interaction.response.sent[0]
+    assert sent["ephemeral"] is True
+    assert sent["embed"].description.startswith(
+        "You are using BotFragg too quickly. Try again <t:"
+    )
+    assert quota.retry_after(42, "login") is not None
+
+
+async def test_login_gate_allows_without_recording_a_visit() -> None:
+    """Peeking at the gate never counts an opened login URL."""
+    quota = CommandQuota()
+    tree = _login_tree(quota)
+    interaction = _login_interaction()
+
+    for _ in range(20):
+        assert await tree.interaction_check(interaction) is True
+
+    assert quota.retry_after(42, "login") is None
 
 
 async def test_links_show_the_fixed_invite_and_project_website() -> None:

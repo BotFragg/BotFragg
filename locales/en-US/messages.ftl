@@ -1,3 +1,4 @@
+error-command-quota = You are using BotFragg too quickly. Try again { $timestamp }.
 error-command-failed = An error occurred while processing your request. Please try again.
 error-bot-starting = BotFragg is starting up. Please try again shortly.
 error-not-registered = You are not logged in. Use `/login` to connect your Riot account.
@@ -163,10 +164,15 @@ link-github = GitHub repository
 
 staff-owner-only = This command is restricted to the bot owner.
 
+moderation-banned = You are banned from using BotFragg. Contact the support server if you believe this is a mistake.
+
 dev-announcement-published = Announcement **{ $id }** published.
 dev-announcement-read = Announcement marked as read.
 dev-announcement-read-button = Mark as read
 dev-announcement-title = BotFragg announcement
+dev-ban-already = **{ $type }** `{ $id }` is already banned. Bans recorded: **{ $count }**.
+dev-ban-owner = Bot owners cannot be banned.
+dev-ban-success = **{ $type }** `{ $id }` is now banned. Bans recorded: **{ $count }**.
 dev-inspect-id-invalid = That ID is not a valid Discord ID.
 dev-inspect-server-missing = BotFragg cannot see that server.
 dev-inspect-user-missing = BotFragg cannot find that user.
@@ -176,6 +182,8 @@ dev-maintenance-enabled = Maintenance mode is now **enabled**.
 dev-maintenance-reason = Reason
 dev-maintenance-title = Maintenance in progress
 dev-sync-complete = Refreshed { $skins } skins and { $bundles } bundles, cleared { $accounts } cached shop accounts in { $seconds }s.
+dev-unban-not-banned = **{ $type }** `{ $id }` is not banned.
+dev-unban-success = **{ $type }** `{ $id }` is no longer banned. Bans recorded: **{ $count }**.
 dev-write-failed = The change could not be saved. Please try again.
 
 alert-already-exists = **{ $skin }** is already in your alerts.
@@ -230,8 +238,8 @@ login-success = Logged in as **{ $username }**.
 logout-account-not-found = This account was not found in your linked accounts.
 logout-success = Logged out of **{ $username }**. Your alerts and settings have been kept.
 deletedata-confirm-required = Set **confirm** to **True** to permanently delete your data.
-deletedata-no-data = There is no BotFragg data to delete.
-deletedata-success = Your data has been permanently deleted, including linked accounts, credentials, alerts, settings, and command analytics.
+deletedata-no-data = There is no BotFragg data to delete. Operational command logs are retained for up to { $days } days. Moderation records, if any, are retained until an operator removes them.
+deletedata-success = Your account data has been permanently deleted. Operational command logs are retained for up to { $days } days. Moderation records, if any, are retained until an operator removes them.
 
 battlepass-summary = **{ $act }** ends { $timestamp }
 battlepass-current-act = Current act

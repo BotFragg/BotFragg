@@ -18,6 +18,7 @@ from src.services.catalog import (
     Skin,
 )
 from src.services.http import HTTPFailure, RateLimited
+from src.services.quotas import CommandQuota, QuotaExceeded
 from src.services.shop import (
     KC_UUID,
     RP_UUID,
@@ -29,14 +30,16 @@ from src.services.shop import (
 )
 
 
-def make_shop(raw):
+def make_shop(raw, quotas=None):
     skin = Skin("skin", "offer", "Example skin", None, None)
     http = SimpleNamespace(
         request=AsyncMock(return_value=SimpleNamespace(status=200, data=raw))
     )
     auth = SimpleNamespace(auth_headers=AsyncMock(return_value={}))
     catalog = SimpleNamespace(get_skin=lambda _: skin, update_prices=lambda _: None)
-    return ShopService(SimpleNamespace(use_shop_cache=True), http, auth, catalog)
+    return ShopService(
+        SimpleNamespace(use_shop_cache=True), http, auth, catalog, quotas
+    )
 
 
 @pytest.mark.parametrize(
@@ -473,11 +476,72 @@ async def test_featured_bundle_cache_expiry_does_not_change_daily_expiry() -> No
 
     service._fetch_storefront = fetch
     result = await service.storefront(account)
-
     assert result is fresh
     assert fetches == 1
     assert result.expires == now + 3600
     assert result.cache_expires < result.expires
+
+
+async def test_cached_storefront_does_not_consume_quota() -> None:
+    """A positive cache hit is served even when the user's quota is full."""
+    raw = {"SkinsPanelLayout": {"SingleItemOffersRemainingDurationInSeconds": 3600}}
+    quota = CommandQuota()
+    shop = make_shop(raw, quota)
+    account = NS(puuid="cached-quota", region="na")
+
+    first = await shop.storefront(account, quota_user_id=1)
+    for _ in range(14):
+        quota.record(1, "storefront")
+    assert quota.retry_after(1, "storefront") is not None
+
+    assert await shop.storefront(account, quota_user_id=1) is first
+
+
+async def test_cache_miss_consumes_the_storefront_quota() -> None:
+    """The sixteenth user-initiated cache miss is blocked with a positive wait."""
+    raw = {"SkinsPanelLayout": {"SingleItemOffersRemainingDurationInSeconds": 3600}}
+    quota = CommandQuota()
+    shop = make_shop(raw, quota)
+    await shop.storefront(NS(puuid="first-miss", region="na"), quota_user_id=1)
+    for _ in range(14):
+        quota.record(1, "storefront")
+
+    with pytest.raises(QuotaExceeded) as error:
+        await shop.storefront(NS(puuid="sixteenth-miss", region="na"), quota_user_id=1)
+
+    assert error.value.retry_after > 0
+    assert shop.auth.auth_headers.await_count == 2
+
+
+async def test_storefront_retry_cooldown_does_not_consume_quota() -> None:
+    """A retry blocked by the failure cooldown must not spend a quota event."""
+    quota = CommandQuota()
+    shop = make_shop({}, quota)
+    shop.http.request.side_effect = HTTPFailure("Synthetic timeout")
+    account = NS(puuid="retry-quota-account", region="na")
+    for _ in range(14):
+        quota.record(1, "storefront")
+
+    with pytest.raises(ShopUnavailable):
+        await shop.storefront(account, quota_user_id=1)
+    assert quota.retry_after(1, "storefront") is not None
+
+    with pytest.raises(ShopUnavailable):
+        await shop.storefront(account, quota_user_id=1)
+    assert shop.http.request.await_count == 1
+
+
+async def test_background_storefront_fetch_ignores_user_quota() -> None:
+    """A fetch without a quota user id stays exempt from user limits."""
+    raw = {"SkinsPanelLayout": {"SingleItemOffersRemainingDurationInSeconds": 3600}}
+    quota = CommandQuota()
+    for _ in range(15):
+        quota.record(1, "storefront")
+    shop = make_shop(raw, quota)
+
+    data = await shop.storefront(NS(puuid="background", region="na"))
+
+    assert data.offers == []
 
 
 async def test_shop_service_resolves_accessory_offer_data() -> None:

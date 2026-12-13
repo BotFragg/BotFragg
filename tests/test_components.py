@@ -14,6 +14,7 @@ from tortoise.exceptions import DBConnectionError
 
 from src.cogs.valorant.login import LoginModal
 from src.services.auth import AuthResult
+from src.services.quotas import CommandQuota
 from src.views import OwnedActionButton, OwnedSelect
 from src.views.components import ACTION_RE, SELECT_RE
 from src.views.ui import BLUE, info, unexpected_error
@@ -51,8 +52,10 @@ async def test_login_success_offers_the_owner_a_shop_button() -> None:
         True,
         account=SimpleNamespace(puuid="synthetic-puuid", username="Player#TEST"),
     )
+    quota = SimpleNamespace(retry_after=Mock(return_value=None), record=Mock())
     bot = _localized_bot(
-        auth=SimpleNamespace(redeem_callback=AsyncMock(return_value=result))
+        auth=SimpleNamespace(redeem_callback=AsyncMock(return_value=result)),
+        quotas=quota,
     )
     interaction = _localized_interaction(
         user=SimpleNamespace(id=101),
@@ -62,6 +65,9 @@ async def test_login_success_offers_the_owner_a_shop_button() -> None:
 
     await LoginModal(bot, interaction.locale).on_submit(interaction)
 
+    quota.retry_after.assert_any_call(101, "login_attempt")
+    quota.retry_after.assert_any_call(101, "login")
+    quota.record.assert_called_once_with(101, "login")
     sent = interaction.followup.send.await_args.kwargs
     assert sent["ephemeral"] is True
     assert len(sent["view"].children) == 1
@@ -70,6 +76,96 @@ async def test_login_success_offers_the_owner_a_shop_button() -> None:
     assert button.label == TEST_TRANSLATOR.text(
         interaction.locale, "login-open-shop-button"
     )
+
+
+async def test_login_modal_reports_a_quota_block_before_redeeming() -> None:
+    """A blocked login must not exchange the callback or record a visit."""
+    quota = SimpleNamespace(retry_after=Mock(return_value=30.0), record=Mock())
+    redeem = AsyncMock(return_value=AuthResult(True))
+    bot = _localized_bot(auth=SimpleNamespace(redeem_callback=redeem), quotas=quota)
+    interaction = _localized_interaction(
+        user=SimpleNamespace(id=101),
+        response=SimpleNamespace(defer=AsyncMock(), is_done=lambda: True),
+        followup=SimpleNamespace(send=AsyncMock()),
+    )
+
+    await LoginModal(bot, interaction.locale).on_submit(interaction)
+
+    redeem.assert_not_awaited()
+    quota.record.assert_not_called()
+    sent = interaction.followup.send.await_args.kwargs
+    assert sent["ephemeral"] is True
+    assert sent["embed"].description.startswith(
+        "You are using BotFragg too quickly. Try again <t:"
+    )
+
+
+async def test_login_modal_records_a_failed_attempt() -> None:
+    """A rejected callback spends one failed-attempt slot, not a completed login."""
+    quota = SimpleNamespace(retry_after=Mock(return_value=None), record=Mock())
+    redeem = AsyncMock(return_value=AuthResult(False, error_key="login-code-rejected"))
+    bot = _localized_bot(auth=SimpleNamespace(redeem_callback=redeem), quotas=quota)
+    interaction = _localized_interaction(
+        user=SimpleNamespace(id=101),
+        response=SimpleNamespace(defer=AsyncMock(), is_done=lambda: True),
+        followup=SimpleNamespace(send=AsyncMock()),
+    )
+
+    await LoginModal(bot, interaction.locale).on_submit(interaction)
+
+    quota.record.assert_called_once_with(101, "login_attempt")
+
+
+async def test_concurrent_login_submissions_cannot_exceed_the_quota() -> None:
+    """Two submissions with one slot left must redeem only once."""
+    quota = CommandQuota()
+    for _ in range(14):
+        quota.record(101, "login")
+    entered = asyncio.Event()
+    release = asyncio.Event()
+    calls = 0
+
+    async def redeem(user_id: int, callback_url: str) -> AuthResult:
+        nonlocal calls
+        calls += 1
+        entered.set()
+        await release.wait()
+        return AuthResult(
+            True,
+            account=SimpleNamespace(puuid=f"puuid-{calls}", username="Player#TEST"),
+        )
+
+    bot = _localized_bot(
+        auth=SimpleNamespace(redeem_callback=redeem),
+        quotas=quota,
+    )
+    first = _localized_interaction(
+        user=SimpleNamespace(id=101),
+        response=SimpleNamespace(defer=AsyncMock(), is_done=lambda: True),
+        followup=SimpleNamespace(send=AsyncMock()),
+    )
+    second_deferred = asyncio.Event()
+
+    async def mark_deferred(**kwargs: object) -> None:
+        second_deferred.set()
+
+    second = _localized_interaction(
+        user=SimpleNamespace(id=101),
+        response=SimpleNamespace(defer=mark_deferred, is_done=lambda: True),
+        followup=SimpleNamespace(send=AsyncMock()),
+    )
+
+    first_task = asyncio.create_task(LoginModal(bot, first.locale).on_submit(first))
+    await entered.wait()
+    second_task = asyncio.create_task(LoginModal(bot, second.locale).on_submit(second))
+    await second_deferred.wait()
+    for _ in range(3):
+        await asyncio.sleep(0)
+    release.set()
+    await asyncio.gather(first_task, second_task)
+
+    assert calls == 1
+    assert quota.retry_after(101, "login") is not None
 
 
 @pytest.mark.parametrize("kind", ["button", "select", "modal"])

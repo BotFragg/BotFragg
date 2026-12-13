@@ -16,6 +16,7 @@ from src.services.auth import AuthService
 from src.services.catalog import CatalogService, Skin
 from src.services.crypto import AuthVault
 from src.services.http import HTTPResult
+from src.services.quotas import QuotaExceeded
 from src.services.shop import ShopService
 from tests.helpers import _fake_jwt, _localized_bot, _localized_interaction
 
@@ -26,6 +27,40 @@ def test_alert_keeps_qotix_direct_skin_input() -> None:
     assert [parameter.name for parameter in command.parameters] == ["skin"]
 
 
+@pytest.mark.usefixtures("backend_database")
+async def test_testalerts_charges_the_storefront_quota() -> None:
+    """A test alert must not bypass the storefront cache-miss quota."""
+    owner = await User.create(id=101)
+    account = await Account.create(
+        puuid="alert-account", user=owner, username="Alert#TEST"
+    )
+    await Alert.create(account=account, skin_uuid=UUID(int=1))
+    shop = NS(storefront=AsyncMock(side_effect=QuotaExceeded(42)))
+    bot = _localized_bot(
+        register_component=lambda *_: None,
+        auth=NS(ensure=AsyncMock(return_value=NS(success=True))),
+        shop=shop,
+        catalog=NS(),
+        emoji_service=NS(),
+    )
+    interaction = _localized_interaction(
+        user=NS(id=owner.id, send=AsyncMock()),
+        response=NS(defer=AsyncMock(), is_done=lambda: True),
+        followup=NS(send=AsyncMock()),
+    )
+
+    await AlertsCog.testalerts.callback(AlertsCog(bot), interaction)
+
+    args, kwargs = shop.storefront.await_args
+    assert args[0].puuid == "alert-account"
+    assert kwargs["quota_user_id"] == owner.id
+    interaction.user.send.assert_not_awaited()
+    sent = interaction.followup.send.await_args.kwargs
+    assert sent["ephemeral"] is True
+    assert "too quickly" in sent["embed"].description
+
+
+@pytest.mark.usefixtures("backend_database")
 @pytest.mark.parametrize("alert_login_valid", [False, True])
 async def test_testalerts_uses_alert_account_login(backend_database, alert_login_valid):
     owner = await User.create(id=101, current_account_id="selected")

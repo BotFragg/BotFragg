@@ -14,9 +14,18 @@ from ...services.alerts import create_alert, first_alert, list_alerts_page, remo
 from ...services.auth import AuthenticationRequired
 from ...services.catalog import Skin
 from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailure
+from ...services.quotas import QuotaExceeded
 from ...services.shop import ShopUnavailable
 from ...views import OwnedActionButton, timestamp
-from ...views.ui import EmbedMessage, embed, error, info, translated, view
+from ...views.ui import (
+    EmbedMessage,
+    embed,
+    error,
+    info,
+    quota_error,
+    translated,
+    view,
+)
 
 # Marks a remove payload that refreshes from an alert ID instead of a page number.
 # It must not contain ':' because persistent custom IDs cannot carry one.
@@ -359,7 +368,9 @@ class AlertsCog(commands.Cog):
             await error(interaction, "error-riot-login-expired")
             return
         try:
-            shop = await self.bot.shop.storefront(alert.account)
+            shop = await self.bot.shop.storefront(
+                alert.account, quota_user_id=interaction.user.id
+            )
             alert = (
                 await alert.persisted_row()
                 .filter(account__user_id=interaction.user.id)
@@ -400,6 +411,9 @@ class AlertsCog(commands.Cog):
             except DISCORD_HTTP_ERRORS:
                 await error(interaction, "test-alerts-dm-failed")
                 return
+        except QuotaExceeded as exc:
+            await quota_error(interaction, exc.retry_after)
+            return
         except ShopUnavailable:
             await error(
                 interaction,

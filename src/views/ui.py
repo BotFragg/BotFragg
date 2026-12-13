@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+import time
 from collections.abc import Iterable
 from datetime import UTC, datetime
 from typing import Any, NotRequired, TypedDict
@@ -144,6 +145,15 @@ async def error(
         message = "error-riot-services-unavailable"
     await _respond(
         interaction, translated(interaction, message, **arguments), colour=RED
+    )
+
+
+async def quota_error(interaction: discord.Interaction, retry_after: float) -> None:
+    """Send the shared private quota error with its relative retry time."""
+    await error(
+        interaction,
+        "error-command-quota",
+        timestamp=timestamp(int(time.time() + retry_after)),
     )
 
 

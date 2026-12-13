@@ -13,6 +13,7 @@ from ..models import Account
 from .auth import AuthService, pd_url, request_with_claims_repair
 from .catalog import Accessory, CatalogService, Skin
 from .http import HTTPClient, HTTPFailure, HTTPResult, RateLimited
+from .quotas import CommandQuota, QuotaExceeded
 
 VP_UUID = "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741"
 RP_UUID = "e59aa87c-4cbf-517a-5983-6e81511be9b7"
@@ -87,12 +88,14 @@ class ShopService:
         http: HTTPClient,
         auth: AuthService,
         catalog: CatalogService,
+        quotas: CommandQuota | None = None,
     ) -> None:
         """Bind dependencies and initialize storefront data and per-account locks."""
         self.config = config
         self.http = http
         self.auth = auth
         self.catalog = catalog
+        self.quotas = quotas
         self._cache: dict[str, ShopData] = {}
         self._retry_at: dict[str, tuple[int, float]] = {}
         self._locks: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
@@ -131,8 +134,18 @@ class ShopService:
             if retry[1] > time.monotonic()
         }
 
-    async def storefront(self, account: Account, *, use_cache: bool = True) -> ShopData:
-        """Return a fresh or unexpired cached storefront for the linked account."""
+    async def storefront(
+        self,
+        account: Account,
+        *,
+        use_cache: bool = True,
+        quota_user_id: int | None = None,
+    ) -> ShopData:
+        """Return a fresh or unexpired cached storefront for the linked account.
+
+        A ``quota_user_id`` charges only cache misses; background jobs omit it and
+        stay exempt from user quotas.
+        """
         async with self._account_lock(account.puuid):
             cached = self._cache.get(account.puuid)
             cache_expires = getattr(cached, "cache_expires", None)
@@ -149,6 +162,17 @@ class ShopService:
                 return cached
             try:
                 headers = await self.auth.auth_headers(account)
+            except HTTPFailure as exc:
+                raise ShopUnavailable(str(exc)) from exc
+            signature = hash(frozenset(headers.items()))
+            retry = self._retry_at.get(account.puuid)
+            if retry and retry[0] == signature and retry[1] > time.monotonic():
+                raise ShopUnavailable("Riot storefront is temporarily unavailable")
+            if quota_user_id is not None and self.quotas is not None:
+                wait = self.quotas.check(quota_user_id, "storefront")
+                if wait is not None:
+                    raise QuotaExceeded(wait)
+            try:
                 return await self._fetch_storefront(account, headers)
             except HTTPFailure as exc:
                 raise ShopUnavailable(str(exc)) from exc

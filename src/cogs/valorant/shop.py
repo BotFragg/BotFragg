@@ -21,6 +21,7 @@ from ...services.accounts import (
 from ...services.auth import AuthenticationRequired
 from ...services.catalog import Bundle
 from ...services.http import HTTPFailure
+from ...services.quotas import QuotaExceeded
 from ...services.shop import (
     AccessoryOffer,
     FeaturedBundle,
@@ -43,7 +44,14 @@ from ...views.shop import (
     night_market_view,
     offer_cards,
 )
-from ...views.ui import account_viewer, embed, error, translated, view
+from ...views.ui import (
+    account_viewer,
+    embed,
+    error,
+    quota_error,
+    translated,
+    view,
+)
 from ...views.video_menus import SHOP_VIDEO_MENU, open_video_menu, send_video
 
 log = logging.getLogger(__name__)
@@ -93,7 +101,12 @@ class ShopCog(commands.Cog):
             await error(interaction, "error-not-registered")
             return
         try:
-            data = await self.bot.shop.storefront(account)
+            data = await self.bot.shop.storefront(
+                account, quota_user_id=interaction.user.id
+            )
+        except QuotaExceeded as exc:
+            await quota_error(interaction, exc.retry_after)
+            return
         except (AuthenticationRequired, ShopUnavailable) as exc:
             await error(interaction, exc)
             return
@@ -247,7 +260,12 @@ class ShopCog(commands.Cog):
             await error(interaction, "error-not-registered")
             return
         try:
-            data = await self.bot.shop.storefront(account)
+            data = await self.bot.shop.storefront(
+                account, quota_user_id=interaction.user.id
+            )
+        except QuotaExceeded as exc:
+            await quota_error(interaction, exc.retry_after)
+            return
         except (AuthenticationRequired, ShopUnavailable) as exc:
             await error(interaction, exc)
             return
@@ -543,7 +561,12 @@ class ShopCog(commands.Cog):
             await error(interaction, "error-account-unavailable")
             return
         try:
-            data = await self.bot.shop.storefront(account)
+            data = await self.bot.shop.storefront(
+                account, quota_user_id=interaction.user.id
+            )
+        except QuotaExceeded as exc:
+            await quota_error(interaction, exc.retry_after)
+            return
         except (AuthenticationRequired, ShopUnavailable) as exc:
             await error(interaction, exc)
             return
@@ -714,7 +737,12 @@ class ShopCog(commands.Cog):
             await error(interaction, "error-account-unavailable")
             return
         try:
-            data = await self.bot.shop.storefront(account)
+            data = await self.bot.shop.storefront(
+                account, quota_user_id=interaction.user.id
+            )
+        except QuotaExceeded as exc:
+            await quota_error(interaction, exc.retry_after)
+            return
         except (AuthenticationRequired, ShopUnavailable) as exc:
             await error(interaction, exc)
             return
@@ -796,7 +824,12 @@ class NightMarketCog(commands.Cog):
             await error(interaction, "error-not-registered")
             return
         try:
-            data = await self.bot.shop.storefront(account)
+            data = await self.bot.shop.storefront(
+                account, quota_user_id=interaction.user.id
+            )
+        except QuotaExceeded as exc:
+            await quota_error(interaction, exc.retry_after)
+            return
         except (AuthenticationRequired, ShopUnavailable) as exc:
             await error(interaction, exc)
             return
