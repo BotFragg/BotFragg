@@ -187,8 +187,8 @@ login-success = Kirjautuneena tilillä **{ $username }**.
 logout-account-not-found = Tiliä ei löytynyt yhdistetyistä tileistäsi.
 logout-success = Kirjauduit ulos tililtä **{ $username }**. Hälytykset ja asetukset säilytettiin.
 deletedata-confirm-required = Aseta **vahvista** arvoksi **True** poistaaksesi tietosi pysyvästi.
-deletedata-no-data = Poistettavia BotFragg-tietoja ei ole.
-deletedata-success = Tietosi poistettiin pysyvästi. Poistettuihin tietoihin sisältyivät yhdistetyt tilit, tunnistetiedot, hälytykset, asetukset ja komentotilastot.
+deletedata-no-data = Poistettavia BotFragg-tietoja ei ole. Komentojen käyttölokit säilytetään enintään { $days } päivää. Moderointitietueet, jos niitä on, säilytetään, kunnes ylläpitäjä poistaa ne.
+deletedata-success = Tilisi tiedot on poistettu pysyvästi. Komentojen käyttölokit säilytetään enintään { $days } päivää. Moderointitietueet, jos niitä on, säilytetään, kunnes ylläpitäjä poistaa ne.
 
 battlepass-summary = **{ $act }** päättyy { $timestamp }
 battlepass-current-act = Nykyinen näytös

@@ -187,8 +187,8 @@ login-success = **{ $username }** 계정으로 로그인했습니다.
 logout-account-not-found = 연동된 계정에서 이 계정을 찾을 수 없습니다.
 logout-success = **{ $username }** 계정에서 로그아웃했습니다. 알림과 설정은 유지됩니다.
 deletedata-confirm-required = 데이터를 영구적으로 삭제하려면 **확인**을 **True**로 설정하세요.
-deletedata-no-data = 삭제할 BotFragg 데이터가 없습니다.
-deletedata-success = 연동된 계정, 자격 증명, 알림, 설정, 명령어 분석을 포함한 모든 데이터가 영구적으로 삭제되었습니다.
+deletedata-no-data = 삭제할 BotFragg 데이터가 없습니다. 명령어 운영 로그는 최대 { $days }일 동안 보관됩니다. 모더레이션 기록이 있는 경우 운영자가 삭제할 때까지 보관됩니다.
+deletedata-success = 계정 데이터가 영구적으로 삭제되었습니다. 명령어 운영 로그는 최대 { $days }일 동안 보관됩니다. 모더레이션 기록이 있는 경우 운영자가 삭제할 때까지 보관됩니다.
 
 battlepass-summary = **{ $act }** 종료일: { $timestamp }
 battlepass-current-act = 현재 액트

@@ -187,8 +187,8 @@ login-success = Sikeres bejelentkezés: **{ $username }**.
 logout-account-not-found = Ez a fiók nem található a kapcsolt fiókjaid között.
 logout-success = Kijelentkeztél ebből a fiókból: **{ $username }**. Az értesítéseid és beállításaid megmaradtak.
 deletedata-confirm-required = Az adataid végleges törléséhez állítsd a **megerosites** értékét **Igen** értékre.
-deletedata-no-data = Nincs törölhető BotFragg-adatod.
-deletedata-success = Véglegesen töröltük az adataidat, beleértve a kapcsolt fiókokat, hitelesítő adatokat, értesítéseket, beállításokat és parancshasználati statisztikákat.
+deletedata-no-data = Nincs törölhető BotFragg-adatod. A parancsok üzemeltetési naplói legfeljebb { $days } napig maradnak meg. A moderációs bejegyzések, ha vannak, addig maradnak meg, amíg egy üzemeltető el nem távolítja őket.
+deletedata-success = A fiókod adatai véglegesen törölve lettek. A parancsok üzemeltetési naplói legfeljebb { $days } napig maradnak meg. A moderációs bejegyzések, ha vannak, addig maradnak meg, amíg egy üzemeltető el nem távolítja őket.
 
 battlepass-summary = **{ $act }** vége: { $timestamp }
 battlepass-current-act = Aktuális felvonás

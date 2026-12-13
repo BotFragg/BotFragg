@@ -187,8 +187,8 @@ login-success = Inloggad som **{ $username }**.
 logout-account-not-found = Kontot hittades inte bland dina länkade konton.
 logout-success = Du har loggat ut från **{ $username }**. Dina aviseringar och inställningar har behållits.
 deletedata-confirm-required = Välj **True** för alternativet **bekräfta** om du vill radera dina data permanent.
-deletedata-no-data = Det finns inga BotFragg-data att radera.
-deletedata-success = Dina data har raderats permanent, inklusive länkade konton, inloggningsuppgifter, aviseringar, inställningar och kommandostatistik.
+deletedata-no-data = Det finns inga BotFragg-data att radera. Driftsloggar för kommandon sparas i upp till { $days } dagar. Modereringsposter, om sådana finns, sparas tills en operatör tar bort dem.
+deletedata-success = Dina kontouppgifter har raderats permanent. Driftsloggar för kommandon sparas i upp till { $days } dagar. Modereringsposter, om sådana finns, sparas tills en operatör tar bort dem.
 
 battlepass-summary = **{ $act }** avslutas { $timestamp }
 battlepass-current-act = Aktuell akt

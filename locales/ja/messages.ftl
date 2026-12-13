@@ -187,8 +187,8 @@ login-success = **{ $username }** としてログインしました。
 logout-account-not-found = このアカウントは連携済みアカウントに見つかりませんでした。
 logout-success = **{ $username }** からログアウトしました。アラートと設定は保持されています。
 deletedata-confirm-required = データを完全に削除するには、**確認** を **True** に設定してください。
-deletedata-no-data = 削除するBotFraggのデータはありません。
-deletedata-success = 連携済みアカウント、認証情報、アラート、設定、コマンド分析を含むあなたのデータを完全に削除しました。
+deletedata-no-data = 削除するBotFraggのデータはありません。コマンドの運用ログは最大 { $days } 日間保持されます。モデレーション記録がある場合は、運営者が削除するまで保持されます。
+deletedata-success = アカウントデータは完全に削除されました。コマンドの運用ログは最大 { $days } 日間保持されます。モデレーション記録がある場合は、運営者が削除するまで保持されます。
 
 battlepass-summary = **{ $act }** は { $timestamp } に終了します
 battlepass-current-act = 現在のアクト

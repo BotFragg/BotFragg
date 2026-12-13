@@ -187,8 +187,8 @@ login-success = Berhasil masuk sebagai **{ $username }**.
 logout-account-not-found = Akun ini tidak ditemukan di antara akun yang Anda tautkan.
 logout-success = Anda keluar dari akun **{ $username }**. Notifikasi dan pengaturan Anda tetap tersimpan.
 deletedata-confirm-required = Atur **konfirmasi** ke **Ya** untuk menghapus data Anda secara permanen.
-deletedata-no-data = Tidak ada data BotFragg yang perlu dihapus.
-deletedata-success = Data Anda telah dihapus secara permanen, termasuk akun tertaut, kredensial, notifikasi, pengaturan, dan analitik perintah.
+deletedata-no-data = Tidak ada data BotFragg yang perlu dihapus. Log operasional perintah disimpan hingga { $days } hari. Catatan moderasi, jika ada, disimpan hingga operator menghapusnya.
+deletedata-success = Data akun Anda telah dihapus secara permanen. Log operasional perintah disimpan hingga { $days } hari. Catatan moderasi, jika ada, disimpan hingga operator menghapusnya.
 
 battlepass-summary = **{ $act }** berakhir pada { $timestamp }
 battlepass-current-act = Act saat ini

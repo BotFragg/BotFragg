@@ -187,8 +187,8 @@ login-success = Logged in as **{ $username }**.
 logout-account-not-found = This account was not found in your linked accounts.
 logout-success = Logged out of **{ $username }**. Your alerts and settings have been kept.
 deletedata-confirm-required = Set **confirm** to **True** to permanently delete your data.
-deletedata-no-data = There is no BotFragg data to delete.
-deletedata-success = Your data has been permanently deleted, including linked accounts, credentials, alerts, settings, and command analytics.
+deletedata-no-data = There is no BotFragg data to delete. Operational command logs are retained for up to { $days } days. Moderation records, if any, are retained until an operator removes them.
+deletedata-success = Your account data has been permanently deleted. Operational command logs are retained for up to { $days } days. Moderation records, if any, are retained until an operator removes them.
 
 battlepass-summary = **{ $act }** ends { $timestamp }
 battlepass-current-act = Current act

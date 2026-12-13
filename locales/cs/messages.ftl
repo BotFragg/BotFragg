@@ -187,8 +187,8 @@ login-success = Jste přihlášeni jako **{ $username }**.
 logout-account-not-found = Tento účet nebyl mezi vašimi propojenými účty nalezen.
 logout-success = Odhlásili jste se z účtu **{ $username }**. Vaše upozornění a nastavení zůstala zachována.
 deletedata-confirm-required = Pro trvalé smazání dat nastavte **potvrdit** na **True**.
-deletedata-no-data = Nemáte žádná data BotFragg, která by bylo možné smazat.
-deletedata-success = Vaše data byla trvale smazána, včetně propojených účtů, přihlašovacích údajů, upozornění, nastavení a analýz použití příkazů.
+deletedata-no-data = Nemáte žádná data BotFragg, která by bylo možné smazat. Provozní záznamy příkazů se uchovávají až { $days } dní. Záznamy o moderaci, pokud existují, se uchovávají, dokud je operátor neodstraní.
+deletedata-success = Data tvého účtu byla trvale smazána. Provozní záznamy příkazů se uchovávají až { $days } dní. Záznamy o moderaci, pokud existují, se uchovávají, dokud je operátor neodstraní.
 
 battlepass-summary = **{ $act }** končí { $timestamp }
 battlepass-current-act = Aktuální akt

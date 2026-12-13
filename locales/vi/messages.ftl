@@ -187,8 +187,8 @@ login-success = Đã đăng nhập với tên **{ $username }**.
 logout-account-not-found = Không tìm thấy tài khoản này trong các tài khoản đã liên kết.
 logout-success = Đã đăng xuất khỏi **{ $username }**. Cảnh báo và cài đặt của bạn vẫn được giữ lại.
 deletedata-confirm-required = Để xóa vĩnh viễn dữ liệu, hãy đặt **xác-nhận** thành **True**.
-deletedata-no-data = Không có dữ liệu BotFragg nào để xóa.
-deletedata-success = Dữ liệu của bạn đã bị xóa vĩnh viễn, bao gồm tài khoản đã liên kết, thông tin đăng nhập, cảnh báo, cài đặt và thống kê lệnh.
+deletedata-no-data = Không có dữ liệu BotFragg nào để xóa. Nhật ký vận hành lệnh được lưu tối đa { $days } ngày. Hồ sơ kiểm duyệt, nếu có, được lưu giữ cho đến khi người vận hành xóa chúng.
+deletedata-success = Dữ liệu tài khoản của bạn đã bị xóa vĩnh viễn. Nhật ký vận hành lệnh được lưu tối đa { $days } ngày. Hồ sơ kiểm duyệt, nếu có, được lưu giữ cho đến khi người vận hành xóa chúng.
 
 battlepass-summary = **{ $act }** kết thúc vào { $timestamp }
 battlepass-current-act = Act hiện tại

@@ -187,8 +187,8 @@ login-success = **{ $username }** olarak giriş yaptınız.
 logout-account-not-found = Bu hesap, bağlı hesaplarınız arasında bulunamadı.
 logout-success = **{ $username }** hesabından çıkış yaptınız. Uyarılarınız ve ayarlarınız korundu.
 deletedata-confirm-required = Verilerinizi kalıcı olarak silmek için **onayla** seçeneğini **True** olarak ayarlayın.
-deletedata-no-data = Silinecek BotFragg veriniz yok.
-deletedata-success = Bağlı hesaplar, kimlik bilgileri, uyarılar, ayarlar, komut analizleri dahil tüm verileriniz kalıcı olarak silindi.
+deletedata-no-data = Silinecek BotFragg veriniz yok. Operasyonel komut günlükleri en fazla { $days } gün saklanır. Moderasyon kayıtları varsa bir operatör kaldırana kadar saklanır.
+deletedata-success = Hesap verileriniz kalıcı olarak silindi. Operasyonel komut günlükleri en fazla { $days } gün saklanır. Moderasyon kayıtları varsa bir operatör kaldırana kadar saklanır.
 
 battlepass-summary = **{ $act }** { $timestamp } tarihinde sona eriyor
 battlepass-current-act = Mevcut Aşama

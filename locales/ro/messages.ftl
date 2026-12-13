@@ -187,8 +187,8 @@ login-success = Te-ai conectat ca **{ $username }**.
 logout-account-not-found = Acest cont nu a fost găsit printre conturile tale conectate.
 logout-success = Te-ai deconectat din contul **{ $username }**. Alertele și setările tale au fost păstrate.
 deletedata-confirm-required = Setează opțiunea **confirmă** la **True** pentru a șterge definitiv datele.
-deletedata-no-data = Nu există date BotFragg de șters.
-deletedata-success = Datele tale au fost șterse definitiv: conturile conectate, datele de autentificare, alertele, setările și statisticile comenzilor.
+deletedata-no-data = Nu există date BotFragg de șters. Jurnalele operaționale ale comenzilor sunt păstrate până la { $days } zile. Înregistrările de moderare, dacă există, sunt păstrate până când un operator le elimină.
+deletedata-success = Datele contului tău au fost șterse definitiv. Jurnalele operaționale ale comenzilor sunt păstrate până la { $days } zile. Înregistrările de moderare, dacă există, sunt păstrate până când un operator le elimină.
 
 battlepass-summary = **{ $act }** se încheie { $timestamp }
 battlepass-current-act = Actul curent

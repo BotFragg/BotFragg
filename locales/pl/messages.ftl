@@ -187,8 +187,8 @@ login-success = Zalogowano jako **{ $username }**.
 logout-account-not-found = Nie znaleziono tego konta wśród połączonych kont.
 logout-success = Wylogowano konto **{ $username }**. Twoje alerty i ustawienia zostały zachowane.
 deletedata-confirm-required = Ustaw **potwierdz** na **Tak**, aby trwale usunąć swoje dane.
-deletedata-no-data = Brak danych BotFragg do usunięcia.
-deletedata-success = Twoje dane zostały trwale usunięte, w tym połączone konta, dane logowania, alerty, ustawienia i statystyki użycia poleceń.
+deletedata-no-data = Brak danych BotFragg do usunięcia. Operacyjne dzienniki poleceń są przechowywane do { $days } dni. Zapisy moderacji, jeśli istnieją, są przechowywane, dopóki operator ich nie usunie.
+deletedata-success = Dane Twojego konta zostały trwale usunięte. Operacyjne dzienniki poleceń są przechowywane do { $days } dni. Zapisy moderacji, jeśli istnieją, są przechowywane, dopóki operator ich nie usunie.
 
 battlepass-summary = **{ $act }** kończy się { $timestamp }
 battlepass-current-act = Aktualny akt

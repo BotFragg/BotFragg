@@ -187,8 +187,8 @@ login-success = Prijava je uspjela za račun **{ $username }**.
 logout-account-not-found = Ovaj račun nije pronađen među povezanim računima.
 logout-success = Odjavljen je račun **{ $username }**. Tvoje obavijesti i postavke su sačuvane.
 deletedata-confirm-required = Postavi **potvrdi** na **Da** za trajno brisanje podataka.
-deletedata-no-data = Nema BotFragg podataka za brisanje.
-deletedata-success = Tvoji podaci trajno su izbrisani, uključujući povezane račune, vjerodajnice, obavijesti, postavke i statistiku korištenja naredbi.
+deletedata-no-data = Nema BotFragg podataka za brisanje. Operativni zapisi naredbi čuvaju se do { $days } dana. Zapisi moderiranja, ako postoje, čuvaju se dok ih operater ne ukloni.
+deletedata-success = Podaci tvog računa trajno su izbrisani. Operativni zapisi naredbi čuvaju se do { $days } dana. Zapisi moderiranja, ako postoje, čuvaju se dok ih operater ne ukloni.
 
 battlepass-summary = **{ $act }** završava { $timestamp }
 battlepass-current-act = Trenutačni čin

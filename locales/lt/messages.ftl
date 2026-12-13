@@ -187,8 +187,8 @@ login-success = Prisijungta kaip **{ $username }**.
 logout-account-not-found = Ši paskyra nerasta tarp susietų paskyrų.
 logout-success = Atsijungta nuo paskyros **{ $username }**. Tavo pranešimai ir nustatymai išsaugoti.
 deletedata-confirm-required = Nustatyk **patvirtinti** į **Taip**, kad visam laikui ištrintum duomenis.
-deletedata-no-data = Nėra „BotFragg“ duomenų, kuriuos būtų galima ištrinti.
-deletedata-success = Tavo duomenys visam laikui ištrinti, įskaitant susietas paskyras, prisijungimo duomenis, pranešimus, nustatymus ir komandų naudojimo statistiką.
+deletedata-no-data = Nėra „BotFragg“ duomenų, kuriuos būtų galima ištrinti. Komandų operacijų žurnalai saugomi iki { $days } dienų. Moderavimo įrašai, jei jų yra, saugomi tol, kol operatorius juos pašalina.
+deletedata-success = Tavo paskyros duomenys visam laikui ištrinti. Komandų operacijų žurnalai saugomi iki { $days } dienų. Moderavimo įrašai, jei jų yra, saugomi tol, kol operatorius juos pašalina.
 
 battlepass-summary = **{ $act }** baigiasi { $timestamp }
 battlepass-current-act = Dabartinis aktas

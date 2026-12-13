@@ -187,8 +187,8 @@ login-success = 已以 **{ $username }** 身份登录。
 logout-account-not-found = 在已关联的账号中未找到此账号。
 logout-success = 已登出 **{ $username }**。你的提醒和设置已保留。
 deletedata-confirm-required = 如需永久删除数据，请将 **确认** 设为 **True**。
-deletedata-no-data = 没有可删除的 BotFragg 数据。
-deletedata-success = 你的数据已被永久删除，包括已关联账号、凭据、提醒、设置和命令分析数据。
+deletedata-no-data = 没有可删除的 BotFragg 数据。操作命令日志最多保留 { $days } 天。审核记录（如有）将保留至运营者将其移除。
+deletedata-success = 你的账号数据已被永久删除。操作命令日志最多保留 { $days } 天。审核记录（如有）将保留至运营者将其移除。
 
 battlepass-summary = **{ $act }** 将于 { $timestamp } 结束
 battlepass-current-act = 当前幕

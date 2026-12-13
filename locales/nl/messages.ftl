@@ -187,8 +187,8 @@ login-success = Je bent ingelogd als **{ $username }**.
 logout-account-not-found = Dit account staat niet bij je gekoppelde accounts.
 logout-success = Je bent uitgelogd bij **{ $username }**. Je meldingen en instellingen zijn behouden.
 deletedata-confirm-required = Stel **bevestigen** in op **Ja** om je gegevens permanent te verwijderen.
-deletedata-no-data = Er zijn geen BotFragg-gegevens om te verwijderen.
-deletedata-success = Je gegevens zijn permanent verwijderd, inclusief gekoppelde accounts, inloggegevens, meldingen, instellingen en statistieken over opdrachtgebruik.
+deletedata-no-data = Er zijn geen BotFragg-gegevens om te verwijderen. Operationele opdrachtlogboeken worden tot { $days } dagen bewaard. Moderatiegegevens, indien aanwezig, worden bewaard tot een operator ze verwijdert.
+deletedata-success = Je accountgegevens zijn permanent verwijderd. Operationele opdrachtlogboeken worden tot { $days } dagen bewaard. Moderatiegegevens, indien aanwezig, worden bewaard tot een operator ze verwijdert.
 
 battlepass-summary = **{ $act }** eindigt op { $timestamp }
 battlepass-current-act = Huidige act

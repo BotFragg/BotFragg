@@ -187,8 +187,8 @@ login-success = Accesso effettuato con **{ $username }**.
 logout-account-not-found = Questo account non è presente tra quelli collegati.
 logout-success = Hai disconnesso **{ $username }**. I tuoi avvisi e le tue impostazioni sono stati conservati.
 deletedata-confirm-required = Imposta **conferma** su **Sì** per eliminare definitivamente i tuoi dati.
-deletedata-no-data = Non ci sono dati BotFragg da eliminare.
-deletedata-success = I tuoi dati sono stati eliminati definitivamente, inclusi account collegati, credenziali, avvisi, impostazioni e statistiche dei comandi.
+deletedata-no-data = Non ci sono dati BotFragg da eliminare. I log operativi dei comandi vengono conservati fino a { $days } giorni. I registri di moderazione, se presenti, vengono conservati finché un operatore non li rimuove.
+deletedata-success = I dati del tuo account sono stati eliminati definitivamente. I log operativi dei comandi vengono conservati fino a { $days } giorni. I registri di moderazione, se presenti, vengono conservati finché un operatore non li rimuove.
 
 battlepass-summary = **{ $act }** termina il { $timestamp }
 battlepass-current-act = Atto attuale
