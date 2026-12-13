@@ -91,6 +91,9 @@ class DiscordLogHandler(logging.Handler):
             self.handleError(record)
 
 
+DAILY_BAN_REFRESH_SECONDS = 5.0
+
+
 class TasksCog(commands.Cog):
     """Own periodic application jobs and stop them cleanly when unloaded."""
 
@@ -186,6 +189,7 @@ class TasksCog(commands.Cog):
 
     async def run_alerts(self) -> dict[str, int]:
         """Process eligible users' shops and return counts for the completed run."""
+        await self.bot.moderation.reload()
         summary = await run_daily_alerts(
             self.bot.shop,
             alert_concurrency=self.bot.config.alert_concurrency,
@@ -193,6 +197,7 @@ class TasksCog(commands.Cog):
             dry_run=False,
             on_shop=self._deliver_daily_alert_result,
             on_credentials_expired=self._credentials_expired,
+            skip_user=self._skip_banned,
         )
         log.info(
             "daily run finished: "
@@ -203,6 +208,11 @@ class TasksCog(commands.Cog):
             f"delivery {summary['delivery_failures']})"
         )
         return summary
+
+    async def _skip_banned(self, user_id: int) -> bool:
+        """Refresh with the shorter daily window and report whether the user is banned."""
+        await self.bot.moderation.refresh_if_stale(max_age=DAILY_BAN_REFRESH_SECONDS)
+        return self.bot.moderation.is_banned(user_id, None)
 
     @tasks.loop(time=time(0, 15, tzinfo=UTC))
     async def analytics_retention(self) -> None:

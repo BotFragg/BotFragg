@@ -158,3 +158,38 @@ class DevAnnouncementRead(Model):
 
         unique_together = (("user_id", "announcement_id"),)
         indexes = (Index(fields=["user_id"]),)
+
+
+class ModerationTarget(Model):
+    """Store the current ban state for one Discord user or server."""
+
+    id = fields.IntField(primary_key=True)
+    target_type = fields.CharField(max_length=8)
+    target_id = fields.BigIntField()
+    active = fields.BooleanField(default=False)
+    reason = fields.CharField(max_length=500, null=True)
+    updated_by = fields.BigIntField()
+    created_at = fields.DatetimeField(auto_now_add=True)
+    updated_at = fields.DatetimeField(auto_now=True)
+
+    class Meta:
+        """Keep one state row per target."""
+
+        unique_together = (("target_type", "target_id"),)
+
+
+class ModerationEvent(Model):
+    """Retain an append-only ban or unban audit entry."""
+
+    id = fields.IntField(primary_key=True)
+    target_type = fields.CharField(max_length=8)
+    target_id = fields.BigIntField()
+    action = fields.CharField(max_length=8)
+    reason = fields.CharField(max_length=500, null=True)
+    actor_id = fields.BigIntField()
+    created_at = fields.DatetimeField(auto_now_add=True)
+
+    class Meta:
+        """Index the target and time used by history lookups."""
+
+        indexes = (Index(fields=["target_type", "target_id", "created_at"]),)

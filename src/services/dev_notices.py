@@ -20,6 +20,8 @@ log = logging.getLogger(__name__)
 
 READ_ACTION = "dev_announce_read"
 READ_CUSTOM_ID_PREFIX = f"botfragg:{READ_ACTION}:"
+BAN_EXEMPT_COMMANDS = frozenset({"logout", "settings"})
+BAN_EXEMPT_SELECT_PREFIX = "botfragg_select:setting:"
 
 
 def _read_action(interaction: discord.Interaction[Any]) -> bool:
@@ -27,6 +29,17 @@ def _read_action(interaction: discord.Interaction[Any]) -> bool:
     data = getattr(interaction, "data", None)
     custom_id = data.get("custom_id") if isinstance(data, dict) else None
     return isinstance(custom_id, str) and custom_id.startswith(READ_CUSTOM_ID_PREFIX)
+
+
+def _self_service(interaction: discord.Interaction[Any]) -> bool:
+    """Return whether a banned user may still manage their own account data."""
+    data = getattr(interaction, "data", None)
+    if not isinstance(data, dict):
+        return False
+    if data.get("name") in BAN_EXEMPT_COMMANDS:
+        return True
+    custom_id = data.get("custom_id")
+    return isinstance(custom_id, str) and custom_id.startswith(BAN_EXEMPT_SELECT_PREFIX)
 
 
 class DevNotices:
@@ -125,14 +138,36 @@ class DevNotices:
             )
         return card
 
+    def banned_embed(self, locale: discord.Locale | str | None) -> discord.Embed:
+        """Build the private embed shown when a moderation ban blocks an interaction."""
+        return discord.Embed(
+            description=self.bot.translator.text(locale, "moderation-banned"),
+            colour=0xFD4553,
+        )
+
     async def allow(self, interaction: discord.Interaction[Any]) -> bool:
-        """Allow an interaction unless maintenance blocks it, failing open."""
+        """Allow an interaction unless a ban or maintenance blocks it.
+
+        The ban check fails closed; maintenance keeps its existing fail-open behavior.
+        """
+        if interaction.type is discord.InteractionType.autocomplete:
+            return True
+        await self.bot.moderation.refresh_if_stale()
+        banned = self.bot.moderation.is_banned(
+            interaction.user.id, interaction.guild_id
+        )
         try:
-            if interaction.type is discord.InteractionType.autocomplete:
-                return True
-            if not self._maintenance:
-                return True
             if await self.bot.is_owner(interaction.user):
+                return True
+            if banned and not _self_service(interaction):
+                try:
+                    await interaction.response.send_message(
+                        embed=self.banned_embed(interaction.locale), ephemeral=True
+                    )
+                except Exception:
+                    log.exception("Could not deliver the moderation ban notice")
+                return False
+            if not self._maintenance:
                 return True
             if _read_action(interaction):
                 return True
@@ -141,8 +176,8 @@ class DevNotices:
             )
             return False
         except Exception:
-            log.exception("Could not enforce the dev maintenance gate")
-            return True
+            log.exception("Could not enforce the interaction gate")
+            return not banned
 
     async def deliver(self, interaction: discord.Interaction[Any]) -> None:
         """Send the newest unread announcement privately, swallowing errors."""

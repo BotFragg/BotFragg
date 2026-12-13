@@ -177,6 +177,140 @@ async def test_daily_database_retry_does_not_repeat_delivered_accounts(monkeypat
     ]
 
 
+@pytest.mark.usefixtures("database")
+async def test_daily_run_skips_a_banned_user() -> None:
+    """A banned user's alerts must not trigger Riot work or a DM."""
+    skin = Skin(str(UUID(int=1)), "offer", "Synthetic", None, None)
+    for user_id in (201, 202):
+        owner = await User.create(id=user_id)
+        account = await Account.create(
+            puuid=f"skip-{user_id}", user=owner, username="Synthetic#TEST"
+        )
+        await Alert.create(account=account, skin_uuid=skin.uuid)
+    delivery = AsyncMock(return_value=0)
+
+    async def skip(user_id: int) -> bool:
+        return user_id == 201
+
+    summary = await run_daily_alerts(
+        NS(storefront=AsyncMock(return_value=shop_data(skin.uuid))),
+        alert_concurrency=1,
+        delay_between_alerts_seconds=0,
+        dry_run=False,
+        on_shop=delivery,
+        on_credentials_expired=AsyncMock(return_value=0),
+        skip_user=skip,
+    )
+
+    assert summary["users"] == 1
+    assert summary["shops"] == 1
+    assert [call.args[0] for call in delivery.await_args_list] == [202]
+
+
+@pytest.mark.usefixtures("database")
+async def test_daily_run_rechecks_the_ban_before_processing() -> None:
+    """A ban after the initial filter must stop the user's storefront work."""
+    owner = await User.create(id=301)
+    account = await Account.create(
+        puuid="recheck-process", user=owner, username="Synthetic#TEST"
+    )
+    skin = Skin(str(UUID(int=2)), "offer", "Synthetic", None, None)
+    await Alert.create(account=account, skin_uuid=skin.uuid)
+    shop = NS(storefront=AsyncMock(return_value=shop_data(skin.uuid)))
+    delivery = AsyncMock(return_value=0)
+    calls = 0
+
+    async def skip(user_id: int) -> bool:
+        nonlocal calls
+        calls += 1
+        return calls > 1
+
+    summary = await run_daily_alerts(
+        shop,
+        alert_concurrency=1,
+        delay_between_alerts_seconds=0,
+        dry_run=False,
+        on_shop=delivery,
+        on_credentials_expired=AsyncMock(return_value=0),
+        skip_user=skip,
+    )
+
+    assert summary["users"] == 1
+    assert summary["shops"] == 0
+    shop.storefront.assert_not_awaited()
+    delivery.assert_not_awaited()
+
+
+@pytest.mark.usefixtures("database")
+async def test_daily_run_rechecks_the_ban_before_delivery() -> None:
+    """A ban during the storefront fetch must stop the DM."""
+    owner = await User.create(id=302)
+    account = await Account.create(
+        puuid="recheck-delivery", user=owner, username="Synthetic#TEST"
+    )
+    skin = Skin(str(UUID(int=3)), "offer", "Synthetic", None, None)
+    await Alert.create(account=account, skin_uuid=skin.uuid)
+    shop = NS(storefront=AsyncMock(return_value=shop_data(skin.uuid)))
+    delivery = AsyncMock(return_value=0)
+    calls = 0
+
+    async def skip(user_id: int) -> bool:
+        nonlocal calls
+        calls += 1
+        return calls > 2
+
+    summary = await run_daily_alerts(
+        shop,
+        alert_concurrency=1,
+        delay_between_alerts_seconds=0,
+        dry_run=False,
+        on_shop=delivery,
+        on_credentials_expired=AsyncMock(return_value=0),
+        skip_user=skip,
+    )
+
+    assert summary["users"] == 1
+    assert summary["shops"] == 1
+    shop.storefront.assert_awaited_once()
+    delivery.assert_not_awaited()
+
+
+@pytest.mark.usefixtures("database")
+async def test_daily_run_rechecks_the_ban_before_the_expired_dm() -> None:
+    """A ban during the fetch must stop the expired-credentials DM."""
+    owner = await User.create(id=303)
+    account = await Account.create(
+        puuid="recheck-expired", user=owner, username="Synthetic#TEST"
+    )
+    skin = Skin(str(UUID(int=4)), "offer", "Synthetic", None, None)
+    await Alert.create(account=account, skin_uuid=skin.uuid)
+    shop = NS(
+        storefront=AsyncMock(
+            side_effect=AuthenticationRequired("Synthetic expired login")
+        )
+    )
+    expired = AsyncMock(return_value=0)
+    calls = 0
+
+    async def skip(user_id: int) -> bool:
+        nonlocal calls
+        calls += 1
+        return calls > 2
+
+    summary = await run_daily_alerts(
+        shop,
+        alert_concurrency=1,
+        delay_between_alerts_seconds=0,
+        dry_run=False,
+        on_shop=AsyncMock(return_value=0),
+        on_credentials_expired=expired,
+        skip_user=skip,
+    )
+
+    assert summary["expired_logins"] == 1
+    expired.assert_not_awaited()
+
+
 async def test_exhausted_database_retries_do_not_abort_other_users(
     backend_database, monkeypatch
 ):

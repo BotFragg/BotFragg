@@ -463,12 +463,17 @@ async def test_setup_hook_passes_bot_settings_to_database(
         """Record the notice-state load that follows database initialization."""
         setup_order.append("notices")
 
+    async def load_moderation() -> None:
+        """Record the moderation-state load that follows the notice state."""
+        setup_order.append("moderation")
+
     async def no_op(*args: object, **kwargs: object) -> None:
         """Provide an intentionally empty callback for this test."""
         return None
 
     monkeypatch.setattr("src.bot.connect_database", connect_database)
     monkeypatch.setattr(bot.dev_notices, "load", load_notices)
+    monkeypatch.setattr(bot.moderation, "load", load_moderation)
     monkeypatch.setattr(bot.riot_http, "start", no_op)
     monkeypatch.setattr(bot.auth, "refresh_version", no_op)
     monkeypatch.setattr(bot.catalog, "load", no_op)
@@ -483,7 +488,7 @@ async def test_setup_hook_passes_bot_settings_to_database(
         "settings": bot.config,
         "generate_schemas": True,
     }
-    assert setup_order[:2] == ["database", "notices"]
+    assert setup_order[:3] == ["database", "notices", "moderation"]
 
 
 async def test_guild_log_transport_failure_does_not_escape(monkeypatch):

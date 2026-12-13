@@ -89,7 +89,7 @@ class CrosshairView(discord.ui.View):
         self.add_item(RefreshButton(interaction))
 
     async def interaction_check(self, interaction: discord.Interaction[Any]) -> bool:
-        """Block this control while dev maintenance is enabled."""
+        """Block this control while maintenance or a moderation ban applies."""
         return await interaction.client.dev_notices.allow(interaction)
 
     @staticmethod
@@ -253,7 +253,7 @@ class ShareConfirmView(discord.ui.View):
         self.cancel.label = translated(interaction, "crosshair-share-cancel")
 
     async def interaction_check(self, interaction: discord.Interaction[Any]) -> bool:
-        """Block this control while dev maintenance is enabled."""
+        """Block this control while maintenance or a moderation ban applies."""
         return await interaction.client.dev_notices.allow(interaction)
 
     @discord.ui.button(label="Post", style=discord.ButtonStyle.success)

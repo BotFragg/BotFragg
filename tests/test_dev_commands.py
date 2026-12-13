@@ -13,8 +13,15 @@ from tortoise.exceptions import DBConnectionError, IntegrityError
 
 from src.cogs.dev import DevCog
 from src.localization import BotFraggTranslator
-from src.models import DevAnnouncement, DevAnnouncementRead, DevMaintenance
+from src.models import (
+    DevAnnouncement,
+    DevAnnouncementRead,
+    DevMaintenance,
+    ModerationEvent,
+    ModerationTarget,
+)
 from src.services.dev_notices import DevNotices
+from src.services.moderation import ModerationService
 from src.services.shop import ShopService
 from tests.helpers import (
     TEST_TRANSLATOR,
@@ -49,6 +56,15 @@ def _bot(**attributes: object) -> SimpleNamespace:
         "translator": TEST_TRANSLATOR,
         "is_owner": AsyncMock(return_value=True),
         "component_handlers": handlers,
+        "owner_id": None,
+        "owner_ids": set(),
+        "moderation": SimpleNamespace(
+            is_banned=Mock(return_value=False),
+            ban=AsyncMock(return_value=(True, 1)),
+            unban=AsyncMock(return_value=(True, 1)),
+            ban_count=AsyncMock(return_value=0),
+            latest_ban=AsyncMock(return_value=None),
+        ),
     }
     values.update(attributes)
     bot = SimpleNamespace(**values)
@@ -86,11 +102,11 @@ async def test_clear_all_cached_storefronts_empties_the_snapshot() -> None:
     assert shop._retry_at == {}
 
 
-def test_dev_group_exposes_the_four_owner_commands() -> None:
+def test_dev_group_exposes_the_owner_commands() -> None:
     """Verify the group command names and owner-only extras."""
     names = {command.name for command in DevCog.dev.commands}
 
-    assert names == {"maintenance", "announce", "sync-cache", "inspect"}
+    assert names == {"maintenance", "announce", "sync-cache", "inspect", "ban", "unban"}
     assert all(
         command.extras == {"owner_only": True} for command in DevCog.dev.commands
     )
@@ -103,6 +119,8 @@ def test_dev_group_exposes_the_four_owner_commands() -> None:
         ("announce", ("hello",)),
         ("sync_cache", ()),
         ("inspect", ("user", "123")),
+        ("ban", ("user", "123")),
+        ("unban", ("user", "123")),
     ],
 )
 async def test_dev_commands_reject_non_owners(
@@ -500,6 +518,237 @@ async def test_inspect_reports_a_missing_server() -> None:
     sent = followup.sent[0]
     assert sent["ephemeral"] is True
     assert sent["embed"].description == _text("dev-inspect-server-missing")
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_persists_the_state_event_and_reason() -> None:
+    """Verify /dev ban stores the target, records one event, and confirms the count."""
+    moderation = ModerationService()
+    cog = DevCog(_bot(moderation=moderation))
+    interaction, response, followup = _interaction(user_id=9)
+
+    await DevCog.ban.callback(cog, interaction, "user", "123", "Abuse")
+
+    target = await ModerationTarget.get(target_type="user", target_id=123)
+    assert (target.active, target.reason, target.updated_by) == (True, "Abuse", 9)
+    event = await ModerationEvent.get(target_type="user", target_id=123)
+    assert (event.action, event.reason, event.actor_id) == ("ban", "Abuse", 9)
+    assert moderation.is_banned(123, None) is True
+    assert response.deferred == [{"thinking": True, "ephemeral": True}]
+    sent = followup.sent[0]
+    assert sent["ephemeral"] is True
+    assert sent["embed"].description == _text(
+        "dev-ban-success", type="user", id=123, count=1
+    )
+    assert [(field.name, field.value) for field in sent["embed"].fields] == [
+        (_text("dev-maintenance-reason"), "Abuse")
+    ]
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_server_reports_the_retained_count_without_a_reason_field() -> None:
+    """Verify a server ban applies to the guild and omits an absent reason."""
+    moderation = ModerationService()
+    cog = DevCog(_bot(moderation=moderation))
+    interaction, _, followup = _interaction()
+
+    await DevCog.ban.callback(cog, interaction, "server", "456", None)
+
+    assert moderation.is_banned(None, 456) is True
+    sent = followup.sent[0]
+    assert sent["embed"].description == _text(
+        "dev-ban-success", type="server", id=456, count=1
+    )
+    assert sent["embed"].fields == []
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_twice_reports_already_banned_without_a_second_event() -> None:
+    """Verify repeating a ban leaves one state row and one ban event."""
+    moderation = ModerationService()
+    cog = DevCog(_bot(moderation=moderation))
+    first, _, _ = _interaction()
+    second, _, followup = _interaction()
+
+    await DevCog.ban.callback(cog, first, "user", "123", "Abuse")
+    await DevCog.ban.callback(cog, second, "user", "123", "Abuse again")
+
+    assert await ModerationEvent.filter(action="ban").count() == 1
+    assert await ModerationTarget.filter().count() == 1
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-ban-already", type="user", id=123, count=1
+    )
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_rejects_an_owner_target() -> None:
+    """Verify a bot owner cannot be banned and no state row is created."""
+    cog = DevCog(_bot(owner_ids={123}))
+    interaction, response, _ = _interaction()
+
+    await DevCog.ban.callback(cog, interaction, "user", "123", "Abuse")
+
+    assert await ModerationTarget.filter().count() == 0
+    assert response.sent[0]["embed"].description == _text("dev-ban-owner")
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_rejects_an_invalid_id() -> None:
+    """Verify an unparseable ID is rejected before the service is called."""
+    moderation = SimpleNamespace(ban=AsyncMock())
+    cog = DevCog(_bot(moderation=moderation))
+    interaction, response, _ = _interaction()
+
+    await DevCog.ban.callback(cog, interaction, "user", "1" * 21, None)
+
+    moderation.ban.assert_not_awaited()
+    assert response.sent[0]["embed"].description == _text("dev-inspect-id-invalid")
+
+
+@pytest.mark.usefixtures("database")
+async def test_unban_restores_access_and_keeps_the_history() -> None:
+    """Verify /dev unban clears the state reason but retains both events."""
+    moderation = ModerationService()
+    cog = DevCog(_bot(moderation=moderation))
+    banning, _, _ = _interaction()
+    unbanning, _, followup = _interaction(user_id=10)
+
+    await DevCog.ban.callback(cog, banning, "user", "123", "Abuse")
+    await DevCog.unban.callback(cog, unbanning, "user", "123", "Appeal accepted")
+
+    target = await ModerationTarget.get(target_type="user", target_id=123)
+    assert (target.active, target.reason, target.updated_by) == (False, None, 10)
+    assert moderation.is_banned(123, None) is False
+    events = await ModerationEvent.filter(target_type="user", target_id=123)
+    assert [(event.action, event.reason) for event in events] == [
+        ("ban", "Abuse"),
+        ("unban", "Appeal accepted"),
+    ]
+    sent = followup.sent[0]
+    assert sent["embed"].description == _text(
+        "dev-unban-success", type="user", id=123, count=1
+    )
+    assert [(field.name, field.value) for field in sent["embed"].fields] == [
+        (_text("dev-maintenance-reason"), "Appeal accepted")
+    ]
+
+
+@pytest.mark.usefixtures("database")
+async def test_unban_reports_a_target_that_is_not_banned() -> None:
+    """Verify unbanning an unbanned target creates nothing and says so."""
+    cog = DevCog(_bot(moderation=ModerationService()))
+    interaction, _, followup = _interaction()
+
+    await DevCog.unban.callback(cog, interaction, "server", "456", None)
+
+    assert await ModerationEvent.filter().count() == 0
+    assert await ModerationTarget.filter().count() == 0
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-unban-not-banned", type="server", id=456
+    )
+
+
+@pytest.mark.usefixtures("database")
+async def test_second_ban_cycle_reports_the_total_ban_count() -> None:
+    """Verify the confirmation reports every retained ban for the target."""
+    moderation = ModerationService()
+    cog = DevCog(_bot(moderation=moderation))
+    for callback in (DevCog.ban, DevCog.unban):
+        interaction, _, _ = _interaction()
+        await callback.callback(cog, interaction, "user", "123", None)
+    third, _, followup = _interaction()
+
+    await DevCog.ban.callback(cog, third, "user", "123", None)
+
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-ban-success", type="user", id=123, count=2
+    )
+    assert moderation.is_banned(123, None) is True
+
+
+@pytest.mark.usefixtures("database")
+async def test_inspect_cards_show_the_ban_state_and_latest_ban(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """Verify user and server inspection cards include retained moderation detail."""
+
+    async def command_stats(**_filters: object) -> tuple[int, None]:
+        """Return empty command analytics."""
+        return 0, None
+
+    monkeypatch.setattr("src.cogs.dev.command_stats", command_stats)
+    moderation = ModerationService()
+    await moderation.ban("user", 123, "Chargeback", 9)
+    await moderation.ban("server", 456, "Raid", 9)
+
+    class User:
+        """Supply the Discord user fields shown by the diagnostic embed."""
+
+        id = 123
+        display_avatar = SimpleNamespace(url="https://example.com/avatar.png")
+
+        def __str__(self) -> str:
+            """Return a stable username for the output assertion."""
+            return "Player#0001"
+
+    server = SimpleNamespace(
+        id=456,
+        owner_id=789,
+        name="Test server",
+        member_count=40,
+        channels=[],
+        roles=[],
+        created_at=datetime(2024, 1, 1, tzinfo=UTC),
+        icon=None,
+    )
+    cog = DevCog(
+        _bot(
+            moderation=moderation,
+            get_user=Mock(return_value=User()),
+            get_guild=Mock(return_value=server),
+            guilds=[],
+        )
+    )
+    user_interaction, _, user_followup = _interaction()
+    server_interaction, _, server_followup = _interaction()
+
+    await DevCog.inspect.callback(cog, user_interaction, "user", "123")
+    await DevCog.inspect.callback(cog, server_interaction, "server", "456")
+
+    user_card = user_followup.sent[0]["embed"].description
+    assert "**Banned:** Yes" in user_card
+    assert "**Bans recorded:** 1" in user_card
+    assert "**Latest ban reason:** Chargeback" in user_card
+    server_card = server_followup.sent[0]["embed"].fields[1].value
+    assert "**Banned:** Yes" in server_card
+    assert "**Bans recorded:** 1" in server_card
+    assert "**Latest ban reason:** Raid" in server_card
+
+
+@pytest.mark.usefixtures("database")
+async def test_inspect_user_without_a_ban_history_reports_zero() -> None:
+    """Verify a target with no history shows state and count without a latest ban."""
+
+    class User:
+        """Supply the Discord user fields shown by the diagnostic embed."""
+
+        id = 321
+        display_avatar = SimpleNamespace(url="https://example.com/avatar.png")
+
+        def __str__(self) -> str:
+            """Return a stable username for the output assertion."""
+            return "Fresh#0001"
+
+    bot = _bot(get_user=Mock(return_value=User()), guilds=[])
+    cog = DevCog(bot)
+    interaction, _, followup = _interaction()
+
+    await DevCog.inspect.callback(cog, interaction, "user", "321")
+
+    card = followup.sent[0]["embed"].description
+    assert "**Banned:** No" in card
+    assert "**Bans recorded:** 0" in card
+    assert "**Latest ban:**" not in card
 
 
 async def test_announcement_read_marks_the_row_and_removes_the_button() -> None:

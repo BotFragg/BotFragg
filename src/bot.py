@@ -24,6 +24,7 @@ from .services.emojis import ApplicationEmojiService
 from .services.gameplay import GameplayService
 from .services.http import HTTPClient
 from .services.matches import MatchesService
+from .services.moderation import ModerationService
 from .services.profile import ProfileService
 from .services.quotas import CommandQuota
 from .services.shop import ShopService
@@ -190,6 +191,7 @@ class BotFraggBot(commands.AutoShardedBot):
         )
         self.config = config
         self.translator = BotFraggTranslator()
+        self.moderation = ModerationService()
         self.dev_notices = DevNotices(self)
         self.component_handlers: dict[str, ComponentHandler] = {}
         self.riot_http = HTTPClient(config)
@@ -261,6 +263,7 @@ class BotFraggBot(commands.AutoShardedBot):
             self.config, generate_schemas=self.config.app_env != "production"
         )
         await self.dev_notices.load()
+        await self.moderation.load()
         await self.riot_http.start()
         try:
             await self.auth.refresh_version()

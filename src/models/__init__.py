@@ -8,6 +8,8 @@ from .entities import (
     DevAnnouncement,
     DevAnnouncementRead,
     DevMaintenance,
+    ModerationEvent,
+    ModerationTarget,
     ShardStatusMessage,
     User,
 )
@@ -20,6 +22,8 @@ __all__ = [
     "DevAnnouncement",
     "DevAnnouncementRead",
     "DevMaintenance",
+    "ModerationEvent",
+    "ModerationTarget",
     "ShardStatusMessage",
     "User",
 ]

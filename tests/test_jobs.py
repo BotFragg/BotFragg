@@ -21,7 +21,12 @@ from tortoise.exceptions import DBConnectionError
 
 from src.cogs import extra as extra_module
 from src.cogs.extra import ExtraCog
-from src.cogs.tasks import PRESENCE_TEXTS, TasksCog, _dm_locale
+from src.cogs.tasks import (
+    DAILY_BAN_REFRESH_SECONDS,
+    PRESENCE_TEXTS,
+    TasksCog,
+    _dm_locale,
+)
 from src.models import Account, Alert, AlertNotification, CommandInvocation, User
 from src.services import alerts as alert_service
 from src.services.accounts import delete_user_data
@@ -31,6 +36,7 @@ from src.services.http import HTTPFailure
 from src.services.shop import Offer, ShopData
 from tests.helpers import (
     _localized_bot,
+    _NoopModeration,
 )
 
 
@@ -206,6 +212,7 @@ async def test_clock_daily_job_does_not_replay_after_exhausted_worker_retries(
         NS(
             config=config,
             wait_until_ready=AsyncMock(),
+            moderation=_NoopModeration(),
             shop=NS(
                 storefront=AsyncMock(
                     return_value=ShopData(
@@ -520,6 +527,7 @@ async def test_clock_scheduled_daily_job_recovers_database_read_in_same_run(
                 delay_between_alerts_seconds=0,
             ),
             wait_until_ready=AsyncMock(),
+            moderation=_NoopModeration(),
             shop=NS(),
         )
     )
@@ -618,6 +626,66 @@ async def test_successful_background_job_remains_running():
     assert not loop.failed() and cog.run_alerts.await_count > 0
 
 
+async def test_run_alerts_forces_a_ban_reload_and_passes_the_skip_predicate(
+    monkeypatch,
+) -> None:
+    """The daily run must force a reload and use the moderation predicate."""
+    calls: list[str] = []
+
+    async def reload_bans() -> None:
+        calls.append("reload")
+
+    moderation = NS(
+        reload=AsyncMock(side_effect=reload_bans),
+        refresh_if_stale=AsyncMock(),
+        is_banned=Mock(side_effect=lambda user_id, guild_id: user_id == 7),
+    )
+    bot = _localized_bot(
+        config=NS(
+            user_agent_interval_minutes=15,
+            game_version_interval_minutes=15,
+            alert_time_utc=utc_time(0, 0),
+            log_flush_interval_seconds=10,
+            alert_concurrency=1,
+            delay_between_alerts_seconds=0,
+        ),
+        wait_until_ready=AsyncMock(),
+        moderation=moderation,
+        shop=NS(),
+    )
+    cog = TasksCog(bot)
+    summary = {
+        "users": 0,
+        "shops": 0,
+        "alerts": 0,
+        "failures": 0,
+        "expired_logins": 0,
+        "shop_failures": 0,
+        "delivery_failures": 0,
+    }
+
+    async def daily(*args: object, **kwargs: object) -> dict[str, int]:
+        calls.append("run")
+        return summary
+
+    run_daily = AsyncMock(side_effect=daily)
+    monkeypatch.setattr("src.cogs.tasks.run_daily_alerts", run_daily)
+
+    result = await cog.run_alerts()
+
+    assert result == summary
+    assert calls == ["reload", "run"]
+    moderation.reload.assert_awaited_once()
+    skip_user = run_daily.await_args.kwargs["skip_user"]
+    assert await skip_user(7) is True
+    assert await skip_user(8) is False
+    assert moderation.refresh_if_stale.await_count == 2
+    assert all(
+        call.kwargs["max_age"] == DAILY_BAN_REFRESH_SECONDS
+        for call in moderation.refresh_if_stale.await_args_list
+    )
+
+
 @pytest.mark.parametrize(
     "failure_type",
     [
@@ -651,7 +719,14 @@ async def test_database_failure_inside_daily_worker_does_not_kill_loop(
         alert_concurrency=1,
         delay_between_alerts_seconds=0,
     )
-    cog = TasksCog(NS(config=config, wait_until_ready=AsyncMock(), shop=NS()))
+    cog = TasksCog(
+        NS(
+            config=config,
+            wait_until_ready=AsyncMock(),
+            moderation=_NoopModeration(),
+            shop=NS(),
+        )
+    )
     loop = cog.daily_alerts
     loop.change_interval(seconds=0.01)
     task = loop.start()

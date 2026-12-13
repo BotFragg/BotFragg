@@ -13,7 +13,7 @@ from ..bot import BotFraggBot
 from ..services.analytics import command_stats
 from ..services.dev_notices import READ_ACTION
 from ..views import timestamp
-from ..views.ui import embed, error, translated
+from ..views.ui import embed, error, info, translated
 
 log = logging.getLogger(__name__)
 
@@ -157,10 +157,10 @@ class DevCog(commands.Cog):
         """Render the same diagnostics the old user and server commands showed."""
         if not await self._owner_only(interaction):
             return
-        if not id.isdecimal() or len(id) > 20:
+        identifier = self._snowflake(id)
+        if identifier is None:
             await error(interaction, "dev-inspect-id-invalid")
             return
-        identifier = int(id)
         await interaction.response.defer(thinking=True, ephemeral=True)
         if type == "user":
             try:
@@ -181,6 +181,160 @@ class DevCog(commands.Cog):
             card = await self._server_card(server)
         await interaction.followup.send(embed=card, ephemeral=True)
 
+    @dev.command(
+        name="ban",
+        description="Block a user or server from using BotFragg",
+        extras={"owner_only": True},
+    )
+    @app_commands.describe(
+        type="Whether the ID belongs to a user or a server",
+        id="Discord snowflake ID",
+        reason="Optional reason kept in the ban history",
+    )
+    @app_commands.choices(
+        type=[
+            app_commands.Choice(name="user", value="user"),
+            app_commands.Choice(name="server", value="server"),
+        ]
+    )
+    async def ban(
+        self,
+        interaction: discord.Interaction,
+        type: str,
+        id: str,
+        reason: app_commands.Range[str, 1, 500] | None = None,
+    ) -> None:
+        """Ban a user or server and report the retained ban count."""
+        if not await self._owner_only(interaction):
+            return
+        identifier = self._snowflake(id)
+        if identifier is None:
+            await error(interaction, "dev-inspect-id-invalid")
+            return
+        if type == "user" and self._is_owner_id(identifier):
+            await error(interaction, "dev-ban-owner")
+            return
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        try:
+            changed, count = await self.bot.moderation.ban(
+                type, identifier, reason, interaction.user.id
+            )
+        except Exception:
+            log.exception("Could not persist the moderation ban")
+            await error(interaction, "dev-write-failed")
+            return
+        if not changed:
+            await info(
+                interaction,
+                "dev-ban-already",
+                type=type,
+                id=identifier,
+                count=count,
+            )
+            return
+        card = embed(
+            translated(
+                interaction,
+                "dev-ban-success",
+                type=type,
+                id=identifier,
+                count=count,
+            )
+        )
+        if reason:
+            card.add_field(
+                name=translated(interaction, "dev-maintenance-reason"),
+                value=reason,
+                inline=False,
+            )
+        await interaction.followup.send(embed=card, ephemeral=True)
+
+    @dev.command(
+        name="unban",
+        description="Restore BotFragg access for a user or server",
+        extras={"owner_only": True},
+    )
+    @app_commands.describe(
+        type="Whether the ID belongs to a user or a server",
+        id="Discord snowflake ID",
+        reason="Optional reason kept in the unban history",
+    )
+    @app_commands.choices(
+        type=[
+            app_commands.Choice(name="user", value="user"),
+            app_commands.Choice(name="server", value="server"),
+        ]
+    )
+    async def unban(
+        self,
+        interaction: discord.Interaction,
+        type: str,
+        id: str,
+        reason: app_commands.Range[str, 1, 500] | None = None,
+    ) -> None:
+        """Unban a user or server without deleting its history."""
+        if not await self._owner_only(interaction):
+            return
+        identifier = self._snowflake(id)
+        if identifier is None:
+            await error(interaction, "dev-inspect-id-invalid")
+            return
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        try:
+            changed, count = await self.bot.moderation.unban(
+                type, identifier, reason, interaction.user.id
+            )
+        except Exception:
+            log.exception("Could not persist the moderation unban")
+            await error(interaction, "dev-write-failed")
+            return
+        if not changed:
+            await info(interaction, "dev-unban-not-banned", type=type, id=identifier)
+            return
+        card = embed(
+            translated(
+                interaction,
+                "dev-unban-success",
+                type=type,
+                id=identifier,
+                count=count,
+            )
+        )
+        if reason:
+            card.add_field(
+                name=translated(interaction, "dev-maintenance-reason"),
+                value=reason,
+                inline=False,
+            )
+        await interaction.followup.send(embed=card, ephemeral=True)
+
+    @staticmethod
+    def _snowflake(value: str) -> int | None:
+        """Parse a Discord snowflake, rejecting non-decimal or over-long values."""
+        return int(value) if value.isdecimal() and len(value) <= 20 else None
+
+    def _is_owner_id(self, user_id: int) -> bool:
+        """Return whether an ID belongs to a configured or resolved bot owner."""
+        return user_id == self.bot.owner_id or user_id in (self.bot.owner_ids or ())
+
+    async def _moderation_lines(self, target_type: str, target_id: int) -> list[str]:
+        """Summarize the ban state and latest ban for an inspect card."""
+        banned = self.bot.moderation.is_banned(
+            target_id if target_type == "user" else None,
+            target_id if target_type == "server" else None,
+        )
+        count = await self.bot.moderation.ban_count(target_type, target_id)
+        latest = await self.bot.moderation.latest_ban(target_type, target_id)
+        lines = [
+            f"**Banned:** {'Yes' if banned else 'No'}",
+            f"**Bans recorded:** {count}",
+        ]
+        if latest is not None:
+            lines.append(f"**Latest ban:** {timestamp(latest.created_at)}")
+            if latest.reason:
+                lines.append(f"**Latest ban reason:** {latest.reason}")
+        return lines
+
     async def _user_card(self, user: discord.User) -> discord.Embed:
         """Build the retained user diagnostics shown by inspect."""
         command_count, favorite = await command_stats(user_id=user.id)
@@ -194,7 +348,7 @@ class DevCog(commands.Cog):
                 shared_guilds += 1
         card = embed(title=f"User information: {user}", colour=0x9C84EF)
         card.description = "\n".join(
-            (
+            [
                 f"**Full username:** [{user}](https://discord.com/users/{user.id})",
                 f"**ID:** {user.id}",
                 f"**Avatar URL:** [Click here]({user.display_avatar.url})",
@@ -202,7 +356,8 @@ class DevCog(commands.Cog):
                 f"**Owned servers:** {owned_guilds}",
                 f"**Commands used (retained):** {command_count}",
                 f"**Most used command:** {favorite or 'None'}",
-            )
+                *await self._moderation_lines("user", user.id),
+            ]
         )
         card.set_thumbnail(url=user.display_avatar.url)
         return card
@@ -228,12 +383,13 @@ class DevCog(commands.Cog):
         card.add_field(
             name="Additional details",
             value="\n".join(
-                (
+                [
                     f"**Created:** {timestamp(server.created_at)}",
                     f"**Commands used (retained):** {command_count}",
                     f"**Most used command:** {favorite or 'None'}",
                     f"**Channels / roles:** {len(server.channels)} / {len(server.roles)}",
-                )
+                    *await self._moderation_lines("server", server.id),
+                ]
             ),
             inline=False,
         )

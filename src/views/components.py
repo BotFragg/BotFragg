@@ -104,7 +104,7 @@ class OwnedActionButton(discord.ui.DynamicItem[discord.ui.Button], template=ACTI
         return instance
 
     async def interaction_check(self, interaction: discord.Interaction[Any]) -> bool:
-        """Block maintenance before rejecting users other than the owner."""
+        """Block maintenance or a ban before rejecting other owners' controls."""
         if not await interaction.client.dev_notices.allow(interaction):
             return False
         return await _reject_other_owner(
@@ -187,7 +187,7 @@ class OwnedSelect(discord.ui.DynamicItem[discord.ui.Select], template=SELECT_RE)
         )
 
     async def interaction_check(self, interaction: discord.Interaction[Any]) -> bool:
-        """Block maintenance before rejecting users other than the owner."""
+        """Block maintenance or a ban before rejecting other owners' controls."""
         if not await interaction.client.dev_notices.allow(interaction):
             return False
         return await _reject_other_owner(

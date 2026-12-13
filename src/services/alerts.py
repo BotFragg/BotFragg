@@ -294,16 +294,25 @@ async def run_daily_alerts(
     dry_run: bool,
     on_shop: ShopOutcomeHandler,
     on_credentials_expired: CredentialsExpiredHandler,
+    skip_user: Callable[[int], Awaitable[bool]] | None = None,
 ) -> dict[str, int]:
     """Check eligible accounts with bounded concurrency and report run totals.
 
     ``dry_run`` performs the lookups without sending notifications. The callbacks
     handle successful shops and expired credentials and return delivery failure
     counts. Totals distinguish expired credentials, shop and delivery failures;
-    ``failures`` is their sum.
+    ``failures`` is their sum. ``skip_user`` filters users before account work and
+    again before each delivery, so a ban during the run stops further Riot work or
+    DMs.
     """
     user_ids = await retry_lookup(user_ids_with_alerts)
     user_ids.update(await retry_lookup(daily_shop_user_ids))
+    if skip_user is not None:
+        allowed: set[int] = set()
+        for user_id in user_ids:
+            if not await skip_user(user_id):
+                allowed.add(user_id)
+        user_ids = allowed
     summary = {
         "users": len(user_ids),
         "shops": 0,
@@ -327,6 +336,8 @@ async def run_daily_alerts(
 
     async def process(user_id: int) -> None:
         """Check one user's accounts and dispatch any matching shop results."""
+        if skip_user is not None and await skip_user(user_id):
+            return
         user_accounts = accounts_by_user.get(user_id, [])
         user = user_accounts[0].user if user_accounts else None
         current = (
@@ -358,6 +369,8 @@ async def run_daily_alerts(
                     and not notified_expired
                     and await retry_lookup(account.persisted_row().exists)
                 ):
+                    if skip_user is not None and await skip_user(user_id):
+                        return
                     # Await into a local: `+= await f()` races with other workers.
                     expired = await on_credentials_expired(account.user)
                     summary["delivery_failures"] += expired
@@ -396,6 +409,8 @@ async def run_daily_alerts(
                 summary["alerts"] += len(matches)
 
             if not dry_run and (matches or send_daily_shop):
+                if skip_user is not None and await skip_user(user_id):
+                    return
                 # Await into a local: `+= await f()` races with other workers.
                 failed = await on_shop(
                     user_id,

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import discord
 import pytest
@@ -11,6 +11,7 @@ from cryptography.fernet import Fernet
 from tortoise.exceptions import DBConnectionError, IntegrityError
 
 from src.bot import BotFraggBot, BotFraggCommandTree
+from src.cogs.valorant.login import LoginModal
 from src.models import (
     CommandInvocation,
     DevAnnouncement,
@@ -19,6 +20,7 @@ from src.models import (
 )
 from src.services.analytics import command_analytics
 from src.services.dev_notices import DevNotices
+from src.services.moderation import ModerationService
 from tests.helpers import (
     TEST_LOCALE,
     TEST_TRANSLATOR,
@@ -30,22 +32,46 @@ from tests.helpers import (
 )
 
 
-def _bot(*, owner: bool = False) -> SimpleNamespace:
-    """Build a fake bot with the runtime translator and an owner callback."""
+def _bot(*, owner: bool = False, banned: bool = False) -> SimpleNamespace:
+    """Build a fake bot with the runtime translator, owner callback, and bans."""
     return SimpleNamespace(
         translator=TEST_TRANSLATOR,
         is_owner=AsyncMock(return_value=owner),
+        moderation=SimpleNamespace(
+            is_banned=Mock(return_value=banned),
+            refresh_if_stale=AsyncMock(),
+        ),
     )
 
 
-def _service(*, owner: bool = False) -> DevNotices:
+async def test_login_modal_rechecks_the_ban_on_submit() -> None:
+    """An already-open login modal must not bypass a new ban."""
+    notices = DevNotices(_bot(banned=True))
+    interaction = _localized_interaction(
+        type=discord.InteractionType.component,
+        guild_id=None,
+        user=_user(42),
+        response=RecordingResponse(),
+        client=SimpleNamespace(translator=TEST_TRANSLATOR, dev_notices=notices),
+    )
+    modal = LoginModal(notices.bot, interaction.locale)
+
+    await modal._scheduled_task(interaction, [], {})
+
+    sent = interaction.response.sent
+    assert sent and sent[0]["ephemeral"] is True
+    assert sent[0]["embed"].description == _text("moderation-banned")
+
+
+def _service(*, owner: bool = False, banned: bool = False) -> DevNotices:
     """Build the service around a fake bot."""
-    return DevNotices(_bot(owner=owner))
+    return DevNotices(_bot(owner=owner, banned=banned))
 
 
 def _interaction(
     *,
     user_id: int = 42,
+    guild_id: int | None = None,
     kind: discord.InteractionType = discord.InteractionType.application_command,
     data: dict[str, object] | None = None,
     done: bool = False,
@@ -56,6 +82,7 @@ def _interaction(
     interaction = _localized_interaction(
         type=kind,
         user=_user(user_id),
+        guild_id=guild_id,
         data=data or {},
         response=response,
         followup=followup,
@@ -313,14 +340,153 @@ async def test_allow_bypasses_owner_autocomplete_and_the_read_action() -> None:
 
 
 async def test_allow_with_maintenance_off_never_sends() -> None:
-    """Verify that a disabled gate allows interactions without resolving the owner."""
+    """Verify that a disabled gate allows interactions without sending anything."""
     service = _service()
     interaction, response, _ = _interaction()
 
     assert await service.allow(interaction) is True
 
     assert not response.sent
-    service.bot.is_owner.assert_not_awaited()
+    service.bot.is_owner.assert_awaited_once()
+
+
+async def test_allow_refreshes_the_ban_cache_before_checking() -> None:
+    """Verify every gate check reloads before it reads the ban state."""
+    calls: list[str] = []
+
+    async def refresh() -> None:
+        calls.append("refresh")
+
+    def is_banned(user_id: int, guild_id: int | None) -> bool:
+        calls.append("banned")
+        return True
+
+    service = _service(banned=True)
+    service.bot.moderation.refresh_if_stale.side_effect = refresh
+    service.bot.moderation.is_banned.side_effect = is_banned
+    interaction, _, _ = _interaction()
+
+    await service.allow(interaction)
+
+    assert calls[:2] == ["refresh", "banned"]
+    service.bot.moderation.refresh_if_stale.assert_awaited_once()
+
+
+async def test_allow_blocks_a_banned_user_with_one_private_embed() -> None:
+    """Verify that a ban sends one localized private embed and refuses."""
+    service = _service(banned=True)
+    interaction, response, followup = _interaction(user_id=7, guild_id=99)
+
+    assert await service.allow(interaction) is False
+
+    assert len(response.sent) == 1
+    assert response.sent[0]["ephemeral"] is True
+    assert response.sent[0]["embed"].description == _text("moderation-banned")
+    assert not followup.sent
+    service.bot.moderation.is_banned.assert_called_once_with(7, 99)
+
+
+async def test_allow_lets_the_owner_through_a_ban() -> None:
+    """Verify that the owner bypasses a ban on the account they use."""
+    service = _service(owner=True, banned=True)
+    interaction, response, _ = _interaction()
+
+    assert await service.allow(interaction) is True
+
+    assert not response.sent
+
+
+async def test_allow_blocks_a_banned_server_but_not_the_same_user_in_a_dm() -> None:
+    """Verify a server ban is scoped to that guild while a user ban is global."""
+    service = _service()
+    service.bot.moderation = ModerationService()
+    service.bot.moderation._servers.add(99)
+    banned_guild, banned_response, _ = _interaction(user_id=7, guild_id=99)
+    dm, dm_response, _ = _interaction(user_id=7)
+
+    assert await service.allow(banned_guild) is False
+    assert banned_response.sent[0]["embed"].description == _text("moderation-banned")
+    assert await service.allow(dm) is True
+    assert not dm_response.sent
+
+    service.bot.moderation._users.add(7)
+    banned_user_dm, banned_user_response, _ = _interaction(user_id=7)
+
+    assert await service.allow(banned_user_dm) is False
+    assert banned_user_response.sent[0]["embed"].description == _text(
+        "moderation-banned"
+    )
+
+
+async def test_allow_checks_the_ban_before_maintenance() -> None:
+    """Verify a banned user sees the ban card rather than the maintenance card."""
+    service = _service(banned=True)
+    service._maintenance = True
+    interaction, response, _ = _interaction()
+
+    assert await service.allow(interaction) is False
+
+    assert response.sent[0]["embed"].description == _text("moderation-banned")
+
+
+async def test_allow_fails_closed_when_the_ban_reply_cannot_be_sent(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A failed ban rejection must never let the banned interaction through."""
+    service = _service(banned=True)
+    interaction, response, _ = _interaction()
+
+    async def fail(**kwargs: object) -> None:
+        raise RuntimeError("synthetic response failure")
+
+    monkeypatch.setattr(response, "send_message", fail)
+
+    assert await service.allow(interaction) is False
+
+
+async def test_allow_lets_a_banned_user_use_self_service_commands() -> None:
+    """Bans must not block logout, settings, or the settings select menu."""
+    service = _service(banned=True)
+
+    for data in (
+        {"name": "logout", "type": 1},
+        {"name": "settings", "type": 1},
+        {"custom_id": "botfragg_select:setting:42:profile_sharing"},
+    ):
+        interaction, response, _ = _interaction(data=data)
+        assert await service.allow(interaction) is True
+        assert not response.sent
+
+    blocked, blocked_response, _ = _interaction(data={"name": "shop", "type": 1})
+    assert await service.allow(blocked) is False
+    assert blocked_response.sent[0]["embed"].description == _text("moderation-banned")
+
+
+async def test_allow_keeps_maintenance_on_self_service_commands() -> None:
+    """Self-service skips the ban only; maintenance still blocks the command."""
+    service = _service(banned=True)
+    service._maintenance = True
+    interaction, response, _ = _interaction(data={"name": "logout", "type": 1})
+
+    assert await service.allow(interaction) is False
+    assert response.sent[0]["embed"].title == _text("dev-maintenance-title")
+
+
+@pytest.mark.usefixtures("database")
+async def test_allow_restores_access_after_an_unban() -> None:
+    """Verify unbanning a user lets the same gate allow their next interaction."""
+    service = _service()
+    service.bot.moderation = ModerationService()
+    await service.bot.moderation.ban("user", 7, "Abuse", 1)
+    banned, banned_response, _ = _interaction(user_id=7)
+    assert await service.allow(banned) is False
+    assert banned_response.sent[0]["embed"].description == _text("moderation-banned")
+
+    await service.bot.moderation.unban("user", 7, None, 1)
+    allowed, allowed_response, _ = _interaction(user_id=7)
+
+    assert await service.allow(allowed) is True
+    assert not allowed_response.sent
 
 
 def test_maintenance_embed_omits_the_reason_when_none() -> None:
@@ -433,13 +599,14 @@ def _tree_interaction(
     kind: discord.InteractionType = discord.InteractionType.application_command,
     data: dict[str, object] | None = None,
     done: bool = False,
+    guild_id: int | None = None,
 ) -> tuple[SimpleNamespace, RecordingResponse]:
     """Build an unanswered fake interaction for tree dispatch."""
     response = RecordingResponse(done=done)
     interaction = _localized_interaction(
         type=kind,
         user=_user(42),
-        guild_id=None,
+        guild_id=guild_id,
         channel_id=None,
         data=data or {"name": "ping", "type": 1},
         response=response,
@@ -512,6 +679,45 @@ async def test_tree_allows_deletedata_during_maintenance() -> None:
     notices.allow.assert_not_awaited()
     assert await tree.interaction_check(other) is False
     notices.allow.assert_awaited_once_with(other)
+
+
+async def test_tree_allows_deletedata_for_a_banned_user() -> None:
+    """Verify banned users and banned-server members can still delete their data."""
+    notices = DevNotices(_bot(banned=True))
+    client = SimpleNamespace(
+        http=object(),
+        _connection=SimpleNamespace(_command_tree=None),
+        dev_notices=notices,
+        dispatch=AsyncMock(),
+    )
+    tree = BotFraggCommandTree(client)
+    deleting, _ = _tree_interaction(data={"name": "deletedata", "type": 1})
+    other, other_response = _tree_interaction(guild_id=99)
+
+    assert await tree.interaction_check(deleting) is True
+    assert await tree.interaction_check(other) is False
+    assert other_response.sent[0]["embed"].description == _text("moderation-banned")
+
+
+async def test_tree_allows_self_service_commands_for_a_banned_user() -> None:
+    """Verify banned users can run logout and settings but not ordinary commands."""
+    notices = DevNotices(_bot(banned=True))
+    client = SimpleNamespace(
+        http=object(),
+        _connection=SimpleNamespace(_command_tree=None),
+        dev_notices=notices,
+        dispatch=AsyncMock(),
+    )
+    tree = BotFraggCommandTree(client)
+
+    for name in ("logout", "settings"):
+        interaction, response = _tree_interaction(data={"name": name, "type": 1})
+        assert await tree.interaction_check(interaction) is True
+        assert not response.sent
+
+    other, other_response = _tree_interaction(data={"name": "shop", "type": 1})
+    assert await tree.interaction_check(other) is False
+    assert other_response.sent[0]["embed"].description == _text("moderation-banned")
 
 
 async def test_tree_skips_delivery_for_an_unresolved_command(
@@ -667,3 +873,4 @@ async def test_bot_constructs_the_notices_service() -> None:
     async with BotFraggBot(config) as bot:
         assert isinstance(bot.dev_notices, DevNotices)
         assert bot.dev_notices.bot is bot
+        assert isinstance(bot.moderation, ModerationService)
