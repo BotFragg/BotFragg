@@ -510,7 +510,7 @@ Background loops for daily alerts, upstream refresh, and Discord log delivery.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L35)
+[Source](../src/cogs/tasks.py#L40)
 
 Return the user's saved Discord locale, falling back to English if unknown.
 
@@ -518,7 +518,7 @@ Return the user's saved Discord locale, falling back to English if unknown.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L77)
+[Source](../src/cogs/tasks.py#L82)
 
 Buffer privacy-filtered plain log lines for periodic Discord delivery.
 
@@ -526,7 +526,7 @@ Buffer privacy-filtered plain log lines for periodic Discord delivery.
 
 **Scope:** `src/cogs/tasks.py` · `DiscordLogHandler`
 
-[Source](../src/cogs/tasks.py#L80)
+[Source](../src/cogs/tasks.py#L85)
 
 Create a bounded log buffer using BotFragg's privacy-aware formatter.
 
@@ -534,7 +534,7 @@ Create a bounded log buffer using BotFragg's privacy-aware formatter.
 
 **Scope:** `src/cogs/tasks.py` · `DiscordLogHandler`
 
-[Source](../src/cogs/tasks.py#L86)
+[Source](../src/cogs/tasks.py#L91)
 
 Format a log record into the buffer or delegate failures to logging.
 
@@ -542,7 +542,7 @@ Format a log record into the buffer or delegate failures to logging.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L97)
+[Source](../src/cogs/tasks.py#L102)
 
 Own periodic application jobs and stop them cleanly when unloaded.
 
@@ -550,7 +550,7 @@ Own periodic application jobs and stop them cleanly when unloaded.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L100)
+[Source](../src/cogs/tasks.py#L105)
 
 Set job intervals from settings and prepare the optional log handler.
 
@@ -558,7 +558,7 @@ Set job intervals from settings and prepare the optional log handler.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L139)
+[Source](../src/cogs/tasks.py#L144)
 
 Start background loops and attach the log handler when configured.
 
@@ -566,7 +566,7 @@ Start background loops and attach the log handler when configured.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L153)
+[Source](../src/cogs/tasks.py#L158)
 
 Cancel and await all active loops, then detach the root log handler.
 
@@ -574,7 +574,7 @@ Cancel and await all active loops, then detach the root log handler.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L178)
+[Source](../src/cogs/tasks.py#L183)
 
 Run the daily shop and skin-alert job.
 
@@ -582,7 +582,7 @@ Run the daily shop and skin-alert job.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L190)
+[Source](../src/cogs/tasks.py#L195)
 
 Process eligible users' shops and return counts for the completed run.
 
@@ -590,7 +590,7 @@ Process eligible users' shops and return counts for the completed run.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L212)
+[Source](../src/cogs/tasks.py#L217)
 
 Refresh with the shorter daily window and report whether the user is banned.
 
@@ -598,7 +598,7 @@ Refresh with the shorter daily window and report whether the user is banned.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L218)
+[Source](../src/cogs/tasks.py#L223)
 
 Delete command analytics older than the configured retention window.
 
@@ -606,7 +606,7 @@ Delete command analytics older than the configured retention window.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L227)
+[Source](../src/cogs/tasks.py#L232)
 
 Post the guild and shard counts to top.gg while a token is configured.
 
@@ -614,7 +614,7 @@ Post the guild and shard counts to top.gg while a token is configured.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L244)
+[Source](../src/cogs/tasks.py#L249)
 
 Deliver matching alerts and the optional daily shop; count failed DMs.
 
@@ -622,7 +622,7 @@ Deliver matching alerts and the optional daily shop; count failed DMs.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L291)
+[Source](../src/cogs/tasks.py#L296)
 
 DM an owner-scoped skin alert and report whether delivery succeeded.
 
@@ -630,7 +630,7 @@ DM an owner-scoped skin alert and report whether delivery succeeded.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L349)
+[Source](../src/cogs/tasks.py#L354)
 
 DM the selected account's daily shop and report delivery success.
 
@@ -638,7 +638,7 @@ DM the selected account's daily shop and report delivery success.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L410)
+[Source](../src/cogs/tasks.py#L423)
 
 Notify a user that credentials expired and return the delivery failure count.
 
@@ -646,7 +646,7 @@ Notify a user that credentials expired and return the delivery failure count.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L428)
+[Source](../src/cogs/tasks.py#L449)
 
 Refresh the Riot client version, the catalog, and the game metadata.
 
@@ -654,7 +654,7 @@ Refresh the Riot client version, the catalog, and the game metadata.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L448)
+[Source](../src/cogs/tasks.py#L469)
 
 Measure log delivery, preserving the queue after Discord failures.
 
@@ -662,7 +662,7 @@ Measure log delivery, preserving the queue after Discord failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L453)
+[Source](../src/cogs/tasks.py#L474)
 
 Send buffered log lines to Discord and requeue them after delivery failures.
 
@@ -670,7 +670,7 @@ Send buffered log lines to Discord and requeue them after delivery failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L501)
+[Source](../src/cogs/tasks.py#L522)
 
 Publish Discord, database, and scheduled-job health for Docker and operators.
 
@@ -678,7 +678,7 @@ Publish Discord, database, and scheduled-job health for Docker and operators.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L552)
+[Source](../src/cogs/tasks.py#L573)
 
 Rotate the bot's presence through the shuffled status texts.
 
@@ -686,7 +686,7 @@ Rotate the bot's presence through the shuffled status texts.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L562)
+[Source](../src/cogs/tasks.py#L583)
 
 Return the next text, cycling activity types so each stays balanced.
 
@@ -694,7 +694,7 @@ Return the next text, cycling activity types so each stays balanced.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L574)
+[Source](../src/cogs/tasks.py#L595)
 
 Shuffle each type's texts and choose a fresh rotating type order.
 
@@ -702,7 +702,7 @@ Shuffle each type's texts and choose a fresh rotating type order.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L596)
+[Source](../src/cogs/tasks.py#L617)
 
 Wait for Discord readiness before starting any background job.
 
@@ -710,7 +710,7 @@ Wait for Discord readiness before starting any background job.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L601)
+[Source](../src/cogs/tasks.py#L622)
 
 Register the background-task cog with the bot.
 
@@ -1348,21 +1348,37 @@ Start Riot sign-in and open the callback URL entry modal.
 
 [Source](../src/cogs/valorant/login.py#L126)
 
-Bind the bot and register the persistent login-modal action.
+Bind the bot and register the persistent login actions.
 
 ### `async def login(self, interaction: discord.Interaction) -> None`
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L138)
+[Source](../src/cogs/valorant/login.py#L139)
 
 Start a nonce-bound login; account creation limits belong to auth.
+
+### `async def login_start(self, interaction: discord.Interaction, _: str) -> None`
+
+**Scope:** `src/cogs/valorant/login.py` · `LoginCog`
+
+[Source](../src/cogs/valorant/login.py#L143)
+
+Reopen the login instructions from an expired-session notice.
+
+### `async def _send_login_instructions(self, interaction: discord.Interaction) -> None`
+
+**Scope:** `src/cogs/valorant/login.py` · `LoginCog`
+
+[Source](../src/cogs/valorant/login.py#L147)
+
+Send a fresh authorization link and the callback-paste controls privately.
 
 ### `async def login_modal(self, interaction: discord.Interaction, _: str) -> None`
 
 **Scope:** `src/cogs/valorant/login.py` · `LoginCog`
 
-[Source](../src/cogs/valorant/login.py#L174)
+[Source](../src/cogs/valorant/login.py#L183)
 
 Open the modal where the caller pastes Riot's redirect URL.
 
@@ -1370,7 +1386,7 @@ Open the modal where the caller pastes Riot's redirect URL.
 
 **Scope:** `src/cogs/valorant/login.py` · `module`
 
-[Source](../src/cogs/valorant/login.py#L179)
+[Source](../src/cogs/valorant/login.py#L188)
 
 Register the Riot login command and modal handler.
 
@@ -1630,7 +1646,7 @@ Commands for skin shops, featured bundles, and balances.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L60)
+[Source](../src/cogs/valorant/shop.py#L61)
 
 Show shops and bundles for the caller's linked account.
 
@@ -1638,7 +1654,7 @@ Show shops and bundles for the caller's linked account.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L63)
+[Source](../src/cogs/valorant/shop.py#L64)
 
 Bind the bot and register persistent shop-mode and account actions.
 
@@ -1646,7 +1662,7 @@ Bind the bot and register persistent shop-mode and account actions.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L87)
+[Source](../src/cogs/valorant/shop.py#L88)
 
 Show a shop after rechecking its original account and current privacy.
 
@@ -1654,7 +1670,7 @@ Show a shop after rechecking its original account and current privacy.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L168)
+[Source](../src/cogs/valorant/shop.py#L169)
 
 Render daily shop cards and controls without further preparation waits.
 
@@ -1662,7 +1678,7 @@ Render daily shop cards and controls without further preparation waits.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L255)
+[Source](../src/cogs/valorant/shop.py#L231)
 
 Show the selected account's current featured bundle offers and controls.
 
@@ -1670,7 +1686,7 @@ Show the selected account's current featured bundle offers and controls.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L280)
+[Source](../src/cogs/valorant/shop.py#L256)
 
 Build current featured bundles with shop-style cards and controls.
 
@@ -1678,7 +1694,7 @@ Build current featured bundles with shop-style cards and controls.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L379)
+[Source](../src/cogs/valorant/shop.py#L355)
 
 Resolve static bundle metadata or provide a safe live-offer fallback.
 
@@ -1686,7 +1702,7 @@ Resolve static bundle metadata or provide a safe live-offer fallback.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L393)
+[Source](../src/cogs/valorant/shop.py#L369)
 
 Format only Riot-supplied VP totals, retaining exact discount values.
 
@@ -1694,7 +1710,7 @@ Format only Riot-supplied VP totals, retaining exact discount values.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L414)
+[Source](../src/cogs/valorant/shop.py#L390)
 
 Render one live bundle item in the shop's card, tier, and price style.
 
@@ -1702,7 +1718,7 @@ Render one live bundle item in the shop's card, tier, and price style.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L482)
+[Source](../src/cogs/valorant/shop.py#L458)
 
 Render a bundle summary and up to nine shop-style item cards.
 
@@ -1710,7 +1726,7 @@ Render a bundle summary and up to nine shop-style item cards.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L548)
+[Source](../src/cogs/valorant/shop.py#L524)
 
 Render the selected daily, Night Market, accessory, or bundle mode.
 
@@ -1718,7 +1734,7 @@ Render the selected daily, Night Market, accessory, or bundle mode.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L656)
+[Source](../src/cogs/valorant/shop.py#L632)
 
 Build accessory cards with localized prices and an owned-items note.
 
@@ -1726,7 +1742,7 @@ Build accessory cards with localized prices and an owned-items note.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L708)
+[Source](../src/cogs/valorant/shop.py#L684)
 
 Revalidate a selected featured bundle against the caller's account and view.
 
@@ -1734,7 +1750,7 @@ Revalidate a selected featured bundle against the caller's account and view.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L765)
+[Source](../src/cogs/valorant/shop.py#L741)
 
 Open a private level/chroma menu for a skin offered in this message.
 
@@ -1742,7 +1758,7 @@ Open a private level/chroma menu for a skin offered in this message.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L776)
+[Source](../src/cogs/valorant/shop.py#L752)
 
 Privately return a selected video only when it belongs to that skin.
 
@@ -1750,7 +1766,7 @@ Privately return a selected video only when it belongs to that skin.
 
 **Scope:** `src/cogs/valorant/shop.py` · `ShopCog`
 
-[Source](../src/cogs/valorant/shop.py#L789)
+[Source](../src/cogs/valorant/shop.py#L765)
 
 Validate the selected account and reopen the corresponding shop mode.
 
@@ -1758,7 +1774,7 @@ Validate the selected account and reopen the corresponding shop mode.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L805)
+[Source](../src/cogs/valorant/shop.py#L781)
 
 Display discounted Night Market offers for the selected Riot account.
 
@@ -1766,7 +1782,7 @@ Display discounted Night Market offers for the selected Riot account.
 
 **Scope:** `src/cogs/valorant/shop.py` · `NightMarketCog`
 
-[Source](../src/cogs/valorant/shop.py#L808)
+[Source](../src/cogs/valorant/shop.py#L784)
 
 Bind the shared shop, account, and emoji services.
 
@@ -1774,7 +1790,7 @@ Bind the shared shop, account, and emoji services.
 
 **Scope:** `src/cogs/valorant/shop.py` · `NightMarketCog`
 
-[Source](../src/cogs/valorant/shop.py#L819)
+[Source](../src/cogs/valorant/shop.py#L795)
 
 Fetch and render Night Market offers or report that none are active.
 
@@ -1782,7 +1798,7 @@ Fetch and render Night Market offers or report that none are active.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L864)
+[Source](../src/cogs/valorant/shop.py#L840)
 
 Display the selected account's three VALORANT wallet balances.
 
@@ -1790,7 +1806,7 @@ Display the selected account's three VALORANT wallet balances.
 
 **Scope:** `src/cogs/valorant/shop.py` · `BalanceCog`
 
-[Source](../src/cogs/valorant/shop.py#L867)
+[Source](../src/cogs/valorant/shop.py#L843)
 
 Bind the shared shop and user-preference services.
 
@@ -1798,7 +1814,7 @@ Bind the shared shop and user-preference services.
 
 **Scope:** `src/cogs/valorant/shop.py` · `BalanceCog`
 
-[Source](../src/cogs/valorant/shop.py#L878)
+[Source](../src/cogs/valorant/shop.py#L854)
 
 Fetch and display VP, Radianite, and Kingdom Credit balances.
 
@@ -1806,7 +1822,7 @@ Fetch and display VP, Radianite, and Kingdom Credit balances.
 
 **Scope:** `src/cogs/valorant/shop.py` · `module`
 
-[Source](../src/cogs/valorant/shop.py#L932)
+[Source](../src/cogs/valorant/shop.py#L908)
 
 Register the shop, Night Market, and wallet-balance cogs.
 
@@ -5304,11 +5320,19 @@ Add a menu containing only the skin offers rendered beside it.
 
 Render an account selector from prepared accounts and current name privacy.
 
-### `def night_market_view(bot: BotFraggBot, interaction: discord.Interaction, data: ShopData, username: str, puuid: str, *, accounts: Sequence[Account], vp: str, hide_ign: bool, mode: str) -> tuple[list[discord.Embed], discord.ui.View]`
+### `def add_shop_mode_buttons(controls: discord.ui.View, owner_id: int, puuid: str, data: ShopData, translator: BotFraggTranslator, locale: discord.Locale) -> None`
 
 **Scope:** `src/views/shop.py` · `module`
 
 [Source](../src/views/shop.py#L176)
+
+Add shortcuts to the other storefront modes available for this shop.
+
+### `def night_market_view(bot: BotFraggBot, interaction: discord.Interaction, data: ShopData, username: str, puuid: str, *, accounts: Sequence[Account], vp: str, hide_ign: bool, mode: str) -> tuple[list[discord.Embed], discord.ui.View]`
+
+**Scope:** `src/views/shop.py` · `module`
+
+[Source](../src/views/shop.py#L214)
 
 Render Night Market offers and controls without further preparation waits.
 
