@@ -151,7 +151,7 @@ alerts-empty = 有効なアラートはありません。
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = アラート一覧
 alerts-remove-button = アラートを削除
-alerts-credentials-expired = アラートを確認できませんでした。`/ログイン` で再度ログインしてください。
+alerts-credentials-expired = Riotのセッションが切れました。アラートとデイリーストアを続けるには、もう一度ログインしてください。
 test-alerts-dm-failed = テストアラートを送信できませんでした。ダイレクトメッセージが有効になっていることを確認してください。
 test-alerts-sent = テストアラートを送信しました。
 test-alerts-generic-message = これは BotFragg からのテストアラートです。このメッセージが読めれば、ダイレクトメッセージは正常に届いています。
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = レベルまたはクロマを選択
 skin-variant-prompt = { $skin } のレベルまたはクロマの動画を選択してください。
 shop-account-selection-invalid = このアカウントの選択は無効です。
 shop-night-market-none = **現在利用できるナイトマーケットはありません。**
-shop-accessory-all-owned = 利用可能なアクセサリーはすべて所持しています。
+shop-accessory-all-owned = 現在利用できるアクセサリーはありません。
 skin-level = レベル
 skin-chroma = クロマ
 

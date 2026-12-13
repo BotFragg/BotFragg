@@ -151,7 +151,7 @@ alerts-empty = Du hast keine aktiven Benachrichtigungen.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Deine Benachrichtigungen
 alerts-remove-button = Benachrichtigung entfernen
-alerts-credentials-expired = Deine Benachrichtigungen konnten nicht überprüft werden. Verwende `/anmelden`, um dich erneut anzumelden.
+alerts-credentials-expired = Deine Riot-Sitzung ist abgelaufen. Melde dich erneut an, damit deine Benachrichtigungen und dein täglicher Shop weiterlaufen.
 test-alerts-dm-failed = Die Testbenachrichtigung konnte nicht gesendet werden. Stelle sicher, dass du Direktnachrichten empfangen kannst.
 test-alerts-sent = Testbenachrichtigung gesendet.
 test-alerts-generic-message = Dies ist eine Testbenachrichtigung von BotFragg. Wenn du das lesen kannst, funktionieren Direktnachrichten.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Level oder Chroma auswählen
 skin-variant-prompt = Wähle ein Level- oder Chroma-Video für { $skin } aus.
 shop-account-selection-invalid = Diese Kontoauswahl ist ungültig.
 shop-night-market-none = **Der Nachtmarkt ist derzeit nicht verfügbar.**
-shop-accessory-all-owned = Du besitzt bereits alle verfügbaren Accessoires.
+shop-accessory-all-owned = Derzeit sind keine Accessoires verfügbar.
 skin-level = Level
 skin-chroma = Chroma
 

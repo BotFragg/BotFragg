@@ -151,7 +151,7 @@ alerts-empty = Neturi aktyvių pranešimų.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Tavo pranešimai
 alerts-remove-button = Pašalinti pranešimą
-alerts-credentials-expired = Nepavyko patikrinti tavo pranešimų. Naudok `/prisijungti`, kad prisijungtum iš naujo.
+alerts-credentials-expired = Tavo Riot sesija baigėsi. Prisijunk iš naujo, kad pranešimai ir kasdienė parduotuvė veiktų toliau.
 test-alerts-dm-failed = Nepavyko išsiųsti bandomojo pranešimo. Įsitikink, kad leidžiamos privačios žinutės.
 test-alerts-sent = Bandomasis pranešimas išsiųstas.
 test-alerts-generic-message = Tai bandomasis BotFragg pranešimas. Jei matai šį pranešimą, privačios žinutės veikia.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Pasirink lygį arba spalvų variantą
 skin-variant-prompt = Pasirink { $skin } lygio arba spalvų varianto vaizdo įrašą.
 shop-account-selection-invalid = Šis paskyros pasirinkimas neteisingas.
 shop-night-market-none = **Naktinis turgus šiuo metu nepasiekiamas.**
-shop-accessory-all-owned = Jau turi visus pasiekiamus priedus.
+shop-accessory-all-owned = Šiuo metu priedų nėra.
 skin-level = Lygis
 skin-chroma = Spalvų variantas
 

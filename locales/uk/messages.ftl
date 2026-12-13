@@ -151,7 +151,7 @@ alerts-empty = У вас немає активних сповіщень.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Ваші сповіщення
 alerts-remove-button = Видалити сповіщення
-alerts-credentials-expired = Не вдалося перевірити ваші сповіщення. Використайте `/увійти`, щоб увійти знову.
+alerts-credentials-expired = Сесія Riot закінчилася. Увійдіть знову, щоб сповіщення та щоденний магазин продовжували працювати.
 test-alerts-dm-failed = Тестове сповіщення не вдалося доставити. Переконайтеся, що особисті повідомлення ввімкнено.
 test-alerts-sent = Тестове сповіщення надіслано.
 test-alerts-generic-message = Це тестове сповіщення від BotFragg. Якщо ви це читаєте, особисті повідомлення працюють.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Виберіть рівень або варі�
 skin-variant-prompt = Виберіть відео рівня або варіанта забарвлення для { $skin }.
 shop-account-selection-invalid = Цей вибір акаунта недійсний.
 shop-night-market-none = **Нічний ринок зараз недоступний.**
-shop-accessory-all-owned = У вас уже є всі доступні аксесуари.
+shop-accessory-all-owned = Зараз немає доступних аксесуарів.
 skin-level = Рівень
 skin-chroma = Варіант забарвлення
 

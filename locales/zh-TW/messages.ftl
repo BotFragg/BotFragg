@@ -151,7 +151,7 @@ alerts-empty = 你沒有使用中的通知。
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = 你的通知
 alerts-remove-button = 移除通知
-alerts-credentials-expired = 無法檢查你的通知。使用 `/登入` 重新登入。
+alerts-credentials-expired = 你的 Riot 工作階段已過期。請重新登入，以便繼續接收通知並使用每日商店。
 test-alerts-dm-failed = 測試通知無法送達，請確認你已開啟私訊功能。
 test-alerts-sent = 測試通知已送出。
 test-alerts-generic-message = 這是來自 BotFragg 的測試通知。如果你能看到這則訊息，代表私訊功能正常。
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = 選擇等級或炫彩
 skin-variant-prompt = 為 { $skin } 選擇等級或炫彩影片。
 shop-account-selection-invalid = 此帳號選擇無效。
 shop-night-market-none = **目前沒有開放的夜市。**
-shop-accessory-all-owned = 你已擁有所有可用的配件。
+shop-accessory-all-owned = 目前沒有可用的配件。
 skin-level = 等級
 skin-chroma = 炫彩
 

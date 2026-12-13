@@ -151,7 +151,7 @@ alerts-empty = Нямате активни известия.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Известията ви
 alerts-remove-button = Премахни известие
-alerts-credentials-expired = Известията ви не можаха да бъдат проверени. Влезте отново с командата `/вход`.
+alerts-credentials-expired = Сесията ви в Riot изтече. Влезте отново, за да продължат да работят известията и дневният магазин.
 test-alerts-dm-failed = Тестовото известие не можа да бъде изпратено. Уверете се, че личните ви съобщения са разрешени.
 test-alerts-sent = Тестовото известие е изпратено.
 test-alerts-generic-message = Това е тестово известие от BotFragg. Ако го четете, личните съобщения работят.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Изберете ниво или цветов�
 skin-variant-prompt = Изберете видео за ниво или цветови вариант за { $skin }.
 shop-account-selection-invalid = Този избор на акаунт е невалиден.
 shop-night-market-none = **В момента няма наличен нощен пазар.**
-shop-accessory-all-owned = Вече притежавате всички налични аксесоари.
+shop-accessory-all-owned = В момента няма налични аксесоари.
 skin-level = Ниво
 skin-chroma = Цветови вариант
 

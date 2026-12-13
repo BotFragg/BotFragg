@@ -151,7 +151,7 @@ alerts-empty = Nincsenek aktív értesítéseid.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Értesítéseid
 alerts-remove-button = Értesítés eltávolítása
-alerts-credentials-expired = Nem sikerült ellenőrizni az értesítéseidet. A bejelentkezéshez használd a `/bejelentkezes` parancsot.
+alerts-credentials-expired = Lejárt a Riot-munkameneted. Jelentkezz be újra, hogy az értesítéseid és a napi boltod tovább működjenek.
 test-alerts-dm-failed = Nem sikerült elküldeni a tesztértesítést. Ellenőrizd, hogy engedélyezve vannak-e a privát üzenetek.
 test-alerts-sent = Tesztértesítés elküldve.
 test-alerts-generic-message = Ez egy tesztértesítés a BotFraggtól. Ha ezt látod, a privát üzenetek működnek.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Szint vagy chroma kiválasztása
 skin-variant-prompt = Válassz szint- vagy chromavideót ehhez: { $skin }.
 shop-account-selection-invalid = Ez a fiókválasztás érvénytelen.
 shop-night-market-none = **Jelenleg nincs elérhető Éjszakai Piac.**
-shop-accessory-all-owned = Már minden elérhető kiegészítő a tiéd.
+shop-accessory-all-owned = Jelenleg nincsenek elérhető kiegészítők.
 skin-level = Szint
 skin-chroma = Chroma
 

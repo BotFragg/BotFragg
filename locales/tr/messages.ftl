@@ -151,7 +151,7 @@ alerts-empty = Etkin bir uyarınız yok.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Uyarılarınız
 alerts-remove-button = Uyarıyı kaldır
-alerts-credentials-expired = Uyarılarınız kontrol edilemedi. Tekrar giriş yapmak için `/giriş-yap` komutunu kullanın.
+alerts-credentials-expired = Riot oturumunuz sona erdi. Uyarılarınız ve günlük mağazanız çalışmaya devam etsin diye tekrar giriş yapın.
 test-alerts-dm-failed = Test uyarısı gönderilemedi. Özel mesajlarınızın açık olduğundan emin olun.
 test-alerts-sent = Test uyarısı gönderildi.
 test-alerts-generic-message = Bu, BotFragg'den bir test uyarısıdır. Bunu okuyabiliyorsanız özel mesajlar çalışıyor demektir.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Seviye veya renk varyantı seçin
 skin-variant-prompt = { $skin } için seviye veya renk varyantı videosu seçin.
 shop-account-selection-invalid = Bu hesap seçimi geçersiz.
 shop-night-market-none = **Şu anda Gece Pazarı kullanılamıyor.**
-shop-accessory-all-owned = Mevcut tüm aksesuarlara zaten sahipsiniz.
+shop-accessory-all-owned = Şu anda mevcut aksesuar yok.
 skin-level = Seviye
 skin-chroma = Renk varyantı
 

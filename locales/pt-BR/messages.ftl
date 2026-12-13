@@ -151,7 +151,7 @@ alerts-empty = Você não tem alertas ativos.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Seus alertas
 alerts-remove-button = Remover alerta
-alerts-credentials-expired = Não foi possível verificar seus alertas. Use `/entrar` para fazer login novamente.
+alerts-credentials-expired = Sua sessão da Riot expirou. Entre novamente para manter seus alertas e sua loja diária funcionando.
 test-alerts-dm-failed = Não foi possível enviar o alerta de teste. Verifique se suas mensagens diretas estão habilitadas.
 test-alerts-sent = Alerta de teste enviado.
 test-alerts-generic-message = Este é um alerta de teste do BotFragg. Se você consegue ler isto, as mensagens diretas estão funcionando.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Selecione um nível ou variante
 skin-variant-prompt = Selecione um vídeo de nível ou variante para { $skin }.
 shop-account-selection-invalid = Esta seleção de conta é inválida.
 shop-night-market-none = **Nenhum Mercado Noturno está disponível no momento.**
-shop-accessory-all-owned = Você já possui todos os acessórios disponíveis.
+shop-accessory-all-owned = Não há acessórios disponíveis no momento.
 skin-level = Nível
 skin-chroma = Variante
 

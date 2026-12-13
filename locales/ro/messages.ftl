@@ -151,7 +151,7 @@ alerts-empty = Nu ai alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Alertele tale
 alerts-remove-button = Elimină alerta
-alerts-credentials-expired = Alertele tale nu au putut fi verificate. Folosește `/conectare` pentru a te autentifica din nou.
+alerts-credentials-expired = Sesiunea ta Riot a expirat. Conectează-te din nou pentru ca alertele și magazinul zilnic să funcționeze în continuare.
 test-alerts-dm-failed = Alerta de test nu a putut fi trimisă. Asigură-te că mesajele directe sunt activate.
 test-alerts-sent = Alerta de test a fost trimisă.
 test-alerts-generic-message = Aceasta este o alertă de test de la BotFragg. Dacă poți citi acest mesaj, mesajele directe funcționează.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Selectează un nivel sau o cromă
 skin-variant-prompt = Selectează un videoclip de nivel sau de cromă pentru { $skin }.
 shop-account-selection-invalid = Această selecție de cont nu este validă.
 shop-night-market-none = **Momentan nu este disponibilă nicio Piață nocturnă.**
-shop-accessory-all-owned = Deții deja toate accesoriile disponibile.
+shop-accessory-all-owned = Momentan nu există accesorii disponibile.
 skin-level = Nivel
 skin-chroma = Cromă
 

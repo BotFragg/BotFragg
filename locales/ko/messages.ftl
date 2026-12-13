@@ -151,7 +151,7 @@ alerts-empty = 활성 알림이 없습니다.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = 내 알림
 alerts-remove-button = 알림 삭제
-alerts-credentials-expired = 알림을 확인할 수 없습니다. `/로그인`으로 다시 로그인하세요.
+alerts-credentials-expired = Riot 세션이 만료되었습니다. 알림과 일일 상점을 계속 이용하려면 다시 로그인하세요.
 test-alerts-dm-failed = 테스트 알림을 전달할 수 없습니다. 다이렉트 메시지가 허용되어 있는지 확인하세요.
 test-alerts-sent = 테스트 알림을 보냈습니다.
 test-alerts-generic-message = BotFragg의 테스트 알림입니다. 이 메시지가 보인다면 다이렉트 메시지가 정상적으로 작동합니다.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = 레벨 또는 크로마 선택
 skin-variant-prompt = { $skin }의 레벨 또는 크로마 영상을 선택하세요.
 shop-account-selection-invalid = 이 계정 선택이 잘못되었습니다.
 shop-night-market-none = **현재 이용 가능한 야시장이 없습니다.**
-shop-accessory-all-owned = 이미 모든 액세서리를 보유하고 있습니다.
+shop-accessory-all-owned = 현재 이용 가능한 액세서리가 없습니다.
 skin-level = 레벨
 skin-chroma = 크로마
 

@@ -151,7 +151,7 @@ alerts-empty = Non hai avvisi attivi.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = I tuoi avvisi
 alerts-remove-button = Rimuovi avviso
-alerts-credentials-expired = Non è stato possibile controllare i tuoi avvisi. Usa `/accedi` per effettuare di nuovo l’accesso.
+alerts-credentials-expired = La tua sessione Riot è scaduta. Accedi di nuovo per mantenere attivi i tuoi avvisi e il tuo negozio giornaliero.
 test-alerts-dm-failed = Non è stato possibile inviare il messaggio privato di prova. Verifica che i tuoi messaggi privati siano abilitati.
 test-alerts-sent = Avviso di prova inviato.
 test-alerts-generic-message = Questo è un avviso di prova di BotFragg. Se riesci a leggere questo messaggio, i messaggi privati funzionano.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Seleziona un livello o una variante
 skin-variant-prompt = Seleziona un video di livello o variante per { $skin }.
 shop-account-selection-invalid = Questa selezione dell’account non è valida.
 shop-night-market-none = **Il Mercato Notturno non è al momento disponibile.**
-shop-accessory-all-owned = Possiedi già tutti gli accessori disponibili.
+shop-accessory-all-owned = Al momento non ci sono accessori disponibili.
 skin-level = Livello
 skin-chroma = Variante
 

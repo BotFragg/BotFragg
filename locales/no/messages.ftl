@@ -151,7 +151,7 @@ alerts-empty = Du har ingen aktive varsler.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Varslene dine
 alerts-remove-button = Fjern varsel
-alerts-credentials-expired = Varslene dine kunne ikke kontrolleres. Bruk `/logg-inn` for å logge inn på nytt.
+alerts-credentials-expired = Riot-økten din er utløpt. Logg inn på nytt for å holde varslene og den daglige butikken i gang.
 test-alerts-dm-failed = Testvarselet kunne ikke sendes. Kontroller at private meldinger er aktivert.
 test-alerts-sent = Testvarsel sendt.
 test-alerts-generic-message = Dette er et testvarsel fra BotFragg. Hvis du kan lese dette, fungerer private meldinger.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Velg et nivå eller en chroma
 skin-variant-prompt = Velg en nivå- eller chromavideo for { $skin }.
 shop-account-selection-invalid = Dette kontovalget er ugyldig.
 shop-night-market-none = **Nattmarkedet er ikke tilgjengelig akkurat nå.**
-shop-accessory-all-owned = Du eier allerede alt tilgjengelig tilbehør.
+shop-accessory-all-owned = Det er ikke noe tilgjengelig tilbehør akkurat nå.
 skin-level = Nivå
 skin-chroma = Chroma
 

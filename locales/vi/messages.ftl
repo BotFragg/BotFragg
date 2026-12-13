@@ -151,7 +151,7 @@ alerts-empty = Bạn không có cảnh báo nào đang hoạt động.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Cảnh báo của bạn
 alerts-remove-button = Xóa cảnh báo
-alerts-credentials-expired = Không thể kiểm tra cảnh báo. Dùng `/đăng-nhập` để đăng nhập lại.
+alerts-credentials-expired = Phiên Riot của bạn đã hết hạn. Đăng nhập lại để thông báo và cửa hàng hàng ngày tiếp tục hoạt động.
 test-alerts-dm-failed = Không thể gửi cảnh báo thử nghiệm. Hãy đảm bảo bạn đã bật tin nhắn trực tiếp.
 test-alerts-sent = Đã gửi cảnh báo thử nghiệm.
 test-alerts-generic-message = Đây là cảnh báo thử nghiệm từ BotFragg. Nếu bạn đọc được tin nhắn này, tin nhắn trực tiếp đang hoạt động.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Chọn cấp độ hoặc biến thể màu
 skin-variant-prompt = Chọn video cấp độ hoặc biến thể màu cho { $skin }.
 shop-account-selection-invalid = Lựa chọn tài khoản này không hợp lệ.
 shop-night-market-none = **Hiện không có Chợ Đêm.**
-shop-accessory-all-owned = Bạn đã sở hữu tất cả phụ kiện hiện có.
+shop-accessory-all-owned = Hiện không có phụ kiện nào.
 skin-level = Cấp độ
 skin-chroma = Biến thể màu
 

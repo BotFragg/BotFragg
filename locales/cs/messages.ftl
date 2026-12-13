@@ -151,7 +151,7 @@ alerts-empty = Nemáte žádná aktivní upozornění.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Vaše upozornění
 alerts-remove-button = Odebrat upozornění
-alerts-credentials-expired = Upozornění se nepodařilo zkontrolovat. Přihlaste se znovu pomocí příkazu `/přihlásit`.
+alerts-credentials-expired = Relace Riot vypršela. Přihlaste se znovu, aby vám dál fungovala upozornění a denní obchod.
 test-alerts-dm-failed = Testovací upozornění se nepodařilo doručit. Zkontrolujte, zda máte povolené soukromé zprávy.
 test-alerts-sent = Testovací upozornění bylo odesláno.
 test-alerts-generic-message = Toto je testovací upozornění od BotFragg. Pokud ho čtete, soukromé zprávy fungují.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Vyberte úroveň nebo variantu chroma
 skin-variant-prompt = Vyberte video úrovně nebo chroma varianty pro { $skin }.
 shop-account-selection-invalid = Tento výběr účtu není platný.
 shop-night-market-none = **Momentálně není dostupný žádný noční trh.**
-shop-accessory-all-owned = Již vlastníte všechny dostupné doplňky.
+shop-accessory-all-owned = Momentálně nejsou k dispozici žádné doplňky.
 skin-level = Úroveň
 skin-chroma = Chroma varianta
 

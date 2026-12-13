@@ -151,7 +151,7 @@ alerts-empty = Du har inga aktiva aviseringar.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Dina aviseringar
 alerts-remove-button = Ta bort avisering
-alerts-credentials-expired = Dina aviseringar kunde inte kontrolleras. Logga in igen med `/logga-in`.
+alerts-credentials-expired = Din Riot-session har gått ut. Logga in igen för att dina aviseringar och din dagliga butik ska fortsätta fungera.
 test-alerts-dm-failed = Testaviseringen kunde inte skickas. Kontrollera att dina direktmeddelanden är aktiverade.
 test-alerts-sent = Testavisering skickad.
 test-alerts-generic-message = Detta är en testavisering från BotFragg. Om du kan läsa detta fungerar direktmeddelanden.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Välj en nivå eller chroma
 skin-variant-prompt = Välj en video för en nivå eller chroma till { $skin }.
 shop-account-selection-invalid = Det här kontovalet är ogiltigt.
 shop-night-market-none = **Ingen nattmarknad är tillgänglig just nu.**
-shop-accessory-all-owned = Du äger redan alla tillgängliga tillbehör.
+shop-accessory-all-owned = Det finns inga tillgängliga tillbehör just nu.
 skin-level = Nivå
 skin-chroma = Chroma
 

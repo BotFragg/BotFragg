@@ -151,7 +151,7 @@ alerts-empty = คุณไม่มีการแจ้งเตือนท�
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = การแจ้งเตือนของคุณ
 alerts-remove-button = ลบการแจ้งเตือน
-alerts-credentials-expired = ไม่สามารถตรวจสอบการแจ้งเตือนของคุณได้ ใช้ `/เข้าสู่ระบบ` เพื่อลงชื่อเข้าใช้อีกครั้ง
+alerts-credentials-expired = เซสชัน Riot ของคุณหมดอายุแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อให้การแจ้งเตือนและร้านค้าประจำวันทำงานต่อ
 test-alerts-dm-failed = ไม่สามารถส่งการแจ้งเตือนทดสอบได้ ตรวจสอบว่าเปิดข้อความส่วนตัวไว้แล้ว
 test-alerts-sent = ส่งการแจ้งเตือนทดสอบแล้ว
 test-alerts-generic-message = นี่คือการแจ้งเตือนทดสอบจาก BotFragg หากคุณอ่านข้อความนี้ได้ แสดงว่าข้อความส่วนตัวทำงานอยู่
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = เลือกระดับหรือส�
 skin-variant-prompt = เลือกวิดีโอระดับหรือสีสำหรับ { $skin }
 shop-account-selection-invalid = การเลือกบัญชีนี้ไม่ถูกต้อง
 shop-night-market-none = **ยังไม่มีตลาดกลางคืนให้ใช้งานในขณะนี้**
-shop-accessory-all-owned = คุณมีอุปกรณ์เสริมที่มีจำหน่ายทั้งหมดแล้ว
+shop-accessory-all-owned = ไม่มีอุปกรณ์เสริมที่พร้อมใช้งานในขณะนี้
 skin-level = ระดับ
 skin-chroma = สี
 

@@ -151,7 +151,7 @@ alerts-empty = Δεν έχετε ενεργές ειδοποιήσεις.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Οι ειδοποιήσεις σας
 alerts-remove-button = Αφαίρεση ειδοποίησης
-alerts-credentials-expired = Δεν ήταν δυνατός ο έλεγχος των ειδοποιήσεών σας. Συνδεθείτε ξανά με την εντολή `/σύνδεση`.
+alerts-credentials-expired = Η συνεδρία σας στο Riot έληξε. Συνδεθείτε ξανά για να συνεχίσουν να λειτουργούν οι ειδοποιήσεις και το καθημερινό κατάστημα.
 test-alerts-dm-failed = Δεν ήταν δυνατή η παράδοση της δοκιμαστικής ειδοποίησης. Βεβαιωθείτε ότι έχετε ενεργοποιήσει τα προσωπικά μηνύματα.
 test-alerts-sent = Η δοκιμαστική ειδοποίηση στάλθηκε.
 test-alerts-generic-message = Αυτή είναι μια δοκιμαστική ειδοποίηση από το BotFragg. Αν μπορείτε να τη διαβάσετε, τα προσωπικά μηνύματα λειτουργούν.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Επιλέξτε επίπεδο ή chroma
 skin-variant-prompt = Επιλέξτε βίντεο επιπέδου ή chroma για το { $skin }.
 shop-account-selection-invalid = Αυτή η επιλογή λογαριασμού δεν είναι έγκυρη.
 shop-night-market-none = **Δεν υπάρχει διαθέσιμη Νυχτερινή Αγορά αυτήν τη στιγμή.**
-shop-accessory-all-owned = Έχετε ήδη όλα τα διαθέσιμα αξεσουάρ.
+shop-accessory-all-owned = Δεν υπάρχουν διαθέσιμα αξεσουάρ αυτή τη στιγμή.
 skin-level = Επίπεδο
 skin-chroma = Chroma
 

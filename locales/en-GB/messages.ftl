@@ -151,7 +151,7 @@ alerts-empty = You have no active alerts.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Your Alerts
 alerts-remove-button = Remove alert
-alerts-credentials-expired = Your alerts could not be checked. Use `/login` to sign in again.
+alerts-credentials-expired = Your Riot session has expired. Log in again to keep your alerts and daily shop running.
 test-alerts-dm-failed = The test alert could not be delivered. Ensure your direct messages are enabled.
 test-alerts-sent = Test alert sent.
 test-alerts-generic-message = This is a test alert from BotFragg. If you can read this, alert DMs are working.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Select a level or chroma
 skin-variant-prompt = Select a level or chroma video for { $skin }.
 shop-account-selection-invalid = This account selection is invalid.
 shop-night-market-none = **No Night Market is currently available.**
-shop-accessory-all-owned = You already own all available accessories.
+shop-accessory-all-owned = No accessories are available right now.
 skin-level = Level
 skin-chroma = Chroma
 

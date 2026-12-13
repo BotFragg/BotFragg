@@ -151,7 +151,7 @@ alerts-empty = Nemaš aktivnih obavijesti.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Tvoje obavijesti
 alerts-remove-button = Ukloni obavijest
-alerts-credentials-expired = Obavijesti nije bilo moguće provjeriti. Upotrijebi `/prijava` za ponovnu prijavu.
+alerts-credentials-expired = Tvoja Riot sesija je istekla. Prijavi se ponovno za nastavak obavijesti i dnevne trgovine.
 test-alerts-dm-failed = Testnu obavijest nije bilo moguće poslati. Provjeri jesu li ti omogućene privatne poruke.
 test-alerts-sent = Testna obavijest je poslana.
 test-alerts-generic-message = Ovo je testna obavijest od BotFragga. Ako ovo možeš pročitati, privatne poruke rade.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Odaberi razinu ili varijantu
 skin-variant-prompt = Odaberi videozapis razine ili varijante za { $skin }.
 shop-account-selection-invalid = Ovaj odabir računa nije valjan.
 shop-night-market-none = **Noćna tržnica trenutačno nije dostupna.**
-shop-accessory-all-owned = Već posjeduješ sve dostupne dodatke.
+shop-accessory-all-owned = Trenutačno nema dostupnih dodataka.
 skin-level = Razina
 skin-chroma = Varijanta
 

@@ -151,7 +151,7 @@ alerts-empty = Anda tidak memiliki notifikasi aktif.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Notifikasi Anda
 alerts-remove-button = Hapus notifikasi
-alerts-credentials-expired = Notifikasi Anda tidak dapat diperiksa. Gunakan `/masuk` untuk masuk kembali.
+alerts-credentials-expired = Sesi Riot Anda telah berakhir. Masuk kembali agar notifikasi dan toko harian Anda tetap berjalan.
 test-alerts-dm-failed = Notifikasi tes tidak dapat dikirim. Pastikan pesan langsung Anda diaktifkan.
 test-alerts-sent = Notifikasi tes berhasil dikirim.
 test-alerts-generic-message = Ini adalah notifikasi tes dari BotFragg. Jika Anda dapat membaca ini, pesan langsung berfungsi.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Pilih level atau chroma
 skin-variant-prompt = Pilih video level atau chroma untuk { $skin }.
 shop-account-selection-invalid = Pilihan akun ini tidak valid.
 shop-night-market-none = **Pasar Malam sedang tidak tersedia.**
-shop-accessory-all-owned = Anda sudah memiliki semua aksesori yang tersedia.
+shop-accessory-all-owned = Tidak ada aksesori yang tersedia saat ini.
 skin-level = Level
 skin-chroma = Chroma
 

@@ -151,7 +151,7 @@ alerts-empty = Sinulla ei ole aktiivisia hälytyksiä.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Hälytyksesi
 alerts-remove-button = Poista hälytys
-alerts-credentials-expired = Hälytyksiäsi ei voitu tarkistaa. Kirjaudu uudelleen komennolla `/kirjaudu`.
+alerts-credentials-expired = Riot-istuntosi on vanhentunut. Kirjaudu uudelleen, jotta hälytyksesi ja päivittäinen kauppasi jatkavat toimintaansa.
 test-alerts-dm-failed = Testihälytystä ei voitu lähettää. Varmista, että yksityisviestit ovat käytössä.
 test-alerts-sent = Testihälytys lähetetty.
 test-alerts-generic-message = Tämä on BotFraggin testihälytys. Jos voit lukea tämän, yksityisviestit toimivat.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Valitse taso tai värivariaatio
 skin-variant-prompt = Valitse tason tai värivariaation video skinille { $skin }.
 shop-account-selection-invalid = Tämä tilivalinta ei kelpaa.
 shop-night-market-none = **Yömarkkinat eivät ole tällä hetkellä saatavilla.**
-shop-accessory-all-owned = Omistat jo kaikki saatavilla olevat lisävarusteet.
+shop-accessory-all-owned = Lisävarusteita ei ole juuri nyt saatavilla.
 skin-level = Taso
 skin-chroma = Värivariaatio
 

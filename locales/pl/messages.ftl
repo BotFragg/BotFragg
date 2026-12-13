@@ -151,7 +151,7 @@ alerts-empty = Nie masz aktywnych alertów.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Twoje alerty
 alerts-remove-button = Usuń alert
-alerts-credentials-expired = Nie udało się sprawdzić alertów. Użyj `/zaloguj`, aby zalogować się ponownie.
+alerts-credentials-expired = Twoja sesja Riot wygasła. Zaloguj się ponownie, aby alerty i dzienny sklep działały dalej.
 test-alerts-dm-failed = Nie udało się dostarczyć alertu testowego. Upewnij się, że wiadomości prywatne są włączone.
 test-alerts-sent = Wysłano alert testowy.
 test-alerts-generic-message = To jest alert testowy od BotFragg. Jeśli to czytasz, wiadomości prywatne działają.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Wybierz poziom lub wariant
 skin-variant-prompt = Wybierz film z poziomem lub wariantem dla { $skin }.
 shop-account-selection-invalid = Wybór konta jest nieprawidłowy.
 shop-night-market-none = **Nocny Rynek jest obecnie niedostępny.**
-shop-accessory-all-owned = Masz już wszystkie dostępne akcesoria.
+shop-accessory-all-owned = Obecnie nie ma dostępnych akcesoriów.
 skin-level = Poziom
 skin-chroma = Wariant
 

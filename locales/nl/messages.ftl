@@ -151,7 +151,7 @@ alerts-empty = Je hebt geen actieve meldingen.
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = Je meldingen
 alerts-remove-button = Melding verwijderen
-alerts-credentials-expired = Je meldingen konden niet worden gecontroleerd. Gebruik `/inloggen` om opnieuw aan te melden.
+alerts-credentials-expired = Je Riot-sessie is verlopen. Log opnieuw in om je meldingen en dagelijkse winkel te laten blijven werken.
 test-alerts-dm-failed = De testmelding kon niet worden bezorgd. Controleer of privéberichten zijn ingeschakeld.
 test-alerts-sent = Testmelding verzonden.
 test-alerts-generic-message = Dit is een testmelding van BotFragg. Als je dit kunt lezen, werken privéberichten.
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = Selecteer een niveau of chroma
 skin-variant-prompt = Selecteer een niveau- of chromavideo voor { $skin }.
 shop-account-selection-invalid = Deze accountselectie is ongeldig.
 shop-night-market-none = **Er is momenteel geen Nachtmarkt beschikbaar.**
-shop-accessory-all-owned = Je hebt alle beschikbare accessoires al.
+shop-accessory-all-owned = Er zijn momenteel geen accessoires beschikbaar.
 skin-level = Niveau
 skin-chroma = Chroma
 

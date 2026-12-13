@@ -151,7 +151,7 @@ alerts-empty = आपका कोई सक्रिय अलर्ट नह�
 alerts-list-entry = **{ $number }.** **{ $name }**
 alerts-title = आपके अलर्ट
 alerts-remove-button = अलर्ट हटाएँ
-alerts-credentials-expired = आपके अलर्ट जाँचे नहीं जा सके। दोबारा साइन इन करने के लिए `/लॉगिन` का उपयोग करें।
+alerts-credentials-expired = आपका Riot सत्र समाप्त हो गया है। अपने अलर्ट और रोज़ाना की शॉप को चालू रखने के लिए फिर से साइन इन करें।
 test-alerts-dm-failed = टेस्ट अलर्ट नहीं भेजा जा सका। सुनिश्चित करें कि आपके डायरेक्ट मैसेज चालू हैं।
 test-alerts-sent = टेस्ट अलर्ट भेज दिया गया।
 test-alerts-generic-message = यह BotFragg की ओर से एक टेस्ट अलर्ट है। अगर आप इसे पढ़ सकते हैं, तो डायरेक्ट मैसेज काम कर रहे हैं।
@@ -282,7 +282,7 @@ skin-variant-select-placeholder = लेवल या क्रोमा चु�
 skin-variant-prompt = { $skin } के लिए लेवल या क्रोमा वीडियो चुनें।
 shop-account-selection-invalid = यह खाता चयन अमान्य है।
 shop-night-market-none = **अभी कोई नाइट मार्केट उपलब्ध नहीं है।**
-shop-accessory-all-owned = आपके पास पहले से ही सभी उपलब्ध एक्सेसरीज़ हैं।
+shop-accessory-all-owned = अभी कोई एक्सेसरी उपलब्ध नहीं है।
 skin-level = लेवल
 skin-chroma = क्रोमा
 
