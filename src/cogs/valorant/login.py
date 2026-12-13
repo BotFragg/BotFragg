@@ -124,9 +124,10 @@ class LoginCog(commands.Cog):
     """Start Riot sign-in and open the callback URL entry modal."""
 
     def __init__(self, bot: BotFraggBot) -> None:
-        """Bind the bot and register the persistent login-modal action."""
+        """Bind the bot and register the persistent login actions."""
         self.bot = bot
         bot.register_component("login_modal", self.login_modal)
+        bot.register_component("login_start", self.login_start)
 
     @app_commands.command(
         name=app_commands.locale_str("login", key="command-login-name"),
@@ -137,6 +138,14 @@ class LoginCog(commands.Cog):
     )
     async def login(self, interaction: discord.Interaction) -> None:
         """Start a nonce-bound login; account creation limits belong to auth."""
+        await self._send_login_instructions(interaction)
+
+    async def login_start(self, interaction: discord.Interaction, _: str) -> None:
+        """Reopen the login instructions from an expired-session notice."""
+        await self._send_login_instructions(interaction)
+
+    async def _send_login_instructions(self, interaction: discord.Interaction) -> None:
+        """Send a fresh authorization link and the callback-paste controls privately."""
         await interaction.response.defer(thinking=True, ephemeral=True)
         url = self.bot.auth.login_url(interaction.user.id)
         login_button: discord.ui.Button = discord.ui.Button(

@@ -428,7 +428,15 @@ class TasksCog(commands.Cog):
             await target.send(
                 embed=embed(
                     self.bot.translator.text(locale, "alerts-credentials-expired")
-                )
+                ),
+                view=view(
+                    OwnedActionButton(
+                        "login_start",
+                        user.id,
+                        label=self.bot.translator.text(locale, "login-button"),
+                        style=discord.ButtonStyle.primary,
+                    )
+                ),
             )
         except DISCORD_HTTP_ERRORS:
             log.warning(

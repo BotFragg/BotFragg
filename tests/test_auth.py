@@ -9,7 +9,7 @@ import time
 import time as clock
 from types import SimpleNamespace
 from types import SimpleNamespace as NS
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 from urllib.parse import parse_qs, urlparse
 from uuid import UUID
 
@@ -574,6 +574,30 @@ async def test_login_can_reauthenticate_an_account_at_capacity():
     )
     await LoginCog.login.callback(LoginCog(bot), interaction)
     assert "view" in interaction.followup.send.call_args.kwargs
+
+
+async def test_login_start_sends_a_fresh_link_when_clicked() -> None:
+    """The recovery button must mint its link at click time, not at DM delivery."""
+    bot = _localized_bot(
+        auth=SimpleNamespace(login_url=Mock(return_value="https://example.com/fresh")),
+        register_component=Mock(),
+    )
+    interaction = _localized_interaction(
+        user=SimpleNamespace(id=103),
+        client=bot,
+        response=RecordingResponse(),
+        followup=RecordingFollowup(),
+    )
+
+    await LoginCog(bot).login_start(interaction, "")
+
+    bot.auth.login_url.assert_called_once_with(103)
+    assert interaction.response.deferred == [{"thinking": True, "ephemeral": True}]
+    sent = interaction.followup.sent[0]
+    assert sent["ephemeral"] is True
+    button = sent["view"].children[0]
+    assert button.url == "https://example.com/fresh"
+    assert button.label == bot.translator.text(interaction.locale, "login-button")
 
 
 @pytest.mark.usefixtures("database")

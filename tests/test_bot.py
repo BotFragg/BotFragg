@@ -107,6 +107,8 @@ async def test_command_extensions_unload_and_reload_without_stale_handlers(
     )
     async with BotFraggBot(config) as bot:
         await bot.load_extension(name)
+        if extension == "login":
+            assert "login_start" in bot.component_handlers
         original = dict(bot.component_handlers)
         assert original
         await bot.unload_extension(name)

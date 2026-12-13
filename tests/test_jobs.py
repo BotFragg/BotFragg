@@ -966,7 +966,7 @@ def test_dm_locale_uses_the_saved_value_and_falls_back() -> None:
 
 
 async def test_expired_credentials_dm_uses_the_saved_locale() -> None:
-    """The expired-session notice should follow the stored Discord locale."""
+    """The expired-session notice should follow the stored locale and offer login."""
     sent: dict[str, object] = {}
 
     class Target:
@@ -985,6 +985,9 @@ async def test_expired_credentials_dm_uses_the_saved_locale() -> None:
     assert sent["embed"].description == bot.translator.text(
         discord.Locale.german, "alerts-credentials-expired"
     )
+    button = sent["view"].children[0].item
+    assert button.custom_id == "botfragg:login_start:101:"
+    assert button.label == bot.translator.text(discord.Locale.german, "login-button")
 
 
 async def test_alert_dm_uses_the_saved_locale() -> None:
