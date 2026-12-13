@@ -74,7 +74,7 @@ succeeds. Users can opt out of Night Market matching with
 `/settings set night_market_alerts_enabled`; matches are skipped when Riot omits
 the Night Market duration.
 
-Command analytics and personal-data deletion coordinate within one bot process.
+Command analytics and account-data deletion coordinate within one bot process.
 Commands active during a successful deletion cannot recreate their analytics.
 Multiple bot processes require shared deletion coordination.
 

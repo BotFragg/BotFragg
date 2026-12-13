@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** November 26, 2026
+**Last updated:** December 13, 2026
 
 This policy describes data handled by BotFragg when you use its Discord bot
 features. BotFragg is an independent project and is not affiliated with Riot
@@ -13,15 +13,20 @@ BotFragg processes the following information to provide its features:
 
 - **Discord identifiers:** your Discord user ID, and where relevant guild and
   channel IDs. These associate a Discord user with their BotFragg records and
-  support command analytics and configured operational logs.
+  support operational command logs and configured monitoring.
 - **Riot account information:** Riot PUUID, in-game name and tag, region, and
   the encrypted session credential payload needed to retrieve account data.
 - **Preferences and account state:** selected account, daily shop DM setting,
   in-game-name visibility setting, shop-sharing setting, and account timestamps.
 - **Alerts:** the skin identifier and creation time for each alert.
-- **Command analytics:** command name, Discord user ID, guild ID and channel
-  ID when available, and the time the command ran. These records are retained
-  for 90 days by default. Command option values are not included.
+- **Operational command logs:** command name, Discord user ID, guild ID and
+  channel ID when available, and the time the command ran. These are retained
+  for the operator's configured `ANALYTICS_RETENTION_DAYS` window, 90 days by
+  default. Command option values are not included.
+- **Moderation records:** when an operator bans or unbans a Discord user or
+  server, BotFragg stores the target type, the Discord user or server ID, the
+  ban or unban action, the operator's Discord user ID, an optional reason, and
+  the time of the change. These records are operational audit history.
 - **Operational records:** where configured, BotFragg stores the channel and
   message IDs of its shard-status message. Optional Discord logs may include
   guild or shard information described below.
@@ -86,19 +91,29 @@ policies and retention controls to information they receive.
 ## Storage, retention, and deletion
 
 The operator stores BotFragg records in the configured SQLite or PostgreSQL
-database. Command analytics are deleted automatically after 90 days by default;
-the operator can configure `ANALYTICS_RETENTION_DAYS` to a different window.
+database. Operational command logs are deleted automatically after the
+operator-configured `ANALYTICS_RETENTION_DAYS` window, 90 days by default.
 Account, alert, and preference records are kept until you remove them or the
 operator's retention policy removes them.
 
 - `/logout` removes stored Riot credentials for an account. It keeps the linked
-  account record, alerts, and preferences.
+  account record, alerts, preferences, and operational command logs.
 - `/deletedata confirm:True` deletes your linked accounts and encrypted
-  credentials, alerts, preferences, command analytics, and announcement read
-  state from BotFragg's database.
+  credentials, alerts, preferences, and announcement read state from
+  BotFragg's database. It does not remove operational command logs or
+  moderation records.
 
-Operator IDs attached to announcements and maintenance updates are retained as
-audit history.
+Command logs are operational and security records used to investigate abuse and
+keep the service healthy. They are not removed by `/deletedata` and expire with
+the configured retention window.
+
+Moderation records are also operational audit history. `/deletedata` removes
+your account data but does not remove moderation records, and `/dev unban`
+restores access without deleting them. Moderation records are retained until an
+operator removes them by hand.
+
+Operator IDs attached to announcements, maintenance updates, and moderation
+records are retained as audit history.
 
 Deleting data from BotFragg does not delete crosshair cards you shared to a
 channel, messages in configured logging channels, or telemetry already received

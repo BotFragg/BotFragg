@@ -91,7 +91,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/cogs/valorant/crosshair.py](../src/cogs/valorant/crosshair.py) | Displays crosshair profiles and codes, renders previews, and shares one publicly after confirmation. |
 | [src/cogs/valorant/loadout.py](../src/cogs/valorant/loadout.py) | Displays the caller's equipped skins, variants, gun buddies, and inspect-video menus. |
 | [src/cogs/valorant/login.py](../src/cogs/valorant/login.py) | Handles nonce-bound Riot sign-in through a private Discord modal. |
-| [src/cogs/valorant/logout.py](../src/cogs/valorant/logout.py) | Clears Riot credentials or deletes the caller's stored data. |
+| [src/cogs/valorant/logout.py](../src/cogs/valorant/logout.py) | Clears Riot credentials or deletes the caller's account data. |
 | [src/cogs/valorant/profile.py](../src/cogs/valorant/profile.py) | Renders the caller's rank, level, equipped cosmetics, and recent matches. |
 | [src/cogs/valorant/penalties.py](../src/cogs/valorant/penalties.py) | Displays paginated private matchmaking-penalty summaries for the selected Riot account. |
 | [src/cogs/valorant/settings.py](../src/cogs/valorant/settings.py) | Displays and updates user privacy and notification preferences. |
@@ -110,10 +110,12 @@ docstring. Regenerate it after application documentation changes with
 | [src/migrations/0010_index_analytics_created_at.py](../src/migrations/0010_index_analytics_created_at.py) | Indexes analytics creation time for retention. |
 | [src/migrations/0011_add_alert_notifications.py](../src/migrations/0011_add_alert_notifications.py) | Adds alert notification markers and the Night Market alert preference. |
 | [src/migrations/0012_add_dev_notices.py](../src/migrations/0012_add_dev_notices.py) | Adds maintenance state, announcements, and per-user read state. |
+| [src/migrations/0013_add_user_locale.py](../src/migrations/0013_add_user_locale.py) | Stores each user's Discord locale for localized background messages. |
+| [src/migrations/0014_add_moderation.py](../src/migrations/0014_add_moderation.py) | Adds moderation state and retained ban and unban history. |
 | [src/models/__init__.py](../src/models/__init__.py) | Re-exports model classes for application code. |
 | [src/models/entities.py](../src/models/entities.py) | Defines ORM records and uniqueness constraints. |
 | [src/services/__init__.py](../src/services/__init__.py) | Defines the service package. |
-| [src/services/accounts.py](../src/services/accounts.py) | Owns user preferences, account selection, and transactional personal-data deletion. |
+| [src/services/accounts.py](../src/services/accounts.py) | Owns user preferences, account selection, and transactional account-data deletion. |
 | [src/services/alerts.py](../src/services/alerts.py) | Owns alert persistence, pagination, matching, and bounded daily-alert orchestration. |
 | [src/services/analytics.py](../src/services/analytics.py) | Records successful command use, computes scoped aggregate statistics, and prunes expired analytics. |
 | [src/services/auth.py](../src/services/auth.py) | Owns Riot OAuth, credential refresh, entitlement repair, and account linking. |
@@ -125,7 +127,9 @@ docstring. Regenerate it after application documentation changes with
 | [src/services/emojis.py](../src/services/emojis.py) | Caches application emojis and creates missing ones from packaged assets. |
 | [src/services/gameplay.py](../src/services/gameplay.py) | Normalizes VALORANT battlepass, mission, and matchmaking-penalty data. |
 | [src/services/matches.py](../src/services/matches.py) | Fetches recent match identifiers, reduces finished matches, and caches them by match ID. |
+| [src/services/moderation.py](../src/services/moderation.py) | Caches active user and server bans and records retained ban and unban history. |
 | [src/services/profile.py](../src/services/profile.py) | Fetches and caches a linked account's identity, rank, win rate, and level. |
+| [src/services/quotas.py](../src/services/quotas.py) | Enforces in-memory sliding-window quotas for completed logins, failed login attempts, and user-initiated storefront fetches. |
 | [src/services/http.py](../src/services/http.py) | Provides shared Riot HTTP requests, URL redaction, and rate-limit handling. |
 | [src/services/riot_values.py](../src/services/riot_values.py) | Shares numeric and identifier parsing for Riot and VALORANT-API values. |
 | [src/services/shop.py](../src/services/shop.py) | Retrieves and normalizes account-scoped skin, bundle, accessory, Night Market, and wallet data. |
@@ -174,8 +178,10 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_migration.py](../tests/test_migration.py) | Migration/model parity and database initialization behavior. |
 | [tests/test_models.py](../tests/test_models.py) | ORM cascade and uniqueness constraints. |
 | [tests/test_matches_service.py](../tests/test_matches_service.py) | Match-history parsing, per-player reduction, and match-ID caching. |
+| [tests/test_moderation.py](../tests/test_moderation.py) | User and server ban state, retained history, startup loading, and deletion independence. |
 | [tests/test_profile_command.py](../tests/test_profile_command.py) | Profile card rendering, privacy, and service error mapping. |
 | [tests/test_profile_service.py](../tests/test_profile_service.py) | Profile parsing, caching, and service errors. |
+| [tests/test_quota.py](../tests/test_quota.py) | Sliding-window login and storefront quota limits, peeks, and cache-miss charging. |
 | [tests/test_monitoring.py](../tests/test_monitoring.py) | Privacy filtering and bounded/retryable Discord log delivery. |
 | [tests/test_penalties.py](../tests/test_penalties.py) | Private matchmaking-penalties command output, privacy, pagination, and account ownership. |
 | [tests/test_public_account_responses.py](../tests/test_public_account_responses.py) | Public account replies use the current privacy state after every preparation wait. |

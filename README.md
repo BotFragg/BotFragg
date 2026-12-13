@@ -28,7 +28,7 @@
 
 BotFragg brings your VALORANT store and account information into Discord. Link one or more Riot accounts to browse your daily shop, featured bundle, and Night Market, check your balances and battlepass progress, view and share your in-game crosshairs, and receive private alerts when a skin you want appears in your shop.
 
-Riot credentials are encrypted at rest, and you can delete all of your stored data at any time.
+Riot credentials are encrypted at rest, and you can delete your account data at any time. Operational command logs and moderation audit records are retained as described in the [Privacy Policy](PRIVACY.md).
 
 ## Features
 
@@ -37,7 +37,7 @@ Riot credentials are encrypted at rest, and you can delete all of your stored da
 - **Crosshairs:** View your saved crosshair profiles, copy their export codes, and share one to a channel.
 - **Private alerts:** Get daily shop updates and skin alerts delivered by direct message.
 - **Multiple accounts:** Link several Riot accounts and switch between them.
-- **Privacy controls:** Hide your in-game name and permanently delete your stored data.
+- **Privacy controls:** Hide your in-game name and permanently delete your account data.
 - **Interactive interface:** Navigate your shop with interactive controls and skin tier emojis.
 
 ## Commands
@@ -164,7 +164,7 @@ Keep your `.env` file private and never commit it to version control.
 
 ## Privacy and Security
 
-BotFragg encrypts Riot credentials and does not store ordinary conversation messages. It processes slash commands and the values you submit to them, including in DMs. You can remove all of your stored data at any time with `/deletedata confirm:True`.
+BotFragg encrypts Riot credentials and does not store ordinary conversation messages. It processes slash commands and the values you submit to them, including in DMs. You can remove your account data at any time with `/deletedata confirm:True`; operational command logs and moderation audit records are retained as described in the [Privacy Policy](PRIVACY.md).
 
 Before using the bot, please review the [Privacy Policy](PRIVACY.md) and [Terms of Service](tos.md). To report a vulnerability, see the [Security Policy](SECURITY.md).
 
