@@ -146,10 +146,19 @@ class AuthService:
         }
 
     def login_url(self, discord_id: int) -> str:
-        """Create a Riot authorization URL and retain a short-lived per-user nonce."""
+        """Return a reusable Riot authorization URL while its nonce remains valid.
+
+        The nonce lives for ten minutes. Reopening the link within that lifetime
+        returns the same URL, so the browser flow can be retried without a new
+        authorization attempt.
+        """
         self.prune_expired_nonces()
-        nonce = secrets.token_urlsafe(24)
-        self._pending_nonces[discord_id] = (nonce, time.monotonic() + 600)
+        pending = self._pending_nonces.get(discord_id)
+        if pending:
+            nonce = pending[0]
+        else:
+            nonce = secrets.token_urlsafe(24)
+            self._pending_nonces[discord_id] = (nonce, time.monotonic() + 600)
         return "https://auth.riotgames.com/authorize?" + urlencode(
             {
                 "client_id": CLIENT_ID,
@@ -163,9 +172,12 @@ class AuthService:
     async def redeem_callback(self, discord_id: int, callback_url: str) -> AuthResult:
         """Exchange a callback code, verify its nonce, and securely link the account.
 
-        The callback nonce is single-use and expires after ten minutes. A Riot account
-        already owned by another Discord user, or a user at the account limit, is
-        rejected without replacing the existing owner.
+        The authorization code is single-use, but the login URL stays valid until
+        the account is linked or its nonce expires after ten minutes. A failure
+        after Riot accepts the code therefore keeps the nonce, so the user can
+        reopen the same link. A Riot account already owned by another Discord user,
+        or a user at the account limit, is rejected without replacing the existing
+        owner.
         """
         try:
             code = parse_qs(urlparse(callback_url.strip()).query).get("code", [None])[0]
@@ -173,8 +185,8 @@ class AuthService:
             return AuthResult(False, error_key="login-code-missing")
         if not code:
             return AuthResult(False, error_key="login-code-missing")
-        # Keep the nonce until the exchange succeeds: a transient Riot failure
-        # must not cost the user a fresh browser sign-in.
+        # Keep the nonce while the link may still complete: only a fully linked
+        # account spends it, and deleting data clears it through cancel_logins.
         pending = self._pending_nonces.get(discord_id)
         if not pending or pending[1] < time.monotonic():
             return AuthResult(False, error_key="login-attempt-expired")
@@ -215,8 +227,6 @@ class AuthService:
         claims = decode_jwt(token_data.get("id_token"))
         if claims.get("nonce") != pending[0]:
             return AuthResult(False, error_key="login-nonce-mismatch")
-        # Riot accepted the code, so only the matching login attempt is spent.
-        self._pending_nonces.pop(discord_id, None)
         auth: LoginCredentials = {
             "rso": token_data["access_token"],
             "idt": token_data.get("id_token"),
@@ -280,6 +290,9 @@ class AuthService:
             if account and account.user_id != discord_id:
                 return AuthResult(False, error_key="login-account-already-linked")
             raise
+        # Only a fully linked account spends the login URL; a failure above keeps
+        # it usable for a fresh browser flow.
+        self._pending_nonces.pop(discord_id, None)
         return AuthResult(True, account=account)
 
     async def ensure(self, account: Account, *, force: bool = False) -> AuthResult:

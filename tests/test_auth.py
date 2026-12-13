@@ -1427,6 +1427,70 @@ def test_jwt_decode_and_expiry() -> None:
 
 
 @pytest.mark.usefixtures("database")
+@pytest.mark.asyncio
+async def test_login_url_is_reused_until_its_nonce_expires(monkeypatch):
+    """Reopening /login inside the ten-minute lifetime returns the same URL."""
+    now = [1000.0]
+    monkeypatch.setattr("src.services.auth.time.monotonic", lambda: now[0])
+    service = auth_service()
+
+    first = service.login_url(101)
+    nonce = service._pending_nonces[101][0]
+
+    assert service.login_url(101) == first
+    assert service._pending_nonces[101][0] == nonce
+
+    now[0] += 600
+    second = service.login_url(101)
+
+    assert second != first
+    assert service._pending_nonces[101][0] != nonce
+
+
+@pytest.mark.usefixtures("database")
+@pytest.mark.asyncio
+async def test_login_keeps_the_nonce_until_the_account_is_linked():
+    """A failure after Riot accepts the code leaves the login URL reusable."""
+    service = auth_service()
+    service.login_url(101)
+    nonce = service._pending_nonces[101][0]
+    service.http = NS(
+        request=AsyncMock(
+            return_value=HTTPResult(
+                200,
+                {
+                    "access_token": lifetime_jwt(
+                        sub="synthetic", exp=int(time.time()) + 3600
+                    ),
+                    "id_token": lifetime_jwt(nonce=nonce),
+                    "refresh_token": "synthetic-refresh",
+                },
+            )
+        )
+    )
+    service._user_info = AsyncMock(return_value=None)
+    service._entitlement = AsyncMock(return_value="synthetic-ent")
+    service._region = AsyncMock(return_value="na")
+
+    failed = await service.redeem_callback(
+        101, "http://localhost/redirect?code=synthetic"
+    )
+
+    assert failed.error_key == "login-account-details-missing"
+    assert service._pending_nonces[101][0] == nonce
+
+    service._user_info = AsyncMock(
+        return_value={"game_name": "Example", "tag_line": "NA"}
+    )
+    linked = await service.redeem_callback(
+        101, "http://localhost/redirect?code=synthetic"
+    )
+
+    assert linked.success
+    assert 101 not in service._pending_nonces
+
+
+@pytest.mark.usefixtures("database")
 async def test_login_rejects_a_callback_minted_for_another_login():
     """A callback whose nonce was not issued to this user must not link an account."""
     service = auth_service(
@@ -1525,6 +1589,8 @@ async def test_login_refuses_an_account_linked_to_another_discord_user():
     account = await Account.get(puuid="synthetic")
     assert account.user_id == 101
     assert account.auth_blob == original_blob
+    # The failure happened after Riot accepted the code, so the link can be reused.
+    assert service._pending_nonces[202][0] == nonce
 
 
 @pytest.mark.usefixtures("database")
