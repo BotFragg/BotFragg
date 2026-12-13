@@ -434,7 +434,7 @@ async def test_daily_health_reports_outcomes_and_recovers(outcome):
     )
     await Account.create(puuid="daily", user=user, username="Player#NA")
     target = NS(send=AsyncMock())
-    shop = NS(storefront=AsyncMock(return_value=NS(offers=[], expires=0)))
+    shop = NS(storefront=AsyncMock(return_value=ShopData([], [], [], 0, None)))
     bot = _localized_bot(
         config=NS(
             user_agent_interval_minutes=15,

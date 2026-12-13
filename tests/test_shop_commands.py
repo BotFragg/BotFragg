@@ -352,7 +352,7 @@ async def test_daily_shop_view_includes_only_its_offers_in_skin_menu() -> None:
     embeds, controls = cog.shop_view(
         ShopData(
             [Offer(skin, 1775, 1)],
-            [],
+            [{}],
             [Offer(skin, 1775, 1)],
             4_000_000_000,
             4_000_000_000,
@@ -392,6 +392,68 @@ async def test_daily_shop_view_includes_only_its_offers_in_skin_menu() -> None:
     ]
     assert controls.children[3].item.label == "Featured Bundles"
     assert controls.children[3].item.custom_id.endswith(":bundles,account")
+
+
+@pytest.mark.parametrize(
+    ("night_market", "incomplete", "bundles", "accessory", "expected"),
+    [
+        ([], False, [], [], []),
+        ([], True, [], [], []),
+        (
+            [Offer(Skin("night", "offer", "Night", None, None), 100, 0)],
+            True,
+            [],
+            [],
+            [],
+        ),
+        (
+            [Offer(Skin("night", "offer", "Night", None, None), 100, 0)],
+            False,
+            [],
+            [],
+            ["night"],
+        ),
+        (
+            [],
+            False,
+            [FeaturedBundle("bundle", "asset", [], None, None, None, None)],
+            [],
+            ["bundles"],
+        ),
+        ([], False, [], [{}], ["accessory"]),
+        (
+            [Offer(Skin("night", "offer", "Night", None, None), 100, 0)],
+            False,
+            [FeaturedBundle("bundle", "asset", [], None, None, None, None)],
+            [{}],
+            ["night", "bundles", "accessory"],
+        ),
+    ],
+)
+def test_shop_mode_buttons_follow_available_data(
+    night_market, incomplete, bundles, accessory, expected
+) -> None:
+    """Only complete storefront modes with data should get a shortcut button."""
+    controls = discord.ui.View(timeout=None)
+    shop_views.add_shop_mode_buttons(
+        controls,
+        123,
+        "account",
+        ShopData(
+            [],
+            accessory,
+            night_market,
+            0,
+            None,
+            featured_bundles=bundles,
+            night_market_incomplete=incomplete,
+        ),
+        TEST_TRANSLATOR,
+        TEST_LOCALE,
+    )
+    assert [
+        child.item.custom_id.split(":")[-1].split(",")[0] for child in controls.children
+    ] == expected
 
 
 async def test_bundles_command_renders_live_prices_and_tiered_skin_names(
@@ -794,8 +856,8 @@ async def test_nightmarket_command_includes_skin_and_account_menus(
 
 
 @pytest.mark.usefixtures("database")
-async def test_daily_shop_dm_includes_skin_video_menu() -> None:
-    """Verify daily-shop notification DMs include the shared skin selector."""
+async def test_daily_shop_dm_includes_store_controls() -> None:
+    """Verify daily-shop DMs include the skin selector and store-mode shortcuts."""
     skin = Skin("skin", "offer", "Prime Vandal", None, None)
     sent: dict[str, object] = {}
 
@@ -840,7 +902,16 @@ async def test_daily_shop_dm_includes_skin_video_menu() -> None:
         target,
         owner,
         account,
-        ShopData([Offer(skin, 1775, 1)], [], [], 4_000_000_000, None),
+        ShopData(
+            [Offer(skin, 1775, 1)],
+            [{}],
+            [Offer(skin, 1775, 1)],
+            4_000_000_000,
+            4_000_000_000,
+            featured_bundles=[
+                FeaturedBundle("bundle", "asset", [], 1775, 1600, 10, 4_000_000_000)
+            ],
+        ),
     )
 
     controls = sent["view"]
@@ -850,6 +921,22 @@ async def test_daily_shop_dm_includes_skin_video_menu() -> None:
         if child.item.custom_id.startswith("botfragg_select:shop_skin:")
     )
     assert [option.value for option in selector.item.options] == ["skin"]
+    mode_buttons = {
+        child.item.custom_id: child.item.label
+        for child in controls.children
+        if child.item.custom_id.startswith("botfragg:shop_mode:")
+    }
+    assert mode_buttons == {
+        "botfragg:shop_mode:123:night,daily": bot.translator.text(
+            discord.Locale.german, "shop-night-market-button"
+        ),
+        "botfragg:shop_mode:123:bundles,daily": bot.translator.text(
+            discord.Locale.german, "shop-featured-bundles-button"
+        ),
+        "botfragg:shop_mode:123:accessory,daily": bot.translator.text(
+            discord.Locale.german, "shop-accessory-button"
+        ),
+    }
     assert sent["embeds"][0].description == bot.translator.text(
         discord.Locale.german,
         "shop-daily-header",
@@ -1107,6 +1194,22 @@ async def test_accessory_shop_renders_catalog_item_and_own_expiry(
         "shop_account",
         "shop_mode",
     ]
+
+
+def test_accessory_embed_reports_when_no_offers_are_available() -> None:
+    """An empty accessory store must explain why there are no cards."""
+    bot = _localized_bot(
+        register_component=lambda *_args: None,
+        config=SimpleNamespace(link_item_image=False),
+    )
+
+    cards = ShopCog(bot)._accessory_embeds(TEST_LOCALE, "Player", None, [], "KC")
+
+    assert len(cards) == 1
+    assert (
+        TEST_TRANSLATOR.text(TEST_LOCALE, "shop-accessory-all-owned")
+        in cards[0].description
+    )
 
 
 @pytest.mark.parametrize(

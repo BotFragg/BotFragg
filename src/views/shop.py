@@ -173,6 +173,44 @@ def add_account_selector(
         )
 
 
+def add_shop_mode_buttons(
+    controls: discord.ui.View,
+    owner_id: int,
+    puuid: str,
+    data: ShopData,
+    translator: BotFraggTranslator,
+    locale: discord.Locale,
+) -> None:
+    """Add shortcuts to the other storefront modes available for this shop."""
+    if data.night_market and not data.night_market_incomplete:
+        controls.add_item(
+            OwnedActionButton(
+                "shop_mode",
+                owner_id,
+                f"night,{puuid}",
+                label=translator.text(locale, "shop-night-market-button"),
+            )
+        )
+    if data.featured_bundles:
+        controls.add_item(
+            OwnedActionButton(
+                "shop_mode",
+                owner_id,
+                f"bundles,{puuid}",
+                label=translator.text(locale, "shop-featured-bundles-button"),
+            )
+        )
+    if data.accessory:
+        controls.add_item(
+            OwnedActionButton(
+                "shop_mode",
+                owner_id,
+                f"accessory,{puuid}",
+                label=translator.text(locale, "shop-accessory-button"),
+            )
+        )
+
+
 def night_market_view(
     bot: BotFraggBot,
     interaction: discord.Interaction,

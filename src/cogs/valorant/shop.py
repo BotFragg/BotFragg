@@ -40,6 +40,7 @@ from ...views.shop import (
     TIER_COLOURS,
     _price_line,
     add_account_selector,
+    add_shop_mode_buttons,
     add_skin_selector,
     night_market_view,
     offer_cards,
@@ -198,33 +199,8 @@ class ShopCog(commands.Cog):
             translator=self.bot.translator,
             locale=locale,
         )
-        if data.night_market or data.night_market_incomplete:
-            controls.add_item(
-                OwnedActionButton(
-                    "shop_mode",
-                    owner_id,
-                    f"night,{puuid}",
-                    label=self.bot.translator.text(locale, "shop-night-market-button"),
-                )
-            )
-        if data.featured_bundles:
-            controls.add_item(
-                OwnedActionButton(
-                    "shop_mode",
-                    owner_id,
-                    f"bundles,{puuid}",
-                    label=self.bot.translator.text(
-                        locale, "shop-featured-bundles-button"
-                    ),
-                )
-            )
-        controls.add_item(
-            OwnedActionButton(
-                "shop_mode",
-                owner_id,
-                f"accessory,{puuid}",
-                label=self.bot.translator.text(locale, "shop-accessory-button"),
-            )
+        add_shop_mode_buttons(
+            controls, owner_id, puuid, data, self.bot.translator, locale
         )
         return (
             offer_cards(

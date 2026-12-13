@@ -25,7 +25,12 @@ from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailure
 from ..services.shop import Offer, ShopData
 from ..services.topgg import post_stats
 from ..views import OwnedActionButton, timestamp
-from ..views.shop import _price_line, add_skin_selector, offer_cards
+from ..views.shop import (
+    _price_line,
+    add_shop_mode_buttons,
+    add_skin_selector,
+    offer_cards,
+)
 from ..views.ui import embed, view
 from .extra import ExtraCog
 
@@ -394,6 +399,14 @@ class TasksCog(commands.Cog):
                 shop.offers,
                 shop.expires,
                 self.bot.emoji_service,
+                self.bot.translator,
+                locale,
+            )
+            add_shop_mode_buttons(
+                controls,
+                user.id,
+                account.puuid,
+                shop,
                 self.bot.translator,
                 locale,
             )
