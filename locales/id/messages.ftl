@@ -381,3 +381,5 @@ command-vote-description = Beri suara untuk BotFragg di top.gg
 vote-description = Beri suara setiap 12 jam agar lebih banyak pemain menemukan BotFragg.
 vote-not-configured = Pemungutan suara tidak diatur untuk bot ini.
 join-vote = Beri suara untuk BotFragg di top.gg agar lebih banyak pemain menemukannya.
+moderation-unbanned = Anda tidak lagi dilarang menggunakan BotFragg.
+moderation-banned = Anda dilarang menggunakan BotFragg. Hubungi pemilik bot jika Anda yakin ini adalah kesalahan.

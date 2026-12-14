@@ -378,3 +378,5 @@ command-vote-description = Bình chọn cho BotFragg trên top.gg
 vote-description = Bình chọn mỗi 12 giờ để giúp nhiều người chơi tìm thấy BotFragg hơn.
 vote-not-configured = Tính năng bình chọn chưa được thiết lập cho bot này.
 join-vote = Bình chọn cho BotFragg trên top.gg để giúp nhiều người chơi tìm thấy nó hơn.
+moderation-unbanned = Bạn không còn bị cấm sử dụng BotFragg.
+moderation-banned = Bạn bị cấm sử dụng BotFragg. Hãy liên hệ với chủ sở hữu bot nếu bạn cho rằng đây là nhầm lẫn.

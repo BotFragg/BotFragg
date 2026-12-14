@@ -390,3 +390,5 @@ command-vote-description = Balsuok už BotFragg top.gg
 vote-description = Balsuok kas 12 valandų, kad daugiau žaidėjų rastų BotFragg.
 vote-not-configured = Balsavimas šiam botui nesukonfigūruotas.
 join-vote = Balsuok už BotFragg top.gg, kad jį rastų daugiau žaidėjų.
+moderation-unbanned = Nebesi užblokuotas naudotis BotFragg.
+moderation-banned = Tau uždrausta naudotis BotFragg. Jei manai, kad tai klaida, susisiek su boto savininku.

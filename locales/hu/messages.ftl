@@ -382,3 +382,5 @@ command-vote-description = Szavazz a BotFraggra a top.gg-n
 vote-description = Szavazz 12 óránként, hogy több játékos megtalálja a BotFraggot.
 vote-not-configured = A szavazás nincs beállítva ehhez a bothoz.
 join-vote = Szavazz a BotFraggra a top.gg-n, hogy több játékos megtalálja.
+moderation-unbanned = Már nem vagy kitiltva a BotFragg használatából.
+moderation-banned = Ki vagy tiltva a BotFragg használatából. Ha úgy gondolod, hogy ez hiba, lépj kapcsolatba a bot tulajdonosával.

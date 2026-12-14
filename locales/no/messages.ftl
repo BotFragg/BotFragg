@@ -382,3 +382,5 @@ command-vote-description = Stem på BotFragg på top.gg
 vote-description = Stem hver 12. time for å hjelpe flere spillere med å finne BotFragg.
 vote-not-configured = Avstemming er ikke konfigurert for denne boten.
 join-vote = Stem på BotFragg på top.gg for å hjelpe flere spillere med å finne den.
+moderation-unbanned = Du er ikke lenger utestengt fra BotFragg.
+moderation-banned = Du er utestengt fra BotFragg. Kontakt bot-eieren hvis du mener dette er en feil.

@@ -378,3 +378,5 @@ command-vote-description = top.gg üzerinde BotFragg'a oy ver
 vote-description = Daha fazla oyuncunun BotFragg'ı bulmasına yardımcı olmak için her 12 saatte bir oy ver.
 vote-not-configured = Bu bot için oylama yapılandırılmamış.
 join-vote = Daha fazla oyuncunun bulmasına yardımcı olmak için top.gg üzerinde BotFragg'a oy ver.
+moderation-unbanned = Artık BotFragg'ı kullanmanız yasak değil.
+moderation-banned = BotFragg'ı kullanmanız yasaklandı. Bunun bir hata olduğunu düşünüyorsanız bot sahibiyle iletişime geçin.

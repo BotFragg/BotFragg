@@ -379,3 +379,5 @@ command-vote-description = top.gg에서 BotFragg에 투표하세요
 vote-description = 12시간마다 투표해 더 많은 플레이어가 BotFragg를 찾을 수 있게 도와주세요.
 vote-not-configured = 이 봇에는 투표가 설정되어 있지 않습니다.
 join-vote = top.gg에서 BotFragg에 투표해 더 많은 플레이어가 찾을 수 있게 도와주세요.
+moderation-unbanned = 더 이상 BotFragg 사용이 금지되지 않았습니다.
+moderation-banned = BotFragg 사용이 금지되었습니다. 실수라고 생각되면 봇 소유자에게 문의하세요.

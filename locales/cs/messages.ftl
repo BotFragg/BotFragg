@@ -390,3 +390,5 @@ command-vote-description = Hlasuj pro BotFragg na top.gg
 vote-description = Hlasuj každých 12 hodin a pomoz více hráčům najít BotFragg.
 vote-not-configured = Hlasování není pro tohoto bota nastaveno.
 join-vote = Hlasuj pro BotFragg na top.gg, aby ho našlo více hráčů.
+moderation-unbanned = Již nejste zablokováni v používání BotFragg.
+moderation-banned = Máte zákaz používat BotFragg. Pokud si myslíte, že jde o omyl, kontaktujte vlastníka bota.

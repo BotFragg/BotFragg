@@ -382,3 +382,5 @@ command-vote-description = Äänestä BotFraggia top.gg:ssä
 vote-description = Äänestä 12 tunnin välein, jotta useammat pelaajat löytävät BotFraggin.
 vote-not-configured = Äänestystä ei ole määritetty tälle botille.
 join-vote = Äänestä BotFraggia top.gg:ssä, jotta useammat pelaajat löytävät sen.
+moderation-unbanned = Et ole enää estetty käyttämästä BotFraggia.
+moderation-banned = Sinulla on käyttökielto BotFraggiin. Ota yhteyttä botin omistajaan, jos uskot tämän olevan virhe.

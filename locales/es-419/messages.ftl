@@ -382,3 +382,5 @@ command-vote-description = Vota por BotFragg en top.gg
 vote-description = Vota cada 12 horas para ayudar a que más jugadores encuentren BotFragg.
 vote-not-configured = La votación no está configurada para este bot.
 join-vote = Vota por BotFragg en top.gg para ayudar a que más jugadores lo encuentren.
+moderation-unbanned = Ya no tienes prohibido usar BotFragg.
+moderation-banned = Tienes prohibido usar BotFragg. Contacta con el propietario del bot si crees que es un error.

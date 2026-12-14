@@ -382,3 +382,5 @@ command-vote-description = Stem op BotFragg op top.gg
 vote-description = Stem elke 12 uur om meer spelers BotFragg te laten vinden.
 vote-not-configured = Stemmen is niet ingesteld voor deze bot.
 join-vote = Stem op BotFragg op top.gg om meer spelers hem te laten vinden.
+moderation-unbanned = Je bent niet meer verbannen van BotFragg.
+moderation-banned = Je bent verbannen van BotFragg. Neem contact op met de bot-eigenaar als je denkt dat dit een fout is.

@@ -379,3 +379,5 @@ command-vote-description = โหวตให้ BotFragg บน top.gg
 vote-description = โหวตทุก 12 ชั่วโมงเพื่อช่วยให้ผู้เล่นมากขึ้นค้นพบ BotFragg
 vote-not-configured = บอทนี้ยังไม่ได้ตั้งค่าการโหวต
 join-vote = โหวตให้ BotFragg บน top.gg เพื่อช่วยให้ผู้เล่นมากขึ้นค้นพบ
+moderation-unbanned = คุณไม่ถูกห้ามใช้งาน BotFragg อีกต่อไป
+moderation-banned = คุณถูกห้ามใช้งาน BotFragg หากคิดว่าเป็นความผิดพลาด โปรดติดต่อเจ้าของบอท

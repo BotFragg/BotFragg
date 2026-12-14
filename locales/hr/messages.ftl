@@ -386,3 +386,5 @@ command-vote-description = Glasaj za BotFragg na top.gg
 vote-description = Glasaj svakih 12 sati kako bi više igrača pronašlo BotFragg.
 vote-not-configured = Glasanje nije postavljeno za ovog bota.
 join-vote = Glasaj za BotFragg na top.gg kako bi ga više igrača pronašlo.
+moderation-unbanned = Više nisi blokiran za korištenje BotFragga.
+moderation-banned = Zabranjeno ti je korištenje BotFragga. Obrati se vlasniku bota ako misliš da je to greška.

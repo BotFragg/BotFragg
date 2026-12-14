@@ -382,3 +382,5 @@ command-vote-description = Rösta på BotFragg på top.gg
 vote-description = Rösta var 12:e timme för att hjälpa fler spelare att hitta BotFragg.
 vote-not-configured = Röstning är inte konfigurerad för den här boten.
 join-vote = Rösta på BotFragg på top.gg för att hjälpa fler spelare att hitta den.
+moderation-unbanned = Du är inte längre avstängd från att använda BotFragg.
+moderation-banned = Du är avstängd från att använda BotFragg. Kontakta botägaren om du tror att detta är ett misstag.

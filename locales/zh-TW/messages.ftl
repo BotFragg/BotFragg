@@ -379,3 +379,5 @@ command-vote-description = 在 top.gg 上為 BotFragg 投票
 vote-description = 每 12 小時投票一次，幫助更多玩家發現 BotFragg。
 vote-not-configured = 此機器人未設定投票。
 join-vote = 在 top.gg 上為 BotFragg 投票，幫助更多玩家發現它。
+moderation-unbanned = 你已不再被禁止使用 BotFragg。
+moderation-banned = 你已被禁止使用 BotFragg。如果你認為這是錯誤，請聯絡機器人擁有者。
