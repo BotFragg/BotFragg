@@ -154,7 +154,7 @@ Owner-only operational commands for notices, cache refreshes, and diagnostics.
 
 **Scope:** `src/cogs/dev.py` · `module`
 
-[Source](../src/cogs/dev.py#L21)
+[Source](../src/cogs/dev.py#L24)
 
 Owner-only maintenance, announcement, cache, and diagnostic controls.
 
@@ -162,7 +162,7 @@ Owner-only maintenance, announcement, cache, and diagnostic controls.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L28)
+[Source](../src/cogs/dev.py#L31)
 
 Bind the running bot and register the announcement read button.
 
@@ -170,7 +170,7 @@ Bind the running bot and register the announcement read button.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L33)
+[Source](../src/cogs/dev.py#L36)
 
 Authorize the bot owner and privately reject all other callers.
 
@@ -178,7 +178,7 @@ Authorize the bot owner and privately reject all other callers.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L49)
+[Source](../src/cogs/dev.py#L52)
 
 Persist the maintenance state and reply with the new state.
 
@@ -186,7 +186,7 @@ Persist the maintenance state and reply with the new state.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L87)
+[Source](../src/cogs/dev.py#L90)
 
 Publish an announcement and reply with its identifier.
 
@@ -194,7 +194,7 @@ Publish an announcement and reply with its identifier.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L114)
+[Source](../src/cogs/dev.py#L117)
 
 Force a catalog refresh, clear cached storefronts, and report counts.
 
@@ -202,15 +202,23 @@ Force a catalog refresh, clear cached storefronts, and report counts.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L154)
+[Source](../src/cogs/dev.py#L157)
 
 Render the same diagnostics the old user and server commands showed.
+
+### `async def _notify_moderation_user(self, user_id: int, *, unbanned: bool = False, reason: str | None) -> bool`
+
+**Scope:** `src/cogs/dev.py` · `DevCog`
+
+[Source](../src/cogs/dev.py#L187)
+
+DM a moderated user the outcome and report whether it was delivered.
 
 ### `async def ban(self, interaction: discord.Interaction, type: str, id: str, reason: app_commands.Range[str, 1, 500] | None = None) -> None`
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L200)
+[Source](../src/cogs/dev.py#L244)
 
 Ban a user or server and report the retained ban count.
 
@@ -218,7 +226,7 @@ Ban a user or server and report the retained ban count.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L268)
+[Source](../src/cogs/dev.py#L321)
 
 Unban a user or server without deleting its history.
 
@@ -226,7 +234,7 @@ Unban a user or server without deleting its history.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L312)
+[Source](../src/cogs/dev.py#L378)
 
 Parse a Discord snowflake, rejecting non-decimal or over-long values.
 
@@ -234,7 +242,7 @@ Parse a Discord snowflake, rejecting non-decimal or over-long values.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L316)
+[Source](../src/cogs/dev.py#L382)
 
 Return whether an ID belongs to a configured or resolved bot owner.
 
@@ -242,7 +250,7 @@ Return whether an ID belongs to a configured or resolved bot owner.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L320)
+[Source](../src/cogs/dev.py#L386)
 
 Summarize the ban state and latest ban for an inspect card.
 
@@ -250,7 +258,7 @@ Summarize the ban state and latest ban for an inspect card.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L338)
+[Source](../src/cogs/dev.py#L404)
 
 Build the retained user diagnostics shown by inspect.
 
@@ -258,7 +266,7 @@ Build the retained user diagnostics shown by inspect.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L365)
+[Source](../src/cogs/dev.py#L431)
 
 Build the retained server diagnostics shown by inspect.
 
@@ -266,7 +274,7 @@ Build the retained server diagnostics shown by inspect.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L400)
+[Source](../src/cogs/dev.py#L466)
 
 Record one read announcement and replace its message without the button.
 
@@ -274,7 +282,7 @@ Record one read announcement and replace its message without the button.
 
 **Scope:** `src/cogs/dev.py` · `module`
 
-[Source](../src/cogs/dev.py#L419)
+[Source](../src/cogs/dev.py#L485)
 
 Register the owner-only operational controls with the bot.
 
@@ -3955,19 +3963,43 @@ Record that a user read an announcement, ignoring repeated marks.
 
 Build the private embed shown while maintenance blocks an interaction.
 
-### `def banned_embed(self, locale: discord.Locale | str | None) -> discord.Embed`
+### `def _support_embed(self, locale: discord.Locale | str | None, key: str, colour: int) -> discord.Embed`
 
 **Scope:** `src/services/dev_notices.py` · `DevNotices`
 
 [Source](../src/services/dev_notices.py#L141)
 
+Build a moderation notice.
+
+### `def banned_embed(self, locale: discord.Locale | str | None) -> discord.Embed`
+
+**Scope:** `src/services/dev_notices.py` · `DevNotices`
+
+[Source](../src/services/dev_notices.py#L148)
+
 Build the private embed shown when a moderation ban blocks an interaction.
+
+### `def unbanned_embed(self, locale: discord.Locale | str | None) -> discord.Embed`
+
+**Scope:** `src/services/dev_notices.py` · `DevNotices`
+
+[Source](../src/services/dev_notices.py#L152)
+
+Build the embed telling a user that their ban has been lifted.
+
+### `def support_view(self, locale: discord.Locale | str | None) -> discord.ui.View | None`
+
+**Scope:** `src/services/dev_notices.py` · `DevNotices`
+
+[Source](../src/services/dev_notices.py#L156)
+
+Build the support-server link button shown with moderation notices.
 
 ### `async def allow(self, interaction: discord.Interaction[Any]) -> bool`
 
 **Scope:** `src/services/dev_notices.py` · `DevNotices`
 
-[Source](../src/services/dev_notices.py#L148)
+[Source](../src/services/dev_notices.py#L171)
 
 Allow an interaction unless a ban or maintenance blocks it.
 
@@ -3977,7 +4009,7 @@ The ban check fails closed; maintenance keeps its existing fail-open behavior.
 
 **Scope:** `src/services/dev_notices.py` · `DevNotices`
 
-[Source](../src/services/dev_notices.py#L182)
+[Source](../src/services/dev_notices.py#L212)
 
 Send the newest unread announcement privately, swallowing errors.
 
