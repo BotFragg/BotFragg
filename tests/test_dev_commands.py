@@ -19,6 +19,7 @@ from src.models import (
     DevMaintenance,
     ModerationEvent,
     ModerationTarget,
+    User,
 )
 from src.services.dev_notices import DevNotices
 from src.services.moderation import ModerationService
@@ -58,6 +59,11 @@ def _bot(**attributes: object) -> SimpleNamespace:
         "component_handlers": handlers,
         "owner_id": None,
         "owner_ids": set(),
+        "config": SimpleNamespace(support_url=None),
+        "get_user": Mock(return_value=None),
+        "fetch_user": AsyncMock(
+            return_value=SimpleNamespace(locale=None, send=AsyncMock())
+        ),
         "moderation": SimpleNamespace(
             is_banned=Mock(return_value=False),
             ban=AsyncMock(return_value=(True, 1)),
@@ -71,6 +77,8 @@ def _bot(**attributes: object) -> SimpleNamespace:
     bot.register_component = lambda action, handler: handlers.__setitem__(
         action, handler
     )
+    if "dev_notices" not in values:
+        bot.dev_notices = DevNotices(bot)
     return bot
 
 
@@ -546,6 +554,67 @@ async def test_ban_persists_the_state_event_and_reason() -> None:
 
 
 @pytest.mark.usefixtures("database")
+async def test_ban_reports_an_unformatted_snowflake_and_dms_the_reason() -> None:
+    """A ban must show the raw ID and DM the user the reason and support link."""
+    moderation = ModerationService()
+    user = SimpleNamespace(locale=None, send=AsyncMock())
+    bot = _bot(
+        moderation=moderation,
+        config=SimpleNamespace(support_url="https://support.example/help"),
+        get_user=Mock(return_value=user),
+    )
+    cog = DevCog(bot)
+    interaction, _, followup = _interaction(user_id=9)
+    target_id = 749233584577052682
+    await User.create(id=target_id, locale="de")
+
+    await DevCog.ban.callback(cog, interaction, "user", str(target_id), "Abuse")
+
+    sent = followup.sent[0]
+    assert sent["embed"].description == _text(
+        "dev-ban-success", type="user", id=str(target_id), count=1
+    )
+    assert "749,233" not in sent["embed"].description
+    dm = user.send.await_args.kwargs
+    assert dm["embed"].description == TEST_TRANSLATOR.text(
+        discord.Locale.german, "moderation-banned"
+    )
+    assert [(field.name, field.value) for field in dm["embed"].fields] == [
+        (
+            TEST_TRANSLATOR.text(discord.Locale.german, "dev-maintenance-reason"),
+            "Abuse",
+        )
+    ]
+    button = dm["view"].children[0]
+    assert button.url == "https://support.example/help"
+    assert button.label == TEST_TRANSLATOR.text(discord.Locale.german, "link-support")
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_still_confirms_when_the_user_dm_is_blocked() -> None:
+    """A closed DM must not fail the ban or its owner confirmation."""
+    moderation = ModerationService()
+    user = SimpleNamespace(
+        locale=None, send=AsyncMock(side_effect=discord.Forbidden(Mock(), "blocked"))
+    )
+    cog = DevCog(_bot(moderation=moderation, get_user=Mock(return_value=user)))
+    interaction, _, followup = _interaction()
+
+    await DevCog.ban.callback(cog, interaction, "user", "123", "Abuse")
+
+    assert moderation.is_banned(123, None) is True
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-ban-success", type="user", id=str(123), count=1
+    )
+    assert [
+        (field.name, field.value) for field in followup.sent[0]["embed"].fields
+    ] == [
+        (_text("dev-maintenance-reason"), "Abuse"),
+        (_text("dev-dm-status"), _text("dev-dm-failed")),
+    ]
+
+
+@pytest.mark.usefixtures("database")
 async def test_ban_server_reports_the_retained_count_without_a_reason_field() -> None:
     """Verify a server ban applies to the guild and omits an absent reason."""
     moderation = ModerationService()
@@ -630,6 +699,69 @@ async def test_unban_restores_access_and_keeps_the_history() -> None:
     )
     assert [(field.name, field.value) for field in sent["embed"].fields] == [
         (_text("dev-maintenance-reason"), "Appeal accepted")
+    ]
+
+
+@pytest.mark.usefixtures("database")
+async def test_unban_dms_the_user_the_lifted_ban_and_reason() -> None:
+    """An unban must DM the user the lifted notice, reason, and support link."""
+    moderation = ModerationService()
+    user = SimpleNamespace(locale="de", send=AsyncMock())
+    bot = _bot(
+        moderation=moderation,
+        config=SimpleNamespace(support_url="https://support.example/help"),
+        get_user=Mock(return_value=user),
+    )
+    cog = DevCog(bot)
+    banning, _, _ = _interaction(user_id=9)
+    unbanning, _, followup = _interaction(user_id=10)
+    target_id = 749233584577052682
+
+    await DevCog.ban.callback(cog, banning, "user", str(target_id), "Abuse")
+    user.send.reset_mock()
+    await DevCog.unban.callback(
+        cog, unbanning, "user", str(target_id), "Appeal accepted"
+    )
+
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-unban-success", type="user", id=str(target_id), count=1
+    )
+    dm = user.send.await_args.kwargs
+    assert dm["embed"].description == TEST_TRANSLATOR.text(
+        discord.Locale.german, "moderation-unbanned"
+    )
+    assert [(field.name, field.value) for field in dm["embed"].fields] == [
+        (
+            TEST_TRANSLATOR.text(discord.Locale.german, "dev-maintenance-reason"),
+            "Appeal accepted",
+        )
+    ]
+    button = dm["view"].children[0]
+    assert button.url == "https://support.example/help"
+    assert button.label == TEST_TRANSLATOR.text(discord.Locale.german, "link-support")
+
+
+@pytest.mark.usefixtures("database")
+async def test_unban_reports_when_the_user_dm_is_blocked() -> None:
+    """A blocked unban DM must still confirm the unban and warn the owner."""
+    moderation = ModerationService()
+    user = SimpleNamespace(locale=None, send=AsyncMock())
+    cog = DevCog(_bot(moderation=moderation, get_user=Mock(return_value=user)))
+    banning, _, _ = _interaction()
+    await DevCog.ban.callback(cog, banning, "user", "123", "Abuse")
+    user.send.side_effect = discord.Forbidden(Mock(), "blocked")
+    unbanning, _, followup = _interaction()
+
+    await DevCog.unban.callback(cog, unbanning, "user", "123", "Appeal accepted")
+
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-unban-success", type="user", id=str(123), count=1
+    )
+    assert [
+        (field.name, field.value) for field in followup.sent[0]["embed"].fields
+    ] == [
+        (_text("dev-maintenance-reason"), "Appeal accepted"),
+        (_text("dev-dm-status"), _text("dev-dm-failed")),
     ]
 
 

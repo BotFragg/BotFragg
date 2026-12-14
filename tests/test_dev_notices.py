@@ -32,16 +32,24 @@ from tests.helpers import (
 )
 
 
-def _bot(*, owner: bool = False, banned: bool = False) -> SimpleNamespace:
+def _bot(
+    *, owner: bool = False, banned: bool = False, support_url: str | None = None
+) -> SimpleNamespace:
     """Build a fake bot with the runtime translator, owner callback, and bans."""
     return SimpleNamespace(
         translator=TEST_TRANSLATOR,
         is_owner=AsyncMock(return_value=owner),
+        config=SimpleNamespace(support_url=support_url),
         moderation=SimpleNamespace(
             is_banned=Mock(return_value=banned),
             refresh_if_stale=AsyncMock(),
         ),
     )
+
+
+def _banned_text() -> str:
+    """Return the default ban notice without a configured support URL."""
+    return TEST_TRANSLATOR.text(TEST_LOCALE, "moderation-banned")
 
 
 async def test_login_modal_rechecks_the_ban_on_submit() -> None:
@@ -60,7 +68,7 @@ async def test_login_modal_rechecks_the_ban_on_submit() -> None:
 
     sent = interaction.response.sent
     assert sent and sent[0]["ephemeral"] is True
-    assert sent[0]["embed"].description == _text("moderation-banned")
+    assert sent[0]["embed"].description == _banned_text()
 
 
 def _service(*, owner: bool = False, banned: bool = False) -> DevNotices:
@@ -381,9 +389,23 @@ async def test_allow_blocks_a_banned_user_with_one_private_embed() -> None:
 
     assert len(response.sent) == 1
     assert response.sent[0]["ephemeral"] is True
-    assert response.sent[0]["embed"].description == _text("moderation-banned")
+    assert response.sent[0]["embed"].description == _banned_text()
     assert not followup.sent
     service.bot.moderation.is_banned.assert_called_once_with(7, 99)
+
+
+async def test_allow_adds_a_support_button_to_a_ban_notice() -> None:
+    """A configured support URL appears as a link button, not inline text."""
+    service = DevNotices(_bot(banned=True, support_url="https://support.example/help"))
+    interaction, response, _ = _interaction()
+
+    assert await service.allow(interaction) is False
+
+    sent = response.sent[0]
+    assert sent["embed"].description == _banned_text()
+    button = sent["view"].children[0]
+    assert button.url == "https://support.example/help"
+    assert button.label == _text("link-support")
 
 
 async def test_allow_lets_the_owner_through_a_ban() -> None:
@@ -405,7 +427,7 @@ async def test_allow_blocks_a_banned_server_but_not_the_same_user_in_a_dm() -> N
     dm, dm_response, _ = _interaction(user_id=7)
 
     assert await service.allow(banned_guild) is False
-    assert banned_response.sent[0]["embed"].description == _text("moderation-banned")
+    assert banned_response.sent[0]["embed"].description == _banned_text()
     assert await service.allow(dm) is True
     assert not dm_response.sent
 
@@ -413,9 +435,7 @@ async def test_allow_blocks_a_banned_server_but_not_the_same_user_in_a_dm() -> N
     banned_user_dm, banned_user_response, _ = _interaction(user_id=7)
 
     assert await service.allow(banned_user_dm) is False
-    assert banned_user_response.sent[0]["embed"].description == _text(
-        "moderation-banned"
-    )
+    assert banned_user_response.sent[0]["embed"].description == _banned_text()
 
 
 async def test_allow_checks_the_ban_before_maintenance() -> None:
@@ -426,7 +446,7 @@ async def test_allow_checks_the_ban_before_maintenance() -> None:
 
     assert await service.allow(interaction) is False
 
-    assert response.sent[0]["embed"].description == _text("moderation-banned")
+    assert response.sent[0]["embed"].description == _banned_text()
 
 
 async def test_allow_fails_closed_when_the_ban_reply_cannot_be_sent(
@@ -459,7 +479,7 @@ async def test_allow_lets_a_banned_user_use_self_service_commands() -> None:
 
     blocked, blocked_response, _ = _interaction(data={"name": "shop", "type": 1})
     assert await service.allow(blocked) is False
-    assert blocked_response.sent[0]["embed"].description == _text("moderation-banned")
+    assert blocked_response.sent[0]["embed"].description == _banned_text()
 
 
 async def test_allow_keeps_maintenance_on_self_service_commands() -> None:
@@ -480,7 +500,7 @@ async def test_allow_restores_access_after_an_unban() -> None:
     await service.bot.moderation.ban("user", 7, "Abuse", 1)
     banned, banned_response, _ = _interaction(user_id=7)
     assert await service.allow(banned) is False
-    assert banned_response.sent[0]["embed"].description == _text("moderation-banned")
+    assert banned_response.sent[0]["embed"].description == _banned_text()
 
     await service.bot.moderation.unban("user", 7, None, 1)
     allowed, allowed_response, _ = _interaction(user_id=7)
@@ -696,7 +716,7 @@ async def test_tree_allows_deletedata_for_a_banned_user() -> None:
 
     assert await tree.interaction_check(deleting) is True
     assert await tree.interaction_check(other) is False
-    assert other_response.sent[0]["embed"].description == _text("moderation-banned")
+    assert other_response.sent[0]["embed"].description == _banned_text()
 
 
 async def test_tree_allows_self_service_commands_for_a_banned_user() -> None:
@@ -717,7 +737,7 @@ async def test_tree_allows_self_service_commands_for_a_banned_user() -> None:
 
     other, other_response = _tree_interaction(data={"name": "shop", "type": 1})
     assert await tree.interaction_check(other) is False
-    assert other_response.sent[0]["embed"].description == _text("moderation-banned")
+    assert other_response.sent[0]["embed"].description == _banned_text()
 
 
 async def test_tree_skips_delivery_for_an_unresolved_command(

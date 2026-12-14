@@ -138,11 +138,34 @@ class DevNotices:
             )
         return card
 
+    def _support_embed(
+        self, locale: discord.Locale | str | None, key: str, colour: int
+    ) -> discord.Embed:
+        """Build a moderation notice."""
+        text = self.bot.translator.text(locale, key)
+        return discord.Embed(description=text, colour=colour)
+
     def banned_embed(self, locale: discord.Locale | str | None) -> discord.Embed:
         """Build the private embed shown when a moderation ban blocks an interaction."""
-        return discord.Embed(
-            description=self.bot.translator.text(locale, "moderation-banned"),
-            colour=0xFD4553,
+        return self._support_embed(locale, "moderation-banned", 0xFD4553)
+
+    def unbanned_embed(self, locale: discord.Locale | str | None) -> discord.Embed:
+        """Build the embed telling a user that their ban has been lifted."""
+        return self._support_embed(locale, "moderation-unbanned", 0x57F287)
+
+    def support_view(
+        self, locale: discord.Locale | str | None
+    ) -> discord.ui.View | None:
+        """Build the support-server link button shown with moderation notices."""
+        support_url = self.bot.config.support_url
+        if not support_url:
+            return None
+        return view(
+            discord.ui.Button(
+                label=self.bot.translator.text(locale, "link-support"),
+                url=support_url,
+                style=discord.ButtonStyle.link,
+            )
         )
 
     async def allow(self, interaction: discord.Interaction[Any]) -> bool:
@@ -161,9 +184,16 @@ class DevNotices:
                 return True
             if banned and not _self_service(interaction):
                 try:
-                    await interaction.response.send_message(
-                        embed=self.banned_embed(interaction.locale), ephemeral=True
-                    )
+                    card = self.banned_embed(interaction.locale)
+                    controls = self.support_view(interaction.locale)
+                    if controls is None:
+                        await interaction.response.send_message(
+                            embed=card, ephemeral=True
+                        )
+                    else:
+                        await interaction.response.send_message(
+                            embed=card, view=controls, ephemeral=True
+                        )
                 except Exception:
                     log.exception("Could not deliver the moderation ban notice")
                 return False

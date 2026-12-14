@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import contextlib
 import logging
 from time import monotonic
 
@@ -10,8 +11,10 @@ from discord import app_commands
 from discord.ext import commands
 
 from ..bot import BotFraggBot
+from ..models import User
 from ..services.analytics import command_stats
 from ..services.dev_notices import READ_ACTION
+from ..services.http import DISCORD_HTTP_ERRORS
 from ..views import timestamp
 from ..views.ui import embed, error, info, translated
 
@@ -181,6 +184,47 @@ class DevCog(commands.Cog):
             card = await self._server_card(server)
         await interaction.followup.send(embed=card, ephemeral=True)
 
+    async def _notify_moderation_user(
+        self, user_id: int, *, unbanned: bool = False, reason: str | None
+    ) -> bool:
+        """DM a moderated user the outcome and report whether it was delivered."""
+        try:
+            user = self.bot.get_user(user_id) or await self.bot.fetch_user(user_id)
+        except DISCORD_HTTP_ERRORS:
+            log.warning("Could not resolve a moderated user", exc_info=True)
+            return False
+        try:
+            stored = await User.get_or_none(id=user_id)
+        except Exception:
+            log.warning("Could not read a moderated user's locale", exc_info=True)
+            stored = None
+        locale_value = stored.locale if stored else getattr(user, "locale", None)
+        locale = discord.Locale.american_english
+        if locale_value:
+            with contextlib.suppress(ValueError):
+                locale = discord.Locale(locale_value)
+        card = (
+            self.bot.dev_notices.unbanned_embed(locale)
+            if unbanned
+            else self.bot.dev_notices.banned_embed(locale)
+        )
+        if reason:
+            card.add_field(
+                name=self.bot.translator.text(locale, "dev-maintenance-reason"),
+                value=reason,
+                inline=False,
+            )
+        try:
+            controls = self.bot.dev_notices.support_view(locale)
+            if controls is None:
+                await user.send(embed=card)
+            else:
+                await user.send(embed=card, view=controls)
+        except DISCORD_HTTP_ERRORS:
+            log.warning("Could not DM a moderated user", exc_info=True)
+            return False
+        return True
+
     @dev.command(
         name="ban",
         description="Block a user or server from using BotFragg",
@@ -189,7 +233,7 @@ class DevCog(commands.Cog):
     @app_commands.describe(
         type="Whether the ID belongs to a user or a server",
         id="Discord snowflake ID",
-        reason="Optional reason kept in the ban history",
+        reason="Optional reason shown to a user target and kept in the ban history",
     )
     @app_commands.choices(
         type=[
@@ -228,16 +272,19 @@ class DevCog(commands.Cog):
                 interaction,
                 "dev-ban-already",
                 type=type,
-                id=identifier,
+                id=str(identifier),
                 count=count,
             )
             return
+        notified = True
+        if type == "user":
+            notified = await self._notify_moderation_user(identifier, reason=reason)
         card = embed(
             translated(
                 interaction,
                 "dev-ban-success",
                 type=type,
-                id=identifier,
+                id=str(identifier),
                 count=count,
             )
         )
@@ -245,6 +292,12 @@ class DevCog(commands.Cog):
             card.add_field(
                 name=translated(interaction, "dev-maintenance-reason"),
                 value=reason,
+                inline=False,
+            )
+        if not notified:
+            card.add_field(
+                name=translated(interaction, "dev-dm-status"),
+                value=translated(interaction, "dev-dm-failed"),
                 inline=False,
             )
         await interaction.followup.send(embed=card, ephemeral=True)
@@ -257,7 +310,7 @@ class DevCog(commands.Cog):
     @app_commands.describe(
         type="Whether the ID belongs to a user or a server",
         id="Discord snowflake ID",
-        reason="Optional reason kept in the unban history",
+        reason="Optional reason shown to a user target and kept in the unban history",
     )
     @app_commands.choices(
         type=[
@@ -289,14 +342,21 @@ class DevCog(commands.Cog):
             await error(interaction, "dev-write-failed")
             return
         if not changed:
-            await info(interaction, "dev-unban-not-banned", type=type, id=identifier)
+            await info(
+                interaction, "dev-unban-not-banned", type=type, id=str(identifier)
+            )
             return
+        notified = True
+        if type == "user":
+            notified = await self._notify_moderation_user(
+                identifier, unbanned=True, reason=reason
+            )
         card = embed(
             translated(
                 interaction,
                 "dev-unban-success",
                 type=type,
-                id=identifier,
+                id=str(identifier),
                 count=count,
             )
         )
@@ -304,6 +364,12 @@ class DevCog(commands.Cog):
             card.add_field(
                 name=translated(interaction, "dev-maintenance-reason"),
                 value=reason,
+                inline=False,
+            )
+        if not notified:
+            card.add_field(
+                name=translated(interaction, "dev-dm-status"),
+                value=translated(interaction, "dev-dm-failed"),
                 inline=False,
             )
         await interaction.followup.send(embed=card, ephemeral=True)

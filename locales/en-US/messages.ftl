@@ -164,7 +164,8 @@ link-github = GitHub repository
 
 staff-owner-only = This command is restricted to the bot owner.
 
-moderation-banned = You are banned from using BotFragg. Contact the support server if you believe this is a mistake.
+moderation-banned = You are banned from using BotFragg. Contact the bot owner if you believe this is a mistake.
+moderation-unbanned = You are no longer banned from using BotFragg.
 
 dev-announcement-published = Announcement **{ $id }** published.
 dev-announcement-read = Announcement marked as read.
@@ -179,6 +180,8 @@ dev-inspect-user-missing = BotFragg cannot find that user.
 dev-maintenance-description = BotFragg is under maintenance and will be back shortly. Please try again later.
 dev-maintenance-disabled = Maintenance mode is now **disabled**.
 dev-maintenance-enabled = Maintenance mode is now **enabled**.
+dev-dm-failed = The user could not be notified by DM.
+dev-dm-status = Direct message
 dev-maintenance-reason = Reason
 dev-maintenance-title = Maintenance in progress
 dev-sync-complete = Refreshed { $skins } skins and { $bundles } bundles, cleared { $accounts } cached shop accounts in { $seconds }s.
