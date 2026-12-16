@@ -130,7 +130,7 @@ Initialize shared resources, load extensions, and optionally sync commands.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L301)
+[Source](../src/bot.py#L302)
 
 Set the online activity and log the connected shard and guild counts.
 
@@ -138,7 +138,7 @@ Set the online activity and log the connected shard and guild counts.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L316)
+[Source](../src/bot.py#L317)
 
 Close Discord, Riot HTTP, and database resources in order.
 
@@ -2422,6 +2422,18 @@ Add deduplicated storefront observations and learned skin prices.
 
 Create the storefront observation and skin price tables.
 
+## `src/migrations/0017_generalize_item_prices.py`
+
+Generalize learned skin prices to all observed storefront items.
+
+### `class Migration(migrations.Migration)`
+
+**Scope:** `src/migrations/0017_generalize_item_prices.py` · `module`
+
+[Source](../src/migrations/0017_generalize_item_prices.py#L7)
+
+Rename the price table and add an item type to support bundle items.
+
 ## `src/migrations/__init__.py`
 
 Tortoise migration package for the BotFragg database schema.
@@ -2621,13 +2633,13 @@ Store one deduplicated storefront offer observation for public insights.
 
 Deduplicate offers per shop window and index time-based queries.
 
-### `class SkinPrice(Model)`
+### `class ItemPrice(Model)`
 
 **Scope:** `src/models/entities.py` · `module`
 
 [Source](../src/models/entities.py#L235)
 
-Store the latest standard VP price observed for a skin.
+Store the latest standard VP price observed for a skin or bundle item.
 
 ## `src/monitoring.py`
 
@@ -3398,7 +3410,7 @@ Hold normalized display data for a non-skin cosmetic reward.
 
 **Scope:** `src/services/catalog.py` · `Accessory`
 
-[Source](../src/services/catalog.py#L246)
+[Source](../src/services/catalog.py#L247)
 
 Return this accessory's localized name, or empty when metadata is missing.
 
@@ -3406,7 +3418,7 @@ Return this accessory's localized name, or empty when metadata is missing.
 
 **Scope:** `src/services/catalog.py` · `Accessory`
 
-[Source](../src/services/catalog.py#L250)
+[Source](../src/services/catalog.py#L251)
 
 Return localized accessory title text, if available.
 
@@ -3414,7 +3426,7 @@ Return localized accessory title text, if available.
 
 **Scope:** `src/services/catalog.py` · `module`
 
-[Source](../src/services/catalog.py#L258)
+[Source](../src/services/catalog.py#L259)
 
 Return whether any cached catalog row is structurally unusable.
 
@@ -3422,7 +3434,7 @@ Return whether any cached catalog row is structurally unusable.
 
 **Scope:** `src/services/catalog.py` · `module`
 
-[Source](../src/services/catalog.py#L290)
+[Source](../src/services/catalog.py#L291)
 
 Build a skin from a cached row, tolerating legacy single-name rows.
 
@@ -3430,7 +3442,7 @@ Build a skin from a cached row, tolerating legacy single-name rows.
 
 **Scope:** `src/services/catalog.py` · `module`
 
-[Source](../src/services/catalog.py#L308)
+[Source](../src/services/catalog.py#L309)
 
 Build a bundle from a cached row, tolerating legacy single-name rows.
 
@@ -3438,7 +3450,7 @@ Build a bundle from a cached row, tolerating legacy single-name rows.
 
 **Scope:** `src/services/catalog.py` · `module`
 
-[Source](../src/services/catalog.py#L333)
+[Source](../src/services/catalog.py#L334)
 
 Build a weapon from a cached row, tolerating legacy single-name rows.
 
@@ -3446,7 +3458,7 @@ Build a weapon from a cached row, tolerating legacy single-name rows.
 
 **Scope:** `src/services/catalog.py` · `module`
 
-[Source](../src/services/catalog.py#L350)
+[Source](../src/services/catalog.py#L351)
 
 Load, refresh, search, and cache VALORANT catalog data.
 
@@ -3454,7 +3466,7 @@ Load, refresh, search, and cache VALORANT catalog data.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L353)
+[Source](../src/services/catalog.py#L354)
 
 Prepare in-memory indexes and the repository catalog snapshot.
 
@@ -3462,7 +3474,7 @@ Prepare in-memory indexes and the repository catalog snapshot.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L389)
+[Source](../src/services/catalog.py#L392)
 
 Load the saved catalog off the event loop or fetch a fresh snapshot.
 
@@ -3470,7 +3482,7 @@ Load the saved catalog off the event loop or fetch a fresh snapshot.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L408)
+[Source](../src/services/catalog.py#L413)
 
 Return the upstream catalog version used to detect a game patch.
 
@@ -3478,7 +3490,7 @@ Return the upstream catalog version used to detect a game patch.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L427)
+[Source](../src/services/catalog.py#L432)
 
 Fetch the current weapon and bundle catalogs and save their snapshot.
 
@@ -3492,7 +3504,7 @@ A failed save restores the previous catalog even during cancellation.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L511)
+[Source](../src/services/catalog.py#L517)
 
 Fetch one catalog endpoint and return its validated data rows.
 
@@ -3500,7 +3512,7 @@ Fetch one catalog endpoint and return its validated data rows.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L523)
+[Source](../src/services/catalog.py#L529)
 
 Cache mission definitions for 30 minutes and failed refreshes for 30 seconds.
 
@@ -3508,7 +3520,7 @@ Cache mission definitions for 30 minutes and failed refreshes for 30 seconds.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L580)
+[Source](../src/services/catalog.py#L586)
 
 Return one game-metadata document, refetching it when stale or forced.
 
@@ -3516,7 +3528,7 @@ Return one game-metadata document, refetching it when stale or forced.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L625)
+[Source](../src/services/catalog.py#L631)
 
 Prefill the game-metadata cache from the saved snapshot.
 
@@ -3524,7 +3536,7 @@ Prefill the game-metadata cache from the saved snapshot.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L663)
+[Source](../src/services/catalog.py#L669)
 
 Persist one game-metadata document unless a patch dropped it meanwhile.
 
@@ -3532,7 +3544,7 @@ Persist one game-metadata document unless a patch dropped it meanwhile.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L682)
+[Source](../src/services/catalog.py#L688)
 
 Write the game-metadata snapshot through a temporary file replacement.
 
@@ -3540,7 +3552,7 @@ Write the game-metadata snapshot through a temporary file replacement.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L689)
+[Source](../src/services/catalog.py#L695)
 
 Remove the saved game-metadata snapshot when it is no longer valid.
 
@@ -3548,7 +3560,7 @@ Remove the saved game-metadata snapshot when it is no longer valid.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L693)
+[Source](../src/services/catalog.py#L699)
 
 Forget game metadata so a game patch refreshes it on next use.
 
@@ -3556,7 +3568,7 @@ Forget game metadata so a game patch refreshes it on next use.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L705)
+[Source](../src/services/catalog.py#L711)
 
 Refetch every game-metadata document for the version refresh.
 
@@ -3564,7 +3576,7 @@ Refetch every game-metadata document for the version refresh.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L714)
+[Source](../src/services/catalog.py#L720)
 
 Return competitive tier numbers mapped to their localized names.
 
@@ -3572,7 +3584,7 @@ Return competitive tier numbers mapped to their localized names.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L741)
+[Source](../src/services/catalog.py#L747)
 
 Return map asset paths and identifiers mapped to localized names.
 
@@ -3580,7 +3592,7 @@ Return map asset paths and identifiers mapped to localized names.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L758)
+[Source](../src/services/catalog.py#L764)
 
 Return the running act's identifier and localized names, if known.
 
@@ -3588,7 +3600,7 @@ Return the running act's identifier and localized names, if known.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L797)
+[Source](../src/services/catalog.py#L803)
 
 Normalize weapon and bundle responses and rebuild lookup indexes.
 
@@ -3596,7 +3608,7 @@ Normalize weapon and bundle responses and rebuild lookup indexes.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L872)
+[Source](../src/services/catalog.py#L878)
 
 Index skins by their UUID, offer UUID, and level UUID aliases.
 
@@ -3604,7 +3616,7 @@ Index skins by their UUID, offer UUID, and level UUID aliases.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L883)
+[Source](../src/services/catalog.py#L889)
 
 Resolve a skin from any indexed base, offer, or level identifier.
 
@@ -3612,7 +3624,7 @@ Resolve a skin from any indexed base, offer, or level identifier.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L887)
+[Source](../src/services/catalog.py#L893)
 
 Resolve a weapon by its Riot UUID.
 
@@ -3620,7 +3632,7 @@ Resolve a weapon by its Riot UUID.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L891)
+[Source](../src/services/catalog.py#L897)
 
 Resolve bundle metadata by its Riot UUID.
 
@@ -3628,7 +3640,7 @@ Resolve bundle metadata by its Riot UUID.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L896)
+[Source](../src/services/catalog.py#L902)
 
 Fetch and cache a supported accessory using its Riot item type ID.
 
@@ -3636,7 +3648,7 @@ Fetch and cache a supported accessory using its Riot item type ID.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L943)
+[Source](../src/services/catalog.py#L951)
 
 Resolve a Riot bundle buddy by its buddy or level UUID.
 
@@ -3644,7 +3656,7 @@ Resolve a Riot bundle buddy by its buddy or level UUID.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L1000)
+[Source](../src/services/catalog.py#L1014)
 
 Convert endpoint-specific Riot accessory data into a common display shape.
 
@@ -3652,34 +3664,50 @@ Convert endpoint-specific Riot accessory data into a common display shape.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L1027)
+[Source](../src/services/catalog.py#L1041)
 
 Search localized names first, retaining English-name fallback matches.
 
 Names are compared case-insensitively; ``min_score`` is the lowest
 fuzzy-match score accepted, and an exactly matching name scores 100.
 
-### `def update_prices(self, prices: dict[str, int]) -> None`
+### `def update_prices(self, prices: dict[str, int]) -> bool`
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L1062)
+[Source](../src/services/catalog.py#L1076)
 
-Apply current store prices to catalog skins matched by offer identifier.
+Apply observed prices to all catalog items and return whether any changed.
+
+### `def get_price(self, item_uuid: str) -> int | None`
+
+**Scope:** `src/services/catalog.py` · `CatalogService`
+
+[Source](../src/services/catalog.py#L1104)
+
+Return the latest observed price for any catalog item UUID.
+
+### `async def save_snapshot(self) -> None`
+
+**Scope:** `src/services/catalog.py` · `CatalogService`
+
+[Source](../src/services/catalog.py#L1108)
+
+Persist the loaded catalog with its current metadata and item prices.
 
 ### `def _serialize(self) -> str`
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L1069)
+[Source](../src/services/catalog.py#L1116)
 
-Encode the current version, skins, and bundles as compact JSON.
+Encode the version, prices, skins, bundles, and weapons as compact JSON.
 
 ### `def _save(self, snapshot: str) -> None`
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L1080)
+[Source](../src/services/catalog.py#L1128)
 
 Write a complete catalog snapshot through a temporary file replacement.
 
@@ -3687,9 +3715,9 @@ Write a complete catalog snapshot through a temporary file replacement.
 
 **Scope:** `src/services/catalog.py` · `CatalogService`
 
-[Source](../src/services/catalog.py#L1087)
+[Source](../src/services/catalog.py#L1135)
 
-Restore catalog records from a snapshot and rebuild lookup indexes.
+Restore catalog records and prices from a snapshot and rebuild indexes.
 
 ## `src/services/crosshair.py`
 
@@ -4973,7 +5001,7 @@ Normalize authenticated VALORANT shop, featured bundle, and wallet data.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L31)
+[Source](../src/services/shop.py#L47)
 
 Represent a skin offer with its standard price and optional discount.
 
@@ -4981,7 +5009,7 @@ Represent a skin offer with its standard price and optional discount.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L42)
+[Source](../src/services/shop.py#L58)
 
 Represent one accessory and its Kingdom Credit price.
 
@@ -4989,7 +5017,7 @@ Represent one accessory and its Kingdom Credit price.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L50)
+[Source](../src/services/shop.py#L66)
 
 Represent one account-specific item and its exact bundle offer pricing.
 
@@ -4997,7 +5025,7 @@ Represent one account-specific item and its exact bundle offer pricing.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L61)
+[Source](../src/services/shop.py#L77)
 
 Represent one currently featured bundle from an account's storefront.
 
@@ -5005,7 +5033,7 @@ Represent one currently featured bundle from an account's storefront.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L74)
+[Source](../src/services/shop.py#L90)
 
 Hold account-specific shop offers and separate display/cache expiries.
 
@@ -5013,7 +5041,7 @@ Hold account-specific shop offers and separate display/cache expiries.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L88)
+[Source](../src/services/shop.py#L104)
 
 Retrieve and normalize Riot storefronts and wallet balances.
 
@@ -5021,7 +5049,7 @@ Retrieve and normalize Riot storefronts and wallet balances.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L91)
+[Source](../src/services/shop.py#L107)
 
 Bind dependencies and initialize storefront data and per-account locks.
 
@@ -5029,7 +5057,7 @@ Bind dependencies and initialize storefront data and per-account locks.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L111)
+[Source](../src/services/shop.py#L127)
 
 Return the shared in-process lock used for one account's shop requests.
 
@@ -5037,7 +5065,7 @@ Return the shared in-process lock used for one account's shop requests.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L115)
+[Source](../src/services/shop.py#L131)
 
 Remove an account's cached storefront after coordinating with active fetches.
 
@@ -5045,7 +5073,7 @@ Remove an account's cached storefront after coordinating with active fetches.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L121)
+[Source](../src/services/shop.py#L137)
 
 Clear every cached storefront under its account lock.
 
@@ -5053,7 +5081,7 @@ Clear every cached storefront under its account lock.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L130)
+[Source](../src/services/shop.py#L146)
 
 Release expired storefronts, including accounts no longer queried.
 
@@ -5061,7 +5089,7 @@ Release expired storefronts, including accounts no longer queried.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L145)
+[Source](../src/services/shop.py#L161)
 
 Return a fresh or unexpired cached storefront for the linked account.
 
@@ -5072,7 +5100,7 @@ stay exempt from user quotas.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L188)
+[Source](../src/services/shop.py#L204)
 
 Fetch, repair claims, normalize all shop offers, and cache the result.
 
@@ -5080,7 +5108,7 @@ Fetch, repair claims, normalize all shop offers, and cache the result.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L268)
+[Source](../src/services/shop.py#L302)
 
 Parse Night Market offers and flag any entry the catalog could not resolve.
 
@@ -5088,7 +5116,7 @@ Parse Night Market offers and flag any entry the catalog could not resolve.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L306)
+[Source](../src/services/shop.py#L340)
 
 Parse featured bundles and their account-specific item pricing.
 
@@ -5096,7 +5124,7 @@ Parse featured bundles and their account-specific item pricing.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L373)
+[Source](../src/services/shop.py#L407)
 
 Request one regional storefront with a shared transient failure cooldown.
 
@@ -5104,7 +5132,7 @@ Request one regional storefront with a shared transient failure cooldown.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L404)
+[Source](../src/services/shop.py#L438)
 
 Return VP, Radianite, and Kingdom Credit balances for an account.
 
@@ -5112,7 +5140,7 @@ Return VP, Radianite, and Kingdom Credit balances for an account.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L433)
+[Source](../src/services/shop.py#L467)
 
 Resolve the storefront's accessory rewards and their Kingdom Credit prices.
 
@@ -5120,7 +5148,7 @@ Resolve the storefront's accessory rewards and their Kingdom Credit prices.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L460)
+[Source](../src/services/shop.py#L494)
 
 Extract the raw single-item store offers across Riot response shapes.
 
@@ -5128,7 +5156,7 @@ Extract the raw single-item store offers across Riot response shapes.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L467)
+[Source](../src/services/shop.py#L501)
 
 Build a skin-offer-to-VP-price lookup from the storefront payload.
 
@@ -5136,7 +5164,7 @@ Build a skin-offer-to-VP-price lookup from the storefront payload.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L482)
+[Source](../src/services/shop.py#L516)
 
 Raised when Riot does not return a usable storefront or wallet.
 
@@ -5144,7 +5172,7 @@ Raised when Riot does not return a usable storefront or wallet.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L486)
+[Source](../src/services/shop.py#L520)
 
 Parse an integer only when it meets the requested minimum.
 
@@ -5152,7 +5180,7 @@ Parse an integer only when it meets the requested minimum.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L497)
+[Source](../src/services/shop.py#L531)
 
 Treat malformed optional mappings as absent.
 
@@ -5160,7 +5188,7 @@ Treat malformed optional mappings as absent.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L502)
+[Source](../src/services/shop.py#L536)
 
 Keep only mapping entries from an optional Riot list.
 
@@ -5168,7 +5196,7 @@ Keep only mapping entries from an optional Riot list.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L511)
+[Source](../src/services/shop.py#L545)
 
 Return a price only when the source entry explicitly uses VALORANT Points.
 
@@ -5200,7 +5228,7 @@ Keep the operator secret used to pseudonymize linked account IDs.
 
 Return a stable one-way key for shop-window deduplication.
 
-### `async def record(self, account: Account, data: ShopData) -> None`
+### `async def record(self, account: Account, data: ShopData, *, bundle_prices: dict[str, tuple[str, int]] | None = None) -> None`
 
 **Scope:** `src/services/shop_stats.py` · `ShopStatsService`
 
@@ -5208,27 +5236,27 @@ Return a stable one-way key for shop-window deduplication.
 
 Persist observed daily and Night Market offers and price changes.
 
-### `async def _record_prices(self, prices: dict[str, int]) -> None`
+### `async def _record_prices(self, prices: dict[str, tuple[str, int]]) -> None`
 
 **Scope:** `src/services/shop_stats.py` · `ShopStatsService`
 
-[Source](../src/services/shop_stats.py#L104)
+[Source](../src/services/shop_stats.py#L114)
 
-Persist only changed standard prices for observed skins.
+Persist only changed standard prices for observed items.
 
 ### `async def load_prices(self) -> dict[str, int]`
 
 **Scope:** `src/services/shop_stats.py` · `ShopStatsService`
 
-[Source](../src/services/shop_stats.py#L128)
+[Source](../src/services/shop_stats.py#L144)
 
-Return all persisted standard skin prices keyed by skin UUID.
+Return all persisted standard item prices keyed by item UUID.
 
 ### `async def prune_shop_stats(cutoff: datetime, *, batch_size: int = 5000) -> int`
 
 **Scope:** `src/services/shop_stats.py` · `module`
 
-[Source](../src/services/shop_stats.py#L133)
+[Source](../src/services/shop_stats.py#L149)
 
 Delete storefront observations older than the cutoff and return the count.
 
@@ -5236,7 +5264,7 @@ Delete storefront observations older than the cutoff and return the count.
 
 **Scope:** `src/services/shop_stats.py` · `module`
 
-[Source](../src/services/shop_stats.py#L150)
+[Source](../src/services/shop_stats.py#L166)
 
 Convert a storefront expiry timestamp to an aware UTC datetime.
 
@@ -5244,7 +5272,7 @@ Convert a storefront expiry timestamp to an aware UTC datetime.
 
 **Scope:** `src/services/shop_stats.py` · `module`
 
-[Source](../src/services/shop_stats.py#L155)
+[Source](../src/services/shop_stats.py#L171)
 
 Return a bounded English skin label for public aggregate reports.
 
