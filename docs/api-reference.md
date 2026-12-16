@@ -44,13 +44,13 @@ Allow commands in servers and private contexts for guild and user installs.
 
 [Source](../src/bot.py#L80)
 
-Allow the interaction unless maintenance or a login quota blocks it.
+Allow the interaction unless maintenance or a quota blocks it.
 
 ### `async def _call(self, interaction: discord.Interaction[BotFraggBot]) -> None`
 
 **Scope:** `src/bot.py` · `BotFraggCommandTree`
 
-[Source](../src/bot.py#L100)
+[Source](../src/bot.py#L104)
 
 Record command executions and deliver pending dev notices afterwards.
 
@@ -58,7 +58,7 @@ Record command executions and deliver pending dev notices afterwards.
 
 **Scope:** `src/bot.py` · `BotFraggCommandTree`
 
-[Source](../src/bot.py#L129)
+[Source](../src/bot.py#L133)
 
 Return the dotted parent and subcommand path from Discord's payload.
 
@@ -66,7 +66,7 @@ Return the dotted parent and subcommand path from Discord's payload.
 
 **Scope:** `src/bot.py` · `BotFraggCommandTree`
 
-[Source](../src/bot.py#L148)
+[Source](../src/bot.py#L152)
 
 Log unhandled app-command errors and send a private generic response.
 
@@ -74,7 +74,7 @@ Log unhandled app-command errors and send a private generic response.
 
 **Scope:** `src/bot.py` · `module`
 
-[Source](../src/bot.py#L174)
+[Source](../src/bot.py#L178)
 
 Own Discord lifecycle and the shared Riot, database, and presentation services.
 
@@ -82,7 +82,7 @@ Own Discord lifecycle and the shared Riot, database, and presentation services.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L177)
+[Source](../src/bot.py#L181)
 
 Configure the bot's intents and application services.
 
@@ -90,7 +90,7 @@ Configure the bot's intents and application services.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L214)
+[Source](../src/bot.py#L218)
 
 Register a persistent component action, rejecting duplicate action names.
 
@@ -98,7 +98,7 @@ Register a persistent component action, rejecting duplicate action names.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L220)
+[Source](../src/bot.py#L224)
 
 Discard only the handlers bound to the given cog instance.
 
@@ -106,7 +106,7 @@ Discard only the handlers bound to the given cog instance.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L228)
+[Source](../src/bot.py#L232)
 
 Discard a failed cog's component handlers so loading it can be retried.
 
@@ -114,7 +114,7 @@ Discard a failed cog's component handlers so loading it can be retried.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L248)
+[Source](../src/bot.py#L252)
 
 Remove a cog's component handlers along with its commands and listeners.
 
@@ -122,7 +122,7 @@ Remove a cog's component handlers along with its commands and listeners.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L262)
+[Source](../src/bot.py#L266)
 
 Initialize shared resources, load extensions, and optionally sync commands.
 
@@ -130,7 +130,7 @@ Initialize shared resources, load extensions, and optionally sync commands.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L286)
+[Source](../src/bot.py#L290)
 
 Set the online activity and log the connected shard and guild counts.
 
@@ -138,7 +138,7 @@ Set the online activity and log the connected shard and guild counts.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L301)
+[Source](../src/bot.py#L305)
 
 Close Discord, Riot HTTP, and database resources in order.
 
@@ -4855,7 +4855,7 @@ Track per-user events in memory with sliding hourly and daily windows.
 
 **Scope:** `src/services/quotas.py` · `CommandQuota`
 
-[Source](../src/services/quotas.py#L38)
+[Source](../src/services/quotas.py#L39)
 
 Start with no recorded events.
 
@@ -4863,7 +4863,7 @@ Start with no recorded events.
 
 **Scope:** `src/services/quotas.py` · `CommandQuota`
 
-[Source](../src/services/quotas.py#L43)
+[Source](../src/services/quotas.py#L44)
 
 Prune events older than every window and return the remaining timestamps.
 
@@ -4871,7 +4871,7 @@ Prune events older than every window and return the remaining timestamps.
 
 **Scope:** `src/services/quotas.py` · `CommandQuota`
 
-[Source](../src/services/quotas.py#L55)
+[Source](../src/services/quotas.py#L56)
 
 Peek at a bucket and return the longest wait until an exceeded window clears.
 
@@ -4881,7 +4881,7 @@ No event is recorded, so a blocked caller does not extend its own wait.
 
 **Scope:** `src/services/quotas.py` · `CommandQuota`
 
-[Source](../src/services/quotas.py#L69)
+[Source](../src/services/quotas.py#L70)
 
 Record one event if the bucket has configured limits.
 
@@ -4889,7 +4889,7 @@ Record one event if the bucket has configured limits.
 
 **Scope:** `src/services/quotas.py` · `CommandQuota`
 
-[Source](../src/services/quotas.py#L77)
+[Source](../src/services/quotas.py#L78)
 
 Record one event unless a window is full and return the blocking wait.
 
