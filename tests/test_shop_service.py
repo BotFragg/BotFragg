@@ -179,6 +179,29 @@ async def test_missing_night_timer_preserves_daily_and_recovers_without_cache(du
     assert shop._cache[account.puuid] is recovered
 
 
+async def test_storefront_stats_failure_does_not_break_the_shop() -> None:
+    """Verify observation failures stay best-effort and never fail /shop."""
+    shop = make_shop(
+        {
+            "SkinsPanelLayout": {
+                "SingleItemOffersRemainingDurationInSeconds": 3600,
+                "SingleItemOffers": ["offer"],
+            }
+        }
+    )
+
+    class FailingStats:
+        """Simulate a statistics storage outage."""
+
+        async def record(self, _account, _data) -> None:
+            """Raise a synthetic failure for the shop service to contain."""
+            raise RuntimeError("synthetic stats outage")
+
+    shop.stats = FailingStats()
+    data = await shop.storefront(NS(puuid="synthetic", region="na"))
+    assert len(data.offers) == 1
+
+
 @pytest.mark.parametrize("failure", ["transport", "status"])
 async def test_storefront_failures_share_cooldown_and_recover(monkeypatch, failure):
     now = [2000.0]

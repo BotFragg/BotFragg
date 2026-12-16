@@ -27,6 +27,8 @@ from src.models import (
     ModerationEvent,
     ModerationTarget,
     ShardStatusMessage,
+    ShopOfferObservation,
+    SkinPrice,
     User,
 )
 from src.services.accounts import delete_user_data
@@ -83,6 +85,31 @@ async def test_migrations_apply_write_delete_and_rollback(migration_url):
         await ModerationEvent.create(
             target_type="user", target_id=101, action="ban", actor_id=101
         )
+        await SkinPrice.create(skin_uuid="synthetic-skin", price=1775)
+        observation = await ShopOfferObservation.create(
+            account_key="synthetic-account",
+            offer_type="daily",
+            skin_uuid="synthetic-skin",
+            skin_name_en="Synthetic Skin",
+            offer_uuid="synthetic-offer",
+            region="na",
+            window_expires=datetime(2026, 1, 1, tzinfo=UTC),
+            base_price=1775,
+            final_price=1775,
+        )
+        assert observation.skin_name_en == "Synthetic Skin"
+        with pytest.raises(IntegrityError):
+            await ShopOfferObservation.create(
+                account_key="synthetic-account",
+                offer_type="daily",
+                skin_uuid="synthetic-skin",
+                skin_name_en="Synthetic Skin",
+                offer_uuid="synthetic-offer",
+                region="na",
+                window_expires=datetime(2026, 1, 1, tzinfo=UTC),
+                base_price=1775,
+                final_price=1775,
+            )
         await CommandInvocation.create(user_id=user.id, command="synthetic")
         large = await CommandInvocation.create(
             id=2**31, user_id=user.id, command="synthetic-large"
@@ -474,6 +501,29 @@ def test_native_initial_migration_matches_current_models() -> None:
         (type(operation).__name__, operation.name)
         for operation in pattern_module.Migration.operations
     ] == [("CreateModel", "ModerationPattern")]
+
+    shop_stats_module = importlib.import_module("src.migrations.0016_add_shop_stats")
+    assert shop_stats_module.Migration.dependencies == [
+        ("models", "0015_add_moderation_patterns")
+    ]
+    assert [
+        (type(operation).__name__, operation.name)
+        for operation in shop_stats_module.Migration.operations
+    ] == [
+        ("CreateModel", "ShopOfferObservation"),
+        ("CreateModel", "SkinPrice"),
+    ]
+    observation_model = next(
+        operation
+        for operation in shop_stats_module.Migration.operations
+        if operation.name == "ShopOfferObservation"
+    )
+    assert observation_model.options["unique_together"] == (
+        ("account_key", "offer_type", "skin_uuid", "window_expires"),
+    )
+    assert [index.fields for index in observation_model.options["indexes"]] == [
+        ["observed_at", "offer_type", "skin_uuid"]
+    ]
 
 
 async def test_connect_database_uses_passed_settings(

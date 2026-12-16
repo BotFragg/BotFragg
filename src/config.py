@@ -115,6 +115,7 @@ class Settings:
     alerts_per_page: int
     alert_concurrency: int
     analytics_retention_days: int
+    shop_stats_retention_days: int
     daily_alert_health_grace_seconds: int
     delay_between_alerts_seconds: int
     token_refresh_buffer_minutes: int
@@ -185,6 +186,7 @@ class Settings:
             alerts_per_page=_int("ALERTS_PER_PAGE", 10, 1),
             alert_concurrency=_int("ALERT_CONCURRENCY", 1, 1),
             analytics_retention_days=_int("ANALYTICS_RETENTION_DAYS", 90, 1),
+            shop_stats_retention_days=_int("SHOP_STATS_RETENTION_DAYS", 365, 1),
             daily_alert_health_grace_seconds=_int(
                 "DAILY_ALERT_HEALTH_GRACE_SECONDS", 7200, 60
             ),

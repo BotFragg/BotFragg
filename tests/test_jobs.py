@@ -27,7 +27,14 @@ from src.cogs.tasks import (
     TasksCog,
     _dm_locale,
 )
-from src.models import Account, Alert, AlertNotification, CommandInvocation, User
+from src.models import (
+    Account,
+    Alert,
+    AlertNotification,
+    CommandInvocation,
+    ShopOfferObservation,
+    User,
+)
 from src.services import alerts as alert_service
 from src.services.accounts import delete_user_data
 from src.services.auth import AuthenticationRequired
@@ -1162,6 +1169,29 @@ async def test_analytics_retention_job_deletes_only_expired_rows() -> None:
     await CommandInvocation.filter(id=old.id).update(
         created_at=datetime.now(UTC) - timedelta(days=91)
     )
+    old_observation = await ShopOfferObservation.create(
+        account_key="old-account",
+        offer_type="daily",
+        skin_uuid="old-skin",
+        skin_name_en="Old Skin",
+        offer_uuid="old-offer",
+        window_expires=datetime(2025, 1, 1, tzinfo=UTC),
+        base_price=100,
+        final_price=100,
+    )
+    recent_observation = await ShopOfferObservation.create(
+        account_key="recent-account",
+        offer_type="daily",
+        skin_uuid="recent-skin",
+        skin_name_en="Recent Skin",
+        offer_uuid="recent-offer",
+        window_expires=datetime(2026, 1, 1, tzinfo=UTC),
+        base_price=100,
+        final_price=100,
+    )
+    await ShopOfferObservation.filter(id=old_observation.id).update(
+        observed_at=datetime.now(UTC) - timedelta(days=366)
+    )
     cog = TasksCog(
         SimpleNamespace(
             config=SimpleNamespace(
@@ -1169,6 +1199,7 @@ async def test_analytics_retention_job_deletes_only_expired_rows() -> None:
                 alert_time_utc=utc_time(0, 0),
                 log_flush_interval_seconds=10,
                 analytics_retention_days=90,
+                shop_stats_retention_days=365,
             )
         )
     )
@@ -1177,6 +1208,8 @@ async def test_analytics_retention_job_deletes_only_expired_rows() -> None:
 
     assert not await CommandInvocation.exists(id=old.id)
     assert await CommandInvocation.exists(id=recent.id)
+    assert not await ShopOfferObservation.exists(id=old_observation.id)
+    assert await ShopOfferObservation.exists(id=recent_observation.id)
     assert cog.job_health["analytics_retention"].last_success is not None
 
 

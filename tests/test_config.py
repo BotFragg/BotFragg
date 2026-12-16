@@ -32,6 +32,7 @@ def test_settings_choose_sqlite_for_development(
     config = Settings.from_env()
     assert config.database_url == "sqlite://data/botfragg.sqlite3"
     assert config.max_accounts_per_user == 10
+    assert config.shop_stats_retention_days == 365
 
 
 def test_settings_reject_invalid_token_encryption_key(

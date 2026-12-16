@@ -265,6 +265,20 @@ async def test_same_version_or_failed_refresh_preserves_accessory_cache(
     assert state.calls == 2 and service.version == "v1"
 
 
+async def test_catalog_refresh_preserves_learned_skin_prices(changing_catalog):
+    """Verify a catalog rebuild keeps prices learned from storefronts."""
+    service, state = changing_catalog
+    await service.refresh()
+    skin = next(iter(service.skins.values()))
+    service.update_prices({skin.uuid: 1775})
+    state.version = "v2"
+
+    await service.refresh(check_version=True)
+
+    refreshed = service.get_skin(skin.uuid)
+    assert refreshed is not None and refreshed.price == 1775
+
+
 async def test_cancelled_failed_catalog_save_rolls_back_and_retries(
     changing_catalog, monkeypatch
 ):

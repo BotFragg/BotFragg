@@ -455,11 +455,17 @@ class CatalogService:
                 self.version,
                 self._cache_format,
             )
+            previous_prices = {
+                skin.uuid: skin.price
+                for skin in self.skins.values()
+                if skin.price is not None
+            }
             saved = False
             try:
                 weapons = await self._fetch_data("weapons")
                 bundles = await self._fetch_data("bundles")
                 self._build(weapons, bundles)
+                self.update_prices(previous_prices)
                 if not self.skins or not self.bundles:
                     raise HTTPFailure("VALORANT catalog contained no skins or bundles")
                 self.version = current_version

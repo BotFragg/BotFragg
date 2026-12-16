@@ -519,12 +519,27 @@ async def test_setup_hook_passes_bot_settings_to_database(
         """Provide an intentionally empty callback for this test."""
         return None
 
+    loaded_prices = {"skin": 1775}
+
+    async def load_prices() -> dict[str, int]:
+        """Return a persisted price for catalog initialization verification."""
+        setup_order.append("prices")
+        return loaded_prices
+
+    applied_prices: dict[str, int] = {}
+
+    def update_prices(prices: dict[str, int]) -> None:
+        """Capture persisted prices applied during startup."""
+        applied_prices.update(prices)
+
     monkeypatch.setattr("src.bot.connect_database", connect_database)
     monkeypatch.setattr(bot.dev_notices, "load", load_notices)
     monkeypatch.setattr(bot.moderation, "load", load_moderation)
     monkeypatch.setattr(bot.riot_http, "start", no_op)
     monkeypatch.setattr(bot.auth, "refresh_version", no_op)
     monkeypatch.setattr(bot.catalog, "load", no_op)
+    monkeypatch.setattr(bot.catalog, "update_prices", update_prices)
+    monkeypatch.setattr(bot.shop_stats, "load_prices", load_prices)
     monkeypatch.setattr(bot.emoji_service, "warm", no_op)
     monkeypatch.setattr(bot, "add_dynamic_items", lambda *_: None)
     monkeypatch.setattr(bot, "load_extension", no_op)
@@ -537,6 +552,7 @@ async def test_setup_hook_passes_bot_settings_to_database(
         "generate_schemas": True,
     }
     assert setup_order[:3] == ["database", "notices", "moderation"]
+    assert applied_prices == loaded_prices
 
 
 async def test_guild_log_transport_failure_does_not_escape(monkeypatch):

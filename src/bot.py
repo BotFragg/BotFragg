@@ -28,6 +28,7 @@ from .services.moderation import ModerationService
 from .services.profile import ProfileService
 from .services.quotas import CommandQuota
 from .services.shop import ShopService
+from .services.shop_stats import ShopStatsService
 from .services.valorant_status import StatusService
 from .views import OwnedActionButton, OwnedSelect
 from .views.ui import quota_error
@@ -206,8 +207,14 @@ class BotFraggBot(commands.AutoShardedBot):
             config, self.riot_http, self.vault, moderation=self.moderation
         )
         self.catalog = CatalogService(self.riot_http)
+        self.shop_stats = ShopStatsService(config.token_encryption_key)
         self.shop = ShopService(
-            config, self.riot_http, self.auth, self.catalog, quotas=self.quotas
+            config,
+            self.riot_http,
+            self.auth,
+            self.catalog,
+            quotas=self.quotas,
+            stats=self.shop_stats,
         )
         self.gameplay = GameplayService(self.riot_http, self.auth, self.catalog)
         self.crosshair = CrosshairService(self.auth, self.riot_http)
@@ -279,6 +286,10 @@ class BotFraggBot(commands.AutoShardedBot):
             await self.catalog.load()
         except Exception:
             log.exception("Could not initialize the VALORANT catalog")
+        try:
+            self.catalog.update_prices(await self.shop_stats.load_prices())
+        except Exception:
+            log.exception("Could not load stored skin prices")
         await self.emoji_service.warm()
         self.add_dynamic_items(OwnedActionButton, OwnedSelect)
         for extension in EXTENSIONS:

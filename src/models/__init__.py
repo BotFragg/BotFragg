@@ -12,6 +12,8 @@ from .entities import (
     ModerationPattern,
     ModerationTarget,
     ShardStatusMessage,
+    ShopOfferObservation,
+    SkinPrice,
     User,
 )
 
@@ -27,5 +29,7 @@ __all__ = [
     "ModerationPattern",
     "ModerationTarget",
     "ShardStatusMessage",
+    "ShopOfferObservation",
+    "SkinPrice",
     "User",
 ]

@@ -3,9 +3,10 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 import time
 from dataclasses import dataclass, field
-from typing import Any
+from typing import TYPE_CHECKING, Any
 from weakref import WeakValueDictionary
 
 from ..config import Settings
@@ -14,6 +15,11 @@ from .auth import AuthService, pd_url, request_with_claims_repair
 from .catalog import Accessory, CatalogService, Skin
 from .http import HTTPClient, HTTPFailure, HTTPResult, RateLimited
 from .quotas import CommandQuota, QuotaExceeded
+
+if TYPE_CHECKING:
+    from .shop_stats import ShopStatsService
+
+log = logging.getLogger(__name__)
 
 VP_UUID = "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741"
 RP_UUID = "e59aa87c-4cbf-517a-5983-6e81511be9b7"
@@ -89,6 +95,7 @@ class ShopService:
         auth: AuthService,
         catalog: CatalogService,
         quotas: CommandQuota | None = None,
+        stats: ShopStatsService | None = None,
     ) -> None:
         """Bind dependencies and initialize storefront data and per-account locks."""
         self.config = config
@@ -96,6 +103,7 @@ class ShopService:
         self.auth = auth
         self.catalog = catalog
         self.quotas = quotas
+        self.stats = stats
         self._cache: dict[str, ShopData] = {}
         self._retry_at: dict[str, tuple[int, float]] = {}
         self._locks: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
@@ -244,7 +252,15 @@ class ShopService:
             night_market_incomplete=night_market_incomplete,
             accessory_expires=accessory_expires,
         )
+        for offer in (*offers, *night_market):
+            if offer.price > 0:
+                prices.setdefault(offer.skin.offer_uuid or offer.skin.uuid, offer.price)
         self.catalog.update_prices(prices)
+        if self.stats is not None:
+            try:
+                await self.stats.record(account, data)
+            except Exception:
+                log.exception("Could not record storefront observations")
         if self.config.use_shop_cache and not night_market_incomplete:
             self._cache[account.puuid] = data
         return data

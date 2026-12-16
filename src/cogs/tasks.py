@@ -23,6 +23,7 @@ from ..services.alerts import mark_alert_notified, retry_lookup, run_daily_alert
 from ..services.analytics import prune_command_analytics
 from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailure
 from ..services.shop import Offer, ShopData
+from ..services.shop_stats import prune_shop_stats
 from ..services.topgg import post_stats
 from ..views import OwnedActionButton, timestamp
 from ..views.shop import (
@@ -223,12 +224,17 @@ class TasksCog(commands.Cog):
 
     @tasks.loop(time=time(0, 15, tzinfo=UTC))
     async def analytics_retention(self) -> None:
-        """Delete command analytics older than the configured retention window."""
+        """Delete expired command analytics and storefront observations."""
         with self.job_health["analytics_retention"].track("analytics_retention"):
+            now = datetime.now(UTC)
             days = getattr(self.bot.config, "analytics_retention_days", 90)
-            cutoff = datetime.now(UTC) - timedelta(days=days)
-            removed = await prune_command_analytics(cutoff)
+            removed = await prune_command_analytics(now - timedelta(days=days))
             log.info(f"removed {removed} analytics rows older than {days} days")
+            shop_days = getattr(self.bot.config, "shop_stats_retention_days", 365)
+            removed = await prune_shop_stats(now - timedelta(days=shop_days))
+            log.info(
+                f"removed {removed} storefront observations older than {shop_days} days"
+            )
 
     @tasks.loop(minutes=30)
     async def topgg_stats(self) -> None:

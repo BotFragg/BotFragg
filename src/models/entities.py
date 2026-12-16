@@ -205,3 +205,36 @@ class ModerationPattern(Model):
     updated_by = fields.BigIntField()
     created_at = fields.DatetimeField(auto_now_add=True)
     updated_at = fields.DatetimeField(auto_now=True)
+
+
+class ShopOfferObservation(Model):
+    """Store one deduplicated storefront offer observation for public insights."""
+
+    id = fields.IntField(primary_key=True)
+    account_key = fields.CharField(max_length=64)
+    offer_type = fields.CharField(max_length=16)
+    skin_uuid = fields.CharField(max_length=64)
+    skin_name_en = fields.CharField(max_length=256)
+    offer_uuid = fields.CharField(max_length=64)
+    region = fields.CharField(max_length=16, null=True)
+    window_expires = fields.DatetimeField()
+    base_price = fields.IntField()
+    final_price = fields.IntField()
+    discount_percent = fields.IntField(null=True)
+    observed_at = fields.DatetimeField(auto_now_add=True)
+
+    class Meta:
+        """Deduplicate offers per shop window and index time-based queries."""
+
+        unique_together = (
+            ("account_key", "offer_type", "skin_uuid", "window_expires"),
+        )
+        indexes = (Index(fields=["observed_at", "offer_type", "skin_uuid"]),)
+
+
+class SkinPrice(Model):
+    """Store the latest standard VP price observed for a skin."""
+
+    skin_uuid = fields.CharField(max_length=64, primary_key=True)
+    price = fields.IntField()
+    observed_at = fields.DatetimeField(auto_now=True)
