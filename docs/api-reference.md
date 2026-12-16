@@ -90,7 +90,7 @@ Configure the bot's intents and application services.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L212)
+[Source](../src/bot.py#L214)
 
 Register a persistent component action, rejecting duplicate action names.
 
@@ -98,7 +98,7 @@ Register a persistent component action, rejecting duplicate action names.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L218)
+[Source](../src/bot.py#L220)
 
 Discard only the handlers bound to the given cog instance.
 
@@ -106,7 +106,7 @@ Discard only the handlers bound to the given cog instance.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L226)
+[Source](../src/bot.py#L228)
 
 Discard a failed cog's component handlers so loading it can be retried.
 
@@ -114,7 +114,7 @@ Discard a failed cog's component handlers so loading it can be retried.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L246)
+[Source](../src/bot.py#L248)
 
 Remove a cog's component handlers along with its commands and listeners.
 
@@ -122,7 +122,7 @@ Remove a cog's component handlers along with its commands and listeners.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L260)
+[Source](../src/bot.py#L262)
 
 Initialize shared resources, load extensions, and optionally sync commands.
 
@@ -130,7 +130,7 @@ Initialize shared resources, load extensions, and optionally sync commands.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L284)
+[Source](../src/bot.py#L286)
 
 Set the online activity and log the connected shard and guild counts.
 
@@ -138,7 +138,7 @@ Set the online activity and log the connected shard and guild counts.
 
 **Scope:** `src/bot.py` · `BotFraggBot`
 
-[Source](../src/bot.py#L299)
+[Source](../src/bot.py#L301)
 
 Close Discord, Riot HTTP, and database resources in order.
 
@@ -154,7 +154,7 @@ Owner-only operational commands for notices, cache refreshes, and diagnostics.
 
 **Scope:** `src/cogs/dev.py` · `module`
 
-[Source](../src/cogs/dev.py#L24)
+[Source](../src/cogs/dev.py#L25)
 
 Owner-only maintenance, announcement, cache, and diagnostic controls.
 
@@ -162,7 +162,7 @@ Owner-only maintenance, announcement, cache, and diagnostic controls.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L31)
+[Source](../src/cogs/dev.py#L32)
 
 Bind the running bot and register the announcement read button.
 
@@ -170,7 +170,7 @@ Bind the running bot and register the announcement read button.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L36)
+[Source](../src/cogs/dev.py#L37)
 
 Authorize the bot owner and privately reject all other callers.
 
@@ -178,7 +178,7 @@ Authorize the bot owner and privately reject all other callers.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L52)
+[Source](../src/cogs/dev.py#L53)
 
 Persist the maintenance state and reply with the new state.
 
@@ -186,7 +186,7 @@ Persist the maintenance state and reply with the new state.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L90)
+[Source](../src/cogs/dev.py#L91)
 
 Publish an announcement and reply with its identifier.
 
@@ -194,7 +194,7 @@ Publish an announcement and reply with its identifier.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L117)
+[Source](../src/cogs/dev.py#L118)
 
 Force a catalog refresh, clear cached storefronts, and report counts.
 
@@ -202,7 +202,7 @@ Force a catalog refresh, clear cached storefronts, and report counts.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L157)
+[Source](../src/cogs/dev.py#L158)
 
 Render the same diagnostics the old user and server commands showed.
 
@@ -210,7 +210,7 @@ Render the same diagnostics the old user and server commands showed.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L187)
+[Source](../src/cogs/dev.py#L188)
 
 DM a moderated user the outcome and report whether it was delivered.
 
@@ -218,23 +218,39 @@ DM a moderated user the outcome and report whether it was delivered.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L244)
+[Source](../src/cogs/dev.py#L246)
 
-Ban a user or server and report the retained ban count.
+Ban a user or server, or apply a custom regex ban rule.
 
 ### `async def unban(self, interaction: discord.Interaction, type: str, id: str, reason: app_commands.Range[str, 1, 500] | None = None) -> None`
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L321)
+[Source](../src/cogs/dev.py#L327)
 
-Unban a user or server without deleting its history.
+Unban a user or server, or remove a custom regex ban rule.
+
+### `async def _ban_custom_pattern(self, interaction: discord.Interaction, pattern: str, reason: str | None) -> None`
+
+**Scope:** `src/cogs/dev.py` · `DevCog`
+
+[Source](../src/cogs/dev.py#L386)
+
+Validate and persist a custom regex ban rule.
+
+### `async def _unban_custom_pattern(self, interaction: discord.Interaction, pattern: str, reason: str | None) -> None`
+
+**Scope:** `src/cogs/dev.py` · `DevCog`
+
+[Source](../src/cogs/dev.py#L419)
+
+Validate and deactivate a custom regex ban rule.
 
 ### `def _snowflake(value: str) -> int | None`
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L378)
+[Source](../src/cogs/dev.py#L455)
 
 Parse a Discord snowflake, rejecting non-decimal or over-long values.
 
@@ -242,7 +258,7 @@ Parse a Discord snowflake, rejecting non-decimal or over-long values.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L382)
+[Source](../src/cogs/dev.py#L459)
 
 Return whether an ID belongs to a configured or resolved bot owner.
 
@@ -250,7 +266,7 @@ Return whether an ID belongs to a configured or resolved bot owner.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L386)
+[Source](../src/cogs/dev.py#L463)
 
 Summarize the ban state and latest ban for an inspect card.
 
@@ -258,7 +274,7 @@ Summarize the ban state and latest ban for an inspect card.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L404)
+[Source](../src/cogs/dev.py#L481)
 
 Build the retained user diagnostics shown by inspect.
 
@@ -266,7 +282,7 @@ Build the retained user diagnostics shown by inspect.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L431)
+[Source](../src/cogs/dev.py#L508)
 
 Build the retained server diagnostics shown by inspect.
 
@@ -274,7 +290,7 @@ Build the retained server diagnostics shown by inspect.
 
 **Scope:** `src/cogs/dev.py` · `DevCog`
 
-[Source](../src/cogs/dev.py#L466)
+[Source](../src/cogs/dev.py#L543)
 
 Record one read announcement and replace its message without the button.
 
@@ -282,7 +298,7 @@ Record one read announcement and replace its message without the button.
 
 **Scope:** `src/cogs/dev.py` · `module`
 
-[Source](../src/cogs/dev.py#L485)
+[Source](../src/cogs/dev.py#L562)
 
 Register the owner-only operational controls with the bot.
 
@@ -600,13 +616,13 @@ Process eligible users' shops and return counts for the completed run.
 
 [Source](../src/cogs/tasks.py#L217)
 
-Refresh with the shorter daily window and report whether the user is banned.
+Refresh with the shorter daily window and report whether the user is blocked.
 
 ### `async def analytics_retention(self) -> None`
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L223)
+[Source](../src/cogs/tasks.py#L225)
 
 Delete command analytics older than the configured retention window.
 
@@ -614,7 +630,7 @@ Delete command analytics older than the configured retention window.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L232)
+[Source](../src/cogs/tasks.py#L234)
 
 Post the guild and shard counts to top.gg while a token is configured.
 
@@ -622,7 +638,7 @@ Post the guild and shard counts to top.gg while a token is configured.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L249)
+[Source](../src/cogs/tasks.py#L251)
 
 Deliver matching alerts and the optional daily shop; count failed DMs.
 
@@ -630,7 +646,7 @@ Deliver matching alerts and the optional daily shop; count failed DMs.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L296)
+[Source](../src/cogs/tasks.py#L298)
 
 DM an owner-scoped skin alert and report whether delivery succeeded.
 
@@ -638,7 +654,7 @@ DM an owner-scoped skin alert and report whether delivery succeeded.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L354)
+[Source](../src/cogs/tasks.py#L356)
 
 DM the selected account's daily shop and report delivery success.
 
@@ -646,7 +662,7 @@ DM the selected account's daily shop and report delivery success.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L423)
+[Source](../src/cogs/tasks.py#L425)
 
 Notify a user that credentials expired and return the delivery failure count.
 
@@ -654,7 +670,7 @@ Notify a user that credentials expired and return the delivery failure count.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L449)
+[Source](../src/cogs/tasks.py#L451)
 
 Refresh the Riot client version, the catalog, and the game metadata.
 
@@ -662,7 +678,7 @@ Refresh the Riot client version, the catalog, and the game metadata.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L469)
+[Source](../src/cogs/tasks.py#L471)
 
 Measure log delivery, preserving the queue after Discord failures.
 
@@ -670,7 +686,7 @@ Measure log delivery, preserving the queue after Discord failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L474)
+[Source](../src/cogs/tasks.py#L476)
 
 Send buffered log lines to Discord and requeue them after delivery failures.
 
@@ -678,7 +694,7 @@ Send buffered log lines to Discord and requeue them after delivery failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L522)
+[Source](../src/cogs/tasks.py#L524)
 
 Publish Discord, database, and scheduled-job health for Docker and operators.
 
@@ -686,7 +702,7 @@ Publish Discord, database, and scheduled-job health for Docker and operators.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L573)
+[Source](../src/cogs/tasks.py#L575)
 
 Rotate the bot's presence through the shuffled status texts.
 
@@ -694,7 +710,7 @@ Rotate the bot's presence through the shuffled status texts.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L583)
+[Source](../src/cogs/tasks.py#L585)
 
 Return the next text, cycling activity types so each stays balanced.
 
@@ -702,7 +718,7 @@ Return the next text, cycling activity types so each stays balanced.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L595)
+[Source](../src/cogs/tasks.py#L597)
 
 Shuffle each type's texts and choose a fresh rotating type order.
 
@@ -710,7 +726,7 @@ Shuffle each type's texts and choose a fresh rotating type order.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L617)
+[Source](../src/cogs/tasks.py#L619)
 
 Wait for Discord readiness before starting any background job.
 
@@ -718,7 +734,7 @@ Wait for Discord readiness before starting any background job.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L622)
+[Source](../src/cogs/tasks.py#L624)
 
 Register the background-task cog with the bot.
 
@@ -2382,6 +2398,18 @@ Create retained moderation state and its append-only audit history.
 
 Create the moderation target and moderation event tables.
 
+## `src/migrations/0015_add_moderation_patterns.py`
+
+Add owner-managed custom regex ban rules.
+
+### `class Migration(migrations.Migration)`
+
+**Scope:** `src/migrations/0015_add_moderation_patterns.py` · `module`
+
+[Source](../src/migrations/0015_add_moderation_patterns.py#L7)
+
+Create the moderation pattern table.
+
 ## `src/migrations/__init__.py`
 
 Tortoise migration package for the BotFragg database schema.
@@ -2556,6 +2584,14 @@ Retain an append-only ban or unban audit entry.
 [Source](../src/models/entities.py#L192)
 
 Index the target and time used by history lookups.
+
+### `class ModerationPattern(Model)`
+
+**Scope:** `src/models/entities.py` · `module`
+
+[Source](../src/models/entities.py#L198)
+
+Store an owner-managed custom regex rule that bans linked users.
 
 ## `src/monitoring.py`
 
@@ -2908,7 +2944,7 @@ Riot OAuth callbacks, encrypted credentials, and refreshable auth headers.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L32)
+[Source](../src/services/auth.py#L33)
 
 Riot token fields after trust-boundary validation.
 
@@ -2916,7 +2952,7 @@ Riot token fields after trust-boundary validation.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L40)
+[Source](../src/services/auth.py#L41)
 
 Validated Riot identity fields used to display the linked account name.
 
@@ -2924,7 +2960,7 @@ Validated Riot identity fields used to display the linked account name.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L47)
+[Source](../src/services/auth.py#L48)
 
 Credential payload constructed from a validated login response.
 
@@ -2932,7 +2968,7 @@ Credential payload constructed from a validated login response.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L58)
+[Source](../src/services/auth.py#L59)
 
 Represent an authentication outcome and localized failure details.
 
@@ -2940,23 +2976,23 @@ Represent an authentication outcome and localized failure details.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L67)
+[Source](../src/services/auth.py#L68)
 
 Manage Riot login, token refresh, entitlement repair, and account linking.
 
-### `def __init__(self, config: Settings, http: HTTPClient, vault: AuthVault) -> None`
+### `def __init__(self, config: Settings, http: HTTPClient, vault: AuthVault, *, moderation: ModerationService | None = None) -> None`
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L70)
+[Source](../src/services/auth.py#L71)
 
-Bind validated settings, the shared HTTP client, and token vault.
+Bind settings, the HTTP client, token vault, and moderation service.
 
 ### `def _credentials(self, account: Account) -> dict[str, Any]`
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L88)
+[Source](../src/services/auth.py#L97)
 
 Normalize unreadable credentials without overwriting the stored blob.
 
@@ -2964,7 +3000,7 @@ Normalize unreadable credentials without overwriting the stored blob.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L96)
+[Source](../src/services/auth.py#L105)
 
 Serialize deletion with login commits and discard late tokens after success.
 
@@ -2972,7 +3008,7 @@ Serialize deletion with login commits and discard late tokens after success.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L117)
+[Source](../src/services/auth.py#L126)
 
 Fetch Riot's current client version and return the catalog version key.
 
@@ -2980,7 +3016,7 @@ Fetch Riot's current client version and return the catalog version key.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L138)
+[Source](../src/services/auth.py#L147)
 
 Return the platform and current client-version headers expected by Riot.
 
@@ -2988,7 +3024,7 @@ Return the platform and current client-version headers expected by Riot.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L148)
+[Source](../src/services/auth.py#L157)
 
 Return a reusable Riot authorization URL while its nonce remains valid.
 
@@ -3000,7 +3036,7 @@ authorization attempt.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L172)
+[Source](../src/services/auth.py#L181)
 
 Exchange a callback code, verify its nonce, and securely link the account.
 
@@ -3015,7 +3051,7 @@ owner.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L298)
+[Source](../src/services/auth.py#L309)
 
 Serialize credential checks for an account and return its usable auth state.
 
@@ -3023,7 +3059,7 @@ Serialize credential checks for an account and return its usable auth state.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L312)
+[Source](../src/services/auth.py#L323)
 
 Check token lifetime and repair or refresh credentials while holding its lock.
 
@@ -3031,7 +3067,7 @@ Check token lifetime and repair or refresh credentials while holding its lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L344)
+[Source](../src/services/auth.py#L355)
 
 Refresh one account's Riot tokens under its per-account lock.
 
@@ -3039,7 +3075,7 @@ Refresh one account's Riot tokens under its per-account lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L358)
+[Source](../src/services/auth.py#L369)
 
 Refresh tokens with version-checked persistence to protect concurrent updates.
 
@@ -3047,7 +3083,7 @@ Refresh tokens with version-checked persistence to protect concurrent updates.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L452)
+[Source](../src/services/auth.py#L463)
 
 Persist a returned token without repeating its exchange after a DB outage.
 
@@ -3055,7 +3091,7 @@ Persist a returned token without repeating its exchange after a DB outage.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L472)
+[Source](../src/services/auth.py#L483)
 
 Share transient failure cooldowns under the caller's account lock.
 
@@ -3063,7 +3099,7 @@ Share transient failure cooldowns under the caller's account lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L494)
+[Source](../src/services/auth.py#L505)
 
 Remove the selected account's Riot tokens while coordinating with refreshes.
 
@@ -3071,7 +3107,7 @@ Remove the selected account's Riot tokens while coordinating with refreshes.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L507)
+[Source](../src/services/auth.py#L518)
 
 Clear credentials only if the stored auth version still matches the caller.
 
@@ -3079,7 +3115,7 @@ Clear credentials only if the stored auth version still matches the caller.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L515)
+[Source](../src/services/auth.py#L526)
 
 Return fresh Riot authorization headers or raise when login is required.
 
@@ -3087,7 +3123,7 @@ Return fresh Riot authorization headers or raise when login is required.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L543)
+[Source](../src/services/auth.py#L554)
 
 Fetch and persist an entitlement token, optionally refreshing on absence.
 
@@ -3095,7 +3131,7 @@ Fetch and persist an entitlement token, optionally refreshing on absence.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L588)
+[Source](../src/services/auth.py#L599)
 
 Release abandoned login attempts after their ten-minute lifetime.
 
@@ -3103,7 +3139,7 @@ Release abandoned login attempts after their ten-minute lifetime.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L597)
+[Source](../src/services/auth.py#L608)
 
 Fetch the Riot game name and tag line associated with an access token.
 
@@ -3111,7 +3147,7 @@ Fetch the Riot game name and tag line associated with an access token.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L614)
+[Source](../src/services/auth.py#L625)
 
 Request an entitlement token and surface transient Riot failures.
 
@@ -3119,7 +3155,7 @@ Request an entitlement token and surface transient Riot failures.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L639)
+[Source](../src/services/auth.py#L650)
 
 Resolve the VALORANT shard affinity associated with an ID token.
 
@@ -3127,7 +3163,7 @@ Resolve the VALORANT shard affinity associated with an ID token.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L661)
+[Source](../src/services/auth.py#L672)
 
 Build the Riot authentication user agent from the latest client build.
 
@@ -3135,7 +3171,7 @@ Build the Riot authentication user agent from the latest client build.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L671)
+[Source](../src/services/auth.py#L682)
 
 Validate token response fields before using or persisting credentials.
 
@@ -3143,7 +3179,7 @@ Validate token response fields before using or persisting credentials.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L686)
+[Source](../src/services/auth.py#L697)
 
 Decode a JWT payload for claim lookup without performing signature validation.
 
@@ -3151,7 +3187,7 @@ Decode a JWT payload for claim lookup without performing signature validation.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L699)
+[Source](../src/services/auth.py#L710)
 
 Return the token's Unix expiry time, or zero when it cannot be decoded.
 
@@ -3159,7 +3195,7 @@ Return the token's Unix expiry time, or zero when it cannot be decoded.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L707)
+[Source](../src/services/auth.py#L718)
 
 Map missing and LATAM/Brazil affinities to Riot's North America API host.
 
@@ -3167,7 +3203,7 @@ Map missing and LATAM/Brazil affinities to Riot's North America API host.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L712)
+[Source](../src/services/auth.py#L723)
 
 Build a regional VALORANT player-data URL for one API path.
 
@@ -3175,7 +3211,7 @@ Build a regional VALORANT player-data URL for one API path.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L717)
+[Source](../src/services/auth.py#L728)
 
 Raised when a Riot request cannot proceed without a new user login.
 
@@ -3183,7 +3219,7 @@ Raised when a Riot request cannot proceed without a new user login.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L721)
+[Source](../src/services/auth.py#L732)
 
 Return whether Riot rejected the stored entitlement token.
 
@@ -3191,7 +3227,7 @@ Return whether Riot rejected the stored entitlement token.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L730)
+[Source](../src/services/auth.py#L741)
 
 Send authenticated requests together, refreshing once when claims are rejected.
 
@@ -3202,7 +3238,7 @@ several times when Riot rejects every concurrent request.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L759)
+[Source](../src/services/auth.py#L770)
 
 Send an authenticated request, refreshing once when Riot rejects its claims.
 
@@ -4009,7 +4045,7 @@ The ban check fails closed; maintenance keeps its existing fail-open behavior.
 
 **Scope:** `src/services/dev_notices.py` · `DevNotices`
 
-[Source](../src/services/dev_notices.py#L212)
+[Source](../src/services/dev_notices.py#L214)
 
 Send the newest unread announcement privately, swallowing errors.
 
@@ -4485,21 +4521,45 @@ Return headshot and total hit counts per player across every round.
 
 ## `src/services/moderation.py`
 
-Owner-managed moderation bans with retained, append-only history.
+Owner-managed moderation bans, custom regex rules, and retained history.
+
+### `def compile_custom_pattern(pattern: str) -> re.Pattern[str]`
+
+**Scope:** `src/services/moderation.py` · `module`
+
+[Source](../src/services/moderation.py#L27)
+
+Compile a case-insensitive custom ban regex after its length check.
+
+### `def _identity_text(username: str | None, region: str | None) -> str`
+
+**Scope:** `src/services/moderation.py` · `module`
+
+[Source](../src/services/moderation.py#L37)
+
+Build the text matched by custom ban regexes.
+
+### `def _matches_patterns(patterns: Sequence[re.Pattern[str]], username: str | None, region: str | None) -> bool`
+
+**Scope:** `src/services/moderation.py` · `module`
+
+[Source](../src/services/moderation.py#L42)
+
+Return whether any compiled custom ban regex fully matches the identity.
 
 ### `class ModerationService`
 
 **Scope:** `src/services/moderation.py` · `module`
 
-[Source](../src/services/moderation.py#L23)
+[Source](../src/services/moderation.py#L54)
 
-Cache active bans and record every ban or unban in the database.
+Cache active bans and custom regex rules and record ban history.
 
 ### `def __init__(self) -> None`
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L26)
+[Source](../src/services/moderation.py#L57)
 
 Start with no cached bans; call load before serving interactions.
 
@@ -4507,15 +4567,15 @@ Start with no cached bans; call load before serving interactions.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L36)
+[Source](../src/services/moderation.py#L69)
 
-Read and apply the ban cache, returning whether the read was applied.
+Read and apply the ban and pattern-ban caches, returning whether applied.
 
 ### `async def load(self) -> None`
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L54)
+[Source](../src/services/moderation.py#L109)
 
 Cache the users and servers that are currently banned.
 
@@ -4523,7 +4583,7 @@ Cache the users and servers that are currently banned.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L58)
+[Source](../src/services/moderation.py#L113)
 
 Force a complete reload, retrying if a local mutation discards it.
 
@@ -4531,7 +4591,7 @@ Force a complete reload, retrying if a local mutation discards it.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L65)
+[Source](../src/services/moderation.py#L120)
 
 Reload cached bans when they are older than ``max_age`` seconds.
 
@@ -4539,15 +4599,31 @@ Reload cached bans when they are older than ``max_age`` seconds.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L81)
+[Source](../src/services/moderation.py#L136)
 
 Return whether a user is banned globally or the guild server is banned.
+
+### `def is_pattern_banned(self, user_id: int | None) -> bool`
+
+**Scope:** `src/services/moderation.py` · `ModerationService`
+
+[Source](../src/services/moderation.py#L142)
+
+Return whether a user is blocked by a stored custom ban rule.
+
+### `def mark_if_pattern_banned(self, user_id: int, username: str | None, region: str | None) -> bool`
+
+**Scope:** `src/services/moderation.py` · `ModerationService`
+
+[Source](../src/services/moderation.py#L146)
+
+Cache a user as pattern-banned when their linked identity matches.
 
 ### `async def ban(self, target_type: str, target_id: int, reason: str | None, actor_id: int) -> tuple[bool, int]`
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L87)
+[Source](../src/services/moderation.py#L156)
 
 Ban a target, returning whether the state changed and its ban count.
 
@@ -4555,15 +4631,39 @@ Ban a target, returning whether the state changed and its ban count.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L123)
+[Source](../src/services/moderation.py#L192)
 
 Unban a target, returning whether the state changed and its ban count.
+
+### `async def ban_pattern(self, pattern: str, reason: str | None, actor_id: int) -> bool`
+
+**Scope:** `src/services/moderation.py` · `ModerationService`
+
+[Source](../src/services/moderation.py#L229)
+
+Activate a custom regex rule, returning whether it changed.
+
+### `async def unban_pattern(self, pattern: str, reason: str | None, actor_id: int) -> bool`
+
+**Scope:** `src/services/moderation.py` · `ModerationService`
+
+[Source](../src/services/moderation.py#L267)
+
+Deactivate a custom regex rule, returning whether it changed.
+
+### `async def _reload_after_pattern_change(self) -> None`
+
+**Scope:** `src/services/moderation.py` · `ModerationService`
+
+[Source](../src/services/moderation.py#L295)
+
+Refresh the cache without failing a saved write on a read outage.
 
 ### `async def ban_count(self, target_type: str, target_id: int) -> int`
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L160)
+[Source](../src/services/moderation.py#L305)
 
 Return how many ban events a target has recorded.
 
@@ -4571,7 +4671,7 @@ Return how many ban events a target has recorded.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L165)
+[Source](../src/services/moderation.py#L310)
 
 Return the most recent ban event for a target, if any.
 
@@ -4579,7 +4679,7 @@ Return the most recent ban event for a target, if any.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L178)
+[Source](../src/services/moderation.py#L323)
 
 Return the target row, creating it once despite concurrent bans.
 
@@ -4587,7 +4687,7 @@ Return the target row, creating it once despite concurrent bans.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L189)
+[Source](../src/services/moderation.py#L334)
 
 Count ban events, optionally inside the caller's transaction.
 
@@ -4595,7 +4695,7 @@ Count ban events, optionally inside the caller's transaction.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L203)
+[Source](../src/services/moderation.py#L348)
 
 Add or remove one target from the in-memory ban sets.
 
@@ -4603,7 +4703,7 @@ Add or remove one target from the in-memory ban sets.
 
 **Scope:** `src/services/moderation.py` · `ModerationService`
 
-[Source](../src/services/moderation.py#L212)
+[Source](../src/services/moderation.py#L357)
 
 Reject target types other than a user or a server.
 
