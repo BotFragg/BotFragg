@@ -30,6 +30,7 @@ class CommandQuota:
     # shortcut: each process keeps its own counters; a sharded bot enforces the
     # limit per shard until quotas move to shared storage.
     LIMITS: Mapping[str, tuple[QuotaLimit, ...]] = {
+        "command": (QuotaLimit(30, 3600), QuotaLimit(100, 86400)),
         "login": (QuotaLimit(15, 3600), QuotaLimit(50, 86400)),
         "login_attempt": (QuotaLimit(10, 600),),
         "storefront": (QuotaLimit(15, 3600), QuotaLimit(50, 86400)),

@@ -196,6 +196,52 @@ async def test_login_gate_allows_without_recording_a_visit() -> None:
     assert quota.retry_after(42, "login") is None
 
 
+async def test_command_gate_blocks_after_thirty_commands_in_an_hour() -> None:
+    """The command tree blocks the thirty-first command and consumes no extra quota."""
+    quota = CommandQuota()
+    tree = _login_tree(quota)
+    interaction = _localized_interaction(
+        type=discord.InteractionType.application_command,
+        user=_user(42),
+        data={"name": "profile", "type": 1},
+        response=RecordingResponse(),
+    )
+
+    for _ in range(30):
+        assert await tree.interaction_check(interaction) is True
+
+    assert await tree.interaction_check(interaction) is False
+    assert interaction.response.sent[0]["ephemeral"] is True
+    assert interaction.response.sent[0]["embed"].description.startswith(
+        "You are using BotFragg too quickly. Try again <t:"
+    )
+    assert quota.retry_after(42, "command") is not None
+
+
+async def test_command_gate_does_not_charge_autocomplete_or_deletedata() -> None:
+    """Autocomplete and /deletedata stay outside the global command quota."""
+    quota = CommandQuota()
+    tree = _login_tree(quota)
+    autocomplete = _localized_interaction(
+        type=discord.InteractionType.autocomplete,
+        user=_user(42),
+        data={"name": "profile", "type": 1},
+        response=RecordingResponse(),
+    )
+    deleting = _localized_interaction(
+        type=discord.InteractionType.application_command,
+        user=_user(42),
+        data={"name": "deletedata", "type": 1},
+        response=RecordingResponse(),
+    )
+
+    for _ in range(40):
+        assert await tree.interaction_check(autocomplete) is True
+        assert await tree.interaction_check(deleting) is True
+
+    assert quota.retry_after(42, "command") is None
+
+
 async def test_links_show_the_fixed_invite_and_project_website() -> None:
     """Verify that links shows the fixed invite URL and the project website."""
     user = SimpleNamespace(

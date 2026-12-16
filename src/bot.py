@@ -80,7 +80,7 @@ class BotFraggCommandTree(app_commands.CommandTree["BotFraggBot"]):
     async def interaction_check(
         self, interaction: discord.Interaction[BotFraggBot], /
     ) -> bool:
-        """Allow the interaction unless maintenance or a login quota blocks it."""
+        """Allow the interaction unless maintenance or a quota blocks it."""
         if interaction.type is discord.InteractionType.autocomplete:
             return True
         data = interaction.data
@@ -95,6 +95,10 @@ class BotFraggCommandTree(app_commands.CommandTree["BotFraggBot"]):
             if retry is not None:
                 await quota_error(interaction, retry)
                 return False
+        retry = self.client.quotas.check(interaction.user.id, "command")
+        if retry is not None:
+            await quota_error(interaction, retry)
+            return False
         return True
 
     async def _call(self, interaction: discord.Interaction[BotFraggBot]) -> None:

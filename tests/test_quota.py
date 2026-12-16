@@ -82,6 +82,27 @@ def test_check_records_only_when_allowed(monkeypatch) -> None:
     assert quota.check(1, "storefront") is None
 
 
+def test_command_usage_allows_thirty_an_hour_and_one_hundred_a_day(monkeypatch) -> None:
+    """Global command usage blocks the thirty-first hourly and hundred-first daily event."""
+    clock = [0.0]
+    quota = _quota(monkeypatch, clock)
+    for _ in range(30):
+        assert quota.check(1, "command") is None
+    assert quota.check(1, "command") is not None
+
+    for _ in range(2):
+        clock[0] += 3601
+        for _ in range(30):
+            assert quota.check(1, "command") is None
+    clock[0] += 3601
+    for _ in range(10):
+        assert quota.check(1, "command") is None
+
+    retry = quota.check(1, "command")
+    assert retry is not None
+    assert retry > 3600
+
+
 def test_failed_login_attempts_block_after_ten_in_ten_minutes(monkeypatch) -> None:
     """A burst of rejected callbacks must stop after ten attempts."""
     clock = [1000.0]

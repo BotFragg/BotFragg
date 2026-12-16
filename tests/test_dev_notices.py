@@ -21,6 +21,7 @@ from src.models import (
 from src.services.analytics import command_analytics
 from src.services.dev_notices import DevNotices
 from src.services.moderation import ModerationService
+from src.services.quotas import CommandQuota
 from tests.helpers import (
     TEST_LOCALE,
     TEST_TRANSLATOR,
@@ -627,6 +628,7 @@ def _tree() -> tuple[BotFraggCommandTree, SimpleNamespace]:
         http=object(),
         _connection=SimpleNamespace(_command_tree=None),
         dev_notices=notices,
+        quotas=CommandQuota(),
         dispatch=AsyncMock(),
     )
     return BotFraggCommandTree(client), notices
@@ -726,6 +728,7 @@ async def test_tree_allows_deletedata_for_a_banned_user() -> None:
         http=object(),
         _connection=SimpleNamespace(_command_tree=None),
         dev_notices=notices,
+        quotas=CommandQuota(),
         dispatch=AsyncMock(),
     )
     tree = BotFraggCommandTree(client)
@@ -744,6 +747,7 @@ async def test_tree_allows_self_service_commands_for_a_banned_user() -> None:
         http=object(),
         _connection=SimpleNamespace(_command_tree=None),
         dev_notices=notices,
+        quotas=CommandQuota(),
         dispatch=AsyncMock(),
     )
     tree = BotFraggCommandTree(client)
@@ -798,6 +802,7 @@ async def test_command_is_logged_before_the_announcement_is_delivered(
         http=object(),
         _connection=SimpleNamespace(_command_tree=None),
         dev_notices=notices,
+        quotas=CommandQuota(),
         dispatch=AsyncMock(),
     )
     tree = BotFraggCommandTree(client)
