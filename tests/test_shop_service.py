@@ -179,6 +179,72 @@ async def test_missing_night_timer_preserves_daily_and_recovers_without_cache(du
     assert shop._cache[account.puuid] is recovered
 
 
+async def test_storefront_saves_catalog_snapshot_when_prices_change() -> None:
+    """Verify changed storefront prices persist the catalog snapshot."""
+    skin = Skin("skin", "offer", "Example skin", None, None)
+    catalog = SimpleNamespace(
+        get_skin=lambda _: skin,
+        update_prices=lambda _: True,
+        save_snapshot=AsyncMock(),
+    )
+    shop = ShopService(
+        SimpleNamespace(use_shop_cache=True),
+        SimpleNamespace(
+            request=AsyncMock(
+                return_value=SimpleNamespace(
+                    status=200,
+                    data={
+                        "SkinsPanelLayout": {
+                            "SingleItemOffersRemainingDurationInSeconds": 3600,
+                            "SingleItemOffers": ["offer"],
+                        }
+                    },
+                )
+            )
+        ),
+        SimpleNamespace(auth_headers=AsyncMock(return_value={})),
+        catalog,
+    )
+
+    data = await shop.storefront(SimpleNamespace(puuid="synthetic", region="na"))
+
+    assert len(data.offers) == 1
+    catalog.save_snapshot.assert_awaited_once()
+
+
+async def test_storefront_snapshot_failure_does_not_break_the_shop() -> None:
+    """Verify a catalog snapshot write failure stays best-effort."""
+    skin = Skin("skin", "offer", "Example skin", None, None)
+    catalog = SimpleNamespace(
+        get_skin=lambda _: skin,
+        update_prices=lambda _: True,
+        save_snapshot=AsyncMock(side_effect=OSError("synthetic disk failure")),
+    )
+    shop = ShopService(
+        SimpleNamespace(use_shop_cache=True),
+        SimpleNamespace(
+            request=AsyncMock(
+                return_value=SimpleNamespace(
+                    status=200,
+                    data={
+                        "SkinsPanelLayout": {
+                            "SingleItemOffersRemainingDurationInSeconds": 3600,
+                            "SingleItemOffers": ["offer"],
+                        }
+                    },
+                )
+            )
+        ),
+        SimpleNamespace(auth_headers=AsyncMock(return_value={})),
+        catalog,
+    )
+
+    data = await shop.storefront(SimpleNamespace(puuid="synthetic", region="na"))
+
+    assert len(data.offers) == 1
+    catalog.save_snapshot.assert_awaited_once()
+
+
 async def test_storefront_stats_failure_does_not_break_the_shop() -> None:
     """Verify observation failures stay best-effort and never fail /shop."""
     shop = make_shop(

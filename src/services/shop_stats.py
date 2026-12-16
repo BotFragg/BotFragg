@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 from tortoise import timezone
 from tortoise.exceptions import IntegrityError
 
-from ..models import ShopOfferObservation, SkinPrice
+from ..models import ItemPrice, ShopOfferObservation
 
 if TYPE_CHECKING:
     from ..models import Account
@@ -32,11 +32,17 @@ class ShopStatsService:
         """Return a stable one-way key for shop-window deduplication."""
         return hmac.new(self._secret, puuid.encode("utf-8"), hashlib.sha256).hexdigest()
 
-    async def record(self, account: Account, data: ShopData) -> None:
+    async def record(
+        self,
+        account: Account,
+        data: ShopData,
+        *,
+        bundle_prices: dict[str, tuple[str, int]] | None = None,
+    ) -> None:
         """Persist observed daily and Night Market offers and price changes."""
         account_key = self.account_key(account.puuid)
         rows: list[tuple[str, str, datetime, dict[str, object]]] = []
-        prices: dict[str, int] = {}
+        prices: dict[str, tuple[str, int]] = {}
 
         for offer in data.offers:
             rows.append(
@@ -59,7 +65,7 @@ class ShopStatsService:
                 )
             )
             if offer.price > 0:
-                prices.setdefault(offer.skin.uuid, offer.price)
+                prices.setdefault(offer.skin.uuid, ("skin", offer.price))
 
         if not data.night_market_incomplete:
             for offer in data.night_market:
@@ -88,7 +94,11 @@ class ShopStatsService:
                     )
                 )
                 if offer.price > 0:
-                    prices.setdefault(offer.skin.uuid, offer.price)
+                    prices.setdefault(offer.skin.uuid, ("skin", offer.price))
+
+        for item_uuid, (item_type, price) in (bundle_prices or {}).items():
+            if price > 0:
+                prices.setdefault(item_uuid, (item_type, price))
 
         for offer_type, skin_uuid, expires, fields in rows:
             with contextlib.suppress(IntegrityError):
@@ -101,33 +111,39 @@ class ShopStatsService:
                 )
         await self._record_prices(prices)
 
-    async def _record_prices(self, prices: dict[str, int]) -> None:
-        """Persist only changed standard prices for observed skins."""
+    async def _record_prices(self, prices: dict[str, tuple[str, int]]) -> None:
+        """Persist only changed standard prices for observed items."""
         if not prices:
             return
         existing = {
-            row.skin_uuid: row.price
-            for row in await SkinPrice.filter(skin_uuid__in=list(prices)).all()
+            row.item_uuid: (row.item_type, row.price)
+            for row in await ItemPrice.filter(item_uuid__in=list(prices)).all()
         }
-        for skin_uuid, price in prices.items():
-            current = existing.get(skin_uuid)
-            if current == price:
+        for item_uuid, (item_type, price) in prices.items():
+            current = existing.get(item_uuid)
+            if current == (item_type, price):
                 continue
             if current is None:
                 try:
-                    await SkinPrice.create(skin_uuid=skin_uuid, price=price)
+                    await ItemPrice.create(
+                        item_uuid=item_uuid, item_type=item_type, price=price
+                    )
                 except IntegrityError:
-                    await SkinPrice.filter(skin_uuid=skin_uuid).update(
-                        price=price, observed_at=timezone.now()
+                    await ItemPrice.filter(item_uuid=item_uuid).update(
+                        item_type=item_type,
+                        price=price,
+                        observed_at=timezone.now(),
                     )
             else:
-                await SkinPrice.filter(skin_uuid=skin_uuid).update(
-                    price=price, observed_at=timezone.now()
+                await ItemPrice.filter(item_uuid=item_uuid).update(
+                    item_type=item_type,
+                    price=price,
+                    observed_at=timezone.now(),
                 )
 
     async def load_prices(self) -> dict[str, int]:
-        """Return all persisted standard skin prices keyed by skin UUID."""
-        return {row.skin_uuid: row.price for row in await SkinPrice.all()}
+        """Return all persisted standard item prices keyed by item UUID."""
+        return {row.item_uuid: row.price for row in await ItemPrice.all()}
 
 
 async def prune_shop_stats(cutoff: datetime, *, batch_size: int = 5000) -> int:

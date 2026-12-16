@@ -12,7 +12,16 @@ from weakref import WeakValueDictionary
 from ..config import Settings
 from ..models import Account
 from .auth import AuthService, pd_url, request_with_claims_repair
-from .catalog import Accessory, CatalogService, Skin
+from .catalog import (
+    BUDDY_ITEM_TYPE_ID,
+    FLEX_ITEM_TYPE_ID,
+    PLAYER_CARD_ITEM_TYPE_ID,
+    PLAYER_TITLE_ITEM_TYPE_ID,
+    SPRAY_ITEM_TYPE_ID,
+    Accessory,
+    CatalogService,
+    Skin,
+)
 from .http import HTTPClient, HTTPFailure, HTTPResult, RateLimited
 from .quotas import CommandQuota, QuotaExceeded
 
@@ -20,6 +29,13 @@ if TYPE_CHECKING:
     from .shop_stats import ShopStatsService
 
 log = logging.getLogger(__name__)
+BUNDLE_ITEM_TYPES = {
+    BUDDY_ITEM_TYPE_ID: "buddy",
+    FLEX_ITEM_TYPE_ID: "flex",
+    PLAYER_CARD_ITEM_TYPE_ID: "player_card",
+    PLAYER_TITLE_ITEM_TYPE_ID: "title",
+    SPRAY_ITEM_TYPE_ID: "spray",
+}
 
 VP_UUID = "85ad13f7-3d1b-5128-9eb2-7cd8ee0b5741"
 RP_UUID = "e59aa87c-4cbf-517a-5983-6e81511be9b7"
@@ -252,13 +268,31 @@ class ShopService:
             night_market_incomplete=night_market_incomplete,
             accessory_expires=accessory_expires,
         )
+        bundle_prices: dict[str, tuple[str, int]] = {}
+        for bundle in featured_bundles:
+            for item in bundle.items:
+                if item.base_price is None or item.base_price <= 0:
+                    continue
+                prices.setdefault(item.item_id, item.base_price)
+                skin = self.catalog.get_skin(item.item_id)
+                if skin is not None:
+                    bundle_prices.setdefault(skin.uuid, ("skin", item.base_price))
+                    prices.setdefault(skin.offer_uuid or skin.uuid, item.base_price)
+                    continue
+                item_type = BUNDLE_ITEM_TYPES.get(item.item_type_id)
+                if item_type is not None:
+                    bundle_prices.setdefault(item.item_id, (item_type, item.base_price))
         for offer in (*offers, *night_market):
             if offer.price > 0:
                 prices.setdefault(offer.skin.offer_uuid or offer.skin.uuid, offer.price)
-        self.catalog.update_prices(prices)
+        if self.catalog.update_prices(prices):
+            try:
+                await self.catalog.save_snapshot()
+            except Exception:
+                log.exception("Could not save learned catalog prices")
         if self.stats is not None:
             try:
-                await self.stats.record(account, data)
+                await self.stats.record(account, data, bundle_prices=bundle_prices)
             except Exception:
                 log.exception("Could not record storefront observations")
         if self.config.use_shop_cache and not night_market_incomplete:

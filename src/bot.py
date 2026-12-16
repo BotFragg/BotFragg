@@ -287,7 +287,8 @@ class BotFraggBot(commands.AutoShardedBot):
         except Exception:
             log.exception("Could not initialize the VALORANT catalog")
         try:
-            self.catalog.update_prices(await self.shop_stats.load_prices())
+            if self.catalog.update_prices(await self.shop_stats.load_prices()):
+                await self.catalog.save_snapshot()
         except Exception:
             log.exception("Could not load stored skin prices")
         await self.emoji_service.warm()

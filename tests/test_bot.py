@@ -527,10 +527,17 @@ async def test_setup_hook_passes_bot_settings_to_database(
         return loaded_prices
 
     applied_prices: dict[str, int] = {}
+    saved_snapshot = False
 
-    def update_prices(prices: dict[str, int]) -> None:
+    def update_prices(prices: dict[str, int]) -> bool:
         """Capture persisted prices applied during startup."""
         applied_prices.update(prices)
+        return True
+
+    async def save_snapshot() -> None:
+        """Record persistence of prices loaded during startup."""
+        nonlocal saved_snapshot
+        saved_snapshot = True
 
     monkeypatch.setattr("src.bot.connect_database", connect_database)
     monkeypatch.setattr(bot.dev_notices, "load", load_notices)
@@ -539,6 +546,7 @@ async def test_setup_hook_passes_bot_settings_to_database(
     monkeypatch.setattr(bot.auth, "refresh_version", no_op)
     monkeypatch.setattr(bot.catalog, "load", no_op)
     monkeypatch.setattr(bot.catalog, "update_prices", update_prices)
+    monkeypatch.setattr(bot.catalog, "save_snapshot", save_snapshot)
     monkeypatch.setattr(bot.shop_stats, "load_prices", load_prices)
     monkeypatch.setattr(bot.emoji_service, "warm", no_op)
     monkeypatch.setattr(bot, "add_dynamic_items", lambda *_: None)
@@ -553,6 +561,7 @@ async def test_setup_hook_passes_bot_settings_to_database(
     }
     assert setup_order[:3] == ["database", "notices", "moderation"]
     assert applied_prices == loaded_prices
+    assert saved_snapshot is True
 
 
 async def test_guild_log_transport_failure_does_not_escape(monkeypatch):

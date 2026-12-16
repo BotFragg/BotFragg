@@ -242,6 +242,7 @@ class Accessory:
     names: dict[str, str] = field(default_factory=dict)
     title_texts: dict[str, str] = field(default_factory=dict)
     small_icon: str | None = None
+    price: int | None = None
 
     def name_for(self, locale: object | None = None) -> str:
         """Return this accessory's localized name, or empty when metadata is missing."""
@@ -358,6 +359,7 @@ class CatalogService:
         self._skin_choices: dict[str, str] = {}
         self.bundles: dict[str, Bundle] = {}
         self.skin_aliases: dict[str, Skin] = {}
+        self._item_prices: dict[str, int] = {}
         self._accessories: dict[tuple[str, str], Accessory | None] = {}
         self._accessory_retry_at: dict[tuple[str, str], float] = {}
         self._accessory_generation = 0
@@ -384,6 +386,7 @@ class CatalogService:
         self._game_metadata_lock = asyncio.Lock()
         self.version = ""
         self._cache_format = 0
+        self._loaded = False
         self._lock = asyncio.Lock()
 
     async def load(self) -> None:
@@ -404,6 +407,8 @@ class CatalogService:
             return
         if self._cache_format != CATALOG_FORMAT_VERSION:
             await self.refresh()
+            return
+        self._loaded = True
 
     async def _fetch_version(self) -> str:
         """Return the upstream catalog version used to detect a game patch."""
@@ -455,11 +460,10 @@ class CatalogService:
                 self.version,
                 self._cache_format,
             )
-            previous_prices = {
-                skin.uuid: skin.price
-                for skin in self.skins.values()
-                if skin.price is not None
-            }
+            previous_prices = dict(self._item_prices)
+            for skin in self.skins.values():
+                if skin.price is not None:
+                    previous_prices[skin.uuid] = skin.price
             saved = False
             try:
                 weapons = await self._fetch_data("weapons")
@@ -495,6 +499,8 @@ class CatalogService:
                         self._buddy_catalog = None
                         self._buddy_retry_at = 0.0
                         await self._drop_game_metadata()
+                if saved:
+                    self._loaded = True
             except Exception, asyncio.CancelledError:
                 if not saved:
                     (
@@ -929,6 +935,8 @@ class CatalogService:
                     if not isinstance(raw, dict):
                         raise HTTPFailure("Invalid accessory metadata")
                     accessory = self._accessory_from_data(endpoint, raw)
+                    if accessory is not None:
+                        accessory.price = self._item_prices.get(str(uuid).lower())
             except HTTPFailure:
                 if generation == self._accessory_generation:
                     self._accessory_retry_at[key] = (
@@ -969,18 +977,24 @@ class CatalogService:
                             base_icon = buddy.get("displayIcon")
                             buddy_uuid = str(buddy.get("uuid") or "")
                             if buddy_uuid:
-                                buddies[buddy_uuid.lower()] = Accessory(
-                                    name, base_icon, names=names
+                                buddy_key = buddy_uuid.lower()
+                                buddies[buddy_key] = Accessory(
+                                    name,
+                                    base_icon,
+                                    names=names,
+                                    price=self._item_prices.get(buddy_key),
                                 )
                             for level in _catalog_rows(
                                 buddy.get("levels"), "buddy levels"
                             ):
                                 if not level.get("uuid"):
                                     continue
-                                buddies[str(level["uuid"]).lower()] = Accessory(
+                                level_key = str(level["uuid"]).lower()
+                                buddies[level_key] = Accessory(
                                     name,
                                     level.get("displayIcon") or base_icon,
                                     names=names,
+                                    price=self._item_prices.get(level_key),
                                 )
                         if not buddies:
                             raise HTTPFailure("Gun buddy catalog contained no entries")
@@ -1059,18 +1073,52 @@ class CatalogService:
         matches = sorted(scores.items(), key=lambda match: match[1], reverse=True)
         return [self.skins[uuid] for uuid, _ in matches[:limit]]
 
-    def update_prices(self, prices: dict[str, int]) -> None:
-        """Apply current store prices to catalog skins matched by offer identifier."""
+    def update_prices(self, prices: dict[str, int]) -> bool:
+        """Apply observed prices to all catalog items and return whether any changed."""
+        changed = False
+        updated_keys: dict[str, int] = {}
         for offer_id, price in prices.items():
+            key = str(offer_id).lower()
+            updated_keys[key] = price
+            if self._item_prices.get(key) != price:
+                self._item_prices[key] = price
+                changed = True
             skin = self.get_skin(offer_id)
-            if skin:
+            if skin and skin.price != price:
                 skin.price = price
+                changed = True
+        for (_, item_id), accessory in self._accessories.items():
+            if accessory is None:
+                continue
+            key = str(item_id).lower()
+            if key in updated_keys and accessory.price != updated_keys[key]:
+                accessory.price = updated_keys[key]
+                changed = True
+        if self._buddy_catalog is not None:
+            for item_id, accessory in self._buddy_catalog.items():
+                if item_id in updated_keys and accessory.price != updated_keys[item_id]:
+                    accessory.price = updated_keys[item_id]
+                    changed = True
+        return changed
+
+    def get_price(self, item_uuid: str) -> int | None:
+        """Return the latest observed price for any catalog item UUID."""
+        return self._item_prices.get(str(item_uuid).lower())
+
+    async def save_snapshot(self) -> None:
+        """Persist the loaded catalog with its current metadata and item prices."""
+        if not self._loaded:
+            return
+        async with self._lock:
+            snapshot = await asyncio.to_thread(self._serialize)
+            await asyncio.to_thread(self._save, snapshot)
 
     def _serialize(self) -> str:
-        """Encode the current version, skins, and bundles as compact JSON."""
+        """Encode the version, prices, skins, bundles, and weapons as compact JSON."""
         payload = {
             "format_version": CATALOG_FORMAT_VERSION,
             "version": self.version,
+            "prices": self._item_prices,
             "skins": [asdict(skin) for skin in self.skins.values()],
             "bundles": [asdict(bundle) for bundle in self.bundles.values()],
             "weapons": [asdict(weapon) for weapon in self.weapons.values()],
@@ -1085,13 +1133,26 @@ class CatalogService:
         os.replace(temporary, self.path)
 
     def _deserialize(self, raw: dict[str, Any]) -> None:
-        """Restore catalog records from a snapshot and rebuild lookup indexes."""
+        """Restore catalog records and prices from a snapshot and rebuild indexes."""
         if not isinstance(raw, dict):
             raise ValueError("Invalid catalog snapshot")
         version = raw.get("version", "")
         cache_format = raw.get("format_version", 0)
         if not isinstance(version, str) or type(cache_format) is not int:
             raise ValueError("Invalid catalog version")
+        raw_prices = raw.get("prices", {})
+        if not isinstance(raw_prices, dict):
+            raise ValueError("Invalid catalog prices")
+        prices: dict[str, int] = {}
+        for item_id, price in raw_prices.items():
+            if (
+                not isinstance(item_id, str)
+                or not item_id
+                or type(price) is not int
+                or price < 0
+            ):
+                raise ValueError("Invalid catalog prices")
+            prices[item_id.lower()] = price
         for kind, identifiers in (
             ("skins", ("uuid", "offer_uuid")),
             ("bundles", ("uuid",)),
@@ -1112,4 +1173,9 @@ class CatalogService:
             row["uuid"]: _weapon_from_snapshot(row) for row in raw.get("weapons", [])
         }
         self.version, self._cache_format = version, cache_format
+        self._item_prices = prices
         self._reindex()
+        self.update_prices(prices)
+        for skin in self.skins.values():
+            if skin.price is not None:
+                self._item_prices.setdefault(skin.uuid.lower(), skin.price)

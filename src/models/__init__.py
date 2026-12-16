@@ -8,12 +8,12 @@ from .entities import (
     DevAnnouncement,
     DevAnnouncementRead,
     DevMaintenance,
+    ItemPrice,
     ModerationEvent,
     ModerationPattern,
     ModerationTarget,
     ShardStatusMessage,
     ShopOfferObservation,
-    SkinPrice,
     User,
 )
 
@@ -25,11 +25,11 @@ __all__ = [
     "DevAnnouncement",
     "DevAnnouncementRead",
     "DevMaintenance",
+    "ItemPrice",
     "ModerationEvent",
     "ModerationPattern",
     "ModerationTarget",
     "ShardStatusMessage",
     "ShopOfferObservation",
-    "SkinPrice",
     "User",
 ]

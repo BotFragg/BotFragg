@@ -23,6 +23,7 @@ from src.services.catalog import (
     Bundle,
     CatalogService,
     Skin,
+    Weapon,
     localized_text,
 )
 from src.services.gameplay import GameplayService
@@ -263,6 +264,64 @@ async def test_same_version_or_failed_refresh_preserves_accessory_cache(
     assert await service.accessory(item_type, "item") is spray
     assert await service.accessory(catalog_module.BUDDY_ITEM_TYPE_ID, "item") is buddy
     assert state.calls == 2 and service.version == "v1"
+
+
+async def test_update_prices_applies_to_cached_and_new_accessories() -> None:
+    """Verify observed prices reach non-skin accessory lookups."""
+    http = SimpleNamespace(
+        request=AsyncMock(
+            return_value=NS(
+                status=200,
+                data={
+                    "data": {
+                        "displayName": "Card",
+                        "largeArt": "https://example.com/card.png",
+                    }
+                },
+            )
+        )
+    )
+    service = CatalogService(http)
+    service.update_prices({"card-id": 375})
+
+    accessory = await service.accessory(
+        catalog_module.PLAYER_CARD_ITEM_TYPE_ID, "card-id"
+    )
+    assert accessory is not None and accessory.price == 375
+    assert service.get_price("card-id") == 375
+    service.update_prices({"card-id": 400})
+    assert accessory.price == 400
+    assert service.get_price("card-id") == 400
+
+
+async def test_catalog_prices_persist_and_reload_for_all_items(tmp_path) -> None:
+    """Verify saved prices reload for skins and non-skin catalog items."""
+    service = CatalogService(
+        NS(request=AsyncMock(return_value=NS(status=200, data={"data": {}})))
+    )
+    service.path = tmp_path / "skins.json"
+    service.version = "v1"
+    service._cache_format = CATALOG_FORMAT_VERSION
+    skin = Skin("skin", "offer", "Skin", None, None)
+    service.skins = {skin.uuid: skin}
+    service.bundles = {"bundle": Bundle("bundle", "Bundle", None, None, None)}
+    service.weapons = {"weapon": Weapon("weapon", "Weapon")}
+    service._reindex()
+    service._loaded = True
+    assert service.update_prices({"skin": 1775, "card-id": 375}) is True
+    await service.save_snapshot()
+    saved = json.loads(service.path.read_text(encoding="utf-8"))
+    assert saved["prices"] == {"skin": 1775, "card-id": 375}
+
+    restarted = CatalogService(
+        NS(request=AsyncMock(side_effect=AssertionError("cached catalog")))
+    )
+    restarted.path = service.path
+    await restarted.load()
+
+    assert restarted.get_skin("skin").price == 1775
+    assert restarted.get_price("card-id") == 375
+    assert restarted.update_prices({"skin": 1775, "card-id": 375}) is False
 
 
 async def test_catalog_refresh_preserves_learned_skin_prices(changing_catalog):

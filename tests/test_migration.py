@@ -24,11 +24,11 @@ from src.models import (
     DevAnnouncement,
     DevAnnouncementRead,
     DevMaintenance,
+    ItemPrice,
     ModerationEvent,
     ModerationTarget,
     ShardStatusMessage,
     ShopOfferObservation,
-    SkinPrice,
     User,
 )
 from src.services.accounts import delete_user_data
@@ -85,7 +85,10 @@ async def test_migrations_apply_write_delete_and_rollback(migration_url):
         await ModerationEvent.create(
             target_type="user", target_id=101, action="ban", actor_id=101
         )
-        await SkinPrice.create(skin_uuid="synthetic-skin", price=1775)
+        await ItemPrice.create(item_uuid="synthetic-skin", item_type="skin", price=1775)
+        await ItemPrice.create(
+            item_uuid="synthetic-card", item_type="player_card", price=375
+        )
         observation = await ShopOfferObservation.create(
             account_key="synthetic-account",
             offer_type="daily",
@@ -184,6 +187,37 @@ async def test_shop_sharing_migration_backfills_existing_users(migration_url):
             'SELECT others_can_view_shop FROM "user" WHERE id = 101'
         )
         assert bool(rows[0]["others_can_view_shop"]) is False
+    finally:
+        await Tortoise.close_connections()
+
+
+async def test_bundle_item_price_migration_preserves_skin_prices(migration_url):
+    """Upgrading keeps existing learned skin prices as skin-typed rows."""
+    apps = TORTOISE_CONFIG["apps"]
+    await Tortoise.init(
+        config={
+            "connections": {"default": migration_url},
+            "apps": apps,
+            "use_tz": True,
+            "timezone": "UTC",
+        }
+    )
+    try:
+        executor = MigrationExecutor(connections.get("default"), apps)
+        await executor.migrate([MigrationTarget("models", "0016_add_shop_stats")])
+        client = connections.get("default")
+        await client.execute_script(
+            'INSERT INTO "skinprice" (skin_uuid, price, observed_at) '
+            "VALUES ('legacy-skin', 1775, '2026-01-01 00:00:00+00')"
+        )
+        await executor.migrate()
+        rows = await client.execute_query_dict(
+            'SELECT item_uuid, item_type, price FROM "itemprice" '
+            "WHERE item_uuid = 'legacy-skin'"
+        )
+        assert rows == [
+            {"item_uuid": "legacy-skin", "item_type": "skin", "price": 1775}
+        ]
     finally:
         await Tortoise.close_connections()
 
@@ -524,6 +558,16 @@ def test_native_initial_migration_matches_current_models() -> None:
     assert [index.fields for index in observation_model.options["indexes"]] == [
         ["observed_at", "offer_type", "skin_uuid"]
     ]
+
+    item_price_module = importlib.import_module(
+        "src.migrations.0017_generalize_item_prices"
+    )
+    assert item_price_module.Migration.dependencies == [
+        ("models", "0016_add_shop_stats")
+    ]
+    assert [
+        type(operation).__name__ for operation in item_price_module.Migration.operations
+    ] == ["RenameModel", "RenameField", "AddField"]
 
 
 async def test_connect_database_uses_passed_settings(

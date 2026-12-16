@@ -8,8 +8,16 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.models import ShopOfferObservation
-from src.services.catalog import CatalogService, Skin
+from src.models import ItemPrice, ShopOfferObservation
+from src.services.catalog import (
+    BUDDY_ITEM_TYPE_ID,
+    FLEX_ITEM_TYPE_ID,
+    PLAYER_CARD_ITEM_TYPE_ID,
+    PLAYER_TITLE_ITEM_TYPE_ID,
+    SPRAY_ITEM_TYPE_ID,
+    CatalogService,
+    Skin,
+)
 from src.services.shop import VP_UUID, ShopService
 from src.services.shop_stats import (
     DAILY_OFFER,
@@ -143,6 +151,121 @@ async def test_shop_stats_record_english_names_and_deduplicate_windows(monkeypat
     }
     assert day.price == 2000
     assert night.price == 2175
+
+
+@pytest.mark.usefixtures("database")
+async def test_featured_bundle_item_updates_learned_prices(monkeypatch):
+    """Verify bundle skin and accessory prices use base prices without discount prices."""
+    monkeypatch.setattr("src.services.shop.time.time", lambda: 1000)
+    bundle_skin = Skin(
+        "bundle-skin",
+        "bundle-offer",
+        "Bundle Skin",
+        None,
+        None,
+        names={"en-US": "Bundle Skin"},
+    )
+    raw = {
+        "SkinsPanelLayout": {
+            "SingleItemOffersRemainingDurationInSeconds": 3600,
+            "SingleItemOffers": [],
+        },
+        "FeaturedBundle": {
+            "Bundles": [
+                {
+                    "ID": "bundle-id",
+                    "DataAssetID": "bundle-id",
+                    "Items": [
+                        {
+                            "Item": {
+                                "ItemTypeID": "skin-type",
+                                "ItemID": bundle_skin.offer_uuid,
+                            },
+                            "BasePrice": 2175,
+                            "DiscountedPrice": 1740,
+                            "CurrencyID": VP_UUID,
+                        },
+                        {
+                            "Item": {
+                                "ItemTypeID": PLAYER_CARD_ITEM_TYPE_ID,
+                                "ItemID": "card-id",
+                            },
+                            "BasePrice": 375,
+                            "DiscountedPrice": 220,
+                            "CurrencyID": VP_UUID,
+                        },
+                        {
+                            "Item": {
+                                "ItemTypeID": SPRAY_ITEM_TYPE_ID,
+                                "ItemID": "spray-id",
+                            },
+                            "BasePrice": 325,
+                            "CurrencyID": VP_UUID,
+                        },
+                        {
+                            "Item": {
+                                "ItemTypeID": BUDDY_ITEM_TYPE_ID,
+                                "ItemID": "buddy-id",
+                            },
+                            "BasePrice": 475,
+                            "CurrencyID": VP_UUID,
+                        },
+                        {
+                            "Item": {
+                                "ItemTypeID": FLEX_ITEM_TYPE_ID,
+                                "ItemID": "flex-id",
+                            },
+                            "BasePrice": 500,
+                            "CurrencyID": VP_UUID,
+                        },
+                        {
+                            "Item": {
+                                "ItemTypeID": PLAYER_TITLE_ITEM_TYPE_ID,
+                                "ItemID": "title-id",
+                            },
+                            "BasePrice": 200,
+                            "CurrencyID": VP_UUID,
+                        },
+                        {
+                            "Item": {
+                                "ItemTypeID": "accessory-type",
+                                "ItemID": "unknown-accessory",
+                            },
+                            "BasePrice": 500,
+                            "CurrencyID": VP_UUID,
+                        },
+                    ],
+                }
+            ]
+        },
+    }
+    stats = ShopStatsService("synthetic-secret")
+    shop = _storefront_shop(raw, skins=[bundle_skin], stats=stats)
+
+    await shop.storefront(NS(puuid="synthetic-puuid", region="na"))
+
+    assert await stats.load_prices() == {
+        "bundle-skin": 2175,
+        "card-id": 375,
+        "spray-id": 325,
+        "buddy-id": 475,
+        "flex-id": 500,
+        "title-id": 200,
+    }
+    assert bundle_skin.price == 2175
+    assert shop.catalog._item_prices["card-id"] == 375
+    assert await ShopOfferObservation.all().count() == 0
+    stored = {
+        row.item_uuid: (row.item_type, row.price) for row in await ItemPrice.all()
+    }
+    assert stored == {
+        "bundle-skin": ("skin", 2175),
+        "card-id": ("player_card", 375),
+        "spray-id": ("spray", 325),
+        "buddy-id": ("buddy", 475),
+        "flex-id": ("flex", 500),
+        "title-id": ("title", 200),
+    }
 
 
 @pytest.mark.usefixtures("database")

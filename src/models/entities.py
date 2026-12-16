@@ -232,9 +232,10 @@ class ShopOfferObservation(Model):
         indexes = (Index(fields=["observed_at", "offer_type", "skin_uuid"]),)
 
 
-class SkinPrice(Model):
-    """Store the latest standard VP price observed for a skin."""
+class ItemPrice(Model):
+    """Store the latest standard VP price observed for a skin or bundle item."""
 
-    skin_uuid = fields.CharField(max_length=64, primary_key=True)
+    item_uuid = fields.CharField(max_length=64, primary_key=True)
+    item_type = fields.CharField(max_length=32, default="skin")
     price = fields.IntField()
     observed_at = fields.DatetimeField(auto_now=True)
