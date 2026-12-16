@@ -114,6 +114,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/migrations/0014_add_moderation.py](../src/migrations/0014_add_moderation.py) | Adds moderation state and retained ban and unban history. |
 | [src/migrations/0015_add_moderation_patterns.py](../src/migrations/0015_add_moderation_patterns.py) | Adds custom regex ban rules and retained history. |
 | [src/migrations/0016_add_shop_stats.py](../src/migrations/0016_add_shop_stats.py) | Adds deduplicated storefront observations and learned skin prices. |
+| [src/migrations/0017_generalize_item_prices.py](../src/migrations/0017_generalize_item_prices.py) | Generalizes the learned price table for skins and non-skin bundle items. |
 | [src/models/__init__.py](../src/models/__init__.py) | Re-exports model classes for application code. |
 | [src/models/entities.py](../src/models/entities.py) | Defines ORM records and uniqueness constraints. |
 | [src/services/__init__.py](../src/services/__init__.py) | Defines the service package. |
@@ -121,7 +122,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/services/alerts.py](../src/services/alerts.py) | Owns alert persistence, pagination, matching, and bounded daily-alert orchestration. |
 | [src/services/analytics.py](../src/services/analytics.py) | Records successful command use, computes scoped aggregate statistics, and prunes expired analytics. |
 | [src/services/auth.py](../src/services/auth.py) | Owns Riot OAuth, credential refresh, entitlement repair, and account linking. |
-| [src/services/catalog.py](../src/services/catalog.py) | Loads, searches, refreshes, and caches skin, weapon, bundle, accessory, mission, and game metadata (maps, ranks, seasons). |
+| [src/services/catalog.py](../src/services/catalog.py) | Loads, searches, refreshes, and caches skin, weapon, bundle, accessory, mission, and game metadata (maps, ranks, seasons), applies observed prices to catalog items, and persists learned prices in the snapshot. |
 | [src/services/crosshair.py](../src/services/crosshair.py) | Fetches, decodes, encodes, and caches a user's crosshair profiles. |
 | [src/services/crosshair_render.py](../src/services/crosshair_render.py) | Renders crosshair share codes to PNG locally with Pillow. |
 | [src/services/crypto.py](../src/services/crypto.py) | Encrypts and decrypts stored Riot credentials with Fernet. |
@@ -135,7 +136,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/services/http.py](../src/services/http.py) | Provides shared Riot HTTP requests, URL redaction, and rate-limit handling. |
 | [src/services/riot_values.py](../src/services/riot_values.py) | Shares numeric and identifier parsing for Riot and VALORANT-API values. |
 | [src/services/shop.py](../src/services/shop.py) | Retrieves and normalizes account-scoped skin, bundle, accessory, Night Market, and wallet data and records storefront observations. |
-| [src/services/shop_stats.py](../src/services/shop_stats.py) | Persists deduplicated storefront offer observations and learned standard skin prices and prunes expired observations. |
+| [src/services/shop_stats.py](../src/services/shop_stats.py) | Persists deduplicated storefront offer observations and learned standard prices for skins and bundle items and prunes expired observations. |
 | [src/services/topgg.py](../src/services/topgg.py) | Posts optional guild and shard counts to top.gg when a token is configured. |
 | [src/services/valorant_status.py](../src/services/valorant_status.py) | Fetches, parses, and briefly caches Riot's public VALORANT status feed. |
 | [src/views/__init__.py](../src/views/__init__.py) | Re-exports common timestamps and persistent interactive controls. |
@@ -190,8 +191,8 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_public_account_responses.py](../tests/test_public_account_responses.py) | Public account replies use the current privacy state after every preparation wait. |
 | [tests/test_shard_status_service.py](../tests/test_shard_status_service.py) | Reuse and replacement of saved shard-status messages. |
 | [tests/test_shop_commands.py](../tests/test_shop_commands.py) | Daily/accessory/featured/Night Market rendering, selectors, and private errors. |
-| [tests/test_shop_service.py](../tests/test_shop_service.py) | Storefront and wallet validation, caching, expiry, concurrent requests, and stats failure isolation. |
-| [tests/test_shop_stats.py](../tests/test_shop_stats.py) | Storefront observation deduplication, English skin names, Night Market completeness, price persistence, and retention pruning. |
+| [tests/test_shop_service.py](../tests/test_shop_service.py) | Storefront and wallet validation, caching, expiry, concurrent requests, price snapshot persistence, and stats failure isolation. |
+| [tests/test_shop_stats.py](../tests/test_shop_stats.py) | Storefront observation deduplication, English skin names, Night Market completeness, bundle item prices, price persistence, and retention pruning. |
 | [tests/test_recovery.py](../tests/test_recovery.py) | PostgreSQL read-only restore verification, key rejection, and migration-history checks. |
 | [tests/test_status_commands.py](../tests/test_status_commands.py) | Region selection, rendering, and error handling for `/status`. |
 | [tests/test_topgg.py](../tests/test_topgg.py) | Optional top.gg vote links and stats posting. |

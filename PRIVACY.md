@@ -26,7 +26,8 @@ BotFragg processes the following information to provide its features:
   observed standard and discounted VP prices and discount percent. These
   records support aggregate shop and Night Market insights and do not include
   Discord IDs, usernames, or raw Riot PUUIDs. BotFragg also stores the latest
-  observed standard price for each skin.
+  observed standard price for each skin and non-skin bundle item, including
+  player cards, sprays, gun buddies, titles, and flex items.
 - **Operational command logs:** command name, Discord user ID, guild ID and
   channel ID when available, and the time the command ran. These are retained
   for the operator's configured `ANALYTICS_RETENTION_DAYS` window, 90 days by
@@ -112,7 +113,7 @@ operator's retention policy removes them.
 - `/deletedata confirm:True` deletes your linked accounts and encrypted
   credentials, alerts, preferences, and announcement read state from
   BotFragg's database. It does not remove operational command logs, moderation
-  records, storefront insight records, or learned skin prices.
+  records, storefront insight records, or learned item prices.
 
 Command logs are operational and security records used to investigate abuse and
 keep the service healthy. They are not removed by `/deletedata` and expire with
@@ -123,7 +124,7 @@ your account data but does not remove moderation records, and `/dev unban`
 restores access without deleting them. Moderation records are retained until an
 operator removes them by hand. Storefront insight records use a pseudonymous
 account key and are automatically pruned after the operator-configured
-`SHOP_STATS_RETENTION_DAYS` window, 365 days by default. Learned skin prices do
+`SHOP_STATS_RETENTION_DAYS` window, 365 days by default. Learned item prices do
 not contain an account key and remain until changed or removed by an operator.
 
 Operator IDs attached to announcements, maintenance updates, and moderation

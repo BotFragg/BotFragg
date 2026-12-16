@@ -209,8 +209,8 @@ storefront observations older than `SHOP_STATS_RETENTION_DAYS` (default 365)
 are deleted by the daily retention job at 00:15 UTC. The job deletes in batches
 and logs how many rows each cleanup removed; failures appear in job health. The
 first run after upgrading removes the entire pre-existing backlog older than
-the configured windows, so allow up to 30 minutes for it. Learned skin price
-rows are kept because there is only one row per skin. Retention does not purge
+the configured windows, so allow up to 30 minutes for it. Learned skin and
+bundle item price rows are kept because there is only one row per item. Retention does not purge
 operator backups, so a restored backup can reintroduce rows older than the live
 retention windows.
 
