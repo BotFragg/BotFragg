@@ -198,7 +198,9 @@ class BotFraggBot(commands.AutoShardedBot):
         self.emoji_service = ApplicationEmojiService(self)
         self.vault = AuthVault(config.token_encryption_key)
         self.quotas = CommandQuota()
-        self.auth = AuthService(config, self.riot_http, self.vault)
+        self.auth = AuthService(
+            config, self.riot_http, self.vault, moderation=self.moderation
+        )
         self.catalog = CatalogService(self.riot_http)
         self.shop = ShopService(
             config, self.riot_http, self.auth, self.catalog, quotas=self.quotas

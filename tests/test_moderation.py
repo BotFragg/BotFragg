@@ -9,8 +9,14 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.models import ModerationEvent, ModerationTarget
-from src.services.moderation import ModerationService
+from src.models import (
+    Account,
+    ModerationEvent,
+    ModerationPattern,
+    ModerationTarget,
+    User,
+)
+from src.services.moderation import ModerationService, compile_custom_pattern
 
 
 @pytest.mark.usefixtures("database")
@@ -369,3 +375,100 @@ async def test_unknown_target_types_are_rejected() -> None:
     ):
         with pytest.raises(ValueError):
             await call
+
+
+@pytest.mark.usefixtures("database")
+async def test_custom_pattern_ban_matches_linked_accounts_and_unbans() -> None:
+    """A regex bans matching linked users across regions and username case."""
+    matching = await User.create(id=101)
+    await Account.create(
+        puuid="match", user=matching, username="sample#T11", region="eu"
+    )
+    other_region = await User.create(id=102)
+    await Account.create(
+        puuid="region", user=other_region, username="Sample#T11", region="na"
+    )
+    similar_name = await User.create(id=103)
+    await Account.create(
+        puuid="name", user=similar_name, username="sample2#T11", region="eu"
+    )
+    service = ModerationService()
+    pattern = "^[a-z]+:sample#.*$"
+
+    assert await service.ban_pattern(pattern, "Loop", 9) is True
+    assert await service.ban_pattern(pattern, "Loop again", 9) is False
+
+    assert service.is_pattern_banned(101) is True
+    assert service.is_pattern_banned(102) is True
+    assert service.is_pattern_banned(103) is False
+    assert service.is_pattern_banned(None) is False
+    row = await ModerationPattern.get(pattern=pattern)
+    assert (row.active, row.reason, row.updated_by) == (True, "Loop", 9)
+    events = await ModerationEvent.filter(
+        target_type="pattern", target_id=row.id
+    ).order_by("id")
+    assert [(event.action, event.reason, event.actor_id) for event in events] == [
+        ("ban", "Loop", 9)
+    ]
+
+    assert await service.unban_pattern(pattern, "Accepted", 10) is True
+    assert await service.unban_pattern(pattern, "Again", 10) is False
+    assert service.is_pattern_banned(101) is False
+    assert service.is_pattern_banned(102) is False
+    row = await ModerationPattern.get(pattern=pattern)
+    assert (row.active, row.reason, row.updated_by) == (False, None, 10)
+    events = await ModerationEvent.filter(
+        target_type="pattern", target_id=row.id
+    ).order_by("id")
+    assert [(event.action, event.reason, event.actor_id) for event in events] == [
+        ("ban", "Loop", 9),
+        ("unban", "Accepted", 10),
+    ]
+
+
+@pytest.mark.usefixtures("database")
+async def test_custom_pattern_ban_requires_a_full_match() -> None:
+    """A partial identity regex must not ban a linked user."""
+    user = await User.create(id=101)
+    await Account.create(puuid="partial", user=user, username="sample#T11", region="eu")
+    service = ModerationService()
+
+    assert await service.ban_pattern("sample#T11", None, 9) is True
+
+    assert service.is_pattern_banned(101) is False
+
+
+@pytest.mark.usefixtures("database")
+async def test_mark_if_pattern_banned_caches_new_links_immediately() -> None:
+    """A newly linked matching account is pattern-banned before the next refresh."""
+    service = ModerationService()
+    await service.load()
+    assert service.mark_if_pattern_banned(201, "Sample#T11", "na") is False
+
+    await service.ban_pattern("^[a-z]+:sample#.*$", None, 9)
+
+    assert service.mark_if_pattern_banned(201, "Sample#T11", "na") is True
+    assert service.is_pattern_banned(201) is True
+    assert service.mark_if_pattern_banned(202, "sample2#T11", "eu") is False
+
+
+@pytest.mark.usefixtures("database")
+async def test_pattern_change_succeeds_when_reload_fails(monkeypatch) -> None:
+    """A saved pattern change must not report failure when the cache reload reads fail."""
+    service = ModerationService()
+    await service.load()
+    monkeypatch.setattr(
+        service, "reload", AsyncMock(side_effect=RuntimeError("db down"))
+    )
+
+    assert await service.ban_pattern("^[a-z]+:sample#.*$", "Loop", 9) is True
+
+    assert await ModerationPattern.exists(pattern="^[a-z]+:sample#.*$")
+    assert service._loaded_at == 0.0
+
+
+@pytest.mark.parametrize("pattern", ["(", "x" * 201])
+def test_invalid_or_overlong_custom_patterns_are_rejected(pattern: str) -> None:
+    """Invalid or overlong regexes fail validation before touching the database."""
+    with pytest.raises(ValueError):
+        compile_custom_pattern(pattern)

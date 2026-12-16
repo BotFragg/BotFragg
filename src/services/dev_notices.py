@@ -182,6 +182,8 @@ class DevNotices:
         try:
             if await self.bot.is_owner(interaction.user):
                 return True
+            if self.bot.moderation.is_pattern_banned(interaction.user.id):
+                return False
             if banned and not _self_service(interaction):
                 try:
                     card = self.banned_embed(interaction.locale)

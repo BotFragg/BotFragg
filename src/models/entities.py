@@ -193,3 +193,15 @@ class ModerationEvent(Model):
         """Index the target and time used by history lookups."""
 
         indexes = (Index(fields=["target_type", "target_id", "created_at"]),)
+
+
+class ModerationPattern(Model):
+    """Store an owner-managed custom regex rule that bans linked users."""
+
+    id = fields.IntField(primary_key=True)
+    pattern = fields.CharField(max_length=200, unique=True)
+    active = fields.BooleanField(default=False)
+    reason = fields.CharField(max_length=500, null=True)
+    updated_by = fields.BigIntField()
+    created_at = fields.DatetimeField(auto_now_add=True)
+    updated_at = fields.DatetimeField(auto_now=True)

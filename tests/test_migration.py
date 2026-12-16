@@ -466,6 +466,15 @@ def test_native_initial_migration_matches_current_models() -> None:
         ["target_type", "target_id", "created_at"]
     ]
 
+    pattern_module = importlib.import_module(
+        "src.migrations.0015_add_moderation_patterns"
+    )
+    assert pattern_module.Migration.dependencies == [("models", "0014_add_moderation")]
+    assert [
+        (type(operation).__name__, operation.name)
+        for operation in pattern_module.Migration.operations
+    ] == [("CreateModel", "ModerationPattern")]
+
 
 async def test_connect_database_uses_passed_settings(
     monkeypatch: pytest.MonkeyPatch,

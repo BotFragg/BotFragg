@@ -23,6 +23,7 @@ from ..config import Settings
 from ..models import Account, User
 from .crypto import AuthVault
 from .http import HTTPClient, HTTPFailure, HTTPResult, RateLimited
+from .moderation import ModerationService
 
 CLIENT_ID = "riot-client"
 REDIRECT_URI = "http://localhost/redirect"
@@ -67,11 +68,19 @@ class AuthResult:
 class AuthService:
     """Manage Riot login, token refresh, entitlement repair, and account linking."""
 
-    def __init__(self, config: Settings, http: HTTPClient, vault: AuthVault) -> None:
-        """Bind validated settings, the shared HTTP client, and token vault."""
+    def __init__(
+        self,
+        config: Settings,
+        http: HTTPClient,
+        vault: AuthVault,
+        *,
+        moderation: ModerationService | None = None,
+    ) -> None:
+        """Bind settings, the HTTP client, token vault, and moderation service."""
         self.config = config
         self.http = http
         self.vault = vault
+        self._moderation = moderation
         self._locks: WeakValueDictionary[str, asyncio.Lock] = WeakValueDictionary()
         self._login_locks: WeakValueDictionary[int, asyncio.Lock] = (
             WeakValueDictionary()
@@ -290,6 +299,8 @@ class AuthService:
             if account and account.user_id != discord_id:
                 return AuthResult(False, error_key="login-account-already-linked")
             raise
+        if self._moderation is not None:
+            self._moderation.mark_if_pattern_banned(discord_id, username, region)
         # Only a fully linked account spends the login URL; a failure above keeps
         # it usable for a fresh browser flow.
         self._pending_nonces.pop(discord_id, None)

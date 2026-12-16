@@ -14,10 +14,12 @@ from tortoise.exceptions import DBConnectionError, IntegrityError
 from src.cogs.dev import DevCog
 from src.localization import BotFraggTranslator
 from src.models import (
+    Account,
     DevAnnouncement,
     DevAnnouncementRead,
     DevMaintenance,
     ModerationEvent,
+    ModerationPattern,
     ModerationTarget,
     User,
 )
@@ -66,10 +68,13 @@ def _bot(**attributes: object) -> SimpleNamespace:
         ),
         "moderation": SimpleNamespace(
             is_banned=Mock(return_value=False),
+            is_pattern_banned=Mock(return_value=False),
             ban=AsyncMock(return_value=(True, 1)),
             unban=AsyncMock(return_value=(True, 1)),
             ban_count=AsyncMock(return_value=0),
             latest_ban=AsyncMock(return_value=None),
+            ban_pattern=AsyncMock(return_value=True),
+            unban_pattern=AsyncMock(return_value=True),
         ),
     }
     values.update(attributes)
@@ -672,6 +677,126 @@ async def test_ban_rejects_an_invalid_id() -> None:
 
     moderation.ban.assert_not_awaited()
     assert response.sent[0]["embed"].description == _text("dev-inspect-id-invalid")
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_custom_stores_a_ban_pattern_without_dm() -> None:
+    """Verify /dev ban type:custom saves the regex and never DMs matched users."""
+    moderation = ModerationService()
+    matched_user = SimpleNamespace(locale=None, send=AsyncMock())
+    bot = _bot(moderation=moderation, get_user=Mock(return_value=matched_user))
+    user = await User.create(id=77)
+    await Account.create(
+        puuid="matched-dm", user=user, username="sample#CBA70", region="eu"
+    )
+    cog = DevCog(bot)
+    interaction, response, followup = _interaction(user_id=9)
+    pattern = "^[a-z]+:sample#.*$"
+
+    await DevCog.ban.callback(cog, interaction, "custom", pattern, "Loop")
+
+    row = await ModerationPattern.get(pattern=pattern)
+    assert (row.active, row.reason, row.updated_by) == (True, "Loop", 9)
+    events = await ModerationEvent.filter(
+        target_type="pattern", target_id=row.id
+    ).order_by("id")
+    assert [(event.action, event.reason, event.actor_id) for event in events] == [
+        ("ban", "Loop", 9)
+    ]
+    assert moderation.is_pattern_banned(77) is True
+    assert response.deferred == [{"thinking": True, "ephemeral": True}]
+    sent = followup.sent[0]
+    assert sent["ephemeral"] is True
+    assert sent["embed"].description == _text("dev-ban-custom-success", pattern=pattern)
+    assert [(field.name, field.value) for field in sent["embed"].fields] == [
+        (_text("dev-maintenance-reason"), "Loop")
+    ]
+    bot.get_user.assert_not_called()
+    bot.fetch_user.assert_not_awaited()
+    matched_user.send.assert_not_awaited()
+
+
+@pytest.mark.parametrize("pattern", ["(", "x" * 201])
+@pytest.mark.usefixtures("database")
+async def test_ban_custom_rejects_invalid_regexes(pattern: str) -> None:
+    """Invalid or overlong regexes are rejected before deferring or saving."""
+    moderation = ModerationService()
+    cog = DevCog(_bot(moderation=moderation))
+    interaction, response, _ = _interaction()
+
+    await DevCog.ban.callback(cog, interaction, "custom", pattern, None)
+
+    assert response.deferred == []
+    assert response.sent[0]["embed"].description == _text("dev-ban-custom-invalid")
+    assert await ModerationPattern.filter().count() == 0
+
+
+@pytest.mark.usefixtures("database")
+async def test_ban_custom_twice_reports_already_banned() -> None:
+    """Repeating a custom pattern ban reports the existing ban."""
+    moderation = ModerationService()
+    cog = DevCog(_bot(moderation=moderation))
+    first, _, _ = _interaction()
+    second, _, followup = _interaction()
+    pattern = "^[a-z]+:sample#.*$"
+
+    await DevCog.ban.callback(cog, first, "custom", pattern, None)
+    await DevCog.ban.callback(cog, second, "custom", pattern, None)
+
+    assert await ModerationPattern.filter().count() == 1
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-ban-custom-already", pattern=pattern
+    )
+
+
+@pytest.mark.usefixtures("database")
+async def test_unban_custom_pattern_restores_matching_users() -> None:
+    """Lifting a custom pattern ban clears matching linked users."""
+    moderation = ModerationService()
+    user = await User.create(id=101)
+    await Account.create(
+        puuid="synthetic", user=user, username="sample#CBA70", region="eu"
+    )
+    cog = DevCog(_bot(moderation=moderation))
+    pattern = "^[a-z]+:sample#.*$"
+    banning, _, _ = _interaction()
+    await DevCog.ban.callback(cog, banning, "custom", pattern, "Loop")
+    assert moderation.is_pattern_banned(101) is True
+    unbanning, response, followup = _interaction()
+
+    await DevCog.unban.callback(cog, unbanning, "custom", pattern, "Appeal accepted")
+
+    row = await ModerationPattern.get(pattern=pattern)
+    assert (row.active, row.reason) == (False, None)
+    events = await ModerationEvent.filter(
+        target_type="pattern", target_id=row.id
+    ).order_by("id")
+    assert [(event.action, event.reason, event.actor_id) for event in events] == [
+        ("ban", "Loop", 1),
+        ("unban", "Appeal accepted", 1),
+    ]
+    assert moderation.is_pattern_banned(101) is False
+    assert response.deferred == [{"thinking": True, "ephemeral": True}]
+    sent = followup.sent[0]
+    assert sent["embed"].description == _text(
+        "dev-unban-custom-success", pattern=pattern
+    )
+    assert [(field.name, field.value) for field in sent["embed"].fields] == [
+        (_text("dev-maintenance-reason"), "Appeal accepted")
+    ]
+
+
+@pytest.mark.usefixtures("database")
+async def test_unban_custom_reports_a_pattern_that_is_not_banned() -> None:
+    """Lifting an unknown pattern reports that it is not active."""
+    cog = DevCog(_bot(moderation=ModerationService()))
+    interaction, _, followup = _interaction()
+
+    await DevCog.unban.callback(cog, interaction, "custom", "^[a-z]+:sample#.*$", None)
+
+    assert followup.sent[0]["embed"].description == _text(
+        "dev-unban-custom-not-banned", pattern="^[a-z]+:sample#.*$"
+    )
 
 
 @pytest.mark.usefixtures("database")

@@ -639,6 +639,7 @@ async def test_run_alerts_forces_a_ban_reload_and_passes_the_skip_predicate(
         reload=AsyncMock(side_effect=reload_bans),
         refresh_if_stale=AsyncMock(),
         is_banned=Mock(side_effect=lambda user_id, guild_id: user_id == 7),
+        is_pattern_banned=Mock(side_effect=lambda user_id: user_id == 9),
     )
     bot = _localized_bot(
         config=NS(
@@ -678,8 +679,9 @@ async def test_run_alerts_forces_a_ban_reload_and_passes_the_skip_predicate(
     moderation.reload.assert_awaited_once()
     skip_user = run_daily.await_args.kwargs["skip_user"]
     assert await skip_user(7) is True
+    assert await skip_user(9) is True
     assert await skip_user(8) is False
-    assert moderation.refresh_if_stale.await_count == 2
+    assert moderation.refresh_if_stale.await_count == 3
     assert all(
         call.kwargs["max_age"] == DAILY_BAN_REFRESH_SECONDS
         for call in moderation.refresh_if_stale.await_args_list

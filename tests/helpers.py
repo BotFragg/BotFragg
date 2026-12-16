@@ -63,6 +63,10 @@ class _NoopModeration:
         """Report that no user or server is banned."""
         return False
 
+    def is_pattern_banned(self, _user_id: int | None) -> bool:
+        """Report that no user is banned by a pattern."""
+        return False
+
 
 def _text(
     key: str, *, locale: discord.Locale = TEST_LOCALE, **arguments: object

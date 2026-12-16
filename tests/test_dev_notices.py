@@ -33,7 +33,11 @@ from tests.helpers import (
 
 
 def _bot(
-    *, owner: bool = False, banned: bool = False, support_url: str | None = None
+    *,
+    owner: bool = False,
+    banned: bool = False,
+    pattern_banned: bool = False,
+    support_url: str | None = None,
 ) -> SimpleNamespace:
     """Build a fake bot with the runtime translator, owner callback, and bans."""
     return SimpleNamespace(
@@ -42,6 +46,7 @@ def _bot(
         config=SimpleNamespace(support_url=support_url),
         moderation=SimpleNamespace(
             is_banned=Mock(return_value=banned),
+            is_pattern_banned=Mock(return_value=pattern_banned),
             refresh_if_stale=AsyncMock(),
         ),
     )
@@ -320,6 +325,19 @@ async def test_allow_blocks_with_one_private_maintenance_embed() -> None:
         )
     ]
     assert not followup.sent
+
+
+async def test_allow_pattern_ban_returns_false_without_a_response() -> None:
+    """A pattern-banned user is silently ignored instead of receiving a notice."""
+    service = _service()
+    service.bot.moderation.is_pattern_banned.return_value = True
+    interaction, response, followup = _interaction()
+
+    assert await service.allow(interaction) is False
+
+    assert response.sent == []
+    assert not followup.sent
+    service.bot.is_owner.assert_awaited_once()
 
 
 async def test_allow_bypasses_owner_autocomplete_and_the_read_action() -> None:

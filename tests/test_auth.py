@@ -39,6 +39,7 @@ from src.services.auth import (
 from src.services.catalog import Skin
 from src.services.crypto import AuthVault
 from src.services.http import HTTPFailure, HTTPResult, RateLimited
+from src.services.moderation import ModerationService
 from src.services.shop import (
     ShopData,
     ShopService,
@@ -65,7 +66,7 @@ def lifetime_jwt(**claims):
     return f"x.{payload}.x"
 
 
-def auth_service(http=None):
+def auth_service(http=None, moderation=None):
     return AuthService(
         NS(
             token_refresh_buffer_minutes=5,
@@ -74,6 +75,7 @@ def auth_service(http=None):
         ),
         http or NS(),
         AuthVault(Fernet.generate_key().decode()),
+        moderation=moderation,
     )
 
 
@@ -1807,3 +1809,50 @@ async def test_testalerts_reports_a_dropped_dm_connection(monkeypatch):
     assert response.deferred == [{"thinking": True, "ephemeral": True}]
     assert followup.sent[0]["ephemeral"] is True
     assert followup.sent[0]["embed"].description == _text("test-alerts-dm-failed")
+
+
+@pytest.mark.parametrize(
+    ("game_name", "tag_line", "region", "blocked"),
+    [
+        ("Sample", "T11", "na", True),
+        ("sample2", "T11", "eu", False),
+    ],
+)
+@pytest.mark.usefixtures("database")
+async def test_login_applies_pattern_ban_at_link_time(
+    game_name: str, tag_line: str, region: str, blocked: bool
+) -> None:
+    """Linking applies the full, case-insensitive pattern ban immediately."""
+    moderation = ModerationService()
+    await moderation.ban_pattern("^[a-z]+:sample#.*$", "Loop", 9)
+    service = auth_service(moderation=moderation)
+    service.login_url(101)
+    nonce = service._pending_nonces[101][0]
+    service.http = NS(
+        request=AsyncMock(
+            return_value=HTTPResult(
+                200,
+                {
+                    "access_token": lifetime_jwt(
+                        sub="synthetic", exp=int(time.time()) + 3600
+                    ),
+                    "id_token": lifetime_jwt(nonce=nonce),
+                    "refresh_token": "synthetic-refresh",
+                },
+            )
+        )
+    )
+    service._user_info = AsyncMock(
+        return_value={"game_name": game_name, "tag_line": tag_line}
+    )
+    service._entitlement = AsyncMock(return_value="synthetic-ent")
+    service._region = AsyncMock(return_value=region)
+
+    result = await service.redeem_callback(
+        101, "http://localhost/redirect?code=synthetic"
+    )
+
+    assert result.success is True
+    assert result.account is not None
+    assert result.account.username == f"{game_name}#{tag_line}"
+    assert moderation.is_pattern_banned(101) is blocked

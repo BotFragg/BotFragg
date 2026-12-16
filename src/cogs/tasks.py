@@ -215,9 +215,11 @@ class TasksCog(commands.Cog):
         return summary
 
     async def _skip_banned(self, user_id: int) -> bool:
-        """Refresh with the shorter daily window and report whether the user is banned."""
+        """Refresh with the shorter daily window and report whether the user is blocked."""
         await self.bot.moderation.refresh_if_stale(max_age=DAILY_BAN_REFRESH_SECONDS)
-        return self.bot.moderation.is_banned(user_id, None)
+        return self.bot.moderation.is_banned(
+            user_id, None
+        ) or self.bot.moderation.is_pattern_banned(user_id)
 
     @tasks.loop(time=time(0, 15, tzinfo=UTC))
     async def analytics_retention(self) -> None:

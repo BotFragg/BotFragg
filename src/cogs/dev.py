@@ -15,6 +15,7 @@ from ..models import User
 from ..services.analytics import command_stats
 from ..services.dev_notices import READ_ACTION
 from ..services.http import DISCORD_HTTP_ERRORS
+from ..services.moderation import compile_custom_pattern
 from ..views import timestamp
 from ..views.ui import embed, error, info, translated
 
@@ -227,18 +228,19 @@ class DevCog(commands.Cog):
 
     @dev.command(
         name="ban",
-        description="Block a user or server from using BotFragg",
+        description="Block a user, server, or custom pattern from using BotFragg",
         extras={"owner_only": True},
     )
     @app_commands.describe(
-        type="Whether the ID belongs to a user or a server",
-        id="Discord snowflake ID",
+        type="Whether the target is a user, server, or custom pattern",
+        id="Discord snowflake ID, or a custom regex pattern",
         reason="Optional reason shown to a user target and kept in the ban history",
     )
     @app_commands.choices(
         type=[
             app_commands.Choice(name="user", value="user"),
             app_commands.Choice(name="server", value="server"),
+            app_commands.Choice(name="custom", value="custom"),
         ]
     )
     async def ban(
@@ -248,8 +250,11 @@ class DevCog(commands.Cog):
         id: str,
         reason: app_commands.Range[str, 1, 500] | None = None,
     ) -> None:
-        """Ban a user or server and report the retained ban count."""
+        """Ban a user or server, or apply a custom regex ban rule."""
         if not await self._owner_only(interaction):
+            return
+        if type == "custom":
+            await self._ban_custom_pattern(interaction, id, reason)
             return
         identifier = self._snowflake(id)
         if identifier is None:
@@ -304,18 +309,19 @@ class DevCog(commands.Cog):
 
     @dev.command(
         name="unban",
-        description="Restore BotFragg access for a user or server",
+        description="Restore BotFragg access for a user, server, or custom pattern",
         extras={"owner_only": True},
     )
     @app_commands.describe(
-        type="Whether the ID belongs to a user or a server",
-        id="Discord snowflake ID",
+        type="Whether the target is a user, server, or custom pattern",
+        id="Discord snowflake ID, or a custom regex pattern",
         reason="Optional reason shown to a user target and kept in the unban history",
     )
     @app_commands.choices(
         type=[
             app_commands.Choice(name="user", value="user"),
             app_commands.Choice(name="server", value="server"),
+            app_commands.Choice(name="custom", value="custom"),
         ]
     )
     async def unban(
@@ -325,8 +331,11 @@ class DevCog(commands.Cog):
         id: str,
         reason: app_commands.Range[str, 1, 500] | None = None,
     ) -> None:
-        """Unban a user or server without deleting its history."""
+        """Unban a user or server, or remove a custom regex ban rule."""
         if not await self._owner_only(interaction):
+            return
+        if type == "custom":
+            await self._unban_custom_pattern(interaction, id, reason)
             return
         identifier = self._snowflake(id)
         if identifier is None:
@@ -370,6 +379,74 @@ class DevCog(commands.Cog):
             card.add_field(
                 name=translated(interaction, "dev-dm-status"),
                 value=translated(interaction, "dev-dm-failed"),
+                inline=False,
+            )
+        await interaction.followup.send(embed=card, ephemeral=True)
+
+    async def _ban_custom_pattern(
+        self,
+        interaction: discord.Interaction,
+        pattern: str,
+        reason: str | None,
+    ) -> None:
+        """Validate and persist a custom regex ban rule."""
+        try:
+            compile_custom_pattern(pattern)
+        except ValueError:
+            await error(interaction, "dev-ban-custom-invalid")
+            return
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        try:
+            changed = await self.bot.moderation.ban_pattern(
+                pattern, reason, interaction.user.id
+            )
+        except Exception:
+            log.exception("Could not persist the moderation pattern ban")
+            await error(interaction, "dev-write-failed")
+            return
+        if not changed:
+            await info(interaction, "dev-ban-custom-already", pattern=pattern)
+            return
+        card = embed(translated(interaction, "dev-ban-custom-success", pattern=pattern))
+        if reason:
+            card.add_field(
+                name=translated(interaction, "dev-maintenance-reason"),
+                value=reason,
+                inline=False,
+            )
+        await interaction.followup.send(embed=card, ephemeral=True)
+
+    async def _unban_custom_pattern(
+        self,
+        interaction: discord.Interaction,
+        pattern: str,
+        reason: str | None,
+    ) -> None:
+        """Validate and deactivate a custom regex ban rule."""
+        try:
+            compile_custom_pattern(pattern)
+        except ValueError:
+            await error(interaction, "dev-ban-custom-invalid")
+            return
+        await interaction.response.defer(ephemeral=True, thinking=True)
+        try:
+            changed = await self.bot.moderation.unban_pattern(
+                pattern, reason, interaction.user.id
+            )
+        except Exception:
+            log.exception("Could not persist the moderation pattern unban")
+            await error(interaction, "dev-write-failed")
+            return
+        if not changed:
+            await info(interaction, "dev-unban-custom-not-banned", pattern=pattern)
+            return
+        card = embed(
+            translated(interaction, "dev-unban-custom-success", pattern=pattern)
+        )
+        if reason:
+            card.add_field(
+                name=translated(interaction, "dev-maintenance-reason"),
+                value=reason,
                 inline=False,
             )
         await interaction.followup.send(embed=card, ephemeral=True)
