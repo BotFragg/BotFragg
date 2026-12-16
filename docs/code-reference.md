@@ -113,6 +113,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/migrations/0013_add_user_locale.py](../src/migrations/0013_add_user_locale.py) | Stores each user's Discord locale for localized background messages. |
 | [src/migrations/0014_add_moderation.py](../src/migrations/0014_add_moderation.py) | Adds moderation state and retained ban and unban history. |
 | [src/migrations/0015_add_moderation_patterns.py](../src/migrations/0015_add_moderation_patterns.py) | Adds custom regex ban rules and retained history. |
+| [src/migrations/0016_add_shop_stats.py](../src/migrations/0016_add_shop_stats.py) | Adds deduplicated storefront observations and learned skin prices. |
 | [src/models/__init__.py](../src/models/__init__.py) | Re-exports model classes for application code. |
 | [src/models/entities.py](../src/models/entities.py) | Defines ORM records and uniqueness constraints. |
 | [src/services/__init__.py](../src/services/__init__.py) | Defines the service package. |
@@ -133,7 +134,8 @@ docstring. Regenerate it after application documentation changes with
 | [src/services/quotas.py](../src/services/quotas.py) | Enforces in-memory sliding-window quotas for command usage, completed logins, failed login attempts, and user-initiated storefront fetches. |
 | [src/services/http.py](../src/services/http.py) | Provides shared Riot HTTP requests, URL redaction, and rate-limit handling. |
 | [src/services/riot_values.py](../src/services/riot_values.py) | Shares numeric and identifier parsing for Riot and VALORANT-API values. |
-| [src/services/shop.py](../src/services/shop.py) | Retrieves and normalizes account-scoped skin, bundle, accessory, Night Market, and wallet data. |
+| [src/services/shop.py](../src/services/shop.py) | Retrieves and normalizes account-scoped skin, bundle, accessory, Night Market, and wallet data and records storefront observations. |
+| [src/services/shop_stats.py](../src/services/shop_stats.py) | Persists deduplicated storefront offer observations and learned standard skin prices and prunes expired observations. |
 | [src/services/topgg.py](../src/services/topgg.py) | Posts optional guild and shard counts to top.gg when a token is configured. |
 | [src/services/valorant_status.py](../src/services/valorant_status.py) | Fetches, parses, and briefly caches Riot's public VALORANT status feed. |
 | [src/views/__init__.py](../src/views/__init__.py) | Re-exports common timestamps and persistent interactive controls. |
@@ -158,7 +160,7 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_auth.py](../tests/test_auth.py) | Nonce-bound login, refresh races, token validation, and PostgreSQL row-lock protection. |
 | [tests/test_bot.py](../tests/test_bot.py) | Bot lifecycle, resources, and the complete registered-command contract. |
 | [tests/test_cache_expiry.py](../tests/test_cache_expiry.py) | Expiry and release of idle login, storefront, and accessory state. |
-| [tests/test_catalog.py](../tests/test_catalog.py) | Catalog validation, persistence, refresh, localization, and search. |
+| [tests/test_catalog.py](../tests/test_catalog.py) | Catalog validation, persistence, refresh price preservation, localization, and search. |
 | [tests/test_components.py](../tests/test_components.py) | Persistent component reconstruction and ownership checks. |
 | [tests/test_config.py](../tests/test_config.py) | Configuration validation and safe errors for invalid values. |
 | [tests/test_crosshair_commands.py](../tests/test_crosshair_commands.py) | Crosshair profile selection, ownership rechecks, privacy, and service error mapping. |
@@ -174,7 +176,7 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_gameplay_commands.py](../tests/test_gameplay_commands.py) | Gameplay response rendering and progress bars. |
 | [tests/test_health.py](../tests/test_health.py) | Freshness, failed/stopped/overdue jobs, cancellation, and dependency-health recovery. |
 | [tests/test_http.py](../tests/test_http.py) | Cooldowns, concurrent rate limits, Retry-After parsing, decoding failures, and URL privacy. |
-| [tests/test_jobs.py](../tests/test_jobs.py) | Background retry behavior, delivery ordering, presence rotation, and awaited shutdown. |
+| [tests/test_jobs.py](../tests/test_jobs.py) | Background retry behavior, delivery ordering, presence rotation, retention jobs, and awaited shutdown. |
 | [tests/test_localization.py](../tests/test_localization.py) | Translated command/response contracts and catalog validation. |
 | [tests/test_migration.py](../tests/test_migration.py) | Migration/model parity and database initialization behavior. |
 | [tests/test_models.py](../tests/test_models.py) | ORM cascade and uniqueness constraints. |
@@ -188,7 +190,8 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_public_account_responses.py](../tests/test_public_account_responses.py) | Public account replies use the current privacy state after every preparation wait. |
 | [tests/test_shard_status_service.py](../tests/test_shard_status_service.py) | Reuse and replacement of saved shard-status messages. |
 | [tests/test_shop_commands.py](../tests/test_shop_commands.py) | Daily/accessory/featured/Night Market rendering, selectors, and private errors. |
-| [tests/test_shop_service.py](../tests/test_shop_service.py) | Storefront and wallet validation, caching, expiry, and concurrent requests. |
+| [tests/test_shop_service.py](../tests/test_shop_service.py) | Storefront and wallet validation, caching, expiry, concurrent requests, and stats failure isolation. |
+| [tests/test_shop_stats.py](../tests/test_shop_stats.py) | Storefront observation deduplication, English skin names, Night Market completeness, price persistence, and retention pruning. |
 | [tests/test_recovery.py](../tests/test_recovery.py) | PostgreSQL read-only restore verification, key rejection, and migration-history checks. |
 | [tests/test_status_commands.py](../tests/test_status_commands.py) | Region selection, rendering, and error handling for `/status`. |
 | [tests/test_topgg.py](../tests/test_topgg.py) | Optional top.gg vote links and stats posting. |

@@ -165,7 +165,7 @@ Keep your `.env` file private and never commit it to version control.
 
 ## Privacy and Security
 
-BotFragg encrypts Riot credentials and does not store ordinary conversation messages. It processes slash commands and the values you submit to them, including in DMs. You can remove your account data at any time with `/deletedata confirm:True`; operational command logs and moderation audit records are retained as described in the [Privacy Policy](PRIVACY.md).
+BotFragg encrypts Riot credentials and does not store ordinary conversation messages. It processes slash commands and the values you submit to them, including in DMs. You can remove your account data at any time with `/deletedata confirm:True`; operational command logs, moderation audit records, and storefront observations are retained as described in the [Privacy Policy](PRIVACY.md).
 
 Before using the bot, please review the [Privacy Policy](PRIVACY.md) and [Terms of Service](tos.md). To report a vulnerability, see the [Security Policy](SECURITY.md).
 

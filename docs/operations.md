@@ -204,12 +204,15 @@ databases and dump were removed afterward.
 
 ## Data retention
 
-Command analytics older than `ANALYTICS_RETENTION_DAYS` (default 90) are
-deleted by a daily job at 00:15 UTC. The job deletes in batches and logs how
-many rows it removed; failures appear in job health. The first run after
-upgrading removes the entire pre-existing backlog older than the window, so
-allow up to 30 minutes for it. This does not purge operator backups, so a
-restored backup can reintroduce analytics older than the live retention window.
+Command analytics older than `ANALYTICS_RETENTION_DAYS` (default 90) and
+storefront observations older than `SHOP_STATS_RETENTION_DAYS` (default 365)
+are deleted by the daily retention job at 00:15 UTC. The job deletes in batches
+and logs how many rows each cleanup removed; failures appear in job health. The
+first run after upgrading removes the entire pre-existing backlog older than
+the configured windows, so allow up to 30 minutes for it. Learned skin price
+rows are kept because there is only one row per skin. Retention does not purge
+operator backups, so a restored backup can reintroduce rows older than the live
+retention windows.
 
 ## Performance baseline
 

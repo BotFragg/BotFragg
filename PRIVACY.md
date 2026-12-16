@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** December 13, 2026
+**Last updated:** December 16, 2026
 
 This policy describes data handled by BotFragg when you use its Discord bot
 features. BotFragg is an independent project and is not affiliated with Riot
@@ -19,6 +19,14 @@ BotFragg processes the following information to provide its features:
 - **Preferences and account state:** selected account, daily shop DM setting,
   in-game-name visibility setting, shop-sharing setting, and account timestamps.
 - **Alerts:** the skin identifier and creation time for each alert.
+- **Storefront insight records:** when BotFragg fetches a linked account's
+  storefront, it records a one-way HMAC of the Riot PUUID, whether an offer was
+  from the daily shop or Night Market, the skin identifier and English name,
+  the offer identifier, region, shop-window expiry time, observation time, and
+  observed standard and discounted VP prices and discount percent. These
+  records support aggregate shop and Night Market insights and do not include
+  Discord IDs, usernames, or raw Riot PUUIDs. BotFragg also stores the latest
+  observed standard price for each skin.
 - **Operational command logs:** command name, Discord user ID, guild ID and
   channel ID when available, and the time the command ran. These are retained
   for the operator's configured `ANALYTICS_RETENTION_DAYS` window, 90 days by
@@ -103,8 +111,8 @@ operator's retention policy removes them.
   account record, alerts, preferences, and operational command logs.
 - `/deletedata confirm:True` deletes your linked accounts and encrypted
   credentials, alerts, preferences, and announcement read state from
-  BotFragg's database. It does not remove operational command logs or
-  moderation records.
+  BotFragg's database. It does not remove operational command logs, moderation
+  records, storefront insight records, or learned skin prices.
 
 Command logs are operational and security records used to investigate abuse and
 keep the service healthy. They are not removed by `/deletedata` and expire with
@@ -113,7 +121,10 @@ the configured retention window.
 Moderation records are also operational audit history. `/deletedata` removes
 your account data but does not remove moderation records, and `/dev unban`
 restores access without deleting them. Moderation records are retained until an
-operator removes them by hand.
+operator removes them by hand. Storefront insight records use a pseudonymous
+account key and are automatically pruned after the operator-configured
+`SHOP_STATS_RETENTION_DAYS` window, 365 days by default. Learned skin prices do
+not contain an account key and remain until changed or removed by an operator.
 
 Operator IDs attached to announcements, maintenance updates, and moderation
 records are retained as audit history.
