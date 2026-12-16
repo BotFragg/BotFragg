@@ -26,7 +26,10 @@ BotFragg processes the following information to provide its features:
 - **Moderation records:** when an operator bans or unbans a Discord user or
   server, BotFragg stores the target type, the Discord user or server ID, the
   ban or unban action, the operator's Discord user ID, an optional reason, and
-  the time of the change. These records are operational audit history.
+  the time of the change. When an operator adds or removes a custom regex rule,
+  BotFragg stores the rule text, its active state, the operator's Discord user
+  ID, an optional reason, and the time of the change. These records are
+  operational audit history.
 - **Operational records:** where configured, BotFragg stores the channel and
   message IDs of its shard-status message. Optional Discord logs may include
   guild or shard information described below.

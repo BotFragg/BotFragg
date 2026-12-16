@@ -112,6 +112,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/migrations/0012_add_dev_notices.py](../src/migrations/0012_add_dev_notices.py) | Adds maintenance state, announcements, and per-user read state. |
 | [src/migrations/0013_add_user_locale.py](../src/migrations/0013_add_user_locale.py) | Stores each user's Discord locale for localized background messages. |
 | [src/migrations/0014_add_moderation.py](../src/migrations/0014_add_moderation.py) | Adds moderation state and retained ban and unban history. |
+| [src/migrations/0015_add_moderation_patterns.py](../src/migrations/0015_add_moderation_patterns.py) | Adds custom regex ban rules and retained history. |
 | [src/models/__init__.py](../src/models/__init__.py) | Re-exports model classes for application code. |
 | [src/models/entities.py](../src/models/entities.py) | Defines ORM records and uniqueness constraints. |
 | [src/services/__init__.py](../src/services/__init__.py) | Defines the service package. |
@@ -127,7 +128,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/services/emojis.py](../src/services/emojis.py) | Caches application emojis and creates missing ones from packaged assets. |
 | [src/services/gameplay.py](../src/services/gameplay.py) | Normalizes VALORANT battlepass, mission, and matchmaking-penalty data. |
 | [src/services/matches.py](../src/services/matches.py) | Fetches recent match identifiers, reduces finished matches, and caches them by match ID. |
-| [src/services/moderation.py](../src/services/moderation.py) | Caches active user and server bans and records retained ban and unban history. |
+| [src/services/moderation.py](../src/services/moderation.py) | Caches active user and server bans and custom regex rules and records retained ban and unban history. |
 | [src/services/profile.py](../src/services/profile.py) | Fetches and caches a linked account's identity, rank, win rate, and level. |
 | [src/services/quotas.py](../src/services/quotas.py) | Enforces in-memory sliding-window quotas for completed logins, failed login attempts, and user-initiated storefront fetches. |
 | [src/services/http.py](../src/services/http.py) | Provides shared Riot HTTP requests, URL redaction, and rate-limit handling. |
@@ -178,7 +179,7 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_migration.py](../tests/test_migration.py) | Migration/model parity and database initialization behavior. |
 | [tests/test_models.py](../tests/test_models.py) | ORM cascade and uniqueness constraints. |
 | [tests/test_matches_service.py](../tests/test_matches_service.py) | Match-history parsing, per-player reduction, and match-ID caching. |
-| [tests/test_moderation.py](../tests/test_moderation.py) | User and server ban state, retained history, startup loading, and deletion independence. |
+| [tests/test_moderation.py](../tests/test_moderation.py) | User and server ban state, custom regex rules, retained history, startup loading, and deletion independence. |
 | [tests/test_profile_command.py](../tests/test_profile_command.py) | Profile card rendering, privacy, and service error mapping. |
 | [tests/test_profile_service.py](../tests/test_profile_service.py) | Profile parsing, caching, and service errors. |
 | [tests/test_quota.py](../tests/test_quota.py) | Sliding-window login and storefront quota limits, peeks, and cache-miss charging. |
