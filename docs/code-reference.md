@@ -130,7 +130,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/services/matches.py](../src/services/matches.py) | Fetches recent match identifiers, reduces finished matches, and caches them by match ID. |
 | [src/services/moderation.py](../src/services/moderation.py) | Caches active user and server bans and custom regex rules and records retained ban and unban history. |
 | [src/services/profile.py](../src/services/profile.py) | Fetches and caches a linked account's identity, rank, win rate, and level. |
-| [src/services/quotas.py](../src/services/quotas.py) | Enforces in-memory sliding-window quotas for completed logins, failed login attempts, and user-initiated storefront fetches. |
+| [src/services/quotas.py](../src/services/quotas.py) | Enforces in-memory sliding-window quotas for command usage, completed logins, failed login attempts, and user-initiated storefront fetches. |
 | [src/services/http.py](../src/services/http.py) | Provides shared Riot HTTP requests, URL redaction, and rate-limit handling. |
 | [src/services/riot_values.py](../src/services/riot_values.py) | Shares numeric and identifier parsing for Riot and VALORANT-API values. |
 | [src/services/shop.py](../src/services/shop.py) | Retrieves and normalizes account-scoped skin, bundle, accessory, Night Market, and wallet data. |
@@ -182,7 +182,7 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_moderation.py](../tests/test_moderation.py) | User and server ban state, custom regex rules, retained history, startup loading, and deletion independence. |
 | [tests/test_profile_command.py](../tests/test_profile_command.py) | Profile card rendering, privacy, and service error mapping. |
 | [tests/test_profile_service.py](../tests/test_profile_service.py) | Profile parsing, caching, and service errors. |
-| [tests/test_quota.py](../tests/test_quota.py) | Sliding-window login and storefront quota limits, peeks, and cache-miss charging. |
+| [tests/test_quota.py](../tests/test_quota.py) | Sliding-window command, login, and storefront quota limits, peeks, and cache-miss charging. |
 | [tests/test_monitoring.py](../tests/test_monitoring.py) | Privacy filtering and bounded/retryable Discord log delivery. |
 | [tests/test_penalties.py](../tests/test_penalties.py) | Private matchmaking-penalties command output, privacy, pagination, and account ownership. |
 | [tests/test_public_account_responses.py](../tests/test_public_account_responses.py) | Public account replies use the current privacy state after every preparation wait. |
