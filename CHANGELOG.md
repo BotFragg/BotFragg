@@ -1,5 +1,55 @@
 # Changelog
 
+## [2.2.0](https://github.com/BotFragg/BotFragg/compare/v2.1.0...v2.2.0) (2026-12-19)
+
+
+### Added
+
+* **accounts:** mask hidden Riot IDs and escape displayed names ([75bbb94](https://github.com/BotFragg/BotFragg/commit/75bbb94b72598dd94d2e6b52c7a3aae09510aa16))
+* **alerts:** localize background DMs and polish alert UX ([5967c91](https://github.com/BotFragg/BotFragg/commit/5967c91e5ecf48ad1394c93deaace0c2dbc3bfab))
+* **auth:** reuse login URLs for ten minutes ([d6c3a31](https://github.com/BotFragg/BotFragg/commit/d6c3a31bcf6b9933bafb35db7031d357c36b1c36))
+* **config:** lower default linked account limit to 5 ([e915979](https://github.com/BotFragg/BotFragg/commit/e91597998448935b9c2d2161a3a52d06a845a45f))
+* **dev:** add dev notice persistence ([3d091e5](https://github.com/BotFragg/BotFragg/commit/3d091e55b883d6d76e2bacea83d3e4b49b52bfae))
+* **dev:** add owner-only dev commands ([a472b49](https://github.com/BotFragg/BotFragg/commit/a472b49a9219ef3736bc4976f7f64253b78c0b56))
+* **dev:** add the dev notices service and command gate ([6be9bab](https://github.com/BotFragg/BotFragg/commit/6be9bab48ad038a822c99831d957d00a4685e442))
+* **dev:** gate components, views, and modals ([a331bb6](https://github.com/BotFragg/BotFragg/commit/a331bb6da669bff5eccee57c27c5053ff6d151b0))
+* **dev:** localize dev notice messages ([84e45a6](https://github.com/BotFragg/BotFragg/commit/84e45a6d7fc6e1fd102e83683c3eabf26bcfec0e))
+* **events:** add a welcome card for new guilds ([4080bf8](https://github.com/BotFragg/BotFragg/commit/4080bf8368fe4e46e70388752b9058cdd399ff01))
+* **i18n:** add quota, moderation, and retention strings ([a506321](https://github.com/BotFragg/BotFragg/commit/a506321cb9e12bd1446a5235b0bb5cda42929d10))
+* **i18n:** localize moderation notices ([e88478a](https://github.com/BotFragg/BotFragg/commit/e88478a1ed70e5ca440a5721e978c5184761c15d))
+* **i18n:** translate the new login and Night Market strings ([8820932](https://github.com/BotFragg/BotFragg/commit/882093265456af0ef906529a890f15dc22412113))
+* **i18n:** translate the top.gg vote strings ([7727006](https://github.com/BotFragg/BotFragg/commit/772700657138951281714c21bb71a03c793438e0))
+* **links:** add the project website button ([882c662](https://github.com/BotFragg/BotFragg/commit/882c6629c2e8f80ab68aa6ab18ff3b17fd9d32e0))
+* **links:** use the fixed bot invite URL ([decf4c5](https://github.com/BotFragg/BotFragg/commit/decf4c5035cce7cb414afc2b39c9345fc5162699))
+* **logging:** unify colored operational logging ([8af1c1c](https://github.com/BotFragg/BotFragg/commit/8af1c1ca4b33eae6e793549db0462e605967e398))
+* **login:** add one-tap recovery to expired session DMs ([b1a3717](https://github.com/BotFragg/BotFragg/commit/b1a3717682f722e9aee2a253aaf54c46d0e6e366))
+* **moderation:** add ban and unban notifications ([b65fbc2](https://github.com/BotFragg/BotFragg/commit/b65fbc2a44a97692351a504982fb3857dcb9aa3a))
+* **moderation:** add custom regex ban rules ([5ed337f](https://github.com/BotFragg/BotFragg/commit/5ed337f0272d33ac87f8519aafca86ce3a81f212))
+* **moderation:** add user and server bans with audit history ([1c89f2c](https://github.com/BotFragg/BotFragg/commit/1c89f2cb5577b9b4da785c4e417d51a374c2f9a1))
+* **prices:** track and persist all storefront item prices ([573e843](https://github.com/BotFragg/BotFragg/commit/573e843aadcc506efed9d4cf23df124e68e17562))
+* **privacy:** retain command analytics after account deletion ([14f0150](https://github.com/BotFragg/BotFragg/commit/14f0150750e6d4ea9679aa94659239719d2d9e8f))
+* **quotas:** enforce per-user command usage limits ([3bd8794](https://github.com/BotFragg/BotFragg/commit/3bd87945dba0a1860160db64af58b857dd4d5a38))
+* **quotas:** limit completed logins and storefront misses ([57e5694](https://github.com/BotFragg/BotFragg/commit/57e56945ec452a4df16a485c18c9d50784b2fb64))
+* **quotas:** tighten login command rate limits ([13a738f](https://github.com/BotFragg/BotFragg/commit/13a738f7a9c0755d92b7e97b0670895465ed90d3))
+* **shop:** add store shortcuts to daily shop DMs ([dcf5dc0](https://github.com/BotFragg/BotFragg/commit/dcf5dc0637cdda3ae2cee5e7071ba564b463a101))
+* **shop:** record storefront insights and prices ([1a5fa3b](https://github.com/BotFragg/BotFragg/commit/1a5fa3bdb87e6259bec06d58460193b768dc0638))
+* **topgg:** add vote links and optional stats posting ([20fcc2e](https://github.com/BotFragg/BotFragg/commit/20fcc2ef22cc9a6763b11ea63f0d6a6b15696f39))
+* **ux:** open the shop after login and summarize Night Market savings ([f2d79cc](https://github.com/BotFragg/BotFragg/commit/f2d79ccc1a24f5602a9a7d7337c142f49771fe1d))
+
+
+### Fixed
+
+* **auth:** count only active logins toward account limit ([722599a](https://github.com/BotFragg/BotFragg/commit/722599a0808da494ff5466a8feaa4aa52436a85b))
+* **dev:** log commands before delivering announcements ([16ab064](https://github.com/BotFragg/BotFragg/commit/16ab064abf6e1bc391bc7e373c98b528b3d9ba75))
+* **i18n:** clarify expired-session and accessory messages ([ed7988d](https://github.com/BotFragg/BotFragg/commit/ed7988d50851abe7a32119711276dbfae4e0be9c))
+* **localization:** avoid deprecated Fluent resource loader ([104cbc4](https://github.com/BotFragg/BotFragg/commit/104cbc4d28c57160ece6dc9639a93576f5d89b8f))
+
+
+### Changed
+
+* satisfy ty and strict Ruff checks ([29ade2a](https://github.com/BotFragg/BotFragg/commit/29ade2a4220ced8dd7187b763ed95d1cf31775a4))
+* **shop:** extract storefront and accessory card helpers ([fbcb6a4](https://github.com/BotFragg/BotFragg/commit/fbcb6a492f3d96b6706f97364844b31af8b88d59))
+
 ## [2.1.0](https://github.com/BotFragg/BotFragg/compare/v2.0.0...v2.1.0) (2026-11-16)
 
 
