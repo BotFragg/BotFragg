@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import io
 import logging
 import random
 from collections import deque
@@ -89,7 +90,7 @@ class DiscordLogHandler(logging.Handler):
         """Create a bounded log buffer using BotFragg's privacy-aware formatter."""
         super().__init__()
         self.messages: deque[str] = deque(maxlen=1000)
-        self.setFormatter(PlainFormatter())
+        self.setFormatter(PlainFormatter(hide_info_level=True))
 
     def emit(self, record: logging.LogRecord) -> None:
         """Format a log record into the buffer or delegate failures to logging."""
@@ -100,6 +101,7 @@ class DiscordLogHandler(logging.Handler):
 
 
 DAILY_BAN_REFRESH_SECONDS = 5.0
+MAX_LOG_BATCHES_PER_FLUSH = 4
 
 
 class TasksCog(commands.Cog):
@@ -508,22 +510,39 @@ class TasksCog(commands.Cog):
         with self.job_health["log_flush"].track("log_flush"):
             await self._flush_logs()
 
-    async def _flush_logs(self) -> None:
-        """Send buffered log lines to Discord and requeue them after delivery failures."""
-        if not self.discord_log_handler.messages or not self.bot.config.log_channel_id:
-            return
+    def _take_log_batch(self) -> list[str]:
+        """Take the next code-block message body from buffered log lines."""
+        # Discord message content caps at 2000 characters; fences take 8.
+        budget = 1992
         lines: list[str] = []
         length = 0
         while self.discord_log_handler.messages:
             line = self.discord_log_handler.messages[0]
-            if lines and length + len(line) + 1 > 3500:
+            if lines and length + len(line) + 2 > budget:
                 break
             self.discord_log_handler.messages.popleft()
-            if len(line) > 3500:
-                self.discord_log_handler.messages.appendleft(line[3500:])
-                line = line[:3500]
             lines.append(line)
-            length += len(line) + 1
+            length += len(line) + (2 if len(lines) > 1 else 0)
+        return lines
+
+    def _requeue_log_batch(self, lines: list[str]) -> None:
+        """Restore a failed batch without dropping newer buffered log lines."""
+        messages = self.discord_log_handler.messages
+        room = (
+            len(lines)
+            if messages.maxlen is None
+            else max(0, messages.maxlen - len(messages))
+        )
+        # Keep the newest lines when the buffer filled during the failed send.
+        # Clamp the slice: room can exceed the batch and a negative start
+        # would silently restore only the last line.
+        for line in reversed(lines[max(0, len(lines) - room) :]):
+            messages.appendleft(line)
+
+    async def _flush_logs(self) -> None:
+        """Send buffered log lines to Discord and requeue them after delivery failures."""
+        if not self.discord_log_handler.messages or not self.bot.config.log_channel_id:
+            return
 
         def messageable_send(
             channel: object,
@@ -533,34 +552,46 @@ class TasksCog(commands.Cog):
                 raise TypeError("LOG_CHANNEL_ID must reference a messageable channel")
             return send
 
+        def fail(exc: Exception) -> None:
+            """Record one log-channel delivery failure."""
+            self.job_health["log_flush"].failure("log_flush")
+            log.warning(
+                "Could not deliver buffered logs to the log channel", exc_info=exc
+            )
+
         try:
             channel = self.bot.get_channel(
                 self.bot.config.log_channel_id
             ) or await self.bot.fetch_channel(self.bot.config.log_channel_id)
             send = messageable_send(channel)
-            await send(
-                embed=embed(
-                    "```\n" + "\n".join(lines) + "\n```",
-                    title="Bot log",
-                    colour=0x202225,
-                )
-            )
-        except (*DISCORD_HTTP_ERRORS, TypeError):
-            self.job_health["log_flush"].failure("log_flush")
-            log.warning(
-                "Could not deliver buffered logs to the log channel", exc_info=True
-            )
-            messages = self.discord_log_handler.messages
-            room = (
-                len(lines)
-                if messages.maxlen is None
-                else max(0, messages.maxlen - len(messages))
-            )
-            # Keep the newest lines when the buffer filled during the failed send.
-            # Clamp the slice: room can exceed the batch and a negative start
-            # would silently restore only the last line.
-            for line in reversed(lines[max(0, len(lines) - room) :]):
-                messages.appendleft(line)
+        except (*DISCORD_HTTP_ERRORS, TypeError) as exc:
+            fail(exc)
+            return
+        for _ in range(MAX_LOG_BATCHES_PER_FLUSH):
+            lines = self._take_log_batch()
+            if not lines:
+                break
+            body = "\n\n".join(lines)
+            content = "```\n" + body + "\n```"
+            try:
+                if len(content) <= 2000:
+                    await send(
+                        content=content,
+                        allowed_mentions=discord.AllowedMentions.none(),
+                    )
+                else:
+                    await send(
+                        content="Oversized log entry attached.",
+                        file=discord.File(
+                            io.BytesIO(body.encode("utf-8")),
+                            filename="log-entry.txt",
+                        ),
+                        allowed_mentions=discord.AllowedMentions.none(),
+                    )
+            except (*DISCORD_HTTP_ERRORS, TypeError) as exc:
+                fail(exc)
+                self._requeue_log_batch(lines)
+                break
 
     @tasks.loop(seconds=30)
     async def health_watch(self) -> None:

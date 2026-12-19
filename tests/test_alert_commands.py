@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 import time
 from types import SimpleNamespace as NS
 from unittest.mock import AsyncMock
@@ -140,7 +141,9 @@ async def test_testalerts_uses_alert_account_login(backend_database, alert_login
 
 
 @pytest.mark.usefixtures("backend_database")
-async def test_alert_command_rejects_junk_and_accepts_uuid_or_exact_name() -> None:
+async def test_alert_command_rejects_junk_and_accepts_uuid_or_exact_name(
+    caplog,
+) -> None:
     """Verify that junk creates no alert while a UUID or exact name does."""
     owner = await User.create(id=101)
     account = await Account.create(
@@ -155,7 +158,7 @@ async def test_alert_command_rejects_junk_and_accepts_uuid_or_exact_name() -> No
         register_component=lambda *args: None,
         catalog=catalog,
         emoji_service=NS(
-            skin_name=lambda name, _tier: name,
+            skin_name=lambda name, _tier: f"<:tier_exclusive:1> {name}",
             skin_emoji=lambda _tier: "",
         ),
     )
@@ -181,8 +184,17 @@ async def test_alert_command_rejects_junk_and_accepts_uuid_or_exact_name() -> No
     assert await Alert.exists(account_id=account.puuid, skin_uuid=first.uuid)
 
     by_name = interaction()
-    await AlertsCog.alert.callback(cog, by_name, second.name.lower())
+    with caplog.at_level(logging.INFO):
+        await AlertsCog.alert.callback(cog, by_name, second.name.lower())
     assert await Alert.exists(account_id=account.puuid, skin_uuid=second.uuid)
+    created_logs = [
+        record.getMessage()
+        for record in caplog.records
+        if record.getMessage().startswith("Created alert")
+    ]
+    assert len(created_logs) == 1
+    assert second.name in created_logs[0]
+    assert "<:tier_exclusive:" not in created_logs[0]
 
 
 @pytest.mark.usefixtures("backend_database")

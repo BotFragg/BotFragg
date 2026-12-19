@@ -86,15 +86,18 @@ The console renders unified, scrubbed operational log lines in the
 ```
 
 The timestamp is UTC with millisecond precision, and the level is one word.
-Application and dependency loggers route through the same root operational pipeline. Operational logs include actor, guild, and
-channel names and IDs, Riot account names and PUUIDs, cache hit/miss decisions,
-catalog and price counts, and tracebacks for unexpected failures. Application
-log channels receive the same lines without ANSI colors. The privacy filter
-removes credentials, tokens, authorization codes, callback query values, and
-secret webhook values while preserving operational identifiers. Frequent
-log/shard completion messages are omitted to avoid feeding log delivery its own
-logs; their evidence remains in the heartbeat. Job history is process-local and
-resets on restart.
+Application and dependency loggers route through the same root operational
+pipeline. Operational logs include actor, guild, and channel names and IDs,
+Riot account names and PUUIDs, cache hit/miss decisions, catalog and price
+counts, and tracebacks for unexpected failures. Application log channels
+receive plain-text code blocks without ANSI colors, with blank lines between
+entries and INFO level prefixes omitted. A single record too large for one
+Discord message is sent as a text attachment instead of being split. The
+privacy filter removes credentials, tokens, authorization codes, callback query
+values, and secret webhook values while preserving operational identifiers.
+Frequent log/shard completion messages are omitted to avoid feeding log
+delivery its own logs; their evidence remains in the heartbeat. Job history is
+process-local and resets on restart.
 
 Failed application emoji creation uses text fallbacks and waits 30 seconds before
 retrying the same emoji. Other emoji names can still be created during that cooldown.

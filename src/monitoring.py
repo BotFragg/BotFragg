@@ -41,21 +41,14 @@ _REDACTIONS = (
 )
 
 _RESET = "\x1b[0m"
-_GREY = "\x1b[38;5;240m"
-
-
-def _fg(code: int) -> str:
-    """Return an ANSI 256-color foreground code."""
-    return f"\x1b[38;5;{code}m"
-
-
+_GREY = "\x1b[90m"
 # level -> (label, primary colour, secondary colour)
 _LEVELS = {
-    logging.DEBUG: ("DEBUG", _GREY, _fg(244)),
-    logging.INFO: ("INFO", _fg(39), _fg(75)),
-    logging.WARNING: ("WARN", _fg(226), _fg(229)),
-    logging.ERROR: ("ERROR", _fg(196), _fg(203)),
-    logging.CRITICAL: ("CRIT", "\x1b[31;1m", _fg(197)),
+    logging.DEBUG: ("DEBUG", "\x1b[90m", "\x1b[90m"),
+    logging.INFO: ("INFO", "\x1b[34m", "\x1b[94m"),
+    logging.WARNING: ("WARN", "\x1b[33m", "\x1b[93m"),
+    logging.ERROR: ("ERROR", "\x1b[31m", "\x1b[91m"),
+    logging.CRITICAL: ("CRIT", "\x1b[1;31m", "\x1b[1;91m"),
 }
 
 
@@ -122,15 +115,16 @@ def account_label(username: object | None, puuid: object | None) -> str:
 class PlainFormatter(logging.Formatter):
     """Render scrubbed logs in the discord.http style with optional ANSI colors."""
 
-    def __init__(self, *, color: bool = False) -> None:
-        """Choose whether ANSI level colors are emitted for console output."""
+    def __init__(self, *, color: bool = False, hide_info_level: bool = False) -> None:
+        """Choose ANSI colors for console output or omit INFO labels in channels."""
         super().__init__()
         self.color = color
+        self.hide_info_level = hide_info_level
 
     def format(self, record: logging.LogRecord) -> str:
         """Render prefix, timestamp, scrubbed message, and traceback."""
         label, primary, secondary = _LEVELS.get(
-            record.levelno, (record.levelname[:5], "\x1b[38;21m", _fg(250))
+            record.levelno, (record.levelname[:5], "\x1b[37m", "\x1b[97m")
         )
         label = label.rjust(5)
         moment = datetime.fromtimestamp(record.created, UTC)
@@ -141,6 +135,8 @@ class PlainFormatter(logging.Formatter):
                 f"{secondary}[ {primary}{label}{_RESET} {secondary}]{_RESET} "
                 f"{_GREY}{timestamp}{_RESET} {message}{_RESET}"
             )
+        elif self.hide_info_level and record.levelno == logging.INFO:
+            line = f"{timestamp} {message}"
         else:
             line = f"[ {label}] {timestamp} {message}"
         if record.exc_info:

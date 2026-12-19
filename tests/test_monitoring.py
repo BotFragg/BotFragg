@@ -16,7 +16,11 @@ import discord
 import pytest
 
 from src import main as entrypoint
-from src.cogs.tasks import DiscordLogHandler, TasksCog
+from src.cogs.tasks import (
+    MAX_LOG_BATCHES_PER_FLUSH,
+    DiscordLogHandler,
+    TasksCog,
+)
 from src.monitoring import (
     PlainFormatter,
     _scrub,
@@ -69,17 +73,15 @@ def test_colored_console_formatter_adds_level_colors_only_when_requested():
 
     assert re.fullmatch(rf"\[  INFO\] {timestamp} cache hit", plain)
     assert re.fullmatch(
-        rf"\x1b\[38;5;75m\[ \x1b\[38;5;39m INFO\x1b\[0m \x1b\[38;5;75m\]"
-        rf"\x1b\[0m \x1b\[38;5;240m{timestamp}\x1b\[0m cache hit\x1b\[0m",
+        rf"\x1b\[94m\[ \x1b\[34m INFO\x1b\[0m \x1b\[94m\]"
+        rf"\x1b\[0m \x1b\[90m{timestamp}\x1b\[0m cache hit\x1b\[0m",
         colored,
     )
     assert re.fullmatch(
         rf"\[  WARN\] {timestamp} cache warning",
         PlainFormatter().format(warning),
     )
-    assert "\x1b[38;5;229m[ \x1b[38;5;226m WARN" in PlainFormatter(color=True).format(
-        warning
-    )
+    assert "\x1b[93m[ \x1b[33m WARN" in PlainFormatter(color=True).format(warning)
 
 
 @pytest.mark.parametrize(
@@ -198,13 +200,16 @@ def test_formatter_removes_oauth_code_from_gateway_payload():
 @pytest.mark.asyncio
 async def test_log_flush_bounds_single_oversized_record():
     attempts = []
+    attached = []
 
-    async def send(*, embed):
+    async def send(*, content, **kwargs):
         await asyncio.sleep(0)
-        attempts.append(len(embed.description))
-        if len(embed.description) > 4096:
+        attempts.append(len(content))
+        if file := kwargs.get("file"):
+            attached.append(file.fp.read().decode("utf-8"))
+        if len(content) > 2000:
             raise discord.HTTPException(
-                NS(status=400, reason="Bad Request"), "Embed description too long"
+                NS(status=400, reason="Bad Request"), "Message content too long"
             )
 
     channel = NS(send=send)
@@ -217,18 +222,76 @@ async def test_log_flush_bounds_single_oversized_record():
     )
     cog = TasksCog(NS(config=config, get_channel=lambda _: channel))
     cog.discord_log_handler.messages = deque(["x" * 5000, "normal log"], maxlen=1000)
-    await TasksCog.log_flush.coro(cog)
-    await TasksCog.log_flush.coro(cog)
-    assert max(attempts) <= 4096 and not cog.discord_log_handler.messages, (
+    for _ in range(3):
+        await TasksCog.log_flush.coro(cog)
+    assert max(attempts) <= 2000 and not cog.discord_log_handler.messages, (
         f"Long record requeued indefinitely: {attempts}"
     )
+    assert attached == ["x" * 5000]
+
+
+@pytest.mark.asyncio
+async def test_log_flush_sends_bounded_batches_per_cycle():
+    sent = []
+
+    async def send(*, content, **kwargs):
+        await asyncio.sleep(0)
+        sent.append(content)
+
+    config = NS(
+        user_agent_interval_minutes=15,
+        alert_time_utc=daytime(0, 0),
+        log_flush_interval_seconds=10,
+        log_channel_id=123,
+    )
+    cog = TasksCog(NS(config=config, get_channel=lambda _: NS(send=send)))
+    cog.discord_log_handler.messages = deque(
+        ["x" * 1992 for _ in range(MAX_LOG_BATCHES_PER_FLUSH + 1)], maxlen=1000
+    )
+
+    await TasksCog.log_flush.coro(cog)
+
+    assert len(sent) == MAX_LOG_BATCHES_PER_FLUSH
+    assert all(len(content) == 2000 for content in sent)
+    assert len(cog.discord_log_handler.messages) == 1
+
+
+@pytest.mark.asyncio
+async def test_log_flush_requeues_failed_batch_after_successful_batch():
+    sent = []
+    calls = 0
+
+    async def send(*, content, **kwargs):
+        nonlocal calls
+        await asyncio.sleep(0)
+        calls += 1
+        if calls == 2:
+            raise discord.HTTPException(NS(status=503, reason="Unavailable"), "retry")
+        sent.append(content)
+
+    config = NS(
+        user_agent_interval_minutes=15,
+        alert_time_utc=daytime(0, 0),
+        log_flush_interval_seconds=10,
+        log_channel_id=123,
+    )
+    cog = TasksCog(NS(config=config, get_channel=lambda _: NS(send=send)))
+    lines = [f"line {index} " + "x" * 1800 for index in range(4)]
+    cog.discord_log_handler.messages = deque(lines, maxlen=1000)
+
+    await TasksCog.log_flush.coro(cog)
+
+    assert len(sent) == 1
+    assert lines[0] in sent[0]
+    assert list(cog.discord_log_handler.messages) == lines[1:]
+    assert cog.job_health["log_flush"].failures == 1
 
 
 @pytest.mark.asyncio
 async def test_log_flush_failure_keeps_newest_logs_when_buffer_is_full():
     cog = None
 
-    async def send(*, embed):
+    async def send(*, content, **kwargs):
         await asyncio.sleep(0)
         cog.discord_log_handler.messages.extend(f"new {i}" for i in range(1000))
         raise discord.HTTPException(NS(status=503, reason="Unavailable"), "retry")
@@ -280,11 +343,11 @@ async def test_split_log_retries_preserve_content_and_order(failure, stage):
                 raise failure(NS(status=503, reason="Unavailable"), "retry")
             raise failure("Synthetic Discord disconnect")
 
-    async def send(*, embed):
+    async def send(*, content, **kwargs):
         await asyncio.sleep(0)
-        attempts.append(embed.description)
+        attempts.append(content)
         interrupt("send")
-        delivered.append(embed.description[4:-4])
+        delivered.append(content[4:-4])
 
     async def fetch_channel(_):
         await asyncio.sleep(0)
@@ -304,13 +367,13 @@ async def test_split_log_retries_preserve_content_and_order(failure, stage):
             fetch_channel=fetch_channel,
         )
     )
-    cog.discord_log_handler.messages.extend(["x" * 8000, "last"])
-    for _ in range(4):
+    cog.discord_log_handler.messages.extend(["x" * 1500 for _ in range(6)] + ["last"])
+    for _ in range(6):
         await TasksCog.log_flush.coro(cog)
     if stage == "send":
         assert attempts[0] == attempts[1]
-    assert all(len(attempt) <= 4096 for attempt in attempts)
-    assert "".join(delivered) == "x" * 8000 + "\nlast"
+    assert all(len(attempt) <= 2000 for attempt in attempts)
+    assert "".join(delivered) == "x" * 9000 + "\n\nlast"
     assert not cog.discord_log_handler.messages
     assert cog.job_health["log_flush"].failures == 1
     assert cog.job_health["log_flush"].last_success is not None
@@ -431,7 +494,7 @@ def test_plain_formatter_does_not_mutate_the_record() -> None:
 
 
 def test_discord_log_handler_uses_the_plain_formatter() -> None:
-    """Verify Discord log lines preserve operational values without extras."""
+    """Verify Discord log lines omit INFO labels and preserve values."""
     puuid = "123e4567-e89b-12d3-a456-426614174000"
     handler = DiscordLogHandler()
     record = logging.LogRecord(
@@ -444,20 +507,36 @@ def test_discord_log_handler_uses_the_plain_formatter() -> None:
         None,
     )
     record.user_id = 123456789012345678
+    warning = logging.LogRecord(
+        "src.services.shop",
+        logging.WARNING,
+        "shop.py",
+        12,
+        "Warning for %s",
+        (puuid,),
+        None,
+    )
 
     handler.emit(record)
-    line = handler.messages[0]
+    handler.emit(warning)
 
-    assert "[  INFO] " in line
-    assert f" Failed for {puuid}" in line
-    assert "user_id" not in line
+    info_line, warning_line = handler.messages
+    assert "[  INFO] " not in info_line
+    assert re.fullmatch(
+        r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} "
+        rf"Failed for {puuid}",
+        info_line,
+    )
+    assert "user_id" not in info_line
+    assert warning_line.startswith("[  WARN] ")
+    assert f" Warning for {puuid}" in warning_line
 
 
 @pytest.mark.asyncio
 async def test_log_flush_failure_restores_a_partial_batch():
     """A failed send must restore every line when the buffer still had room."""
 
-    async def send(*, embed):
+    async def send(*, content, **kwargs):
         await asyncio.sleep(0)
         raise discord.HTTPException(NS(status=503, reason="Unavailable"), "retry")
 

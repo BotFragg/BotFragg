@@ -109,7 +109,7 @@ class AlertsCog(commands.Cog):
                 ),
                 location_label(interaction),
                 user_label(interaction.user),
-                self._skin_display_name(item, interaction.locale),
+                self._skin_name(item, interaction.locale),
                 item.uuid,
             )
             await info(
@@ -126,7 +126,7 @@ class AlertsCog(commands.Cog):
                 getattr(account, "puuid", None),
             ),
             location_label(interaction),
-            self._skin_display_name(item, interaction.locale),
+            self._skin_name(item, interaction.locale),
             item.uuid,
             user_label(interaction.user),
         )
@@ -174,14 +174,20 @@ class AlertsCog(commands.Cog):
             card.set_thumbnail(url=skin.icon)
         return card
 
+    def _skin_name(self, skin: Skin | None, locale: discord.Locale) -> str:
+        """Return the plain localized skin name without its tier emoji."""
+        if skin is None:
+            return self.bot.translator.text(locale, "alert-unknown-skin")
+        return skin.name_for(locale) or self.bot.translator.text(
+            locale, "alert-unknown-skin"
+        )
+
     def _skin_display_name(self, skin: Skin | None, locale: discord.Locale) -> str:
         """Return a skin name prefixed with its tier emoji, if one exists."""
         if skin is None:
             return self.bot.translator.text(locale, "alert-unknown-skin")
         return self.bot.emoji_service.skin_name(
-            skin.name_for(locale)
-            or self.bot.translator.text(locale, "alert-unknown-skin"),
-            skin.tier_uuid,
+            self._skin_name(skin, locale), skin.tier_uuid
         )
 
     def _skin_emoji(self, skin: Skin | None) -> str | None:
@@ -304,9 +310,7 @@ class AlertsCog(commands.Cog):
                 getattr(alert.account, "puuid", None),
             ),
             location_label(interaction),
-            self._skin_display_name(skin, interaction.locale)
-            if skin
-            else str(alert.skin_uuid),
+            self._skin_name(skin, interaction.locale) if skin else str(alert.skin_uuid),
             user_label(interaction.user),
         )
         if anchor_id is not None:

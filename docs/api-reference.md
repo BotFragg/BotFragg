@@ -534,7 +534,7 @@ Background loops for daily alerts, upstream refresh, and Discord log delivery.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L43)
+[Source](../src/cogs/tasks.py#L44)
 
 Return the user's saved Discord locale, falling back to English if unknown.
 
@@ -542,7 +542,7 @@ Return the user's saved Discord locale, falling back to English if unknown.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L85)
+[Source](../src/cogs/tasks.py#L86)
 
 Buffer privacy-filtered plain log lines for periodic Discord delivery.
 
@@ -550,7 +550,7 @@ Buffer privacy-filtered plain log lines for periodic Discord delivery.
 
 **Scope:** `src/cogs/tasks.py` · `DiscordLogHandler`
 
-[Source](../src/cogs/tasks.py#L88)
+[Source](../src/cogs/tasks.py#L89)
 
 Create a bounded log buffer using BotFragg's privacy-aware formatter.
 
@@ -558,7 +558,7 @@ Create a bounded log buffer using BotFragg's privacy-aware formatter.
 
 **Scope:** `src/cogs/tasks.py` · `DiscordLogHandler`
 
-[Source](../src/cogs/tasks.py#L94)
+[Source](../src/cogs/tasks.py#L95)
 
 Format a log record into the buffer or delegate failures to logging.
 
@@ -566,7 +566,7 @@ Format a log record into the buffer or delegate failures to logging.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L105)
+[Source](../src/cogs/tasks.py#L107)
 
 Own periodic application jobs and stop them cleanly when unloaded.
 
@@ -574,7 +574,7 @@ Own periodic application jobs and stop them cleanly when unloaded.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L108)
+[Source](../src/cogs/tasks.py#L110)
 
 Set job intervals from settings and prepare the optional log handler.
 
@@ -582,7 +582,7 @@ Set job intervals from settings and prepare the optional log handler.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L147)
+[Source](../src/cogs/tasks.py#L149)
 
 Start background loops and attach the log handler when configured.
 
@@ -590,7 +590,7 @@ Start background loops and attach the log handler when configured.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L161)
+[Source](../src/cogs/tasks.py#L163)
 
 Cancel and await all active loops, then detach the root log handler.
 
@@ -598,7 +598,7 @@ Cancel and await all active loops, then detach the root log handler.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L186)
+[Source](../src/cogs/tasks.py#L188)
 
 Run the daily shop and skin-alert job.
 
@@ -606,7 +606,7 @@ Run the daily shop and skin-alert job.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L198)
+[Source](../src/cogs/tasks.py#L200)
 
 Process eligible users' shops and return counts for the completed run.
 
@@ -614,7 +614,7 @@ Process eligible users' shops and return counts for the completed run.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L220)
+[Source](../src/cogs/tasks.py#L222)
 
 Refresh with the shorter daily window and report whether the user is blocked.
 
@@ -622,7 +622,7 @@ Refresh with the shorter daily window and report whether the user is blocked.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L228)
+[Source](../src/cogs/tasks.py#L230)
 
 Delete expired command analytics and storefront observations.
 
@@ -630,7 +630,7 @@ Delete expired command analytics and storefront observations.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L242)
+[Source](../src/cogs/tasks.py#L244)
 
 Post the guild and shard counts to top.gg while a token is configured.
 
@@ -638,7 +638,7 @@ Post the guild and shard counts to top.gg while a token is configured.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L259)
+[Source](../src/cogs/tasks.py#L261)
 
 Deliver matching alerts and the optional daily shop; count failed DMs.
 
@@ -646,7 +646,7 @@ Deliver matching alerts and the optional daily shop; count failed DMs.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L306)
+[Source](../src/cogs/tasks.py#L308)
 
 DM an owner-scoped skin alert and report whether delivery succeeded.
 
@@ -654,7 +654,7 @@ DM an owner-scoped skin alert and report whether delivery succeeded.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L379)
+[Source](../src/cogs/tasks.py#L381)
 
 DM the selected account's daily shop and report delivery success.
 
@@ -662,7 +662,7 @@ DM the selected account's daily shop and report delivery success.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L456)
+[Source](../src/cogs/tasks.py#L458)
 
 Notify a user that credentials expired and return the delivery failure count.
 
@@ -670,7 +670,7 @@ Notify a user that credentials expired and return the delivery failure count.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L486)
+[Source](../src/cogs/tasks.py#L488)
 
 Refresh the Riot client version, the catalog, and the game metadata.
 
@@ -678,15 +678,31 @@ Refresh the Riot client version, the catalog, and the game metadata.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L506)
+[Source](../src/cogs/tasks.py#L508)
 
 Measure log delivery, preserving the queue after Discord failures.
+
+### `def _take_log_batch(self) -> list[str]`
+
+**Scope:** `src/cogs/tasks.py` · `TasksCog`
+
+[Source](../src/cogs/tasks.py#L513)
+
+Take the next code-block message body from buffered log lines.
+
+### `def _requeue_log_batch(self, lines: list[str]) -> None`
+
+**Scope:** `src/cogs/tasks.py` · `TasksCog`
+
+[Source](../src/cogs/tasks.py#L528)
+
+Restore a failed batch without dropping newer buffered log lines.
 
 ### `async def _flush_logs(self) -> None`
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L511)
+[Source](../src/cogs/tasks.py#L542)
 
 Send buffered log lines to Discord and requeue them after delivery failures.
 
@@ -694,7 +710,7 @@ Send buffered log lines to Discord and requeue them after delivery failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L566)
+[Source](../src/cogs/tasks.py#L597)
 
 Publish Discord, database, and scheduled-job health for Docker and operators.
 
@@ -702,7 +718,7 @@ Publish Discord, database, and scheduled-job health for Docker and operators.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L617)
+[Source](../src/cogs/tasks.py#L648)
 
 Rotate the bot's presence through the shuffled status texts.
 
@@ -710,7 +726,7 @@ Rotate the bot's presence through the shuffled status texts.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L627)
+[Source](../src/cogs/tasks.py#L658)
 
 Return the next text, cycling activity types so each stays balanced.
 
@@ -718,7 +734,7 @@ Return the next text, cycling activity types so each stays balanced.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L639)
+[Source](../src/cogs/tasks.py#L670)
 
 Shuffle each type's texts and choose a fresh rotating type order.
 
@@ -726,7 +742,7 @@ Shuffle each type's texts and choose a fresh rotating type order.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L661)
+[Source](../src/cogs/tasks.py#L692)
 
 Wait for Discord readiness before starting any background job.
 
@@ -734,7 +750,7 @@ Wait for Discord readiness before starting any background job.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L666)
+[Source](../src/cogs/tasks.py#L697)
 
 Register the background-task cog with the bot.
 
@@ -870,11 +886,19 @@ Show the caller's paginated alerts and owner-bound management controls.
 
 Build the confirmation card for a newly created skin alert.
 
-### `def _skin_display_name(self, skin: Skin | None, locale: discord.Locale) -> str`
+### `def _skin_name(self, skin: Skin | None, locale: discord.Locale) -> str`
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
 [Source](../src/cogs/valorant/alerts.py#L177)
+
+Return the plain localized skin name without its tier emoji.
+
+### `def _skin_display_name(self, skin: Skin | None, locale: discord.Locale) -> str`
+
+**Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
+
+[Source](../src/cogs/valorant/alerts.py#L185)
 
 Return a skin name prefixed with its tier emoji, if one exists.
 
@@ -882,7 +906,7 @@ Return a skin name prefixed with its tier emoji, if one exists.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L187)
+[Source](../src/cogs/valorant/alerts.py#L193)
 
 Return a button emoji for a skin tier when one is available.
 
@@ -890,7 +914,7 @@ Return a button emoji for a skin tier when one is available.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L193)
+[Source](../src/cogs/valorant/alerts.py#L199)
 
 Render one alert page with per-alert removal and optional page controls.
 
@@ -898,7 +922,7 @@ Render one alert page with per-alert removal and optional page controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L269)
+[Source](../src/cogs/valorant/alerts.py#L275)
 
 Remove the selected owner-scoped alert and refresh or dismiss its controls.
 
@@ -906,7 +930,7 @@ Remove the selected owner-scoped alert and refresh or dismiss its controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L345)
+[Source](../src/cogs/valorant/alerts.py#L349)
 
 Validate a page payload and update the alert-management message.
 
@@ -914,7 +938,7 @@ Validate a page payload and update the alert-management message.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L382)
+[Source](../src/cogs/valorant/alerts.py#L386)
 
 Send a test DM, using the caller's live alert when one exists.
 
@@ -922,7 +946,7 @@ Send a test DM, using the caller's live alert when one exists.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `module`
 
-[Source](../src/cogs/valorant/alerts.py#L498)
+[Source](../src/cogs/valorant/alerts.py#L502)
 
 Register the skin-alert commands and their persistent handlers.
 
@@ -2645,19 +2669,11 @@ Store the latest standard VP price observed for a skin or bundle item.
 
 Plain-text log formatting and privacy filters for console and Discord logs.
 
-### `def _fg(code: int) -> str`
-
-**Scope:** `src/monitoring.py` · `module`
-
-[Source](../src/monitoring.py#L47)
-
-Return an ANSI 256-color foreground code.
-
 ### `def _scrub(value: str) -> str`
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L62)
+[Source](../src/monitoring.py#L55)
 
 Filter credentials and secret tokens from operational log text.
 
@@ -2665,7 +2681,7 @@ Filter credentials and secret tokens from operational log text.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L69)
+[Source](../src/monitoring.py#L62)
 
 Normalize one log value without newlines or excess length.
 
@@ -2673,7 +2689,7 @@ Normalize one log value without newlines or excess length.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L75)
+[Source](../src/monitoring.py#L68)
 
 Return the first truthy attribute of obj, normalized for logs.
 
@@ -2681,7 +2697,7 @@ Return the first truthy attribute of obj, normalized for logs.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L84)
+[Source](../src/monitoring.py#L77)
 
 Return a Discord user's display name and ID for operational logs.
 
@@ -2689,7 +2705,7 @@ Return a Discord user's display name and ID for operational logs.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L94)
+[Source](../src/monitoring.py#L87)
 
 Return a Discord guild's name and ID for operational logs.
 
@@ -2697,7 +2713,7 @@ Return a Discord guild's name and ID for operational logs.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L101)
+[Source](../src/monitoring.py#L94)
 
 Return the interaction's guild and channel names and IDs.
 
@@ -2705,7 +2721,7 @@ Return the interaction's guild and channel names and IDs.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L117)
+[Source](../src/monitoring.py#L110)
 
 Return a Riot account's username and PUUID for operational logs.
 
@@ -2713,23 +2729,23 @@ Return a Riot account's username and PUUID for operational logs.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L122)
+[Source](../src/monitoring.py#L115)
 
 Render scrubbed logs in the discord.http style with optional ANSI colors.
 
-### `def __init__(self, *, color: bool = False) -> None`
+### `def __init__(self, *, color: bool = False, hide_info_level: bool = False) -> None`
 
 **Scope:** `src/monitoring.py` · `PlainFormatter`
 
-[Source](../src/monitoring.py#L125)
+[Source](../src/monitoring.py#L118)
 
-Choose whether ANSI level colors are emitted for console output.
+Choose ANSI colors for console output or omit INFO labels in channels.
 
 ### `def format(self, record: logging.LogRecord) -> str`
 
 **Scope:** `src/monitoring.py` · `PlainFormatter`
 
-[Source](../src/monitoring.py#L130)
+[Source](../src/monitoring.py#L124)
 
 Render prefix, timestamp, scrubbed message, and traceback.
 
@@ -2737,7 +2753,7 @@ Render prefix, timestamp, scrubbed message, and traceback.
 
 **Scope:** `src/monitoring.py` · `module`
 
-[Source](../src/monitoring.py#L151)
+[Source](../src/monitoring.py#L147)
 
 Configure the unified colored console operational logging pipeline.
 
