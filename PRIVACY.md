@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last updated:** December 16, 2026
+**Last updated:** December 19, 2026
 
 This policy describes data handled by BotFragg when you use its Discord bot
 features. BotFragg is an independent project and is not affiliated with Riot
@@ -16,9 +16,13 @@ BotFragg processes the following information to provide its features:
   support operational command logs and configured monitoring.
 - **Riot account information:** Riot PUUID, in-game name and tag, region, and
   the encrypted session credential payload needed to retrieve account data.
-- **Preferences and account state:** selected account, daily shop DM setting,
-  in-game-name visibility setting, shop-sharing setting, and account timestamps.
-- **Alerts:** the skin identifier and creation time for each alert.
+- **Preferences and account state:** selected account, saved Discord locale
+  for background direct messages, daily shop DM setting, Night Market alert
+  setting, in-game-name visibility setting, shop-sharing setting,
+  profile-sharing setting, and preference and account timestamps.
+- **Alerts:** the skin identifier and creation time for each alert, plus the
+  live offer-window expiry recorded per account and skin so the same offer is
+  not notified twice.
 - **Storefront insight records:** when BotFragg fetches a linked account's
   storefront, it records a one-way HMAC of the Riot PUUID, whether an offer was
   from the daily shop or Night Market, the skin identifier and English name,
@@ -32,6 +36,23 @@ BotFragg processes the following information to provide its features:
   channel ID when available, and the time the command ran. These are retained
   for the operator's configured `ANALYTICS_RETENTION_DAYS` window, 90 days by
   default. Command option values are not included.
+- **Operational logs:** BotFragg writes operational logs for commands,
+  component and modal actions, account links, switches, logouts, and data
+  deletion, alert changes, shop cache hits and misses, catalog and price
+  updates, moderation and operator actions, and background jobs. Logs may
+  include Discord display names, usernames, user IDs, guild names, guild IDs,
+  channel names, and channel IDs. They can also include Riot usernames, PUUIDs,
+  regions, account references, action details such as moderation reasons and
+  custom rule text, timestamps, counts, and error tracebacks. BotFragg filters
+  credentials, tokens, authorization codes, callback query values, and secret
+  webhook values before writing operational logs. They are written to the
+  console with colored level labels and, when configured, to application log
+  channels. Operational logs follow the operator's log retention and are not
+  removed by `/deletedata`.
+- **Operator notices:** published announcement text, its creator ID and
+  creation time, each user's announcement read marker and read time, and the
+  maintenance mode state with its optional reason, updating operator ID, and
+  update time.
 - **Moderation records:** when an operator bans or unbans a Discord user or
   server, BotFragg stores the target type, the Discord user or server ID, the
   ban or unban action, the operator's Discord user ID, an optional reason, and
@@ -70,32 +91,46 @@ handle requests under their own terms and privacy practices.
 
 BotFragg sends command responses and alert DMs through Discord.
 
+Commands that do not reply privately post their response in the current
+channel, where anyone who can read that channel can see it. Those responses
+can show your Riot ID, store offers, wallet balances, battlepass progress,
+profile, loadout, linked account list, or other account details. Account
+login, logout, deletion, alerts, settings, missions, penalties, crosshair
+viewing, and vote commands reply privately.
+
 `/crosshair view` replies privately. If you choose Share and confirm, BotFragg
 posts the selected crosshair's profile name, export code, and rendered image to
 the current channel with your Discord display name. Anyone who can read that
 channel can see the post.
 
-`/profile` replies in the channel where it is used, so anyone who can read that
-channel can see the rank, level, equipped title, and recent-match summary it
-shows. The hide-name setting replaces your Riot ID with a generic label.
+`/profile` and `/loadout` reply in the channel where they are used, so anyone
+who can read that channel can see the profile rank, level, equipped title, and
+recent-match summary, or the equipped skins, variants, gun buddies, and player
+card they show. The hide-name setting masks your Riot ID with asterisks in
+public responses, and `/accounts` replies privately when hide-name is enabled.
 
-`/loadout` also replies in the channel where it is used and shows your equipped
-skins, their variants, gun buddies, and player card to anyone who can read that
-channel.
-
-By default, others cannot view your profile. Enabling profile sharing in
-`/settings` lets anyone run `/profile` with your user and see the same card; it
-is off until you turn it on, and turning it off again takes effect immediately.
-Profile data is read from the same shared in-memory cache regardless of who
-asks, so a profile viewed by many people does not cause extra Riot requests.
+By default, others cannot view your profile or use `/shop` with your account.
+Enabling profile sharing or shop sharing in `/settings` lets anyone run
+`/profile` or `/shop` with your user and see the same profile card or daily
+storefront. Both settings are off until you turn them on, and turning them off
+again takes effect immediately. Profile data is read from the same shared
+in-memory cache regardless of who asks, so a profile viewed by many people
+does not cause extra Riot requests.
 
 Operators may enable additional destinations:
 
 - **Guild join and leave logs** can include the server name and ID, owner ID,
   creation time, member count, text and voice channel counts, server icon, and
   BotFragg's current server count.
-- **Application log channels** receive plain-text log lines after BotFragg
-  filters credential fields and common Riot or Discord identifiers.
+- **Application log channels** receive plain-text operational log lines after
+  BotFragg filters credentials and secret tokens. These lines may include the
+  Discord and Riot names and identifiers described above.
+- **top.gg statistics:** when `TOPGG_TOKEN` is configured, BotFragg posts its
+  guild count and shard count to top.gg every 30 minutes. The request includes
+  the bot's Discord ID but no user or Riot account identifiers.
+- **Shard status messages:** when `SHARD_STATUS_CHANNEL_ID` is configured,
+  BotFragg posts and updates a message in that channel with each shard's ID,
+  latency, and server count, plus a timestamp and any omitted shard range.
 
 Discord and any configured monitoring or logging service apply their own
 policies and retention controls to information they receive.
@@ -113,7 +148,8 @@ operator's retention policy removes them.
 - `/deletedata confirm:True` deletes your linked accounts and encrypted
   credentials, alerts, preferences, and announcement read state from
   BotFragg's database. It does not remove operational command logs, moderation
-  records, storefront insight records, or learned item prices.
+  records, operator announcement and maintenance records, storefront insight
+  records, or learned item prices.
 
 Command logs are operational and security records used to investigate abuse and
 keep the service healthy. They are not removed by `/deletedata` and expire with
@@ -127,13 +163,14 @@ account key and are automatically pruned after the operator-configured
 `SHOP_STATS_RETENTION_DAYS` window, 365 days by default. Learned item prices do
 not contain an account key and remain until changed or removed by an operator.
 
-Operator IDs attached to announcements, maintenance updates, and moderation
-records are retained as audit history.
+Announcement text, maintenance reasons, and the operator IDs attached to
+announcements, maintenance updates, and moderation records are retained as
+audit history until an operator removes them.
 
 Deleting data from BotFragg does not delete crosshair cards you shared to a
-channel, messages in configured logging channels, or telemetry already received
-by Discord. Those copies follow the relevant service's retention and deletion
-controls.
+channel, operational logs already written to the console or configured logging
+channels, or telemetry already received by Discord. Those copies follow the
+relevant service's or operator's retention and deletion controls.
 Operator-managed backups may also retain records until those backups expire.
 
 ## Your choices and privacy requests
