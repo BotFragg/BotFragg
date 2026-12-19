@@ -29,9 +29,10 @@ def test_settings_choose_sqlite_for_development(
     monkeypatch.setenv("DISCORD_TOKEN", "token")
     monkeypatch.setenv("TOKEN_ENCRYPTION_KEY", Fernet.generate_key().decode())
     monkeypatch.delenv("DATABASE_URL", raising=False)
+    monkeypatch.delenv("MAX_ACCOUNTS_PER_USER", raising=False)
     config = Settings.from_env()
     assert config.database_url == "sqlite://data/botfragg.sqlite3"
-    assert config.max_accounts_per_user == 10
+    assert config.max_accounts_per_user == 5
     assert config.shop_stats_retention_days == 365
 
 

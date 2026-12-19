@@ -182,7 +182,7 @@ class Settings:
             link_item_image=_bool("LINK_ITEM_IMAGE", True),
             use_shop_cache=_bool("USE_SHOP_CACHE", True),
             auto_refresh_tokens=_bool("AUTO_REFRESH_TOKENS", True),
-            max_accounts_per_user=_int("MAX_ACCOUNTS_PER_USER", 10, 1),
+            max_accounts_per_user=_int("MAX_ACCOUNTS_PER_USER", 5, 1),
             alerts_per_page=_int("ALERTS_PER_PAGE", 10, 1),
             alert_concurrency=_int("ALERT_CONCURRENCY", 1, 1),
             analytics_retention_days=_int("ANALYTICS_RETENTION_DAYS", 90, 1),
