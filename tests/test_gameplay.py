@@ -2,15 +2,15 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock
 
 import pytest
 
-from src.services.gameplay import GameplayService, GameplayUnavailable
-from src.services.http import HTTPFailure
+from src.services.gameplay import GameplayService, GameplayUnavailableError
+from src.services.http import HTTPFailureError
 
 
 async def test_battlepass_uses_active_act_instead_of_future_act():
@@ -51,6 +51,7 @@ async def test_battlepass_uses_active_act_instead_of_future_act():
     )
 
     async def request(*args, **kwargs):
+        await asyncio.sleep(0)
         return SimpleNamespace(status=200, data=next(responses))
 
     gameplay = GameplayService(
@@ -140,6 +141,7 @@ async def test_bad_battlepass_payload_is_recoverable(kind):
         progress["Contracts"][0]["ProgressionLevelReached"] = "malformed"
 
     async def request(method, url, **kwargs):
+        await asyncio.sleep(0)
         data = (
             {"data": seasons}
             if "/seasons?" in url
@@ -152,7 +154,7 @@ async def test_bad_battlepass_payload_is_recoverable(kind):
     service = GameplayService(
         NS(request=request), NS(auth_headers=AsyncMock(return_value={})), NS()
     )
-    with pytest.raises(GameplayUnavailable):
+    with pytest.raises(GameplayUnavailableError):
         await service.battlepass(NS(puuid="synthetic", region="na"))
 
 
@@ -188,6 +190,7 @@ async def test_valid_battlepass_and_finished_pass(level):
     }
 
     async def request(method, url, **kwargs):
+        await asyncio.sleep(0)
         data = (
             {"data": seasons}
             if "/seasons?" in url
@@ -221,11 +224,11 @@ async def test_gameplay_normalizes_transient_auth_failures() -> None:
 
         async def auth_headers(self, _account) -> dict[str, str]:
             """Return the test authorization headers for the fake account."""
-            raise HTTPFailure("transport unavailable")
+            raise HTTPFailureError("transport unavailable")
 
     service = GameplayService(None, FailingAuth(), None)
 
-    with pytest.raises(GameplayUnavailable):
+    with pytest.raises(GameplayUnavailableError):
         await service.battlepass(SimpleNamespace(puuid="gameplay", region="na"))
 
 
@@ -244,11 +247,11 @@ async def test_gameplay_normalizes_transient_http_failures() -> None:
 
         async def request(self, *args, **kwargs):
             """Record request arguments and return the configured HTTP response."""
-            raise HTTPFailure("transport unavailable")
+            raise HTTPFailureError("transport unavailable")
 
     service = GameplayService(FailingHTTP(), Auth(), None)
 
-    with pytest.raises(GameplayUnavailable):
+    with pytest.raises(GameplayUnavailableError):
         await service.battlepass(SimpleNamespace(puuid="gameplay", region="na"))
 
 
@@ -402,7 +405,7 @@ async def test_gameplay_penalties_reject_unusable_responses(response) -> None:
 
     service = GameplayService(HTTP(), Auth(), None)
 
-    with pytest.raises(GameplayUnavailable):
+    with pytest.raises(GameplayUnavailableError):
         await service.penalties(SimpleNamespace(puuid="player", region="eu"))
 
 
@@ -421,9 +424,9 @@ async def test_gameplay_penalties_normalize_transient_http_failures() -> None:
 
         async def request(self, *_args, **_kwargs):
             """Raise a failure like the shared HTTP client does."""
-            raise HTTPFailure("transport unavailable")
+            raise HTTPFailureError("transport unavailable")
 
     service = GameplayService(HTTP(), Auth(), None)
 
-    with pytest.raises(GameplayUnavailable):
+    with pytest.raises(GameplayUnavailableError):
         await service.penalties(SimpleNamespace(puuid="player", region="eu"))

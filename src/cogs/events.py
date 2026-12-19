@@ -15,6 +15,7 @@ from ..views import timestamp
 from ..views.ui import embed, link_buttons
 from .extra import GITHUB_REPOSITORY_URL, KO_FI_URL, PUBLIC_WEBSITE_URL
 
+
 log = logging.getLogger(__name__)
 guild_log = logging.getLogger(f"{__name__}.guild")
 

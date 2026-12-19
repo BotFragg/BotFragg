@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import io
 from datetime import UTC, datetime
 from types import SimpleNamespace
@@ -17,6 +18,7 @@ from src.services.crosshair import CrosshairProfile
 from src.views.components import OwnedActionButton, OwnedSelect, _dispatch
 from src.views.notices import after_interaction
 from tests.helpers import TEST_LOCALE, TEST_TRANSLATOR, _localized_bot
+
 
 CODE = "0;P;c;1;h;0;0b;0;1b;0"
 READ_CUSTOM_ID = "botfragg:dev_announce_read:1:7"
@@ -129,6 +131,7 @@ async def test_dispatch_delivers_once_after_the_handler() -> None:
     interaction = _interaction(notices=notices)
 
     async def handler(_interaction: object, _payload: str) -> None:
+        await asyncio.sleep(0)
         assert notices.deliver.await_count == 0
 
     handler_mock = AsyncMock(side_effect=handler)

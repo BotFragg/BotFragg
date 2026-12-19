@@ -13,8 +13,8 @@ from src.models import (
     User,
 )
 from src.services.auth import AuthService
-from src.services.gameplay import GameplayService, GameplayUnavailable
-from src.services.http import HTTPFailure
+from src.services.gameplay import GameplayService, GameplayUnavailableError
+from src.services.http import HTTPFailureError
 
 
 async def test_valid_client_version_recovers_after_bad_response():
@@ -28,7 +28,7 @@ async def test_valid_client_version_recovers_after_bad_response():
         ]
     )
     auth = AuthService(NS(), NS(request=request), NS())
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await auth.refresh_version()
     await auth.refresh_version()
     assert auth.riot_headers["X-Riot-ClientVersion"] == "new"
@@ -39,7 +39,7 @@ async def test_missing_next_reward_metadata_is_recoverable():
     service = GameplayService(NS(), NS(), NS())
     try:
         result = await service._reward([], 1, "en-US")
-    except GameplayUnavailable:
+    except GameplayUnavailableError:
         return
     assert result["name"] is None
 

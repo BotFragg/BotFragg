@@ -17,6 +17,7 @@ from .entities import (
     User,
 )
 
+
 __all__ = [
     "Account",
     "Alert",

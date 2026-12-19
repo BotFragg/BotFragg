@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import time
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -19,7 +20,7 @@ from src.services.catalog import (
     Skin,
     Weapon,
 )
-from src.services.profile import EquippedSkin, PlayerProfile, ProfileUnavailable
+from src.services.profile import EquippedSkin, PlayerProfile, ProfileUnavailableError
 from src.views import select_custom_id
 from src.views.ui import RED
 from tests.helpers import (
@@ -29,6 +30,7 @@ from tests.helpers import (
     _localized_interaction,
     _text,
 )
+
 
 ACCOUNT = SimpleNamespace(puuid="puuid-1", region="eu", user=SimpleNamespace())
 VANDAL = Weapon(
@@ -138,6 +140,7 @@ def accessory_service() -> AsyncMock:
     """Resolve the card, title, and buddy accessories the card asks for."""
 
     async def resolve(item_type: str, identifier: str) -> Accessory | None:
+        await asyncio.sleep(0)
         if item_type == PLAYER_CARD_ITEM_TYPE_ID:
             return Accessory(
                 "Card",
@@ -157,8 +160,8 @@ def accessory_service() -> AsyncMock:
 def build_bot(*, profile_data: PlayerProfile | None = None) -> SimpleNamespace:
     """Build a localized bot with fake profile, catalog, and emoji services."""
     catalog = SimpleNamespace(
-        get_weapon=lambda uuid: WEAPONS.get(uuid),
-        get_skin=lambda uuid: SKINS.get(uuid),
+        get_weapon=WEAPONS.get,
+        get_skin=SKINS.get,
         accessory=accessory_service(),
     )
     emoji_service = SimpleNamespace(
@@ -249,7 +252,7 @@ async def test_missing_account_asks_for_login(monkeypatch):
 async def test_unavailable_profile_uses_the_riot_error(monkeypatch):
     """A failed profile fetch must use the existing Riot-unavailable message."""
     bot = build_bot()
-    bot.profiles.profile = AsyncMock(side_effect=ProfileUnavailable("down"))
+    bot.profiles.profile = AsyncMock(side_effect=ProfileUnavailableError("down"))
 
     followup = await run(monkeypatch, bot)
 

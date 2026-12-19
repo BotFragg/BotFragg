@@ -10,8 +10,8 @@ import discord
 import pytest
 
 from src.services import valorant_status as status_module
-from src.services.http import HTTPFailure, HTTPResult
-from src.services.valorant_status import StatusService, StatusUnavailable
+from src.services.http import HTTPFailureError, HTTPResult
+from src.services.valorant_status import StatusService, StatusUnavailableError
 
 
 def feed(*, maintenances: object = None, incidents: object = None) -> dict:
@@ -196,7 +196,7 @@ async def test_malformed_payloads_raise(payload):
     """A payload with an unexpected shape must not look empty."""
     instance, _http = service(payload)
 
-    with pytest.raises(StatusUnavailable):
+    with pytest.raises(StatusUnavailableError):
         await instance.status("eu")
 
 
@@ -218,17 +218,17 @@ async def test_non_200_responses_raise(status):
     http.request = AsyncMock(return_value=HTTPResult(status, {}))
     instance = StatusService(http)
 
-    with pytest.raises(StatusUnavailable):
+    with pytest.raises(StatusUnavailableError):
         await instance.status("eu")
 
 
 async def test_transport_failure_raises():
     """A transport failure is reported as unavailable, not propagated raw."""
     http = AsyncMock()
-    http.request = AsyncMock(side_effect=HTTPFailure("down"))
+    http.request = AsyncMock(side_effect=HTTPFailureError("down"))
     instance = StatusService(http)
 
-    with pytest.raises(StatusUnavailable):
+    with pytest.raises(StatusUnavailableError):
         await instance.status("eu")
 
 

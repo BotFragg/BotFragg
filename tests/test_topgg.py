@@ -12,7 +12,7 @@ import pytest
 from src.cogs.events import EventsCog
 from src.cogs.extra import ExtraCog
 from src.cogs.tasks import TasksCog
-from src.services.http import HTTPFailure, HTTPResult
+from src.services.http import HTTPFailureError, HTTPResult
 from src.services.topgg import post_stats
 from tests.helpers import (
     TEST_LOCALE,
@@ -22,6 +22,7 @@ from tests.helpers import (
     _localized_bot,
     _localized_interaction,
 )
+
 
 CREDENTIAL = "synthetic-topgg"
 
@@ -60,7 +61,7 @@ async def test_post_stats_rejects_a_non_success_status() -> None:
     """A rejected stats post is reported instead of silently ignored."""
     http = NS(request=AsyncMock(return_value=HTTPResult(500, {})))
 
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await post_stats(http, token=CREDENTIAL, bot_id=7, server_count=3)
 
 
@@ -113,7 +114,7 @@ async def test_topgg_stats_logs_and_survives_a_failed_post(monkeypatch, caplog) 
     """A top.gg failure is logged instead of escaping the task loop."""
     monkeypatch.setattr(
         "src.cogs.tasks.post_stats",
-        AsyncMock(side_effect=HTTPFailure("synthetic top.gg failure")),
+        AsyncMock(side_effect=HTTPFailureError("synthetic top.gg failure")),
     )
     bot = _task_bot(topgg_token=CREDENTIAL)
     cog = TasksCog(bot)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -45,6 +46,7 @@ async def test_battlepass_hides_name_when_preference_enabled(
 
     async def selected_account(_user_id: int) -> SimpleNamespace:
         """Return the configured active account for the command under test."""
+        await asyncio.sleep(0)
         return account
 
     class Gameplay:
@@ -93,6 +95,7 @@ async def test_missions_command_shows_weekly_progress_privately(
 
     async def selected_account(_user_id: int) -> Account:
         """Return the configured active account for the command under test."""
+        await asyncio.sleep(0)
         return account
 
     class Gameplay:

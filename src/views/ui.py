@@ -13,9 +13,9 @@ from discord import app_commands
 
 from ..localization import BotFraggTranslator
 from ..models import Account
-from ..services.auth import AuthenticationRequired
+from ..services.auth import AuthenticationRequiredError
 from ..services.catalog import Accessory, Skin, localized_text
-from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailure
+from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
 
 
 class EmbedMessage(TypedDict):
@@ -139,7 +139,7 @@ async def error(
     interaction: discord.Interaction, message: str | Exception, **arguments: object
 ) -> None:
     """Send a private error embed using the interaction's available response path."""
-    if isinstance(message, AuthenticationRequired):
+    if isinstance(message, AuthenticationRequiredError):
         message = "error-riot-login-expired"
     elif isinstance(message, Exception):
         message = "error-riot-services-unavailable"
@@ -185,7 +185,7 @@ async def accessory(
         return None
     try:
         return await catalog.accessory(item_type, identifier)
-    except HTTPFailure:
+    except HTTPFailureError:
         return None
 
 

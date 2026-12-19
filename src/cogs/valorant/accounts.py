@@ -27,6 +27,7 @@ from ...views.ui import (
     view,
 )
 
+
 ACCOUNTS_PER_PAGE = 25
 
 

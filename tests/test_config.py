@@ -7,6 +7,7 @@ from cryptography.fernet import Fernet
 
 from src.config import Settings
 
+
 _OPTIONAL_URLS = (
     "SUPPORT_URL",
     "VOTE_URL",

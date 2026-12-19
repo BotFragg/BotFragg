@@ -13,10 +13,10 @@ from unittest.mock import AsyncMock
 import pytest
 
 from src.services import crosshair as crosshair_module
-from src.services.auth import AuthenticationRequired
+from src.services.auth import AuthenticationRequiredError
 from src.services.crosshair import (
     CrosshairService,
-    CrosshairUnavailable,
+    CrosshairUnavailableError,
     decode_settings,
     profile_to_code,
     profiles_from_settings,
@@ -149,7 +149,7 @@ def test_missing_or_out_of_range_current_falls_back_to_the_first_profile():
 )
 def test_decode_settings_rejects_malformed_payloads(payload):
     """Malformed player-preferences payloads must map to one service error."""
-    with pytest.raises(CrosshairUnavailable):
+    with pytest.raises(CrosshairUnavailableError):
         decode_settings(payload)
 
 
@@ -246,9 +246,9 @@ async def test_concurrent_lookups_share_one_request():
 @pytest.mark.parametrize(
     ("status", "error"),
     [
-        (401, AuthenticationRequired),
-        (403, AuthenticationRequired),
-        (503, CrosshairUnavailable),
+        (401, AuthenticationRequiredError),
+        (403, AuthenticationRequiredError),
+        (503, CrosshairUnavailableError),
     ],
 )
 async def test_service_maps_http_statuses(status, error):
@@ -260,7 +260,7 @@ async def test_service_maps_http_statuses(status, error):
         await service_instance.profiles(account())
 
 
-async def test_render_png_returns_a_png():
+def test_render_png_returns_a_png():
     """The service must render an encoded profile without network access."""
     service_instance, _auth, _http = service()
     profile = profiles_from_settings(settings([saved_profile("one")]))[0]

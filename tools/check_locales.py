@@ -5,11 +5,13 @@ from __future__ import annotations
 import ast as python_ast
 import re
 import sys
+from collections.abc import Iterable
 from pathlib import Path
 
 import discord
 from fluent.runtime import FluentBundle, FluentResource
 from fluent.syntax import FluentParser, ast
+
 
 ROOT = Path(__file__).resolve().parents[1]
 LOCALES = ROOT / "locales"
@@ -285,7 +287,7 @@ DISCORD_NAME = re.compile(
 )
 
 
-def catalog_limit_errors(path: Path, message_ids) -> list[str]:
+def catalog_limit_errors(path: Path, message_ids: Iterable[str]) -> list[str]:
     """Reject localized command metadata Discord would refuse during sync."""
     bundle = FluentBundle([path.parent.name], use_isolating=False)
     bundle.add_resource(FluentResource(path.read_text(encoding="utf-8")))

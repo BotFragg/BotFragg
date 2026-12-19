@@ -11,8 +11,9 @@ from weakref import WeakValueDictionary
 from ..models import Account
 from .auth import AuthService, pd_url, request_many_with_claims_repair
 from .catalog import CatalogService
-from .http import HTTPClient, HTTPFailure
+from .http import HTTPClient, HTTPFailureError
 from .riot_values import identifier, nonnegative
+
 
 PROFILE_TTL_SECONDS = 300
 NEGATIVE_CACHE_SECONDS = 30
@@ -22,7 +23,7 @@ LEVEL_XP_TARGET = 5000
 COMMON_QUEUE = "competitive"
 
 
-class ProfileUnavailable(RuntimeError):
+class ProfileUnavailableError(RuntimeError):
     """Raised when Riot's profile endpoints cannot be used."""
 
 
@@ -53,7 +54,7 @@ class PlayerProfile:
 
     @property
     def xp_target(self) -> int | None:
-        """Return the XP needed for the next level when progress is known."""
+        """XP needed for the next level when progress is known."""
         return (
             LEVEL_XP_TARGET if self.level is not None and self.xp is not None else None
         )
@@ -81,10 +82,10 @@ class ProfileService:
             if cached is not None and cached[0] > now:
                 return cached[1]
             if now < self._retry_at.get(account.puuid, 0.0):
-                raise ProfileUnavailable("Profile data is temporarily unavailable")
+                raise ProfileUnavailableError("Profile data is temporarily unavailable")
             try:
                 result = await self._fetch(account)
-            except ProfileUnavailable:
+            except ProfileUnavailableError:
                 self._retry_at[account.puuid] = (
                     time.monotonic() + NEGATIVE_CACHE_SECONDS
                 )
@@ -111,11 +112,11 @@ class ProfileService:
                 headers,
                 tuple(_profile_request(self.http, url) for url in urls),
             )
-        except HTTPFailure as exc:
-            raise ProfileUnavailable("Could not fetch profile data") from exc
+        except HTTPFailureError as exc:
+            raise ProfileUnavailableError("Could not fetch profile data") from exc
         for response in (loadout, xp, mmr):
             if response.status != 200 or not isinstance(response.data, dict):
-                raise ProfileUnavailable(f"Riot returned HTTP {response.status}")
+                raise ProfileUnavailableError(f"Riot returned HTTP {response.status}")
         act = await self.catalog.current_act()
         return self._parse(loadout.data, xp.data, mmr.data, act[0] if act else None)
 

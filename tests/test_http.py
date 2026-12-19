@@ -14,12 +14,18 @@ from discord.ext.tasks import ExponentialBackoff
 
 from src.cogs.tasks import TasksCog
 from src.services.auth import AuthService
-from src.services.http import HTTPClient, HTTPFailure, RateLimited, _safe_log_url
+from src.services.http import (
+    HTTPClient,
+    HTTPFailureError,
+    RateLimitedError,
+    _safe_log_url,
+)
 
 
 @asynccontextmanager
 async def response_server(body, *, status=200, retry_after=None):
     async def respond(request):
+        await asyncio.sleep(0)
         headers = {"Content-Type": "application/json; charset=utf-8"}
         if retry_after is not None:
             headers["Retry-After"] = retry_after
@@ -53,7 +59,7 @@ async def test_undecodable_body_is_a_transport_failure(status):
         http = client()
         await http.start()
         try:
-            with pytest.raises(HTTPFailure):
+            with pytest.raises(HTTPFailureError):
                 await http.request("GET", url)
         finally:
             await http.close()
@@ -120,12 +126,12 @@ async def test_retry_after_sets_the_requested_host_cooldown(as_date):
         http = client()
         await http.start()
         try:
-            with pytest.raises(RateLimited) as failure:
+            with pytest.raises(RateLimitedError) as failure:
                 await http.request("GET", url)
             assert 598 <= failure.value.retry_after <= 602
             remaining = http._limited_until["127.0.0.1"] - time.monotonic()
             assert 598 <= remaining <= 602
-            with pytest.raises(RateLimited) as failure:
+            with pytest.raises(RateLimitedError) as failure:
                 await http.request("GET", url)
             assert 598 <= failure.value.retry_after <= 602
         finally:
@@ -133,7 +139,7 @@ async def test_retry_after_sets_the_requested_host_cooldown(as_date):
 
 
 @pytest.mark.parametrize(
-    "status, body, content_length",
+    ("status", "body", "content_length"),
     [
         (429, b"{}", 2),
         (429, b"\xff\xfe", 2),
@@ -174,7 +180,7 @@ async def test_rate_limit_blocks_next_request_despite_broken_body(
         await http.start()
         try:
             for _ in range(2):
-                with pytest.raises(HTTPFailure, match="Rate limited"):
+                with pytest.raises(HTTPFailureError, match="Rate limited"):
                     await http.request("GET", f"http://127.0.0.1:{port}/synthetic")
                 remaining = http._limited_until["127.0.0.1"] - time.monotonic()
                 assert 598 <= remaining <= 602
@@ -184,7 +190,7 @@ async def test_rate_limit_blocks_next_request_despite_broken_body(
 
 
 @pytest.mark.parametrize("status", [200, 429])
-@pytest.mark.parametrize("late_seconds, early_seconds", [(1, 600), (600, 1)])
+@pytest.mark.parametrize(("late_seconds", "early_seconds"), [(1, 600), (600, 1)])
 async def test_overlapping_rate_limits_preserve_the_longest_cooldown(
     status, late_seconds, early_seconds
 ):
@@ -219,19 +225,19 @@ async def test_overlapping_rate_limits_preserve_the_longest_cooldown(
         url = f"http://127.0.0.1:{runner.addresses[0][1]}"
         task = asyncio.create_task(http.request("GET", url + "/late"))
         await asyncio.wait_for(arrived.wait(), 2)
-        with pytest.raises(HTTPFailure, match="Rate limited"):
+        with pytest.raises(HTTPFailureError, match="Rate limited"):
             await http.request("GET", url + "/early")
         early_deadline = http._limited_until["127.0.0.1"]
         release.set()
         with pytest.raises(
-            HTTPFailure, match=r"Rate limited for (?:59[89]|60[0-2]) seconds"
+            HTTPFailureError, match=r"Rate limited for (?:59[89]|60[0-2]) seconds"
         ):
             await task
         assert http._limited_until["127.0.0.1"] >= early_deadline
         remaining = http._limited_until["127.0.0.1"] - time.monotonic()
         assert 598 <= remaining <= 602
         with pytest.raises(
-            HTTPFailure, match=r"Rate limited for (?:59[89]|60[0-2]) seconds"
+            HTTPFailureError, match=r"Rate limited for (?:59[89]|60[0-2]) seconds"
         ):
             await http.request("GET", url + "/early")
         assert requests == 2
@@ -244,7 +250,7 @@ async def test_overlapping_rate_limits_preserve_the_longest_cooldown(
 
 
 @pytest.mark.parametrize(
-    "header, expected",
+    ("header", "expected"),
     [
         (None, 61),
         ("", 61),

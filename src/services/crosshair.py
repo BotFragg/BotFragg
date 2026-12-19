@@ -15,9 +15,10 @@ from typing import Any
 from weakref import WeakValueDictionary
 
 from ..models import Account
-from .auth import AuthenticationRequired, AuthService
+from .auth import AuthenticationRequiredError, AuthService
 from .crosshair_render import render_png
 from .http import HTTPClient
+
 
 log = logging.getLogger(__name__)
 
@@ -46,7 +47,7 @@ OUTER = {"l": 2, "v": 2, "t": 2, "o": 10, "a": 0.35, "m": True, "f": True}
 UNVERIFIED = {"s", "m", "0g", "0m", "1g", "1m", "A"}
 
 
-class CrosshairUnavailable(RuntimeError):
+class CrosshairUnavailableError(RuntimeError):
     """Raised when Riot's crosshair settings cannot be loaded or decoded."""
 
 
@@ -233,12 +234,14 @@ def profile_to_code(profile: Mapping[str, Any]) -> tuple[str, list[str]]:
 def decode_settings(body: Any) -> dict[str, Any]:
     """Decode Riot's base64 and zlib player-preferences payload into JSON."""
     if not isinstance(body, dict) or not isinstance(body.get("data"), str):
-        raise CrosshairUnavailable("Player preferences payload is malformed")
+        raise CrosshairUnavailableError("Player preferences payload is malformed")
     encoded = body["data"]
     try:
         raw = base64.b64decode(encoded + "=" * (-len(encoded) % 4))
     except (ValueError, TypeError) as exc:
-        raise CrosshairUnavailable("Player preferences are not valid base64") from exc
+        raise CrosshairUnavailableError(
+            "Player preferences are not valid base64"
+        ) from exc
     for wbits in (zlib.MAX_WBITS, -zlib.MAX_WBITS, 16 + zlib.MAX_WBITS):
         try:
             decoded = zlib.decompress(raw, wbits)
@@ -247,18 +250,20 @@ def decode_settings(body: Any) -> dict[str, Any]:
         try:
             value = json.loads(decoded)
         except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise CrosshairUnavailable("Player preferences are not valid JSON") from exc
+            raise CrosshairUnavailableError(
+                "Player preferences are not valid JSON"
+            ) from exc
         if not isinstance(value, dict):
-            raise CrosshairUnavailable("Player preferences have an invalid shape")
+            raise CrosshairUnavailableError("Player preferences have an invalid shape")
         return value
-    raise CrosshairUnavailable("Player preferences are not compressed")
+    raise CrosshairUnavailableError("Player preferences are not compressed")
 
 
 def profiles_from_settings(settings: Mapping[str, Any]) -> list[CrosshairProfile]:
     """Extract and encode every saved crosshair profile."""
     entries = settings.get("stringSettings")
     if not isinstance(entries, list):
-        raise CrosshairUnavailable("Player preferences have no string settings")
+        raise CrosshairUnavailableError("Player preferences have no string settings")
     value: str | None = None
     for entry in entries:
         if (
@@ -269,24 +274,26 @@ def profiles_from_settings(settings: Mapping[str, Any]) -> list[CrosshairProfile
             value = entry["value"]
             break
     if value is None:
-        raise CrosshairUnavailable("No saved crosshair profiles were found")
+        raise CrosshairUnavailableError("No saved crosshair profiles were found")
     try:
         saved = json.loads(value)
     except json.JSONDecodeError as exc:
-        raise CrosshairUnavailable(
+        raise CrosshairUnavailableError(
             "Saved crosshair profiles are not valid JSON"
         ) from exc
     if not isinstance(saved, dict) or not isinstance(saved.get("profiles"), list):
-        raise CrosshairUnavailable("Saved crosshair profiles have an invalid shape")
+        raise CrosshairUnavailableError(
+            "Saved crosshair profiles have an invalid shape"
+        )
     current = saved.get("currentProfile")
     profiles: list[CrosshairProfile] = []
     for index, profile in enumerate(saved["profiles"]):
         if not isinstance(profile, dict):
-            raise CrosshairUnavailable("A crosshair profile has an invalid shape")
+            raise CrosshairUnavailableError("A crosshair profile has an invalid shape")
         try:
             code, warnings = profile_to_code(profile)
         except (KeyError, TypeError, ValueError) as exc:
-            raise CrosshairUnavailable(
+            raise CrosshairUnavailableError(
                 "A crosshair profile could not be encoded"
             ) from exc
         name = profile.get("profileName")
@@ -301,7 +308,7 @@ def profiles_from_settings(settings: Mapping[str, Any]) -> list[CrosshairProfile
             )
         )
     if not profiles:
-        raise CrosshairUnavailable("No saved crosshair profiles were found")
+        raise CrosshairUnavailableError("No saved crosshair profiles were found")
     if not any(profile.current for profile in profiles):
         profiles[0] = CrosshairProfile(
             index=profiles[0].index,
@@ -349,9 +356,9 @@ class CrosshairService:
                 "GET", PLAYER_PREFERENCES_URL, headers=headers
             )
             if result.status in {401, 403}:
-                raise AuthenticationRequired("Riot login is required")
+                raise AuthenticationRequiredError("Riot login is required")
             if result.status != 200:
-                raise CrosshairUnavailable(
+                raise CrosshairUnavailableError(
                     f"Player preferences returned HTTP {result.status}"
                 )
             profiles = profiles_from_settings(decode_settings(result.data))

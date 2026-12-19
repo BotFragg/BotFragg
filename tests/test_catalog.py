@@ -6,11 +6,9 @@ import asyncio
 import json
 import tempfile
 import threading
-from datetime import UTC, datetime, timedelta
-from datetime import time as utc_time
+from datetime import UTC, datetime, time as utc_time, timedelta
 from pathlib import Path
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock, Mock
 
 import discord
@@ -27,7 +25,7 @@ from src.services.catalog import (
     localized_text,
 )
 from src.services.gameplay import GameplayService
-from src.services.http import HTTPFailure
+from src.services.http import HTTPFailureError
 
 
 @pytest.fixture
@@ -35,6 +33,7 @@ def changing_catalog(tmp_path):
     state = SimpleNamespace(version="v1", calls=0, missing=False)
 
     async def request(_method, url):
+        await asyncio.sleep(0)
         if url.endswith("/version"):
             data = {"version": state.version}
         elif "/weapons?" in url:
@@ -72,7 +71,7 @@ async def test_failed_mission_metadata_refresh_has_shared_cooldown(
         if recovered:
             return NS(status=200, data={"data": [{"uuid": "fresh", "title": "Fresh"}]})
         if failure == "transport":
-            raise HTTPFailure("Synthetic metadata outage")
+            raise HTTPFailureError("Synthetic metadata outage")
         return NS(status=503 if failure == "status" else 200, data={"data": None})
 
     http = NS(request=AsyncMock(side_effect=request))
@@ -111,7 +110,7 @@ async def test_failed_accessory_metadata_has_shared_cooldown(
         if not recovered:
             now[0] += 5
         if not recovered and failure == "transport":
-            raise HTTPFailure("Synthetic metadata outage")
+            raise HTTPFailureError("Synthetic metadata outage")
         item = {"uuid": "item", "displayName": "Fresh"}
         if not recovered and failure == "validation":
             item["displayIcon"] = []
@@ -135,12 +134,12 @@ async def test_failed_accessory_metadata_has_shared_cooldown(
         ),
         return_exceptions=True,
     )
-    assert all(isinstance(result, HTTPFailure) for result in results)
+    assert all(isinstance(result, HTTPFailureError) for result in results)
     assert http.request.await_count == 1
     assert service._accessories == {} and service._buddy_catalog is None
     recovered = True
     now[0] += 29
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.accessory(item_type, "item")
     assert http.request.await_count == 1
     now[0] += 1
@@ -151,15 +150,15 @@ async def test_failed_accessory_metadata_has_shared_cooldown(
 
 
 async def test_accessory_failure_cooldown_is_per_item():
-    http = NS(request=AsyncMock(side_effect=HTTPFailure("Synthetic outage")))
+    http = NS(request=AsyncMock(side_effect=HTTPFailureError("Synthetic outage")))
     service = CatalogService(http)
     item_type = "d5f120f8-ff8c-4aac-92ea-f2b5acbe9475"
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.accessory(item_type, "first")
     http.request.side_effect = None
     http.request.return_value = NS(status=200, data={"data": {"displayName": "Second"}})
     assert (await service.accessory(item_type, "second")).name == "Second"
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.accessory(item_type, "first")
     assert http.request.await_count == 2
 
@@ -171,13 +170,13 @@ async def test_catalog_version_change_clears_accessory_failure_cooldown(
     service, state = changing_catalog
     await service.refresh()
     request = service.http.request
-    service.http.request = AsyncMock(side_effect=HTTPFailure("Synthetic outage"))
+    service.http.request = AsyncMock(side_effect=HTTPFailureError("Synthetic outage"))
     item_type = (
         catalog_module.BUDDY_ITEM_TYPE_ID
         if buddy
         else "d5f120f8-ff8c-4aac-92ea-f2b5acbe9475"
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.accessory(item_type, "item")
     service.http.request = request
     state.version = "v2"
@@ -198,7 +197,7 @@ async def test_inflight_failure_cannot_block_new_catalog_generation(
         if "/buddies?" in url or "/sprays/" in url:
             started.set()
             await release.wait()
-            raise HTTPFailure("Synthetic outage")
+            raise HTTPFailureError("Synthetic outage")
         return await request(method, url)
 
     service.http.request = delayed_failure
@@ -214,7 +213,7 @@ async def test_inflight_failure_cannot_block_new_catalog_generation(
         await service.refresh(check_version=True)
     finally:
         release.set()
-        with pytest.raises(HTTPFailure):
+        with pytest.raises(HTTPFailureError):
             await asyncio.wait_for(lookup, 1)
     service.http.request = request
     assert (await service.accessory(item_type, "item")).name == "v2"
@@ -256,7 +255,7 @@ async def test_same_version_or_failed_refresh_preserves_accessory_cache(
     if failed:
         state.version = "v2"
         monkeypatch.setattr(service, "_save", Mock(side_effect=OSError("write failed")))
-        with pytest.raises(OSError):
+        with pytest.raises(OSError, match="write failed"):
             await service.refresh(check_version=True)
     else:
         await service.refresh(check_version=True)
@@ -454,13 +453,14 @@ async def test_catalog_version_failure_is_recoverable(payload):
     catalog = CatalogService(
         NS(request=AsyncMock(return_value=NS(status=200, data=payload)))
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await catalog.refresh()
 
 
 @pytest.mark.asyncio
 async def test_malformed_weapon_rows_do_not_kill_catalog_loop():
     async def request(method, url, **kwargs):
+        await asyncio.sleep(0)
         if url.endswith("/version"):
             return NS(status=200, data={"data": {"manifestId": "synthetic"}})
         if "/weapons?" in url:
@@ -484,7 +484,7 @@ async def test_malformed_weapon_rows_do_not_kill_catalog_loop():
     task = loop.start()
     try:
         await asyncio.wait_for(asyncio.shield(task), timeout=0.15)
-    except HTTPFailure, TimeoutError:
+    except HTTPFailureError, TimeoutError:
         pass
     finally:
         loop.cancel()
@@ -493,7 +493,7 @@ async def test_malformed_weapon_rows_do_not_kill_catalog_loop():
 
 
 @pytest.mark.parametrize(
-    "kind, rows",
+    ("kind", "rows"),
     [
         ("weapons", [None]),
         ("weapons", [{"skins": {}}]),
@@ -523,6 +523,7 @@ async def test_upstream_catalog_failure_preserves_cache_and_retries(
     broken = True
 
     async def request(method, url, **kwargs):
+        await asyncio.sleep(0)
         if url.endswith("/version"):
             return NS(status=200, data={"data": {"manifestId": "new"}})
         endpoint = "weapons" if "/weapons?" in url else "bundles"
@@ -540,7 +541,7 @@ async def test_upstream_catalog_failure_preserves_cache_and_retries(
     catalog._reindex()
     snapshot = catalog._serialize()
     catalog.path.write_text(snapshot, encoding="utf-8")
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await catalog.refresh(check_version=True)
     assert catalog.get_skin("old-offer").name == "Old"
     assert catalog.get_bundle("old").name == "Old"
@@ -565,7 +566,7 @@ async def test_bad_buddy_level_container_is_retryable(monkeypatch):
             )
         )
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await catalog._buddy_accessory("buddy")
     assert catalog._buddy_catalog is None
     catalog.http.request.return_value.data = {
@@ -604,7 +605,7 @@ async def test_malformed_buddy_rows_never_publish_partial_cache(rows):
             )
         )
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await catalog._buddy_accessory("valid")
     assert catalog._buddy_catalog is None
 
@@ -629,7 +630,7 @@ async def test_buddy_optional_levels_remain_supported(levels):
 
 
 @pytest.mark.parametrize(
-    "item_type, field",
+    ("item_type", "field"),
     [
         ("d5f120f8-ff8c-4aac-92ea-f2b5acbe9475", "fullTransparentIcon"),
         ("3f296c07-64c3-494c-923b-fe692a4fa1bd", "largeArt"),
@@ -650,7 +651,7 @@ async def test_accessory_media_is_validated_before_caching(
         )
     )
     catalog = CatalogService(NS(request=request))
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await catalog.accessory(item_type, "synthetic")
     assert catalog._accessories == {}
     request.return_value.data = {
@@ -664,7 +665,7 @@ async def test_accessory_media_is_validated_before_caching(
 
 
 @pytest.mark.parametrize(
-    "item_type, field",
+    ("item_type", "field"),
     [
         ("d5f120f8-ff8c-4aac-92ea-f2b5acbe9475", "fullTransparentIcon"),
         ("3f296c07-64c3-494c-923b-fe692a4fa1bd", "largeArt"),
@@ -708,7 +709,9 @@ async def test_structurally_invalid_catalog_recovers(tmp_path, snapshot):
 
 
 async def test_invalid_catalog_and_failed_refresh_preserve_previous_indexes(tmp_path):
-    service = CatalogService(NS(request=AsyncMock(side_effect=HTTPFailure("offline"))))
+    service = CatalogService(
+        NS(request=AsyncMock(side_effect=HTTPFailureError("offline")))
+    )
     service.path = tmp_path / "skins.json"
     service.skins = {"old": Skin("old", "offer", "Old", None, None)}
     service.bundles = {"old": Bundle("old", "Old", None, None, None)}
@@ -721,7 +724,7 @@ async def test_invalid_catalog_and_failed_refresh_preserve_previous_indexes(tmp_
         ),
         encoding="utf-8",
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.load()
     assert service.get_skin("offer").name == "Old"
     assert service.get_skin("new") is None
@@ -1083,12 +1086,12 @@ async def test_failed_catalog_upgrade_keeps_legacy_data_and_retries() -> None:
         service.path = path
 
         await service.load()
-        with pytest.raises(HTTPFailure, match="empty bundles catalog"):
+        with pytest.raises(HTTPFailureError, match="empty bundles catalog"):
             await service.refresh(check_version=True)
         assert service.get_skin("old-skin").name == "Old skin"
         assert service.get_bundle("old-bundle").name == "Old bundle"
 
-        with pytest.raises(HTTPFailure, match="empty bundles catalog"):
+        with pytest.raises(HTTPFailureError, match="empty bundles catalog"):
             await service.refresh(check_version=True)
         assert http.weapons_calls == 2
         assert http.bundle_calls == 2
@@ -1182,10 +1185,10 @@ async def test_accessory_lookup_retries_after_a_transient_response(monkeypatch) 
     service = CatalogService(http)
     item_type = "d5f120f8-ff8c-4aac-92ea-f2b5acbe9475"
 
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.accessory(item_type, "spray-id")
     now[0] += 30
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.accessory(item_type, "spray-id")
     now[0] += 30
     item = await service.accessory(item_type, "spray-id")
@@ -1319,12 +1322,13 @@ async def test_catalog_refresh_waits_for_file_worker_after_repeated_cancellation
 
         async def fetch_weapons(_kind):
             """Return the minimum metadata needed by catalog refresh."""
+            await asyncio.sleep(0)
             if _kind == "bundles":
                 return [{"uuid": "bundle", "displayName": "Bundle"}]
             return [{"skins": [{"uuid": "skin", "displayName": "Skin"}]}]
 
         service._fetch_data = fetch_weapons
-        service._accessories[("sprays", "old")] = None
+        service._accessories["sprays", "old"] = None
         service._buddy_catalog = {}
         worker_started = asyncio.Event()
         release_worker = asyncio.Event()
@@ -1389,12 +1393,12 @@ async def test_version_refresh_still_runs_the_catalog_when_the_version_fails():
             alert_time_utc=utc_time(0, 0),
             log_flush_interval_seconds=10,
         ),
-        auth=NS(refresh_version=AsyncMock(side_effect=HTTPFailure("synthetic"))),
+        auth=NS(refresh_version=AsyncMock(side_effect=HTTPFailureError("synthetic"))),
         shop=NS(prune_expired=Mock()),
         catalog=NS(refresh=catalog_refresh, refresh_game_metadata=AsyncMock()),
     )
 
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await TasksCog.version_refresh.coro(TasksCog(bot))
 
     catalog_refresh.assert_awaited_once_with(check_version=True, version=None)
@@ -1404,6 +1408,7 @@ async def test_maps_index_asset_paths_and_identifiers(tmp_path):
     """Match details send a map asset path, so both forms must resolve."""
 
     async def request(*args, **kwargs):
+        await asyncio.sleep(0)
         return NS(
             status=200,
             data={
@@ -1432,6 +1437,7 @@ async def test_game_metadata_is_reused_after_a_restart(tmp_path):
     """Saved map data must load without another VALORANT-API request."""
 
     async def request(*args, **kwargs):
+        await asyncio.sleep(0)
         return NS(
             status=200,
             data={
@@ -1486,6 +1492,7 @@ async def test_stale_saved_game_metadata_is_refetched(tmp_path, monkeypatch):
     )
 
     async def request(*args, **kwargs):
+        await asyncio.sleep(0)
         return NS(
             status=200,
             data={
@@ -1549,6 +1556,7 @@ async def test_current_act_joins_the_parent_season_name():
     end = (now + timedelta(days=1)).isoformat().replace("+00:00", "Z")
 
     async def request(*args, **kwargs):
+        await asyncio.sleep(0)
         return NS(
             status=200,
             data={
@@ -1576,6 +1584,7 @@ async def test_a_drop_while_saving_does_not_restore_the_snapshot(tmp_path):
     path = tmp_path / "game_metadata.json"
 
     async def request(*args, **kwargs):
+        await asyncio.sleep(0)
         return NS(
             status=200,
             data={
@@ -1611,6 +1620,7 @@ async def test_refresh_game_metadata_fetches_every_document(tmp_path):
     urls: list[str] = []
 
     async def request(_method, url, **kwargs):
+        await asyncio.sleep(0)
         urls.append(url)
         if "competitivetiers" in url:
             return NS(
@@ -1658,10 +1668,11 @@ async def test_a_failed_game_metadata_refresh_keeps_the_cached_document(tmp_path
     calls = 0
 
     async def request(*args, **kwargs):
+        await asyncio.sleep(0)
         nonlocal calls
         calls += 1
         if calls > 1:
-            raise HTTPFailure("synthetic outage")
+            raise HTTPFailureError("synthetic outage")
         return NS(
             status=200,
             data={
@@ -1693,6 +1704,7 @@ async def test_weapons_are_indexed_and_survive_a_restart(tmp_path):
     """The weapon index keeps names, categories, and default skins across restarts."""
 
     async def request(_method, url, **kwargs):
+        await asyncio.sleep(0)
         if url.endswith("/version"):
             return NS(status=200, data={"data": {"manifestId": "manifest-1"}})
         if "/weapons?" in url:

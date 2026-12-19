@@ -10,12 +10,15 @@ import statistics
 import sys
 import time
 import tracemalloc
+from collections.abc import Awaitable, Callable
 from pathlib import Path
+from typing import Never
 from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 from uuid import uuid4
 
 import asyncpg
 from tortoise import Tortoise, connections
+
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -81,11 +84,15 @@ async def benchmark(users: int, invocations: int, repeats: int) -> dict:
         class SyntheticShop:
             """Supply fixed shops without contacting Riot or delivering Discord messages."""
 
-            async def storefront(self, account, *, use_cache):
+            async def storefront(
+                self, account: Account, *, use_cache: bool
+            ) -> ShopData:
+                del account, use_cache
                 await asyncio.sleep(0)
                 return shop_data
 
-        async def never_send(*args):
+        async def never_send(*_args: object) -> Never:
+            await asyncio.sleep(0)
             raise AssertionError("Dry-run benchmark attempted delivery")
 
         connection = connections.get("default")
@@ -93,13 +100,17 @@ async def benchmark(users: int, invocations: int, repeats: int) -> dict:
         for name in ("execute_query", "execute_query_dict"):
             original = getattr(connection, name)
 
-            async def counted(*args, _original=original, **kwargs):
+            async def counted(
+                *args: object,
+                _original: Callable[..., Awaitable[object]] = original,
+                **kwargs: object,
+            ) -> object:
                 queries[0] += 1
                 return await _original(*args, **kwargs)
 
             setattr(connection, name, counted)
 
-        async def alerts():
+        async def alerts() -> None:
             summary = await run_daily_alerts(
                 SyntheticShop(),
                 alert_concurrency=10,
@@ -159,7 +170,7 @@ async def benchmark(users: int, invocations: int, repeats: int) -> dict:
             plan = json.loads(
                 await admin.fetchval(
                     # The column comes only from the fixed tuple above, never input.
-                    f'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT command, COUNT(id) FROM commandinvocation WHERE "{scope}" = 1 GROUP BY command'  # noqa: S608
+                    f'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT command, COUNT(id) FROM commandinvocation WHERE "{scope}" = 1 GROUP BY command'  # ruff: ignore[hardcoded-sql-expression]
                 )
             )[0]
             results[scope + "_plan"] = {

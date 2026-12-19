@@ -25,9 +25,10 @@ from ..database import (
 from ..health import JobHealth
 from ..localization import BotFraggTranslator
 from ..services.accounts import count_registered_users
-from ..services.http import HTTPFailure
+from ..services.http import HTTPFailureError
 from ..views import timestamp
 from ..views.ui import embed, error, link_buttons, translated, view
+
 
 log = logging.getLogger(__name__)
 
@@ -262,7 +263,7 @@ class ExtraCog(commands.Cog):
                                 "X-GitHub-Api-Version": "2022-11-28",
                             },
                         )
-                    except HTTPFailure:
+                    except HTTPFailureError:
                         response = None
                         log.warning(
                             "Could not fetch the recent GitHub commits", exc_info=True
@@ -317,9 +318,7 @@ class ExtraCog(commands.Cog):
             age = ""
             if isinstance(commit_date, str):
                 try:
-                    committed = datetime.fromisoformat(
-                        commit_date.replace("Z", "+00:00")
-                    )
+                    committed = datetime.fromisoformat(commit_date)
                     age = " · " + self.bot.translator.text(
                         locale, "botinfo-commit-date", timestamp=timestamp(committed)
                     )
@@ -547,7 +546,19 @@ class ExtraCog(commands.Cog):
         channel_id = self.bot.config.shard_status_channel_id
         if not channel_id:
             return
-        try:
+
+        async def edit_saved_status(
+            channel: discord.abc.Messageable, message_id: int, card: discord.Embed
+        ) -> bool:
+            try:
+                message = await channel.fetch_message(message_id)
+                await message.edit(embed=card)
+            except discord.NotFound:
+                return False
+            else:
+                return True
+
+        async def update_status() -> None:
             channel = self.bot.get_channel(channel_id) or await self.bot.fetch_channel(
                 channel_id
             )
@@ -573,21 +584,20 @@ class ExtraCog(commands.Cog):
                 self._pending_status_message = None
             else:
                 saved_message_id = await get_shard_status_message_id(channel_id)
-            if saved_message_id:
-                try:
-                    message = await channel.fetch_message(saved_message_id)
-                    await message.edit(embed=card)
-                    return
-                except discord.NotFound:
-                    pass
+            if saved_message_id and await edit_saved_status(
+                channel, saved_message_id, card
+            ):
+                return
             message = await channel.send(embed=card)
             self._pending_status_message = message.id
             await save_shard_status_message(channel_id, message.id)
             self._pending_status_message = None
+
+        try:
+            await update_status()
         except discord.HTTPException:
             self.job_health.failure("shard_status")
             log.warning("Could not update the shard status message", exc_info=True)
-            return
 
     @shard_status.before_loop
     async def before_shard_status(self) -> None:

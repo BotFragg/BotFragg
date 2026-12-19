@@ -18,16 +18,16 @@ from ...services.accounts import (
     list_accounts,
     selected_account,
 )
-from ...services.auth import AuthenticationRequired
+from ...services.auth import AuthenticationRequiredError
 from ...services.catalog import Bundle
-from ...services.http import HTTPFailure
-from ...services.quotas import QuotaExceeded
+from ...services.http import HTTPFailureError
+from ...services.quotas import QuotaExceededError
 from ...services.shop import (
     AccessoryOffer,
     FeaturedBundle,
     FeaturedBundleItem,
     ShopData,
-    ShopUnavailable,
+    ShopUnavailableError,
 )
 from ...views import (
     OwnedActionButton,
@@ -54,6 +54,7 @@ from ...views.ui import (
     view,
 )
 from ...views.video_menus import SHOP_VIDEO_MENU, open_video_menu, send_video
+
 
 log = logging.getLogger(__name__)
 
@@ -105,10 +106,10 @@ class ShopCog(commands.Cog):
             data = await self.bot.shop.storefront(
                 account, quota_user_id=interaction.user.id
             )
-        except QuotaExceeded as exc:
+        except QuotaExceededError as exc:
             await quota_error(interaction, exc.retry_after)
             return
-        except (AuthenticationRequired, ShopUnavailable) as exc:
+        except (AuthenticationRequiredError, ShopUnavailableError) as exc:
             await error(interaction, exc)
             return
         vp = await self.bot.emoji_service.currency("vp") or "VP"
@@ -239,10 +240,10 @@ class ShopCog(commands.Cog):
             data = await self.bot.shop.storefront(
                 account, quota_user_id=interaction.user.id
             )
-        except QuotaExceeded as exc:
+        except QuotaExceededError as exc:
             await quota_error(interaction, exc.retry_after)
             return
-        except (AuthenticationRequired, ShopUnavailable) as exc:
+        except (AuthenticationRequiredError, ShopUnavailableError) as exc:
             await error(interaction, exc)
             return
         embeds, controls = await self.featured_bundles_view(
@@ -407,7 +408,7 @@ class ShopCog(commands.Cog):
                 accessory = await self.bot.catalog.accessory(
                     item.item_type_id, item.item_id
                 )
-            except HTTPFailure as exc:
+            except HTTPFailureError as exc:
                 log.warning(
                     "Could not fetch featured bundle item metadata "
                     "(type=%s, id=%s): %s",
@@ -540,12 +541,17 @@ class ShopCog(commands.Cog):
             data = await self.bot.shop.storefront(
                 account, quota_user_id=interaction.user.id
             )
-        except QuotaExceeded as exc:
+        except QuotaExceededError as exc:
             await quota_error(interaction, exc.retry_after)
             return
-        except (AuthenticationRequired, ShopUnavailable) as exc:
+        except (AuthenticationRequiredError, ShopUnavailableError) as exc:
             await error(interaction, exc)
             return
+        currency = ""
+        accounts: list[Account] = []
+        accessory_offers: list[AccessoryOffer] = []
+        embeds: list[discord.Embed] = []
+        controls = view()
         if mode == "bundles":
             embeds, controls = await self.featured_bundles_view(
                 data,
@@ -568,7 +574,7 @@ class ShopCog(commands.Cog):
             if mode == "accessory":
                 try:
                     accessory_offers = await self.bot.shop.accessory_offers(data)
-                except HTTPFailure as exc:
+                except HTTPFailureError as exc:
                     await error(interaction, exc)
                     return
         viewer = await account_viewer(interaction, account)
@@ -716,10 +722,10 @@ class ShopCog(commands.Cog):
             data = await self.bot.shop.storefront(
                 account, quota_user_id=interaction.user.id
             )
-        except QuotaExceeded as exc:
+        except QuotaExceededError as exc:
             await quota_error(interaction, exc.retry_after)
             return
-        except (AuthenticationRequired, ShopUnavailable) as exc:
+        except (AuthenticationRequiredError, ShopUnavailableError) as exc:
             await error(interaction, exc)
             return
         if not any(offer.id == bundle_id for offer in data.featured_bundles):
@@ -803,10 +809,10 @@ class NightMarketCog(commands.Cog):
             data = await self.bot.shop.storefront(
                 account, quota_user_id=interaction.user.id
             )
-        except QuotaExceeded as exc:
+        except QuotaExceededError as exc:
             await quota_error(interaction, exc.retry_after)
             return
-        except (AuthenticationRequired, ShopUnavailable) as exc:
+        except (AuthenticationRequiredError, ShopUnavailableError) as exc:
             await error(interaction, exc)
             return
         if data.night_market_incomplete:
@@ -860,7 +866,7 @@ class BalanceCog(commands.Cog):
             return
         try:
             wallet = await self.bot.shop.wallet(account)
-        except (AuthenticationRequired, ShopUnavailable) as exc:
+        except (AuthenticationRequiredError, ShopUnavailableError) as exc:
             await error(interaction, exc)
             return
         currencies = {

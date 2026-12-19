@@ -11,6 +11,7 @@ from urllib.parse import urlsplit
 from cryptography.fernet import Fernet
 from dotenv import load_dotenv
 
+
 ROOT = Path(__file__).resolve().parent.parent
 load_dotenv(Path.cwd() / ".env")
 load_dotenv(ROOT / ".env")
@@ -134,10 +135,12 @@ class Settings:
         Args:
             require_secrets: Require the Discord token and Fernet encryption key.
 
-        Returns:
+        Returns
+        -------
             A validated settings instance for the current process.
 
-        Raises:
+        Raises
+        ------
             ValueError: If an environment value is malformed or required data is missing.
         """
         app_env = os.getenv("APP_ENV", "development").strip().lower()

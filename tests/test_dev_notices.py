@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, Mock
 
@@ -194,6 +195,7 @@ async def test_maintenance_write_failure_keeps_the_cache(
     await service.set_maintenance(enabled=True, reason="Hotfix", updated_by=1)
 
     async def fail(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise DBConnectionError("synthetic database failure")
 
     monkeypatch.setattr(DevMaintenance, "update_or_create", fail)
@@ -215,6 +217,7 @@ async def test_publish_write_failure_keeps_the_cached_announcement(
     first = await service.publish("first", created_by=1)
 
     async def fail(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise DBConnectionError("synthetic database failure")
 
     monkeypatch.setattr(DevAnnouncement, "create", fail)
@@ -243,6 +246,7 @@ async def test_mark_read_write_failure_raises(
     newest = await service.publish("notice", created_by=1)
 
     async def fail(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise error
 
     monkeypatch.setattr(DevAnnouncementRead, "get_or_create", fail)
@@ -260,6 +264,7 @@ async def test_load_failure_fails_open(monkeypatch: pytest.MonkeyPatch) -> None:
     service._latest_announcement = DevAnnouncement(id=1, message="stale", created_by=1)
 
     async def fail(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise DBConnectionError("synthetic database failure")
 
     monkeypatch.setattr(DevMaintenance, "get_or_none", fail)
@@ -280,6 +285,7 @@ async def test_pending_announcement_failure_fails_open(
     await service.publish("notice", created_by=1)
 
     async def fail(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise DBConnectionError("synthetic database failure")
 
     monkeypatch.setattr(DevAnnouncementRead, "exists", fail)
@@ -382,6 +388,7 @@ async def test_allow_refreshes_the_ban_cache_before_checking() -> None:
     calls: list[str] = []
 
     async def refresh() -> None:
+        await asyncio.sleep(0)
         calls.append("refresh")
 
     def is_banned(user_id: int, guild_id: int | None) -> bool:
@@ -476,6 +483,7 @@ async def test_allow_fails_closed_when_the_ban_reply_cannot_be_sent(
     interaction, response, _ = _interaction()
 
     async def fail(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise RuntimeError("synthetic response failure")
 
     monkeypatch.setattr(response, "send_message", fail)
@@ -614,6 +622,7 @@ async def test_deliver_swallows_delivery_errors(
     interaction, response, _ = _interaction()
 
     async def fail(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise RuntimeError("synthetic delivery failure")
 
     monkeypatch.setattr(response, "send_message", fail)
@@ -665,12 +674,14 @@ async def test_tree_gate_blocks_before_the_command_body_runs() -> None:
     @tree.command(name="ping", description="Ping")
     async def ping(interaction: discord.Interaction) -> None:
         """Record that the command body ran."""
+        await asyncio.sleep(0)
         nonlocal ran
         ran = True
 
     seen: list[bool] = []
 
     async def refuse(interaction: SimpleNamespace) -> bool:
+        await asyncio.sleep(0)
         seen.append(interaction.response.is_done())
         return False
 
@@ -837,6 +848,7 @@ async def test_locale_write_failure_does_not_skip_the_announcement(
     interaction.command = SimpleNamespace(qualified_name="ping")
 
     async def fail(_user_id: int, _locale: str) -> None:
+        await asyncio.sleep(0)
         raise RuntimeError("synthetic locale failure")
 
     monkeypatch.setattr("src.bot.record_user_locale", fail)

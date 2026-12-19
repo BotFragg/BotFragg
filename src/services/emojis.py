@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import logging
 import time
+from itertools import starmap
 from pathlib import Path
 from weakref import WeakValueDictionary
 
@@ -12,6 +13,7 @@ import discord
 
 from ..config import ROOT
 from .http import DISCORD_HTTP_ERRORS
+
 
 log = logging.getLogger(__name__)
 
@@ -128,7 +130,7 @@ class ApplicationEmojiService:
             async with semaphore:
                 await self._get_or_create(name, ROOT / "assets" / filename)
 
-        await asyncio.gather(*(create(name, filename) for name, filename in pending))
+        await asyncio.gather(*starmap(create, pending))
 
     def rank_emoji(self, tier: int | None) -> str:
         """Return the cached application emoji for a competitive tier, if available."""

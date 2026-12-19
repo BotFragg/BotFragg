@@ -14,6 +14,7 @@ from tortoise.exceptions import DBConnectionError
 from .config import ROOT, Settings, settings
 from .models import ShardStatusMessage
 
+
 TRANSIENT_DATABASE_ERRORS = (
     ConnectionError,
     TimeoutError,

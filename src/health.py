@@ -7,10 +7,11 @@ import logging
 import math
 import tempfile
 import time
-from collections.abc import Iterator
+from collections.abc import Generator
 from contextlib import contextmanager
 from dataclasses import dataclass, field
 from pathlib import Path
+
 
 # ponytail: one bot per container; use per-instance paths if processes are co-located.
 HEALTH_PATH = Path(tempfile.gettempdir()) / "botfragg-health.json"
@@ -37,7 +38,7 @@ class JobHealth:
         log.warning(f"{label} failed ({self.failures} failures)")
 
     @contextmanager
-    def track(self, name: str) -> Iterator[None]:
+    def track(self, name: str) -> Generator[None]:
         """Measure one attempt; exceptions and cancellation never count as success."""
         started = time.monotonic()
         failures = self.failures

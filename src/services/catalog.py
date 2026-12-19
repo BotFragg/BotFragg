@@ -5,7 +5,8 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
-import os
+import operator
+import pathlib
 import time
 from dataclasses import asdict, dataclass, field
 from datetime import UTC, datetime
@@ -15,8 +16,9 @@ from weakref import WeakValueDictionary
 from rapidfuzz import fuzz, process, utils
 
 from ..config import ROOT
-from .http import HTTPClient, HTTPFailure
+from .http import HTTPClient, HTTPFailureError
 from .riot_values import parse_datetime
+
 
 ENGLISH_LOCALE = "en-US"
 MISSION_METADATA_TTL = 1800
@@ -114,7 +116,7 @@ def _catalog_rows(value: Any, label: str) -> list[dict[str, Any]]:
     if value is None:
         return []
     if not isinstance(value, list) or any(not isinstance(row, dict) for row in value):
-        raise HTTPFailure(f"Invalid catalog {label}")
+        raise HTTPFailureError(f"Invalid catalog {label}")
     for row in value:
         for key in (
             "uuid",
@@ -131,7 +133,7 @@ def _catalog_rows(value: Any, label: str) -> list[dict[str, Any]]:
             "streamedVideo",
         ):
             if row.get(key) is not None and not isinstance(row[key], str):
-                raise HTTPFailure(f"Invalid catalog {label} {key}")
+                raise HTTPFailureError(f"Invalid catalog {label} {key}")
     return value
 
 
@@ -398,7 +400,7 @@ class CatalogService:
         except FileNotFoundError:
             await self.refresh()
             return
-        except OSError, UnicodeError, ValueError:
+        except OSError, UnicodeError, ValueError, TypeError:
             log.warning(
                 "Cached VALORANT catalog is unreadable; fetching a fresh snapshot",
                 exc_info=True,
@@ -421,12 +423,12 @@ class CatalogService:
             else None
         )
         if version_response.status != 200 or not isinstance(version_data, dict):
-            raise HTTPFailure("Invalid VALORANT catalog version response")
+            raise HTTPFailureError("Invalid VALORANT catalog version response")
         current_version = (
             version_data.get("manifestId") or version_data.get("version") or ""
         )
         if not isinstance(current_version, str) or not current_version:
-            raise HTTPFailure("Invalid VALORANT catalog version identifier")
+            raise HTTPFailureError("Invalid VALORANT catalog version identifier")
         return current_version
 
     async def refresh(
@@ -465,13 +467,17 @@ class CatalogService:
                 if skin.price is not None:
                     previous_prices[skin.uuid] = skin.price
             saved = False
-            try:
+
+            async def perform_refresh() -> None:
+                nonlocal saved
                 weapons = await self._fetch_data("weapons")
                 bundles = await self._fetch_data("bundles")
                 self._build(weapons, bundles)
                 self.update_prices(previous_prices)
                 if not self.skins or not self.bundles:
-                    raise HTTPFailure("VALORANT catalog contained no skins or bundles")
+                    raise HTTPFailureError(
+                        "VALORANT catalog contained no skins or bundles"
+                    )
                 self.version = current_version
                 self._cache_format = CATALOG_FORMAT_VERSION
                 snapshot = await asyncio.to_thread(self._serialize)
@@ -501,6 +507,9 @@ class CatalogService:
                         await self._drop_game_metadata()
                 if saved:
                     self._loaded = True
+
+            try:
+                await perform_refresh()
             except Exception, asyncio.CancelledError:
                 if not saved:
                     (
@@ -520,10 +529,10 @@ class CatalogService:
             "GET", f"https://valorant-api.com/v1/{kind}?language=all"
         )
         if response.status != 200 or not isinstance(response.data, dict):
-            raise HTTPFailure(f"Could not fetch the {kind} catalog")
+            raise HTTPFailureError(f"Could not fetch the {kind} catalog")
         data = response.data.get("data")
         if not isinstance(data, list) or not data:
-            raise HTTPFailure(f"Invalid or empty {kind} catalog response")
+            raise HTTPFailureError(f"Invalid or empty {kind} catalog response")
         return _catalog_rows(data, kind)
 
     async def mission_metadata(
@@ -548,7 +557,7 @@ class CatalogService:
                     "GET",
                     "https://valorant-api.com/v1/missions?language=all",
                 )
-            except HTTPFailure:
+            except HTTPFailureError:
                 self._mission_metadata_retry_at = (
                     time.monotonic() + MISSION_METADATA_RETRY_SECONDS
                 )
@@ -606,7 +615,7 @@ class CatalogService:
                 response = await self.http.request(
                     "GET", f"https://valorant-api.com/v1/{endpoint}?language=all"
                 )
-            except HTTPFailure:
+            except HTTPFailureError:
                 self._game_document_retry_at[key] = now + GAME_METADATA_RETRY_SECONDS
                 log.warning("Could not refresh %s metadata", endpoint, exc_info=True)
                 # Serve the stale copy rather than blanking the card.
@@ -690,7 +699,7 @@ class CatalogService:
         self._game_metadata_path.parent.mkdir(parents=True, exist_ok=True)
         temporary = self._game_metadata_path.with_suffix(".tmp")
         temporary.write_text(payload, encoding="utf-8")
-        os.replace(temporary, self._game_metadata_path)
+        pathlib.Path(temporary).replace(self._game_metadata_path)
 
     def _unlink_game_metadata(self) -> None:
         """Remove the saved game-metadata snapshot when it is no longer valid."""
@@ -829,7 +838,7 @@ class CatalogService:
                 )
             for raw in _catalog_rows(weapon.get("skins"), "skins"):
                 if not raw.get("uuid"):
-                    raise HTTPFailure("Missing catalog skin identifier")
+                    raise HTTPFailureError("Missing catalog skin identifier")
                 levels = _catalog_rows(raw.get("levels"), "levels")
                 chromas = _catalog_rows(raw.get("chromas"), "chromas")
                 offer_uuid = str(
@@ -851,7 +860,7 @@ class CatalogService:
         bundle_map: dict[str, Bundle] = {}
         for raw in _catalog_rows(bundles, "bundles"):
             if not raw.get("uuid"):
-                raise HTTPFailure("Missing catalog bundle identifier")
+                raise HTTPFailureError("Missing catalog bundle identifier")
             names = _localized_values(raw.get("displayName"))
             subtitles = _localized_values(raw.get("displayNameSubText"))
             descriptions = _localized_values(
@@ -919,25 +928,29 @@ class CatalogService:
             if key in self._accessories:
                 return self._accessories[key]
             if time.monotonic() < self._accessory_retry_at.get(key, 0.0):
-                raise HTTPFailure("Could not fetch accessory metadata")
+                raise HTTPFailureError("Could not fetch accessory metadata")
             generation = self._accessory_generation
-            try:
+
+            async def fetch_accessory() -> Accessory | None:
                 response = await self.http.request(
                     "GET",
                     f"https://valorant-api.com/v1/{endpoint}/{uuid}?language=all",
                 )
                 if response.status == 404:
-                    accessory = None
-                else:
-                    if response.status != 200 or not isinstance(response.data, dict):
-                        raise HTTPFailure("Could not fetch accessory metadata")
-                    raw = response.data.get("data")
-                    if not isinstance(raw, dict):
-                        raise HTTPFailure("Invalid accessory metadata")
-                    accessory = self._accessory_from_data(endpoint, raw)
-                    if accessory is not None:
-                        accessory.price = self._item_prices.get(str(uuid).lower())
-            except HTTPFailure:
+                    return None
+                if response.status != 200 or not isinstance(response.data, dict):
+                    raise HTTPFailureError("Could not fetch accessory metadata")
+                raw = response.data.get("data")
+                if not isinstance(raw, dict):
+                    raise HTTPFailureError("Invalid accessory metadata")
+                result = self._accessory_from_data(endpoint, raw)
+                if result is not None:
+                    result.price = self._item_prices.get(str(uuid).lower())
+                return result
+
+            try:
+                accessory = await fetch_accessory()
+            except HTTPFailureError:
                 if generation == self._accessory_generation:
                     self._accessory_retry_at[key] = (
                         time.monotonic() + ACCESSORY_METADATA_RETRY_SECONDS
@@ -955,9 +968,10 @@ class CatalogService:
             async with self._buddy_catalog_lock:
                 if self._buddy_catalog is None:
                     if time.monotonic() < self._buddy_retry_at:
-                        raise HTTPFailure("Could not fetch the gun buddy catalog")
+                        raise HTTPFailureError("Could not fetch the gun buddy catalog")
                     generation = self._accessory_generation
-                    try:
+
+                    async def fetch_buddies() -> dict[str, Accessory]:
                         response = await self.http.request(
                             "GET",
                             "https://valorant-api.com/v1/buddies?language=all",
@@ -969,8 +983,10 @@ class CatalogService:
                             else None
                         )
                         if not isinstance(rows, list):
-                            raise HTTPFailure("Could not fetch the gun buddy catalog")
-                        buddies: dict[str, Accessory] = {}
+                            raise HTTPFailureError(
+                                "Could not fetch the gun buddy catalog"
+                            )
+                        known: dict[str, Accessory] = {}
                         for buddy in _catalog_rows(rows, "buddies"):
                             names = _localized_values(buddy.get("displayName"))
                             name = localized_text(names, ENGLISH_LOCALE)
@@ -978,7 +994,7 @@ class CatalogService:
                             buddy_uuid = str(buddy.get("uuid") or "")
                             if buddy_uuid:
                                 buddy_key = buddy_uuid.lower()
-                                buddies[buddy_key] = Accessory(
+                                known[buddy_key] = Accessory(
                                     name,
                                     base_icon,
                                     names=names,
@@ -990,15 +1006,21 @@ class CatalogService:
                                 if not level.get("uuid"):
                                     continue
                                 level_key = str(level["uuid"]).lower()
-                                buddies[level_key] = Accessory(
+                                known[level_key] = Accessory(
                                     name,
                                     level.get("displayIcon") or base_icon,
                                     names=names,
                                     price=self._item_prices.get(level_key),
                                 )
-                        if not buddies:
-                            raise HTTPFailure("Gun buddy catalog contained no entries")
-                    except HTTPFailure:
+                        if not known:
+                            raise HTTPFailureError(
+                                "Gun buddy catalog contained no entries"
+                            )
+                        return known
+
+                    try:
+                        buddies = await fetch_buddies()
+                    except HTTPFailureError:
                         if generation == self._accessory_generation:
                             self._buddy_retry_at = (
                                 time.monotonic() + ACCESSORY_METADATA_RETRY_SECONDS
@@ -1070,7 +1092,7 @@ class CatalogService:
             ):
                 if score >= min_score:
                     scores[uuid] = max(score, scores.get(uuid, 0))
-        matches = sorted(scores.items(), key=lambda match: match[1], reverse=True)
+        matches = sorted(scores.items(), key=operator.itemgetter(1), reverse=True)
         return [self.skins[uuid] for uuid, _ in matches[:limit]]
 
     def update_prices(self, prices: dict[str, int]) -> bool:
@@ -1130,19 +1152,19 @@ class CatalogService:
         self.path.parent.mkdir(parents=True, exist_ok=True)
         temporary = self.path.with_suffix(".tmp")
         temporary.write_text(snapshot, "utf-8")
-        os.replace(temporary, self.path)
+        pathlib.Path(temporary).replace(self.path)
 
     def _deserialize(self, raw: dict[str, Any]) -> None:
         """Restore catalog records and prices from a snapshot and rebuild indexes."""
         if not isinstance(raw, dict):
-            raise ValueError("Invalid catalog snapshot")
+            raise TypeError("Invalid catalog snapshot")
         version = raw.get("version", "")
         cache_format = raw.get("format_version", 0)
         if not isinstance(version, str) or type(cache_format) is not int:
             raise ValueError("Invalid catalog version")
         raw_prices = raw.get("prices", {})
         if not isinstance(raw_prices, dict):
-            raise ValueError("Invalid catalog prices")
+            raise TypeError("Invalid catalog prices")
         prices: dict[str, int] = {}
         for item_id, price in raw_prices.items():
             if (

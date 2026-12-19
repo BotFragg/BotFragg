@@ -6,7 +6,9 @@ import argparse
 import ast
 import re
 import textwrap
+from collections.abc import Iterator
 from pathlib import Path
+
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "docs" / "api-reference.md"
@@ -29,7 +31,9 @@ def _python_files() -> list[Path]:
     return sorted(paths, key=lambda path: path.relative_to(ROOT).as_posix())
 
 
-def _definitions(node: ast.AST, scope: tuple[str, ...] = ()):
+def _definitions(
+    node: ast.AST, scope: tuple[str, ...] = ()
+) -> Iterator[tuple[ast.AST, str, tuple[str, ...]]]:
     """Yield named classes and functions declared at module or class scope."""
     for child in ast.iter_child_nodes(node):
         if isinstance(child, ast.ClassDef):

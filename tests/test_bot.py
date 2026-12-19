@@ -36,7 +36,7 @@ from src.cogs.valorant.shop import (
 from src.cogs.valorant.status import StatusCog
 from src.config import Settings
 from src.localization import BotFraggTranslator
-from src.services.http import HTTPFailure
+from src.services.http import HTTPFailureError
 from src.services.quotas import CommandQuota
 from tests.helpers import (
     TEST_TRANSLATOR,
@@ -348,10 +348,12 @@ async def test_bot_stops_extensions_before_closing_shared_resources(
 
     async def close_database() -> None:
         """Record database shutdown during bot cleanup."""
+        await asyncio.sleep(0)
         events.append("database")
 
     async def close_discord(_bot) -> None:
         """Record Discord client shutdown during bot cleanup."""
+        await asyncio.sleep(0)
         events.append("extensions")
 
     monkeypatch.setattr("src.bot.close_database", close_database)
@@ -428,6 +430,7 @@ async def test_ping_uses_database_probe_and_keeps_latency_embed(
 
     async def ping_database() -> None:
         """Stub and record the database health check."""
+        await asyncio.sleep(0)
         nonlocal probed
         probed = True
 
@@ -467,6 +470,7 @@ async def test_ping_reports_an_unavailable_database(
 
     async def unavailable() -> None:
         """Fail the way a closed pool or refused connection does."""
+        await asyncio.sleep(0)
         raise DBConnectionError("synthetic outage")
 
     if failure == "stalled":
@@ -503,26 +507,31 @@ async def test_setup_hook_passes_bot_settings_to_database(
 
     async def connect_database(settings: Settings, *, generate_schemas: bool) -> None:
         """Capture the settings passed to database initialization."""
+        await asyncio.sleep(0)
         setup_order.append("database")
         database_call["settings"] = settings
         database_call["generate_schemas"] = generate_schemas
 
     async def load_notices() -> None:
         """Record the notice-state load that follows database initialization."""
+        await asyncio.sleep(0)
         setup_order.append("notices")
 
     async def load_moderation() -> None:
         """Record the moderation-state load that follows the notice state."""
+        await asyncio.sleep(0)
         setup_order.append("moderation")
 
     async def no_op(*args: object, **kwargs: object) -> None:
         """Provide an intentionally empty callback for this test."""
-        return None
+        await asyncio.sleep(0)
+        return
 
     loaded_prices = {"skin": 1775}
 
     async def load_prices() -> dict[str, int]:
         """Return a persisted price for catalog initialization verification."""
+        await asyncio.sleep(0)
         setup_order.append("prices")
         return loaded_prices
 
@@ -536,6 +545,7 @@ async def test_setup_hook_passes_bot_settings_to_database(
 
     async def save_snapshot() -> None:
         """Record persistence of prices loaded during startup."""
+        await asyncio.sleep(0)
         nonlocal saved_snapshot
         saved_snapshot = True
 
@@ -568,6 +578,7 @@ async def test_guild_log_transport_failure_does_not_escape(monkeypatch):
     """A dropped connection while resolving the log channel must not raise."""
 
     async def fail(*_args, **_kwargs):
+        await asyncio.sleep(0)
         raise aiohttp.ServerDisconnectedError("synthetic")
 
     bot = SimpleNamespace(
@@ -712,7 +723,7 @@ async def test_botinfo_retries_soon_after_a_failed_fetch(monkeypatch):
 
     bot = SimpleNamespace(
         riot_http=SimpleNamespace(
-            request=AsyncMock(side_effect=HTTPFailure("synthetic outage"))
+            request=AsyncMock(side_effect=HTTPFailureError("synthetic outage"))
         ),
         translator=BotFraggTranslator(),
     )
@@ -724,7 +735,7 @@ async def test_botinfo_retries_soon_after_a_failed_fetch(monkeypatch):
     assert summary == bot.translator.text(
         discord.Locale.american_english, "botinfo-commits-unavailable"
     )
-    assert cog._latest_updates_expires == 1000.0 + GITHUB_RETRY_SECONDS
+    assert cog._latest_updates_expires == pytest.approx(1000.0 + GITHUB_RETRY_SECONDS)
 
 
 def test_botinfo_numbers_use_the_locale_grouping() -> None:
@@ -766,7 +777,7 @@ async def test_help_fetches_command_mentions_once():
         user=SimpleNamespace(
             id=1, display_avatar=SimpleNamespace(url="https://example.com/a.png")
         ),
-        tree=SimpleNamespace(fetch_commands=fetch, walk_commands=lambda: []),
+        tree=SimpleNamespace(fetch_commands=fetch, walk_commands=list),
         translator=BotFraggTranslator(),
         config=SimpleNamespace(support_url=None, vote_url=None, website_url=None),
     )

@@ -17,8 +17,9 @@ from .auth import (
     request_many_with_claims_repair,
     request_with_claims_repair,
 )
-from .http import HTTPClient, HTTPFailure, HTTPResult
+from .http import HTTPClient, HTTPFailureError, HTTPResult
 from .riot_values import identifier, nonnegative
+
 
 log = logging.getLogger(__name__)
 
@@ -28,7 +29,7 @@ RECENT_MATCH_LIMIT = 4
 NEGATIVE_CACHE_SECONDS = 30
 
 
-class MatchesUnavailable(RuntimeError):
+class MatchesUnavailableError(RuntimeError):
     """Raised when Riot's match history cannot be loaded."""
 
 
@@ -50,14 +51,14 @@ class PlayerStats:
 
     @property
     def headshot_percent(self) -> int | None:
-        """Return the share of hits that landed on the head, or ``None``."""
+        """Share of hits that landed on the head, or ``None``."""
         if not self.total_hits:
             return None
         return round(self.headshot_hits * 100 / self.total_hits)
 
     @property
     def combat_score(self) -> int | None:
-        """Return the average combat score per round, or ``None``."""
+        """Average combat score per round, or ``None``."""
         if not self.rounds:
             return None
         return round(self.score / self.rounds)
@@ -117,8 +118,8 @@ class MatchesService:
                 if queue is None or queue_id == queue
             ][:limit]
             summaries = await self._summaries_for(account, headers, match_ids)
-        except HTTPFailure as exc:
-            raise MatchesUnavailable("Could not fetch match history") from exc
+        except HTTPFailureError as exc:
+            raise MatchesUnavailableError("Could not fetch match history") from exc
         result: list[MatchSummary] = []
         for summary in summaries:
             player = summary.player(account.puuid)
@@ -150,7 +151,7 @@ class MatchesService:
                         headers=request_headers,
                     ),
                 )
-            except HTTPFailure:
+            except HTTPFailureError:
                 self._ranked_retry_at[account.puuid] = now + NEGATIVE_CACHE_SECONDS
                 log.warning("Could not fetch competitive updates", exc_info=True)
                 return {}
@@ -183,7 +184,9 @@ class MatchesService:
             if cached is not None and cached[0] > now:
                 return cached[1]
             if now < self._history_retry_at.get(account.puuid, 0.0):
-                raise MatchesUnavailable("Match history is temporarily unavailable")
+                raise MatchesUnavailableError(
+                    "Match history is temporarily unavailable"
+                )
             response = await request_with_claims_repair(
                 self.auth,
                 account,
@@ -199,7 +202,7 @@ class MatchesService:
             )
             if response.status != 200 or not isinstance(response.data, dict):
                 self._history_retry_at[account.puuid] = now + NEGATIVE_CACHE_SECONDS
-                raise MatchesUnavailable(
+                raise MatchesUnavailableError(
                     f"Riot returned HTTP {response.status} for match history"
                 )
             rows = response.data.get("History")
@@ -260,7 +263,7 @@ class MatchesService:
                                 ),
                             )
                         )
-                    except HTTPFailure:
+                    except HTTPFailureError:
                         # One broken match must not hide the others, so fall back
                         # to fetching them separately.
                         responses = []
@@ -276,7 +279,7 @@ class MatchesService:
                                         ),
                                     )
                                 )
-                            except HTTPFailure:
+                            except HTTPFailureError:
                                 responses.append(None)
                     self._store_summaries(awaiting, responses, found)
         return [found[match_id] for match_id in match_ids if match_id in found]

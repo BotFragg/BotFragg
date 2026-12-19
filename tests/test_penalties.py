@@ -1,5 +1,6 @@
 """Focused tests for the private matchmaking-penalties command."""
 
+import asyncio
 from types import SimpleNamespace
 
 import pytest
@@ -56,6 +57,7 @@ async def test_penalties_command_shows_five_private_rows_and_hides_ign(
 
     async def selected_account(user_id: int) -> Account:
         """Return the configured active Riot account."""
+        await asyncio.sleep(0)
         selected.append(user_id)
         return account
 
@@ -111,7 +113,8 @@ async def test_penalties_command_prompts_unregistered_user_to_log_in(
 
     async def selected_account(_user_id: int) -> None:
         """Return no active account for the unregistered user."""
-        return None
+        await asyncio.sleep(0)
+        return
 
     monkeypatch.setattr(
         "src.cogs.valorant.penalties.selected_account", selected_account
@@ -140,6 +143,7 @@ async def test_penalties_command_reports_empty_results_without_pagination(
 
     async def selected_account(_user_id: int) -> Account:
         """Return the configured active account."""
+        await asyncio.sleep(0)
         return account
 
     class Gameplay:
@@ -177,6 +181,7 @@ async def test_penalties_command_omits_view_for_a_single_page(monkeypatch) -> No
 
     async def selected_account(_user_id: int) -> Account:
         """Return the configured active account."""
+        await asyncio.sleep(0)
         return account
 
     class Gameplay:
@@ -216,6 +221,7 @@ async def test_penalties_page_refetches_original_owned_account_and_edits_message
 
     async def account_for_user(user_id: int, puuid: str) -> Account:
         """Return the account only after checking its owner."""
+        await asyncio.sleep(0)
         resolved.append((user_id, puuid))
         return account
 
@@ -259,7 +265,8 @@ async def test_penalties_page_rejects_an_account_owned_by_someone_else(
 
     async def account_for_user(_user_id: int, _puuid: str) -> None:
         """Reject an account UUID that does not belong to the caller."""
-        return None
+        await asyncio.sleep(0)
+        return
 
     monkeypatch.setattr(
         "src.cogs.valorant.penalties.account_for_user", account_for_user

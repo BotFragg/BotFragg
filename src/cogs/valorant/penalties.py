@@ -12,10 +12,11 @@ from ...bot import BotFraggBot
 from ...localization import BotFraggTranslator
 from ...models import Account
 from ...services.accounts import account_for_user, selected_account
-from ...services.auth import AuthenticationRequired
-from ...services.gameplay import GameplayUnavailable, Penalty
+from ...services.auth import AuthenticationRequiredError
+from ...services.gameplay import GameplayUnavailableError, Penalty
 from ...views import OwnedActionButton, timestamp
 from ...views.ui import EmbedMessage, account_viewer, embed, error, view
+
 
 PENALTIES_PER_PAGE = 5
 
@@ -44,7 +45,7 @@ class PenaltiesCog(commands.Cog):
             return
         try:
             penalties = await self.bot.gameplay.penalties(account)
-        except (AuthenticationRequired, GameplayUnavailable) as exc:
+        except (AuthenticationRequiredError, GameplayUnavailableError) as exc:
             await error(interaction, exc)
             return
 
@@ -107,7 +108,7 @@ class PenaltiesCog(commands.Cog):
             return
         try:
             penalties = await self.bot.gameplay.penalties(account)
-        except (AuthenticationRequired, GameplayUnavailable) as exc:
+        except (AuthenticationRequiredError, GameplayUnavailableError) as exc:
             await error(interaction, exc)
             return
 

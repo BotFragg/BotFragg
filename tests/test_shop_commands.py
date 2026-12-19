@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from datetime import UTC, datetime
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock
 
 import discord
@@ -26,7 +25,7 @@ from src.services.catalog import (
     CatalogService,
     Skin,
 )
-from src.services.quotas import QuotaExceeded
+from src.services.quotas import QuotaExceededError
 from src.services.shop import (
     KC_UUID,
     FeaturedBundle,
@@ -35,8 +34,7 @@ from src.services.shop import (
     ShopData,
     ShopService,
 )
-from src.views import OwnedSelect, timestamp
-from src.views import shop as shop_views
+from src.views import OwnedSelect, shop as shop_views, timestamp
 from src.views.shop import add_skin_selector, offer_cards
 from src.views.ui import _account_display_name
 from tests.helpers import (
@@ -319,7 +317,7 @@ async def test_shop_skin_menu_selects_tiered_skin_and_returns_private_video() ->
     }
 
 
-async def test_daily_shop_view_includes_only_its_offers_in_skin_menu() -> None:
+def test_daily_shop_view_includes_only_its_offers_in_skin_menu() -> None:
     """Verify the standard daily shop view exposes its current offer choices."""
     skin = Skin("skin", "offer", "Prime Vandal", None, None)
 
@@ -486,6 +484,7 @@ async def test_bundles_command_renders_live_prices_and_tiered_skin_names(
 
     async def selected_account(_owner_id: int):
         """Return the account fixture used by the command."""
+        await asyncio.sleep(0)
         return account
 
     monkeypatch.setattr(shop_module, "selected_account", selected_account)
@@ -549,7 +548,8 @@ async def test_bundles_reports_missing_account_and_empty_featured_list(
 
     async def selected_account(_owner_id: int):
         """Report that the caller has no linked account for the first request."""
-        return None
+        await asyncio.sleep(0)
+        return
 
     monkeypatch.setattr(shop_module, "selected_account", selected_account)
     unregistered = _localized_interaction(
@@ -567,6 +567,7 @@ async def test_bundles_reports_missing_account_and_empty_featured_list(
 
     async def selected(_owner_id: int):
         """Return the linked account for the empty-list response check."""
+        await asyncio.sleep(0)
         return account
 
     monkeypatch.setattr(shop_module, "selected_account", selected)
@@ -690,9 +691,7 @@ async def test_shop_video_selector_rejects_forged_and_mismatched_values() -> Non
     bot = _localized_bot(
         register_component=lambda *_args: None,
         catalog=SimpleNamespace(
-            get_skin=lambda uuid: {"skin": skin, "other": other, "empty": empty}.get(
-                uuid
-            )
+            get_skin={"skin": skin, "other": other, "empty": empty}.get
         ),
         emoji_service=SimpleNamespace(
             skin_emoji=lambda _tier_uuid: "",
@@ -757,14 +756,17 @@ async def test_nightmarket_command_includes_skin_and_account_menus(
 
     async def selected_account(_owner_id: int) -> SimpleNamespace:
         """Return the account fixture for the Night Market command."""
+        await asyncio.sleep(0)
         return account
 
     async def list_accounts(_owner_id: int) -> list[SimpleNamespace]:
         """Return two accounts so the selector is visible."""
+        await asyncio.sleep(0)
         return [account, other_account]
 
     async def account_for_user(_owner_id: int, puuid: str) -> SimpleNamespace | None:
         """Return the account selected from the Night Market menu."""
+        await asyncio.sleep(0)
         return other_account if puuid == "other" else None
 
     monkeypatch.setattr("src.cogs.valorant.shop.selected_account", selected_account)
@@ -839,6 +841,7 @@ async def test_nightmarket_command_includes_skin_and_account_menus(
 
     async def edit_original_response(**kwargs: object) -> None:
         """Capture the Night Market view rendered after account switching."""
+        await asyncio.sleep(0)
         switched.update(kwargs)
 
     switch_interaction = _localized_interaction(
@@ -945,7 +948,7 @@ async def test_daily_shop_dm_includes_store_controls() -> None:
     )
 
 
-async def test_shop_account_selector_hides_names_when_requested() -> None:
+def test_shop_account_selector_hides_names_when_requested() -> None:
     """Verify that shop account selector hides names when requested."""
     accounts = [
         SimpleNamespace(puuid="one", username="SecretOne#NA"),
@@ -1005,10 +1008,12 @@ async def test_shop_hides_full_in_game_name_when_preference_enabled(
 
     async def get_user(_user_id: int) -> SimpleNamespace:
         """Return the configured user fixture for the requested Discord ID."""
+        await asyncio.sleep(0)
         return SimpleNamespace(hide_ign=True, others_can_view_shop=False)
 
     async def selected_account(_user_id: int) -> SimpleNamespace:
         """Return the configured active account for the command under test."""
+        await asyncio.sleep(0)
         return account
 
     class Shop:
@@ -1074,6 +1079,7 @@ async def test_shop_deletion_cleanup_waits_for_storefront_headers_in_flight() ->
 
     async def fetch(_account, _headers):
         """Return the configured result from the fake query or HTTP client."""
+        await asyncio.sleep(0)
         service._cache[account.puuid] = data
         return data
 
@@ -1148,14 +1154,17 @@ async def test_accessory_shop_renders_catalog_item_and_own_expiry(
 
     async def account_for_user(_owner_id: int, _puuid: str):
         """Return the test account only for the matching user and PUUID."""
+        await asyncio.sleep(0)
         return account
 
     async def list_accounts(_owner_id: int):
         """Return the configured accounts for the requested Discord user."""
+        await asyncio.sleep(0)
         return [account, SimpleNamespace(puuid="two", username="Two#EU")]
 
     async def edit_original_response(*, embeds, view) -> None:
         """Record edits to the fake interaction's original response."""
+        await asyncio.sleep(0)
         rendered["embeds"] = embeds
         rendered["view"] = view
 
@@ -1275,11 +1284,13 @@ async def test_bundle_click_acknowledges_before_the_database_lookup(monkeypatch)
     order: list[str] = []
 
     async def defer(**_kwargs):
+        await asyncio.sleep(0)
         order.append("defer")
 
     async def account_for_user(*_args, **_kwargs):
+        await asyncio.sleep(0)
         order.append("database")
-        return None
+        return
 
     monkeypatch.setattr(shop_module, "account_for_user", account_for_user)
     monkeypatch.setattr(
@@ -1306,10 +1317,12 @@ async def test_balance_uses_the_interaction_locale(monkeypatch):
 
     async def selected_account(_user_id: int):
         """Return the test account without touching the database."""
+        await asyncio.sleep(0)
         return account
 
     async def account_viewer(_interaction, _account):
         """Return the prepared account and its display name."""
+        await asyncio.sleep(0)
         return account, False, "One#NA"
 
     class Shop:
@@ -1346,7 +1359,7 @@ async def test_balance_uses_the_interaction_locale(monkeypatch):
     ]
 
 
-async def test_offer_prices_use_the_interaction_locale():
+def test_offer_prices_use_the_interaction_locale():
     """Prices must use the locale's number grouping, not Python's."""
     skin = Skin("offer", "Prime Vandal", "Prime Vandal", None, None)
     cards = offer_cards(
@@ -1418,14 +1431,14 @@ async def test_user_initiated_shop_commands_pass_the_quota_user(monkeypatch):
 
 
 async def test_shop_mode_reports_a_storefront_quota_block_privately(monkeypatch):
-    """A component click must catch QuotaExceeded before generic dispatch does."""
+    """A component click must catch QuotaExceededError before generic dispatch does."""
     account = SimpleNamespace(puuid="synthetic")
     monkeypatch.setattr(
         shop_module, "account_for_user", AsyncMock(return_value=account)
     )
     bot = _localized_bot(
         register_component=lambda *_args: None,
-        shop=NS(storefront=AsyncMock(side_effect=QuotaExceeded(120))),
+        shop=NS(storefront=AsyncMock(side_effect=QuotaExceededError(120))),
     )
     interaction = _localized_interaction(
         user=SimpleNamespace(id=42),

@@ -14,7 +14,7 @@ from ...bot import BotFraggBot
 from ...localization import BotFraggTranslator
 from ...models import Account
 from ...services.accounts import get_user, selected_account
-from ...services.auth import AuthenticationRequired
+from ...services.auth import AuthenticationRequiredError
 from ...services.catalog import (
     PLAYER_CARD_ITEM_TYPE_ID,
     PLAYER_TITLE_ITEM_TYPE_ID,
@@ -22,9 +22,10 @@ from ...services.catalog import (
     localized_text,
 )
 from ...services.emojis import ApplicationEmojiService
-from ...services.matches import MatchesUnavailable, MatchSummary
-from ...services.profile import PlayerProfile, ProfileUnavailable
+from ...services.matches import MatchesUnavailableError, MatchSummary
+from ...services.profile import PlayerProfile, ProfileUnavailableError
 from ...views.ui import accessory, account_viewer, embed, error
+
 
 log = logging.getLogger(__name__)
 
@@ -107,14 +108,14 @@ class ProfileCog(commands.Cog):
             return_exceptions=True,
         )
         if isinstance(data_result, BaseException):
-            if isinstance(data_result, AuthenticationRequired):
+            if isinstance(data_result, AuthenticationRequiredError):
                 release()
                 await error(
                     interaction,
                     "profile-user-login-expired" if foreign else data_result,
                 )
                 return
-            if isinstance(data_result, ProfileUnavailable):
+            if isinstance(data_result, ProfileUnavailableError):
                 release()
                 await error(interaction, data_result)
                 return
@@ -122,7 +123,7 @@ class ProfileCog(commands.Cog):
         data = data_result
         matches = matches_result if isinstance(matches_result, list) else []
         if isinstance(matches_result, BaseException) and not isinstance(
-            matches_result, (AuthenticationRequired, MatchesUnavailable)
+            matches_result, (AuthenticationRequiredError, MatchesUnavailableError)
         ):
             raise matches_result
         card_art, title, act, bars, ranked = await asyncio.gather(
@@ -169,7 +170,7 @@ class ProfileCog(commands.Cog):
             return {}
         try:
             return await self.bot.matches.ranked_changes(account)
-        except AuthenticationRequired, MatchesUnavailable:
+        except AuthenticationRequiredError, MatchesUnavailableError:
             return {}
 
     def _claim_foreign_view(self, user_id: int) -> int:

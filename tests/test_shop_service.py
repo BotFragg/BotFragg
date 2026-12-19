@@ -5,20 +5,19 @@ from __future__ import annotations
 import asyncio
 import gc
 import time
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock
 
 import pytest
 
-from src.services.auth import AuthenticationRequired
+from src.services.auth import AuthenticationRequiredError
 from src.services.catalog import (
     Accessory,
     CatalogService,
     Skin,
 )
-from src.services.http import HTTPFailure, RateLimited
-from src.services.quotas import CommandQuota, QuotaExceeded
+from src.services.http import HTTPFailureError, RateLimitedError
+from src.services.quotas import CommandQuota, QuotaExceededError
 from src.services.shop import (
     KC_UUID,
     RP_UUID,
@@ -26,7 +25,7 @@ from src.services.shop import (
     AccessoryOffer,
     ShopData,
     ShopService,
-    ShopUnavailable,
+    ShopUnavailableError,
 )
 
 
@@ -79,7 +78,7 @@ async def test_incomplete_catalog_is_not_cached_as_a_complete_shop(known_offer):
         catalog,
     )
     account = NS(puuid="synthetic", region="na")
-    with pytest.raises(ShopUnavailable, match="catalog"):
+    with pytest.raises(ShopUnavailableError, match="catalog"):
         await shop.storefront(account)
     catalog.skins = {first.uuid: first, second.uuid: second}
     catalog._reindex()
@@ -284,7 +283,7 @@ async def test_storefront_failures_share_cooldown_and_recover(monkeypatch, failu
             return response
         now[0] += 5
         if failure == "transport":
-            raise HTTPFailure("Synthetic timeout")
+            raise HTTPFailureError("Synthetic timeout")
         return NS(status=503, data={})
 
     shop.http.request.side_effect = request
@@ -292,11 +291,11 @@ async def test_storefront_failures_share_cooldown_and_recover(monkeypatch, failu
     results = await asyncio.gather(
         *(shop.storefront(account) for _ in range(10)), return_exceptions=True
     )
-    assert all(isinstance(result, ShopUnavailable) for result in results)
+    assert all(isinstance(result, ShopUnavailableError) for result in results)
     assert shop.http.request.await_count == 1
     recovered = True
     now[0] += 29
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(account)
     assert shop.http.request.await_count == 1
     now[0] += 1
@@ -307,32 +306,32 @@ async def test_storefront_failures_share_cooldown_and_recover(monkeypatch, failu
 
 async def test_storefront_rate_limit_keeps_original_retry_delay():
     shop = make_shop({})
-    limit = RateLimited(5)
+    limit = RateLimitedError(5)
     shop.http.request.side_effect = [limit, NS(status=200, data={})]
     account = NS(puuid="synthetic", region="na")
-    with pytest.raises(ShopUnavailable) as error:
+    with pytest.raises(ShopUnavailableError) as error:
         await shop.storefront(account)
     assert error.value.__cause__ is limit
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(account)
     assert shop.http.request.await_count == 2
 
 
 async def test_storefront_new_login_and_other_accounts_bypass_failed_attempt():
     shop = make_shop({})
-    shop.http.request.side_effect = HTTPFailure("Synthetic timeout")
+    shop.http.request.side_effect = HTTPFailureError("Synthetic timeout")
     account = NS(puuid="first", region="na")
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(account)
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(NS(puuid="second", region="na"))
     assert shop.http.request.await_count == 2
     shop.auth.auth_headers.return_value = {"Authorization": "Bearer synthetic-new"}
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(account)
     assert shop.http.request.await_count == 3
     await shop.clear_cached_storefront(account.puuid)
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(account)
     assert shop.http.request.await_count == 4
 
@@ -388,7 +387,7 @@ async def test_malformed_optional_shop_panels_are_normalized(optional):
     try:
         result = await service.storefront(NS(puuid="synthetic", region="na"))
         assert result.offers == []
-    except ShopUnavailable:
+    except ShopUnavailableError:
         pass  # A controlled service-unavailable result is also acceptable.
 
 
@@ -477,7 +476,7 @@ async def test_malformed_required_shop_data_is_unavailable(panel):
         NS(auth_headers=AsyncMock(return_value={})),
         NS(),
     )
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(NS(puuid="synthetic", region="na"))
 
 
@@ -489,7 +488,7 @@ async def test_malformed_wallet_is_unavailable(balances):
         NS(auth_headers=AsyncMock(return_value={})),
         NS(),
     )
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.wallet(NS(puuid="synthetic", region="na"))
 
 
@@ -501,7 +500,7 @@ async def test_cached_shop_is_served_during_auth_outage() -> None:
 
         async def auth_headers(self, account):
             """Fail the way an expired or unrefreshable token does."""
-            raise AuthenticationRequired("Riot login is required")
+            raise AuthenticationRequiredError("Riot login is required")
 
     service = ShopService(
         SimpleNamespace(use_shop_cache=True), None, LoggedOutAuth(), None
@@ -528,11 +527,12 @@ async def test_expired_shop_cache_entry_is_removed_when_refetch_fails() -> None:
 
     async def fail_fetch(_account, _headers):
         """Raise the configured failure on a storefront fetch."""
-        raise ShopUnavailable("Riot is unavailable")
+        await asyncio.sleep(0)
+        raise ShopUnavailableError("Riot is unavailable")
 
     service._fetch_storefront = fail_fetch
 
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await service.storefront(account)
 
     assert account.puuid not in service._cache
@@ -558,6 +558,7 @@ async def test_featured_bundle_cache_expiry_does_not_change_daily_expiry() -> No
 
     async def fetch(_account, _headers):
         """Replace the stale cache entry with the freshly fetched shop."""
+        await asyncio.sleep(0)
         nonlocal fetches
         fetches += 1
         service._cache[account.puuid] = fresh
@@ -595,7 +596,7 @@ async def test_cache_miss_consumes_the_storefront_quota() -> None:
     for _ in range(14):
         quota.record(1, "storefront")
 
-    with pytest.raises(QuotaExceeded) as error:
+    with pytest.raises(QuotaExceededError) as error:
         await shop.storefront(NS(puuid="sixteenth-miss", region="na"), quota_user_id=1)
 
     assert error.value.retry_after > 0
@@ -606,16 +607,16 @@ async def test_storefront_retry_cooldown_does_not_consume_quota() -> None:
     """A retry blocked by the failure cooldown must not spend a quota event."""
     quota = CommandQuota()
     shop = make_shop({}, quota)
-    shop.http.request.side_effect = HTTPFailure("Synthetic timeout")
+    shop.http.request.side_effect = HTTPFailureError("Synthetic timeout")
     account = NS(puuid="retry-quota-account", region="na")
     for _ in range(14):
         quota.record(1, "storefront")
 
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(account, quota_user_id=1)
     assert quota.retry_after(1, "storefront") is not None
 
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await shop.storefront(account, quota_user_id=1)
     assert shop.http.request.await_count == 1
 
@@ -791,11 +792,11 @@ async def test_shop_wallet_normalizes_transient_http_failures() -> None:
 
         async def request(self, *args, **kwargs):
             """Record request arguments and return the configured HTTP response."""
-            raise HTTPFailure("transport unavailable")
+            raise HTTPFailureError("transport unavailable")
 
     service = ShopService(SimpleNamespace(), FailingHTTP(), Auth(), None)
 
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await service.wallet(SimpleNamespace(puuid="wallet-http", region="na"))
 
 
@@ -903,6 +904,7 @@ async def test_shop_service_releases_idle_account_locks() -> None:
 
     async def fetch(_account, _headers) -> SimpleNamespace:
         """Return the configured result from the fake query or HTTP client."""
+        await asyncio.sleep(0)
         return SimpleNamespace(expires=time.time() + 60)
 
     service._fetch_storefront = fetch

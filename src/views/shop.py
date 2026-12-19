@@ -18,6 +18,7 @@ from ..views import OwnedActionButton, OwnedSelect, timestamp
 from .ui import _mask_ign, embed, view
 from .video_menus import SHOP_VIDEO_MENU
 
+
 TIER_COLOURS = {
     "0cebb8be-46d7-c12a-d306-e9907bfc5a25": 0x009984,
     "e046854e-406c-37f4-6607-19a9ba8426fc": 0xF99358,

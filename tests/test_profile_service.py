@@ -8,12 +8,13 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.services.http import HTTPFailure, HTTPResult
+from src.services.http import HTTPFailureError, HTTPResult
 from src.services.profile import (
     LEVEL_XP_TARGET,
     ProfileService,
-    ProfileUnavailable,
+    ProfileUnavailableError,
 )
+
 
 ACCOUNT = SimpleNamespace(puuid="puuid-1", region="eu")
 ACT = "act-1"
@@ -100,6 +101,7 @@ def service(
     http = AsyncMock()
 
     async def request(_method, url, *, headers=None):
+        await asyncio.sleep(0)
         if "playerloadout" in url:
             return HTTPResult(
                 200, loadout() if loadout_payload is None else loadout_payload
@@ -228,21 +230,21 @@ async def test_failed_requests_raise_profile_unavailable(status):
         SimpleNamespace(current_act=AsyncMock(return_value=None)),
     )
 
-    with pytest.raises(ProfileUnavailable):
+    with pytest.raises(ProfileUnavailableError):
         await instance.profile(ACCOUNT)
 
 
 async def test_transport_failure_raises_profile_unavailable():
     """A transport failure is reported as unavailable, not propagated raw."""
     http = AsyncMock()
-    http.request = AsyncMock(side_effect=HTTPFailure("down"))
+    http.request = AsyncMock(side_effect=HTTPFailureError("down"))
     instance = ProfileService(
         http,
         SimpleNamespace(auth_headers=AsyncMock(return_value={})),
         SimpleNamespace(current_act=AsyncMock(return_value=None)),
     )
 
-    with pytest.raises(ProfileUnavailable):
+    with pytest.raises(ProfileUnavailableError):
         await instance.profile(ACCOUNT)
 
 
@@ -251,6 +253,7 @@ async def test_rejected_claims_are_repaired_once_for_all_requests():
     seen: list[str | None] = []
 
     async def request(_method, url, *, headers=None):
+        await asyncio.sleep(0)
         seen.append((headers or {}).get("Authorization"))
         if (headers or {}).get("Authorization") == "old":
             return HTTPResult(400, {"errorCode": "BAD_CLAIMS"})
@@ -284,18 +287,18 @@ async def test_rejected_claims_are_repaired_once_for_all_requests():
 async def test_a_failed_profile_is_not_retried_immediately():
     """A failure must be remembered for a short window instead of re-hammering Riot."""
     http = AsyncMock()
-    http.request = AsyncMock(side_effect=HTTPFailure("down"))
+    http.request = AsyncMock(side_effect=HTTPFailureError("down"))
     instance = ProfileService(
         http,
         SimpleNamespace(auth_headers=AsyncMock(return_value={})),
         SimpleNamespace(current_act=AsyncMock(return_value=None)),
     )
 
-    with pytest.raises(ProfileUnavailable):
+    with pytest.raises(ProfileUnavailableError):
         await instance.profile(ACCOUNT)
     calls = http.request.await_count
 
-    with pytest.raises(ProfileUnavailable):
+    with pytest.raises(ProfileUnavailableError):
         await instance.profile(ACCOUNT)
 
     assert http.request.await_count == calls

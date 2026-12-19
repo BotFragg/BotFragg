@@ -11,6 +11,7 @@ from ...services.accounts import get_user, update_user_preference
 from ...views import OwnedSelect
 from ...views.ui import embed, error, localized_embed, translated, view
 
+
 SETTINGS = {
     "daily_shop_enabled": ("Send your shop every day by DM", "setting-daily-shop"),
     "hide_ign": ("Hide in-game name", "setting-hide-ign"),

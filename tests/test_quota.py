@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
-from src.services.quotas import CommandQuota, QuotaExceeded
+import pytest
+
+from src.services.quotas import CommandQuota, QuotaExceededError
 
 
 def _quota(monkeypatch, clock: list[float]) -> CommandQuota:
@@ -116,6 +118,6 @@ def test_failed_login_attempts_block_after_five_in_ten_minutes(monkeypatch) -> N
 
 def test_quota_exceeded_carries_the_retry_wait() -> None:
     """The raised error exposes the same wait a caller can show to the user."""
-    error = QuotaExceeded(42.5)
+    error = QuotaExceededError(42.5)
 
-    assert error.retry_after == 42.5
+    assert error.retry_after == pytest.approx(42.5)

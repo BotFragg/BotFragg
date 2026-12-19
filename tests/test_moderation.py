@@ -373,7 +373,7 @@ async def test_unknown_target_types_are_rejected() -> None:
         service.ban_count("guild", 1),
         service.latest_ban("guild", 1),
     ):
-        with pytest.raises(ValueError):
+        with pytest.raises(ValueError, match="Unknown moderation target type"):
             await call
 
 
@@ -464,11 +464,13 @@ async def test_pattern_change_succeeds_when_reload_fails(monkeypatch) -> None:
     assert await service.ban_pattern("^[a-z]+:sample#.*$", "Loop", 9) is True
 
     assert await ModerationPattern.exists(pattern="^[a-z]+:sample#.*$")
-    assert service._loaded_at == 0.0
+    assert service._loaded_at == pytest.approx(0.0)
 
 
 @pytest.mark.parametrize("pattern", ["(", "x" * 201])
 def test_invalid_or_overlong_custom_patterns_are_rejected(pattern: str) -> None:
     """Invalid or overlong regexes fail validation before touching the database."""
-    with pytest.raises(ValueError):
+    with pytest.raises(
+        ValueError, match=r"Invalid custom pattern|Custom pattern must be 1-200"
+    ):
         compile_custom_pattern(pattern)

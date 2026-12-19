@@ -11,11 +11,11 @@ from discord.ext import commands
 from ...bot import BotFraggBot
 from ...services.accounts import selected_account
 from ...services.alerts import create_alert, first_alert, list_alerts_page, remove_alert
-from ...services.auth import AuthenticationRequired
+from ...services.auth import AuthenticationRequiredError
 from ...services.catalog import Skin
-from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailure
-from ...services.quotas import QuotaExceeded
-from ...services.shop import ShopUnavailable
+from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
+from ...services.quotas import QuotaExceededError
+from ...services.shop import ShopUnavailableError
 from ...views import OwnedActionButton, timestamp
 from ...views.ui import (
     EmbedMessage,
@@ -26,6 +26,7 @@ from ...views.ui import (
     translated,
     view,
 )
+
 
 # Marks a remove payload that refreshes from an alert ID instead of a page number.
 # It must not contain ':' because persistent custom IDs cannot carry one.
@@ -358,7 +359,7 @@ class AlertsCog(commands.Cog):
             return
         try:
             auth = await self.bot.auth.ensure(alert.account)
-        except HTTPFailure:
+        except HTTPFailureError:
             await error(
                 interaction,
                 "error-riot-auth-temporarily-unavailable",
@@ -371,57 +372,57 @@ class AlertsCog(commands.Cog):
             shop = await self.bot.shop.storefront(
                 alert.account, quota_user_id=interaction.user.id
             )
-            alert = (
-                await alert.persisted_row()
-                .filter(account__user_id=interaction.user.id)
-                .select_related("account")
-                .get_or_none()
-            )
-            if alert is None:
-                await error(interaction, "error-account-unavailable")
-                return
-            skin = self.bot.catalog.get_skin(str(alert.skin_uuid))
-            if not skin:
-                await error(interaction, "alert-skin-no-longer-in-catalog")
-                return
-            card = embed(
-                self.bot.translator.text(
-                    interaction.locale,
-                    "alert-test-message",
-                    skin=self._skin_display_name(skin, interaction.locale),
-                    username=discord.utils.escape_markdown(alert.account.username),
-                    timestamp=timestamp(shop.expires),
-                ),
-            )
-            if skin.icon:
-                card.set_thumbnail(url=skin.icon)
-            try:
-                await interaction.user.send(
-                    embed=card,
-                    view=view(
-                        OwnedActionButton(
-                            "remove_alert",
-                            interaction.user.id,
-                            str(alert.id),
-                            label=translated(interaction, "alerts-remove-button"),
-                            style=discord.ButtonStyle.danger,
-                        )
-                    ),
-                )
-            except DISCORD_HTTP_ERRORS:
-                await error(interaction, "test-alerts-dm-failed")
-                return
-        except QuotaExceeded as exc:
+        except QuotaExceededError as exc:
             await quota_error(interaction, exc.retry_after)
             return
-        except ShopUnavailable:
+        except ShopUnavailableError:
             await error(
                 interaction,
                 "error-riot-services-unavailable",
             )
             return
-        except AuthenticationRequired:
+        except AuthenticationRequiredError:
             await error(interaction, "error-riot-login-expired")
+            return
+        alert = (
+            await alert.persisted_row()
+            .filter(account__user_id=interaction.user.id)
+            .select_related("account")
+            .get_or_none()
+        )
+        if alert is None:
+            await error(interaction, "error-account-unavailable")
+            return
+        skin = self.bot.catalog.get_skin(str(alert.skin_uuid))
+        if not skin:
+            await error(interaction, "alert-skin-no-longer-in-catalog")
+            return
+        card = embed(
+            self.bot.translator.text(
+                interaction.locale,
+                "alert-test-message",
+                skin=self._skin_display_name(skin, interaction.locale),
+                username=discord.utils.escape_markdown(alert.account.username),
+                timestamp=timestamp(shop.expires),
+            ),
+        )
+        if skin.icon:
+            card.set_thumbnail(url=skin.icon)
+        try:
+            await interaction.user.send(
+                embed=card,
+                view=view(
+                    OwnedActionButton(
+                        "remove_alert",
+                        interaction.user.id,
+                        str(alert.id),
+                        label=translated(interaction, "alerts-remove-button"),
+                        style=discord.ButtonStyle.danger,
+                    )
+                ),
+            )
+        except DISCORD_HTTP_ERRORS:
+            await error(interaction, "test-alerts-dm-failed")
             return
         await interaction.followup.send(
             embed=embed(translated(interaction, "test-alerts-sent")),

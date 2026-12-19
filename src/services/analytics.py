@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import AsyncIterator
+from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
 from contextvars import ContextVar
 from datetime import datetime
@@ -15,6 +15,7 @@ from ..models import (
     CommandInvocation,
 )
 
+
 # shortcut: guards are process-local; share deletion generations before running multiple bot processes.
 _active_commands: dict[int, set[asyncio.Event]] = {}
 _personal_data_locks: WeakValueDictionary[int, asyncio.Lock] = WeakValueDictionary()
@@ -24,7 +25,7 @@ _command_context: ContextVar[tuple[int, asyncio.Event] | None] = ContextVar(
 
 
 @asynccontextmanager
-async def command_analytics(user_id: int) -> AsyncIterator[asyncio.Event]:
+async def command_analytics(user_id: int) -> AsyncGenerator[asyncio.Event]:
     """Track a command so deletion can cancel its late personal-data writes."""
     cancelled = asyncio.Event()
     commands = _active_commands.setdefault(user_id, set())
@@ -40,16 +41,21 @@ async def command_analytics(user_id: int) -> AsyncIterator[asyncio.Event]:
 
 
 @asynccontextmanager
-async def deleting_analytics(user_id: int) -> AsyncIterator[None]:
+async def deleting_analytics(user_id: int) -> AsyncGenerator[None]:
     """Serialize deletion with personal-data writes and cancel active commands."""
     async with _personal_data_locks.setdefault(user_id, asyncio.Lock()):
-        yield
-        for cancelled in _active_commands.get(user_id, ()):
-            cancelled.set()
+        success = False
+        try:
+            yield
+            success = True
+        finally:
+            if success:
+                for cancelled in _active_commands.get(user_id, ()):
+                    cancelled.set()
 
 
 @asynccontextmanager
-async def personal_data_write(user_id: int) -> AsyncIterator[bool]:
+async def personal_data_write(user_id: int) -> AsyncGenerator[bool]:
     """Hold deletion off during a write, rejecting a command cancelled by deletion."""
     async with _personal_data_locks.setdefault(user_id, asyncio.Lock()):
         command = _command_context.get()

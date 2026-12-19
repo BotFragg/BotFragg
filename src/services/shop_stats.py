@@ -13,6 +13,7 @@ from tortoise.exceptions import IntegrityError
 
 from ..models import ItemPrice, ShopOfferObservation
 
+
 if TYPE_CHECKING:
     from ..models import Account
     from .shop import ShopData

@@ -36,5 +36,5 @@ class AuthVault:
         except (InvalidToken, UnicodeEncodeError, json.JSONDecodeError) as exc:
             raise ValueError("Stored Riot credentials cannot be decrypted") from exc
         if not isinstance(value, dict):
-            raise ValueError("Stored Riot credentials have an invalid shape")
+            raise TypeError("Stored Riot credentials have an invalid shape")
         return value

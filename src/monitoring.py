@@ -6,6 +6,7 @@ import logging
 import re
 from datetime import UTC, datetime
 
+
 _BEARER_TOKEN = re.compile(r"(?i)\b(Bearer\s+)[A-Za-z0-9._~+/-]+=*")
 _DISCORD_ID = re.compile(
     r"(?i)\b(?:discord[ _-]?)?(?:user|guild|channel|member|owner|author|"

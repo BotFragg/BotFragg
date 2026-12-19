@@ -7,7 +7,7 @@ import base64
 import json
 import secrets
 import time
-from collections.abc import AsyncIterator, Awaitable, Callable, Mapping, Sequence
+from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping, Sequence
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from datetime import datetime
@@ -22,8 +22,9 @@ from tortoise.transactions import in_transaction
 from ..config import Settings
 from ..models import Account, User
 from .crypto import AuthVault
-from .http import HTTPClient, HTTPFailure, HTTPResult, RateLimited
+from .http import HTTPClient, HTTPFailureError, HTTPResult, RateLimitedError
 from .moderation import ModerationService
+
 
 CLIENT_ID = "riot-client"
 REDIRECT_URI = "http://localhost/redirect"
@@ -98,11 +99,11 @@ class AuthService:
         """Normalize unreadable credentials without overwriting the stored blob."""
         try:
             return self.vault.decrypt(account.auth_blob)
-        except ValueError as exc:
-            raise HTTPFailure("Stored Riot credentials cannot be read") from exc
+        except (ValueError, TypeError) as exc:
+            raise HTTPFailureError("Stored Riot credentials cannot be read") from exc
 
     @asynccontextmanager
-    async def cancel_logins(self, discord_id: int) -> AsyncIterator[None]:
+    async def cancel_logins(self, discord_id: int) -> AsyncGenerator[None]:
         """Serialize deletion with login commits and discard late tokens after success."""
         async with self._login_locks.setdefault(discord_id, asyncio.Lock()):
             cancelled = self._login_cancellations.setdefault(
@@ -138,14 +139,14 @@ class AuthService:
                 and not isinstance(version["riotClientBuild"], str)
             )
         ):
-            raise HTTPFailure("Invalid VALORANT client version response")
+            raise HTTPFailureError("Invalid VALORANT client version response")
         self._version = version
         catalog_version = version.get("manifestId") or version.get("version")
         return catalog_version if isinstance(catalog_version, str) else ""
 
     @property
     def riot_headers(self) -> dict[str, str]:
-        """Return the platform and current client-version headers expected by Riot."""
+        """Platform and current client-version headers expected by Riot."""
         version = self._version.get(
             "riotClientVersion", "release-10.00-shipping-0-0000000"
         )
@@ -217,7 +218,7 @@ class AuthService:
                     }
                 ),
             )
-        except HTTPFailure:
+        except HTTPFailureError:
             return AuthResult(
                 False, error_key="error-riot-auth-temporarily-unavailable"
             )
@@ -229,7 +230,7 @@ class AuthService:
             return AuthResult(False, error_key="login-code-rejected")
         try:
             token_data = _token_data(response.data)
-        except HTTPFailure:
+        except HTTPFailureError:
             return AuthResult(
                 False, error_key="error-riot-auth-temporarily-unavailable"
             )
@@ -249,13 +250,14 @@ class AuthService:
             user_info, entitlement, region = await asyncio.gather(
                 self._user_info(auth), self._entitlement(auth), self._region(auth)
             )
-        except HTTPFailure:
+        except HTTPFailureError:
             return AuthResult(False, error_key="login-account-details-unavailable")
         if not user_info or not entitlement or not region:
             return AuthResult(False, error_key="login-account-details-missing")
         auth["ent"] = entitlement
         username = f"{user_info['game_name']}#{user_info['tag_line']}"
-        try:
+
+        async def link_account() -> Account | AuthResult:
             async with (
                 self._login_locks.setdefault(discord_id, asyncio.Lock()),
                 in_transaction(),
@@ -264,12 +266,12 @@ class AuthService:
                     return AuthResult(False, error_key="login-attempt-expired")
                 user, _ = await User.get_or_create(id=discord_id)
                 user = await User.filter(id=discord_id).select_for_update().get()
-                account = (
+                existing = (
                     await Account.filter(puuid=puuid).select_for_update().get_or_none()
                 )
-                if account and account.user_id != discord_id:
+                if existing and existing.user_id != discord_id:
                     return AuthResult(False, error_key="login-account-already-linked")
-                if account is None or account.auth_blob is None:
+                if existing is None or existing.auth_blob is None:
                     count = await Account.filter(
                         user_id=discord_id, auth_blob__isnull=False
                     ).count()
@@ -281,8 +283,8 @@ class AuthService:
                                 "max_accounts": self.config.max_accounts_per_user
                             },
                         )
-                if not account:
-                    account = await Account.create(
+                if existing is None:
+                    linked = await Account.create(
                         puuid=puuid,
                         user=user,
                         username=username,
@@ -290,18 +292,26 @@ class AuthService:
                         auth_blob=self.vault.encrypt(auth),
                     )
                 else:
-                    account.username = username
-                    account.region = region
-                    account.auth_blob = self.vault.encrypt(auth)
-                    account.auth_version += 1
-                    await account.save()
+                    existing.username = username
+                    existing.region = region
+                    existing.auth_blob = self.vault.encrypt(auth)
+                    existing.auth_version += 1
+                    await existing.save()
+                    linked = existing
                 user.current_account_id = puuid
                 await user.save(update_fields=["current_account_id", "updated_at"])
+                return linked
+
+        try:
+            linked = await link_account()
         except IntegrityError:
             account = await Account.get_or_none(puuid=puuid)
             if account and account.user_id != discord_id:
                 return AuthResult(False, error_key="login-account-already-linked")
             raise
+        if isinstance(linked, AuthResult):
+            return linked
+        account = linked
         if self._moderation is not None:
             self._moderation.mark_if_pattern_banned(discord_id, username, region)
         # Only a fully linked account spends the login URL; a failure above keeps
@@ -412,7 +422,7 @@ class AuthService:
             if not cancelled.is_set() and (
                 response.status in {408, 425} or response.status >= 500
             ):
-                raise HTTPFailure(
+                raise HTTPFailureError(
                     f"Riot token refresh failed with status {response.status}"
                 )
         if cancelled.is_set():
@@ -439,7 +449,7 @@ class AuthService:
                 else AuthResult(False)
             )
         if response.status != 200:
-            raise HTTPFailure(
+            raise HTTPFailureError(
                 f"Riot token refresh failed with status {response.status}"
             )
         token_data = _token_data(data)
@@ -452,7 +462,7 @@ class AuthService:
             new_auth["refresh_token_obtained"] = int(time.time() * 1000)
         new_auth.pop("ent", None)
         encrypted = self.vault.encrypt(new_auth)
-        self._pending_refresh[(account.puuid, account.user_id, account.created_at)] = (
+        self._pending_refresh[account.puuid, account.user_id, account.created_at] = (
             expected_version,
             encrypted,
         )
@@ -485,17 +495,17 @@ class AuthService:
     @asynccontextmanager
     async def _auth_attempt(
         self, account: Account, cancelled: asyncio.Event
-    ) -> AsyncIterator[None]:
+    ) -> AsyncGenerator[None]:
         """Share transient failure cooldowns under the caller's account lock."""
         key = (account.puuid, account.user_id, account.created_at)
         retry = self._retry_at.get(key)
         if retry and retry[0] == account.auth_version and retry[1] > time.monotonic():
-            raise HTTPFailure("Riot authentication is temporarily unavailable")
+            raise HTTPFailureError("Riot authentication is temporarily unavailable")
         try:
             yield
-        except RateLimited:
+        except RateLimitedError:
             raise
-        except HTTPFailure:
+        except HTTPFailureError:
             if not cancelled.is_set():
                 self._retry_at[key] = (
                     account.auth_version,
@@ -537,17 +547,17 @@ class AuthService:
                 self._pending_refresh.pop(
                     (account.puuid, account.user_id, account.created_at), None
                 )
-                raise AuthenticationRequired("Riot login is required")
+                raise AuthenticationRequiredError("Riot login is required")
             result = await self._ensure_locked(current, cancelled=cancelled)
             if not result.success or not result.account:
-                raise AuthenticationRequired("Riot login is required")
+                raise AuthenticationRequiredError("Riot login is required")
             current = result.account
             auth = self._credentials(current)
             if any(
                 not isinstance(auth.get(key), str) or not auth[key]
                 for key in ("rso", "ent")
             ):
-                raise AuthenticationRequired("Riot login is required")
+                raise AuthenticationRequiredError("Riot login is required")
             return {
                 "Authorization": f"Bearer {auth['rso']}",
                 "X-Riot-Entitlements-JWT": auth["ent"],
@@ -622,7 +632,7 @@ class AuthService:
             not isinstance(account.get(key), str) or not account[key]
             for key in ("game_name", "tag_line")
         ):
-            raise HTTPFailure("Invalid Riot account details")
+            raise HTTPFailureError("Invalid Riot account details")
         return {"game_name": account["game_name"], "tag_line": account["tag_line"]}
 
     async def _entitlement(self, auth: Mapping[str, Any]) -> str | None:
@@ -636,7 +646,7 @@ class AuthService:
             },
         )
         if response.status in {408, 425} or response.status >= 500:
-            raise HTTPFailure(
+            raise HTTPFailureError(
                 f"Riot entitlement request failed with status {response.status}"
             )
         if response.status != 200:
@@ -647,7 +657,7 @@ class AuthService:
             else None
         )
         if not isinstance(entitlement, str) or not entitlement:
-            raise HTTPFailure("Invalid Riot entitlement response")
+            raise HTTPFailureError("Invalid Riot entitlement response")
         return entitlement
 
     async def _region(self, auth: Mapping[str, Any]) -> str | None:
@@ -669,7 +679,7 @@ class AuthService:
             or not isinstance(affinities.get("live"), str)
             or not affinities["live"]
         ):
-            raise HTTPFailure("Invalid Riot region response")
+            raise HTTPFailureError("Invalid Riot region response")
         return affinities["live"]
 
     def _user_agent(self) -> str:
@@ -689,7 +699,7 @@ def _token_data(data: dict[str, Any]) -> TokenData:
         if key != "access_token" and value is None:
             continue
         if not isinstance(value, str) or not value:
-            raise HTTPFailure(f"Invalid Riot {key}")
+            raise HTTPFailureError(f"Invalid Riot {key}")
     return {
         "access_token": data["access_token"],
         "id_token": data.get("id_token"),
@@ -728,7 +738,7 @@ def pd_url(region: str | None, path: str) -> str:
     return f"https://pd.{riot_region(region)}.a.pvp.net{path}"
 
 
-class AuthenticationRequired(RuntimeError):
+class AuthenticationRequiredError(RuntimeError):
     """Raised when a Riot request cannot proceed without a new user login."""
 
 
@@ -760,13 +770,13 @@ async def request_many_with_claims_repair(
         return responses
     repaired = await auth.ensure(account, force=True)
     if not repaired.success or not repaired.account:
-        raise AuthenticationRequired("Riot rejected the stored credentials")
+        raise AuthenticationRequiredError("Riot rejected the stored credentials")
     headers = await auth.auth_headers(repaired.account)
     retried = await asyncio.gather(*(requests[index](headers) for index in rejected))
     for index, response in zip(rejected, retried, strict=True):
         responses[index] = response
     if any(bad_claims(responses[index]) for index in rejected):
-        raise AuthenticationRequired("Riot rejected the stored credentials")
+        raise AuthenticationRequiredError("Riot rejected the stored credentials")
     return responses
 
 
@@ -782,9 +792,9 @@ async def request_with_claims_repair(
         return response
     repaired = await auth.ensure(account, force=True)
     if not repaired.success or not repaired.account:
-        raise AuthenticationRequired("Riot rejected the stored credentials")
+        raise AuthenticationRequiredError("Riot rejected the stored credentials")
     headers = await auth.auth_headers(repaired.account)
     response = await request(headers)
     if bad_claims(response):
-        raise AuthenticationRequired("Riot rejected the stored credentials")
+        raise AuthenticationRequiredError("Riot rejected the stored credentials")
     return response

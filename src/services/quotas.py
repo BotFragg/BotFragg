@@ -15,7 +15,7 @@ class QuotaLimit:
     window_seconds: int
 
 
-class QuotaExceeded(RuntimeError):
+class QuotaExceededError(RuntimeError):
     """Report that a quota window is full and when it next admits an event."""
 
     def __init__(self, retry_after: float) -> None:

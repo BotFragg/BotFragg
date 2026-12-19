@@ -11,13 +11,13 @@ from discord.ext import commands
 
 from ...bot import BotFraggBot
 from ...services.accounts import selected_account
-from ...services.auth import AuthenticationRequired
+from ...services.auth import AuthenticationRequiredError
 from ...services.catalog import (
     BUDDY_ITEM_TYPE_ID,
     PLAYER_CARD_ITEM_TYPE_ID,
     PLAYER_TITLE_ITEM_TYPE_ID,
 )
-from ...services.profile import ProfileUnavailable
+from ...services.profile import ProfileUnavailableError
 from ...views import OwnedSelect
 from ...views.ui import (
     accessory,
@@ -29,6 +29,7 @@ from ...views.ui import (
     view,
 )
 from ...views.video_menus import LOADOUT_VIDEO_MENU, open_video_menu, send_video
+
 
 VIDEO_MENU_SECONDS = 900
 # Groups follow the in-game loadout screen; VALORANT-API supplies the category.
@@ -80,7 +81,7 @@ class LoadoutCog(commands.Cog):
         account, _, username = viewer
         try:
             data = await self.bot.profiles.profile(account)
-        except (AuthenticationRequired, ProfileUnavailable) as exc:
+        except (AuthenticationRequiredError, ProfileUnavailableError) as exc:
             await error(interaction, exc)
             return
         card_art, title = await asyncio.gather(

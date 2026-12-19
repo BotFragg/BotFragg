@@ -2,7 +2,8 @@
 
 from __future__ import annotations
 
-from .http import HTTPClient, HTTPFailure
+from .http import HTTPClient, HTTPFailureError
+
 
 TOPGG_STATS_URL = "https://top.gg/api/bots/{bot_id}/stats"
 
@@ -17,8 +18,9 @@ async def post_stats(
 ) -> None:
     """Post the guild and shard counts to top.gg.
 
-    Raises:
-        HTTPFailure: If top.gg rejects the request or the transport fails.
+    Raises
+    ------
+        HTTPFailureError: If top.gg rejects the request or the transport fails.
     """
     payload: dict[str, int] = {"server_count": server_count}
     if shard_count is not None:
@@ -31,4 +33,4 @@ async def post_stats(
         json=payload,
     )
     if not 200 <= response.status < 300:
-        raise HTTPFailure(f"top.gg stats returned {response.status}")
+        raise HTTPFailureError(f"top.gg stats returned {response.status}")

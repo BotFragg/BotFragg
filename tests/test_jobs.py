@@ -4,10 +4,8 @@ from __future__ import annotations
 
 import asyncio
 import logging
-from datetime import UTC, datetime, timedelta
-from datetime import time as utc_time
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from datetime import UTC, datetime, time as utc_time, timedelta
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock, Mock
 from uuid import UUID
 
@@ -37,14 +35,17 @@ from src.models import (
 )
 from src.services import alerts as alert_service
 from src.services.accounts import delete_user_data
-from src.services.auth import AuthenticationRequired
+from src.services.auth import AuthenticationRequiredError
 from src.services.catalog import Skin
-from src.services.http import HTTPFailure
+from src.services.http import HTTPFailureError
 from src.services.shop import Offer, ShopData
 from tests.helpers import (
     _localized_bot,
     _NoopModeration,
 )
+
+
+_original_sleep = asyncio.sleep
 
 
 @pytest.mark.parametrize("mode", ["skin", "daily", "expired"])
@@ -78,9 +79,11 @@ async def test_daily_delivery_transport_failure_does_not_stop_or_replay_runs(
             raise failure("Synthetic Discord disconnect")
 
     async def fetch_user(user_id):
+        await _original_sleep(0)
         interrupt(user_id, "fetch")
 
         async def send(**kwargs):
+            await _original_sleep(0)
             interrupt(user_id, "send")
             delivered.append((cog.daily_alerts.current_loop, user_id))
 
@@ -107,7 +110,7 @@ async def test_daily_delivery_transport_failure_does_not_stop_or_replay_runs(
             ),
             shop=NS(
                 storefront=AsyncMock(
-                    side_effect=AuthenticationRequired("Synthetic expired login")
+                    side_effect=AuthenticationRequiredError("Synthetic expired login")
                 )
                 if mode == "expired"
                 else AsyncMock(return_value=shop)
@@ -119,6 +122,7 @@ async def test_daily_delivery_transport_failure_does_not_stop_or_replay_runs(
     slots = []
 
     async def wait_until(slot):
+        await _original_sleep(0)
         slots.append(slot)
 
     loop = cog.daily_alerts
@@ -262,6 +266,7 @@ async def test_clock_daily_job_does_not_replay_after_exhausted_worker_retries(
     slots = []
 
     async def wait_until(slot):
+        await _original_sleep(0)
         slots.append(slot)
 
     loop = cog.daily_alerts
@@ -284,7 +289,7 @@ async def test_clock_daily_job_does_not_replay_after_exhausted_worker_retries(
 
 
 @pytest.mark.parametrize(
-    "mode,stage,change",
+    ("mode", "stage", "change"),
     [
         ("daily", "fetch", "delete"),
         ("daily", "currency", "relink"),
@@ -433,8 +438,8 @@ async def test_shard_status_names_the_shards_hidden_by_the_field_limit(monkeypat
 )
 async def test_daily_health_reports_outcomes_and_recovers(outcome):
     from src.models import Account, User
-    from src.services.auth import AuthenticationRequired
-    from src.services.shop import ShopUnavailable
+    from src.services.auth import AuthenticationRequiredError
+    from src.services.shop import ShopUnavailableError
 
     user = await User.create(
         id=101, daily_shop_enabled=True, current_account_id="daily"
@@ -457,9 +462,9 @@ async def test_daily_health_reports_outcomes_and_recovers(outcome):
         emoji_service=NS(currency=AsyncMock(return_value="VP")),
     )
     if outcome == "unavailable":
-        shop.storefront.side_effect = ShopUnavailable("synthetic outage")
+        shop.storefront.side_effect = ShopUnavailableError("synthetic outage")
     elif outcome in {"expired", "expired_delivery"}:
-        shop.storefront.side_effect = AuthenticationRequired("expired")
+        shop.storefront.side_effect = AuthenticationRequiredError("expired")
     if outcome in {"delivery", "expired_delivery"}:
         target.send.side_effect = discord.HTTPException(
             NS(status=403, reason="Forbidden"), "synthetic blocked DM"
@@ -493,7 +498,7 @@ async def test_refresh_loop_survives_transient_http_failure():
         ),
         wait_until_ready=AsyncMock(),
         auth=SimpleNamespace(
-            refresh_version=AsyncMock(side_effect=HTTPFailure("synthetic timeout"))
+            refresh_version=AsyncMock(side_effect=HTTPFailureError("synthetic timeout"))
         ),
         shop=SimpleNamespace(prune_expired=lambda: None),
         catalog=SimpleNamespace(refresh=AsyncMock(), refresh_game_metadata=AsyncMock()),
@@ -503,7 +508,7 @@ async def test_refresh_loop_survives_transient_http_failure():
     task = loop.start()
     try:
         await asyncio.wait_for(asyncio.shield(task), timeout=0.2)
-    except HTTPFailure:
+    except HTTPFailureError:
         pass
     except TimeoutError:
         pass
@@ -640,6 +645,7 @@ async def test_run_alerts_forces_a_ban_reload_and_passes_the_skip_predicate(
     calls: list[str] = []
 
     async def reload_bans() -> None:
+        await _original_sleep(0)
         calls.append("reload")
 
     moderation = NS(
@@ -673,6 +679,7 @@ async def test_run_alerts_forces_a_ban_reload_and_passes_the_skip_predicate(
     }
 
     async def daily(*args: object, **kwargs: object) -> dict[str, int]:
+        await _original_sleep(0)
         calls.append("run")
         return summary
 
@@ -739,18 +746,19 @@ async def test_database_failure_inside_daily_worker_does_not_kill_loop(
     loop = cog.daily_alerts
     loop.change_interval(seconds=0.01)
     task = loop.start()
+    group: ExceptionGroup | None = None
     try:
         await asyncio.wait_for(asyncio.shield(task), 0.1)
-    except ExceptionGroup as group:
-        assert len(group.exceptions) == 1
-        assert isinstance(group.exceptions[0], type(failure))
-    except DBConnectionError:
-        pass
-    except TimeoutError:
+    except ExceptionGroup as exc:
+        group = exc
+    except DBConnectionError, TimeoutError:
         pass
     finally:
         loop.cancel()
         await asyncio.gather(task, return_exceptions=True)
+    if group is not None:
+        assert len(group.exceptions) == 1
+        assert isinstance(group.exceptions[0], type(failure))
     assert not loop.failed(), (
         "TaskGroup-wrapped database failure permanently killed the daily loop"
     )
@@ -788,7 +796,7 @@ async def test_daily_job_keeps_unrelated_worker_errors_visible(
             ],
         )
     )
-    with pytest.raises(ExceptionGroup) as raised:
+    with pytest.RaisesGroup(unknown_type) as raised:
         await cog.daily_alerts()
     assert raised.value.subgroup(lambda error: error is unknown) is not None
 
@@ -920,6 +928,7 @@ async def test_task_notifications_handle_http_errors_while_fetching_user(
 
     async def fetch_user(user_id: int) -> None:
         """Return the configured Discord user fixture."""
+        await _original_sleep(0)
         fetched_ids.append(user_id)
         raise discord.HTTPException(
             SimpleNamespace(status=503, reason="Unavailable"), "unavailable"
@@ -927,6 +936,7 @@ async def test_task_notifications_handle_http_errors_while_fetching_user(
 
     async def currency(_name: str) -> str:
         """Return a stable currency marker for embed assertions."""
+        await _original_sleep(0)
         return "VP"
 
     bot = _localized_bot(
@@ -1079,6 +1089,7 @@ async def test_daily_delivery_resolves_the_recipient_once():
     fetched: list[int] = []
 
     async def fetch_user(user_id):
+        await _original_sleep(0)
         fetched.append(user_id)
         return target
 

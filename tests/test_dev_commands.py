@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import importlib
 from datetime import UTC, datetime
 from types import SimpleNamespace
@@ -79,9 +80,7 @@ def _bot(**attributes: object) -> SimpleNamespace:
     }
     values.update(attributes)
     bot = SimpleNamespace(**values)
-    bot.register_component = lambda action, handler: handlers.__setitem__(
-        action, handler
-    )
+    bot.register_component = handlers.__setitem__
     if "dev_notices" not in values:
         bot.dev_notices = DevNotices(bot)
     return bot
@@ -203,6 +202,7 @@ async def test_maintenance_write_failure_replies_with_a_private_error() -> None:
     notices = DevNotices(_bot())
 
     async def fail(**_kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise DBConnectionError("synthetic database failure")
 
     notices.set_maintenance = fail  # type: ignore[method-assign]
@@ -249,6 +249,7 @@ async def test_announce_write_failure_replies_with_a_private_error(
     notices = DevNotices(_bot())
 
     async def fail(**_kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise DBConnectionError("synthetic database failure")
 
     monkeypatch.setattr(DevAnnouncement, "create", fail)
@@ -338,6 +339,7 @@ async def test_inspect_user_uses_cached_guild_membership(
 
     async def command_stats(**_filters: object) -> tuple[int, str]:
         """Return stable command analytics."""
+        await asyncio.sleep(0)
         return 5, "/shop"
 
     monkeypatch.setattr("src.cogs.dev.command_stats", command_stats)
@@ -365,6 +367,7 @@ async def test_inspect_user_falls_back_to_fetching(
 
     async def command_stats(**_filters: object) -> tuple[int, None]:
         """Return empty command analytics."""
+        await asyncio.sleep(0)
         return 0, None
 
     monkeypatch.setattr("src.cogs.dev.command_stats", command_stats)
@@ -400,6 +403,7 @@ async def test_inspect_server_labels_discord_members_as_cached(
 
     async def command_stats(**_filters: object) -> tuple[int, str | None]:
         """Return empty command analytics."""
+        await asyncio.sleep(0)
         return 0, None
 
     monkeypatch.setattr("src.cogs.dev.command_stats", command_stats)
@@ -471,10 +475,12 @@ async def test_inspect_user_defers_before_fetching(
 
     async def command_stats(**_filters: object) -> tuple[int, None]:
         """Return empty command analytics."""
+        await asyncio.sleep(0)
         return 0, None
 
     async def fetch_user(_user_id: int) -> User:
         """Record when the user fetch is awaited."""
+        await asyncio.sleep(0)
         order.append("fetch")
         return User()
 
@@ -931,6 +937,7 @@ async def test_inspect_cards_show_the_ban_state_and_latest_ban(
 
     async def command_stats(**_filters: object) -> tuple[int, None]:
         """Return empty command analytics."""
+        await asyncio.sleep(0)
         return 0, None
 
     monkeypatch.setattr("src.cogs.dev.command_stats", command_stats)
@@ -1051,6 +1058,7 @@ async def test_mark_read_tolerates_a_duplicate_insert_race(
     await service.mark_read(5, announcement.id)
 
     async def race(**_kwargs: object) -> None:
+        await asyncio.sleep(0)
         raise IntegrityError("duplicate key value violates unique constraint")
 
     monkeypatch.setattr(DevAnnouncementRead, "get_or_create", race)

@@ -11,15 +11,16 @@ from discord.ext import commands
 from ...bot import BotFraggBot
 from ...localization import BotFraggTranslator
 from ...services.accounts import selected_account
-from ...services.auth import AuthenticationRequired
+from ...services.auth import AuthenticationRequiredError
 from ...services.emojis import ApplicationEmojiService
 from ...services.gameplay import (
     BattlepassProgress,
-    GameplayUnavailable,
+    GameplayUnavailableError,
     MissionProgress,
 )
 from ...views import timestamp
 from ...views.ui import account_viewer, embed, error
+
 
 MISSION_TYPE_KEYS = {
     "Daily Missions": "mission-group-daily",
@@ -65,7 +66,7 @@ class BattlepassCog(commands.Cog):
             data = await self.bot.gameplay.battlepass(
                 account, locale=interaction.locale.value
             )
-        except (AuthenticationRequired, GameplayUnavailable) as exc:
+        except (AuthenticationRequiredError, GameplayUnavailableError) as exc:
             await error(interaction, exc)
             return
         filled_bar, empty_bar = await self.bot.emoji_service.battlepass_bars()
@@ -102,7 +103,7 @@ class BattlepassCog(commands.Cog):
             data = await self.bot.gameplay.missions(
                 account, locale=interaction.locale.value
             )
-        except (AuthenticationRequired, GameplayUnavailable) as exc:
+        except (AuthenticationRequiredError, GameplayUnavailableError) as exc:
             await error(interaction, exc)
             return
         filled_bar, empty_bar = await self.bot.emoji_service.battlepass_bars()

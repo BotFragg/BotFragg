@@ -4,8 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from datetime import UTC, datetime, timedelta
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock
 from uuid import UUID
 
@@ -35,18 +34,21 @@ from src.services.alerts import (
     run_daily_alerts,
     user_ids_with_alerts,
 )
-from src.services.auth import AuthenticationRequired, AuthService
+from src.services.auth import AuthenticationRequiredError, AuthService
 from src.services.catalog import (
     Skin,
 )
 from src.services.crypto import AuthVault
-from src.services.http import HTTPResult, RateLimited
+from src.services.http import HTTPResult, RateLimitedError
 from src.services.shop import (
     Offer,
     ShopData,
     ShopService,
-    ShopUnavailable,
+    ShopUnavailableError,
 )
+
+
+_original_sleep = asyncio.sleep
 
 
 @pytest.mark.parametrize("failure", ["database", "rate_limit", "ordinary_shop"])
@@ -54,9 +56,9 @@ async def test_lookup_retries_are_bounded_and_only_transient(failure, monkeypatc
     if failure == "database":
         error = DBConnectionError("Synthetic outage")
     else:
-        error = ShopUnavailable("Synthetic outage")
+        error = ShopUnavailableError("Synthetic outage")
         if failure == "rate_limit":
-            error.__cause__ = RateLimited(60)
+            error.__cause__ = RateLimitedError(60)
     operation = AsyncMock(side_effect=error)
     delay = AsyncMock()
     monkeypatch.setattr(alert_service.asyncio, "sleep", delay)
@@ -77,12 +79,12 @@ async def test_lookup_retry_preserves_cancellation(monkeypatch):
 
 
 async def test_long_host_cooldown_fails_fast(monkeypatch):
-    error = ShopUnavailable("Synthetic outage")
-    error.__cause__ = RateLimited(3600)
+    error = ShopUnavailableError("Synthetic outage")
+    error.__cause__ = RateLimitedError(3600)
     operation = AsyncMock(side_effect=error)
     delay = AsyncMock()
     monkeypatch.setattr(alert_service.asyncio, "sleep", delay)
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await alert_service.retry_lookup(operation)
     operation.assert_awaited_once()
     assert delay.await_count == 0
@@ -107,7 +109,7 @@ async def test_daily_rate_limit_retries_the_account_before_advancing(monkeypatch
     http = NS(
         request=AsyncMock(
             side_effect=[
-                RateLimited(60),
+                RateLimitedError(60),
                 HTTPResult(200, raw),
                 HTTPResult(200, raw),
             ]
@@ -190,6 +192,7 @@ async def test_daily_run_skips_a_banned_user() -> None:
     delivery = AsyncMock(return_value=0)
 
     async def skip(user_id: int) -> bool:
+        await _original_sleep(0)
         return user_id == 201
 
     summary = await run_daily_alerts(
@@ -221,6 +224,7 @@ async def test_daily_run_rechecks_the_ban_before_processing() -> None:
     calls = 0
 
     async def skip(user_id: int) -> bool:
+        await _original_sleep(0)
         nonlocal calls
         calls += 1
         return calls > 1
@@ -255,6 +259,7 @@ async def test_daily_run_rechecks_the_ban_before_delivery() -> None:
     calls = 0
 
     async def skip(user_id: int) -> bool:
+        await _original_sleep(0)
         nonlocal calls
         calls += 1
         return calls > 2
@@ -286,13 +291,14 @@ async def test_daily_run_rechecks_the_ban_before_the_expired_dm() -> None:
     await Alert.create(account=account, skin_uuid=skin.uuid)
     shop = NS(
         storefront=AsyncMock(
-            side_effect=AuthenticationRequired("Synthetic expired login")
+            side_effect=AuthenticationRequiredError("Synthetic expired login")
         )
     )
     expired = AsyncMock(return_value=0)
     calls = 0
 
     async def skip(user_id: int) -> bool:
+        await _original_sleep(0)
         nonlocal calls
         calls += 1
         return calls > 2
@@ -520,6 +526,7 @@ async def test_daily_alert_account_lookup_is_chunked_below_the_bind_limit(
 
     async def unused_callback(*_args):
         """Fail the test if an unexpected notification callback is invoked."""
+        await _original_sleep(0)
         return 0
 
     await run_daily_alerts(
@@ -570,6 +577,7 @@ async def test_alert_page_uses_a_bounded_owner_scoped_query(
 
             async def fetch() -> list[object]:
                 """Return the configured result from the fake query or HTTP client."""
+                await _original_sleep(0)
                 return rows[self.offset_value : self.offset_value + self.limit_value]
 
             return fetch().__await__()
@@ -719,8 +727,9 @@ async def test_daily_summary_separates_credentials_and_delivery_failures(dry_run
     await Alert.create(account=expired, skin_uuid=skin)
 
     async def storefront(account, *, use_cache):
+        await _original_sleep(0)
         if account.puuid == expired.puuid:
-            raise AuthenticationRequired("expired")
+            raise AuthenticationRequiredError("expired")
         return shop_data(str(skin))
 
     delivery = AsyncMock(return_value=2)
@@ -768,8 +777,9 @@ async def test_expired_login_notice_is_once_per_user_per_run(
             await Alert.create(account=account, skin_uuid=skin)
 
     async def storefront(account, *, use_cache):
+        await _original_sleep(0)
         if account.puuid != "valid":
-            raise AuthenticationRequired("Synthetic expired login")
+            raise AuthenticationRequiredError("Synthetic expired login")
         return shop_data(skin)
 
     notice = AsyncMock(return_value=notice_failure)
@@ -851,7 +861,7 @@ async def test_daily_alert_run_preserves_selection_summary_and_batches_alert_pre
             """Return the configured storefront fixture for the requested account."""
             self.calls.append((account.user_id, account.puuid, use_cache))
             if account.puuid == failing.puuid:
-                raise AuthenticationRequired("credentials expired")
+                raise AuthenticationRequiredError("credentials expired")
             if account.puuid == daily.puuid:
                 return shop_data(str(daily_skin))
             if account.puuid == matching.puuid:
@@ -865,6 +875,7 @@ async def test_daily_alert_run_preserves_selection_summary_and_batches_alert_pre
 
     async def on_shop(user_id, _user, account, _shop, alerts, send_daily_shop):
         """Capture arguments passed to the daily-shop delivery callback."""
+        await _original_sleep(0)
         outcomes.append(
             (
                 "shop",
@@ -878,6 +889,7 @@ async def test_daily_alert_run_preserves_selection_summary_and_batches_alert_pre
 
     async def on_credentials_expired(user):
         """Capture expired-credential callback invocations."""
+        await _original_sleep(0)
         outcomes.append(("credentials", user.id))
         return 0
 
@@ -973,9 +985,10 @@ async def test_daily_alert_run_cancels_and_awaits_sibling_users_on_failure() -> 
 
     async def unused_callback(*_args):
         """Fail the test if an unexpected notification callback is invoked."""
+        await _original_sleep(0)
         return 0
 
-    with pytest.raises(ExceptionGroup) as raised:
+    with pytest.RaisesGroup(RuntimeError) as raised:
         await run_daily_alerts(
             FailingShop(),
             alert_concurrency=2,
@@ -1017,22 +1030,25 @@ async def test_daily_alert_run_keeps_send_and_delay_order(
             """Return the configured storefront fixture for the requested account."""
             timeline.append(("store", account.puuid))
             if account.puuid == failed.puuid:
-                raise ShopUnavailable("temporarily unavailable")
+                raise ShopUnavailableError("temporarily unavailable")
             skin_uuid = first_skin if account.puuid == first.puuid else second_skin
             return shop_data(str(skin_uuid))
 
     async def on_shop(user_id, _user, account, _shop, _alerts, _send_daily_shop):
         """Capture arguments passed to the daily-shop delivery callback."""
+        await _original_sleep(0)
         timeline.append(("send", user_id, account.puuid))
         return 0
 
     async def on_credentials_expired(user):
         """Capture expired-credential callback invocations."""
+        await _original_sleep(0)
         timeline.append(("credentials", user.id))
         return 0
 
     async def record_delay(seconds: float) -> None:
         """Record alert delays so delivery ordering can be asserted."""
+        await _original_sleep(0)
         timeline.append(("delay", seconds))
 
     monkeypatch.setattr(alert_service.asyncio, "sleep", record_delay)
@@ -1091,10 +1107,12 @@ async def test_daily_alert_auth_http_5xx_does_not_request_relogin() -> None:
 
     async def unused_callback(*_args) -> int:
         """Fail the test if an unexpected notification callback is invoked."""
+        await _original_sleep(0)
         return 0
 
     async def on_credentials_expired(user: User) -> int:
         """Capture expired-credential callback invocations."""
+        await _original_sleep(0)
         credential_notices.append(user.id)
         return 0
 
@@ -1196,10 +1214,11 @@ async def test_daily_alert_run_batches_user_and_alert_lookups(
 
         async def storefront(self, _account, *, use_cache=True):
             """Return the configured storefront fixture for the requested account."""
-            raise ShopUnavailable("temporarily unavailable")
+            raise ShopUnavailableError("temporarily unavailable")
 
     async def unused_callback(*_args):
         """Fail the test if an unexpected notification callback is invoked."""
+        await _original_sleep(0)
         return 0
 
     await run_daily_alerts(
@@ -1257,6 +1276,7 @@ async def test_daily_alert_tasks_are_bounded_by_configured_concurrency() -> None
 
     async def unused_callback(*_args) -> int:
         """Fail the test if an unexpected notification callback is invoked."""
+        await _original_sleep(0)
         raise AssertionError("dry-run should not send notifications")
 
     existing_tasks = len(asyncio.all_tasks())

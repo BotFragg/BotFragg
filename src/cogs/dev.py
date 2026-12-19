@@ -5,6 +5,7 @@ from __future__ import annotations
 import contextlib
 import logging
 from time import monotonic
+from typing import cast
 
 import discord
 from discord import app_commands
@@ -18,6 +19,7 @@ from ..services.http import DISCORD_HTTP_ERRORS
 from ..services.moderation import compile_custom_pattern
 from ..views import timestamp
 from ..views.ui import embed, error, info, translated
+
 
 log = logging.getLogger(__name__)
 
@@ -36,7 +38,7 @@ class DevCog(commands.Cog):
 
     async def _owner_only(self, interaction: discord.Interaction) -> bool:
         """Authorize the bot owner and privately reject all other callers."""
-        if await self.bot.is_owner(interaction.user):
+        if await self.bot.is_owner(cast("discord.abc.User", interaction.user)):
             return True
         await error(interaction, "staff-owner-only")
         return False

@@ -50,7 +50,7 @@ class Account(Model):
 
     alerts: fields.ReverseRelation[Alert]
 
-    class Meta:
+    class Meta(Model.Meta):
         """Index the owner column used by every account lookup."""
 
         indexes = (Index(fields=["user_id"]),)
@@ -76,7 +76,7 @@ class Alert(Model):
     skin_uuid = fields.UUIDField()
     created_at = fields.DatetimeField(auto_now_add=True)
 
-    class Meta:
+    class Meta(Model.Meta):
         """Prevent duplicate alerts for the same account and skin."""
 
         unique_together = (("account", "skin_uuid"),)
@@ -96,7 +96,7 @@ class AlertNotification(Model):
     skin_uuid = fields.UUIDField()
     expires = fields.DatetimeField()
 
-    class Meta:
+    class Meta(Model.Meta):
         """Keep one live offer marker per account and skin."""
 
         unique_together = (("account", "skin_uuid"),)
@@ -113,7 +113,7 @@ class CommandInvocation(Model):
     channel_id = fields.BigIntField(null=True)
     created_at = fields.DatetimeField(auto_now_add=True)
 
-    class Meta:
+    class Meta(Model.Meta):
         """Index creation time so retention can prune old analytics efficiently."""
 
         indexes = (Index(fields=["created_at"]),)
@@ -153,7 +153,7 @@ class DevAnnouncementRead(Model):
     announcement_id = fields.BigIntField()
     read_at = fields.DatetimeField(auto_now_add=True)
 
-    class Meta:
+    class Meta(Model.Meta):
         """Allow one read marker per user and announcement with indexed lookups."""
 
         unique_together = (("user_id", "announcement_id"),)
@@ -172,7 +172,7 @@ class ModerationTarget(Model):
     created_at = fields.DatetimeField(auto_now_add=True)
     updated_at = fields.DatetimeField(auto_now=True)
 
-    class Meta:
+    class Meta(Model.Meta):
         """Keep one state row per target."""
 
         unique_together = (("target_type", "target_id"),)
@@ -189,7 +189,7 @@ class ModerationEvent(Model):
     actor_id = fields.BigIntField()
     created_at = fields.DatetimeField(auto_now_add=True)
 
-    class Meta:
+    class Meta(Model.Meta):
         """Index the target and time used by history lookups."""
 
         indexes = (Index(fields=["target_type", "target_id", "created_at"]),)
@@ -223,7 +223,7 @@ class ShopOfferObservation(Model):
     discount_percent = fields.IntField(null=True)
     observed_at = fields.DatetimeField(auto_now_add=True)
 
-    class Meta:
+    class Meta(Model.Meta):
         """Deduplicate offers per shop window and index time-based queries."""
 
         unique_together = (

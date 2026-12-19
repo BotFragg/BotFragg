@@ -16,7 +16,7 @@ from .catalog import (
     CatalogService,
     localized_text,
 )
-from .http import HTTPClient, HTTPFailure
+from .http import HTTPClient, HTTPFailureError
 from .riot_values import nonnegative, parse_datetime, positive
 
 
@@ -110,15 +110,15 @@ class GameplayService:
                     "GET", "https://valorant-api.com/v1/contracts?language=all"
                 ),
             )
-        except HTTPFailure as exc:
-            raise GameplayUnavailable("Could not fetch battlepass data") from exc
+        except HTTPFailureError as exc:
+            raise GameplayUnavailableError("Could not fetch battlepass data") from exc
         if (
             contracts.status != 200
             or seasons.status != 200
             or definitions.status != 200
             or not isinstance(contracts.data, dict)
         ):
-            raise GameplayUnavailable("Could not fetch battlepass progress")
+            raise GameplayUnavailableError("Could not fetch battlepass progress")
         now = datetime.now(UTC)
         acts = sorted(
             (
@@ -136,7 +136,7 @@ class GameplayService:
         for item in _api_data(definitions.data):
             content = item.get("content")
             if not isinstance(content, dict):
-                raise GameplayUnavailable("Battlepass content is malformed")
+                raise GameplayUnavailableError("Battlepass content is malformed")
             if content.get("relationType") == "Season":
                 passes.append(item)
         active = next(
@@ -149,7 +149,7 @@ class GameplayService:
             None,
         )
         if not active:
-            raise GameplayUnavailable("Active battlepass metadata is unavailable")
+            raise GameplayUnavailableError("Active battlepass metadata is unavailable")
         act, definition = active
         contract = next(
             (
@@ -160,16 +160,16 @@ class GameplayService:
             None,
         )
         if not contract:
-            raise GameplayUnavailable(
+            raise GameplayUnavailableError(
                 "The active battlepass contract is not available for this account"
             )
         level = nonnegative(contract.get("ProgressionLevelReached", 0))
         progress = nonnegative(contract.get("ProgressionTowardsNextLevel", 0))
         if level is None or progress is None:
-            raise GameplayUnavailable("Battlepass progress is malformed")
+            raise GameplayUnavailableError("Battlepass progress is malformed")
         end = parse_datetime(act["endTime"])
         if end is None:
-            raise GameplayUnavailable("Battlepass expiry is malformed")
+            raise GameplayUnavailableError("Battlepass expiry is malformed")
         levels = [
             entry
             for chapter in _rows(definition["content"].get("chapters"))
@@ -177,8 +177,8 @@ class GameplayService:
         ]
         try:
             reward = await self._reward(levels, level, locale)
-        except HTTPFailure as exc:
-            raise GameplayUnavailable("Could not fetch battlepass reward") from exc
+        except HTTPFailureError as exc:
+            raise GameplayUnavailableError("Could not fetch battlepass reward") from exc
         return {
             "act": localized_text(act.get("displayName"), locale) or None,
             "level": level,
@@ -209,13 +209,13 @@ class GameplayService:
                 ),
                 self.catalog.mission_metadata(),
             )
-        except HTTPFailure as exc:
-            raise GameplayUnavailable("Could not fetch mission data") from exc
+        except HTTPFailureError as exc:
+            raise GameplayUnavailableError("Could not fetch mission data") from exc
         if contracts.status != 200 or not isinstance(contracts.data, dict):
-            raise GameplayUnavailable("Could not fetch mission progress")
+            raise GameplayUnavailableError("Could not fetch mission progress")
         rows = contracts.data.get("Missions", [])
         if not isinstance(rows, list):
-            raise GameplayUnavailable("Mission progress is malformed")
+            raise GameplayUnavailableError("Mission progress is malformed")
         return [
             mission
             for row in rows
@@ -236,17 +236,19 @@ class GameplayService:
                     headers=request_headers,
                 ),
             )
-        except HTTPFailure as exc:
-            raise GameplayUnavailable("Could not fetch penalty data") from exc
+        except HTTPFailureError as exc:
+            raise GameplayUnavailableError("Could not fetch penalty data") from exc
         payload = response.data
         if response.status != 200 or not isinstance(payload, dict):
-            raise GameplayUnavailable("Could not fetch penalty data")
+            raise GameplayUnavailableError("Could not fetch penalty data")
         subject = payload.get("Subject")
         if (
             not isinstance(subject, str)
             or subject.casefold() != account.puuid.casefold()
         ):
-            raise GameplayUnavailable("Riot returned penalties for a different account")
+            raise GameplayUnavailableError(
+                "Riot returned penalties for a different account"
+            )
         rows = payload.get("Penalties")
         infractions = payload.get("Infractions")
         if (
@@ -254,7 +256,7 @@ class GameplayService:
             or not isinstance(infractions, list)
             or any(not isinstance(row, dict) for row in [*rows, *infractions])
         ):
-            raise GameplayUnavailable("Riot returned malformed penalty data")
+            raise GameplayUnavailableError("Riot returned malformed penalty data")
 
         infraction_by_id = {
             str(infraction["ID"]): infraction
@@ -423,7 +425,7 @@ class GameplayService:
                 "icon": None,
             }
         if level < 0 or level >= len(levels) or not isinstance(levels[level], dict):
-            raise GameplayUnavailable("Next battlepass level is unavailable")
+            raise GameplayUnavailableError("Next battlepass level is unavailable")
         row = levels[level]
         xp = nonnegative(row.get("xp", 0))
         reward = row.get("reward")
@@ -437,7 +439,7 @@ class GameplayService:
                 for key in ("type", "uuid")
             )
         ):
-            raise GameplayUnavailable("Next battlepass reward is malformed")
+            raise GameplayUnavailableError("Next battlepass reward is malformed")
         kind, uuid = str(reward.get("type") or "Reward"), str(reward.get("uuid") or "")
         if kind == "EquippableSkinLevel" and (skin := self.catalog.get_skin(uuid)):
             return {
@@ -476,9 +478,9 @@ def _api_data(value: Any) -> list[dict[str, Any]]:
 def _rows(value: Any) -> list[dict[str, Any]]:
     """Reject malformed battlepass containers and rows at the API boundary."""
     if not isinstance(value, list) or any(not isinstance(row, dict) for row in value):
-        raise GameplayUnavailable("Battlepass metadata is malformed")
+        raise GameplayUnavailableError("Battlepass metadata is malformed")
     return value
 
 
-class GameplayUnavailable(RuntimeError):
+class GameplayUnavailableError(RuntimeError):
     """Riot did not return usable gameplay data."""

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -17,8 +18,8 @@ from src.cogs.valorant.crosshair import (
     RefreshButton,
     ShareConfirmView,
 )
-from src.services.auth import AuthenticationRequired
-from src.services.crosshair import CrosshairProfile, CrosshairUnavailable
+from src.services.auth import AuthenticationRequiredError
+from src.services.crosshair import CrosshairProfile, CrosshairUnavailableError
 from tests.helpers import (
     TEST_LOCALE,
     TEST_TRANSLATOR,
@@ -28,6 +29,7 @@ from tests.helpers import (
     _localized_interaction,
     _text,
 )
+
 
 CODE = "0;P;c;1;h;0;0b;0;1b;0"
 PNG = b"\x89PNG\r\n\x1a\nsynthetic"
@@ -208,8 +210,8 @@ async def test_view_reports_not_registered(monkeypatch):
 @pytest.mark.parametrize(
     ("error", "key"),
     [
-        (AuthenticationRequired("expired"), "error-riot-login-expired"),
-        (CrosshairUnavailable("unavailable"), "crosshair-unavailable"),
+        (AuthenticationRequiredError("expired"), "error-riot-login-expired"),
+        (CrosshairUnavailableError("unavailable"), "crosshair-unavailable"),
     ],
 )
 async def test_view_maps_service_errors(monkeypatch, error, key):
@@ -312,8 +314,8 @@ async def test_refresh_refetches_and_keeps_the_selected_profile(monkeypatch):
     ("lookup", "key"),
     [
         (None, "error-not-registered"),
-        (AuthenticationRequired("expired"), "error-riot-login-expired"),
-        (CrosshairUnavailable("unavailable"), "crosshair-unavailable"),
+        (AuthenticationRequiredError("expired"), "error-riot-login-expired"),
+        (CrosshairUnavailableError("unavailable"), "crosshair-unavailable"),
     ],
 )
 async def test_refresh_reports_lookup_and_fetch_failures(monkeypatch, lookup, key):
@@ -494,6 +496,7 @@ async def test_share_reserves_the_cooldown_before_posting(monkeypatch):
 
     async def send(**_kwargs: object) -> None:
         """Record the cooldown visible from inside the public send."""
+        await asyncio.sleep(0)
         observed.append(cog.share_cooldown_remaining(1))
 
     channel.send.side_effect = send

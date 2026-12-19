@@ -18,6 +18,7 @@ from src.services.accounts import list_accounts
 from src.services.catalog import Accessory, Bundle, Skin
 from src.services.shop import FeaturedBundle, FeaturedBundleItem, Offer, ShopData
 
+
 PREPARATION_WAITS = [
     ("shop", "fetch"),
     ("shop", "currency"),

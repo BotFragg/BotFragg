@@ -11,6 +11,7 @@ import discord
 from discord import app_commands
 from fluent.runtime import AbstractResourceLoader, FluentLocalization, FluentResource
 
+
 if TYPE_CHECKING:
     from fluent.syntax.ast import Resource
 
@@ -92,6 +93,7 @@ class BotFraggTranslator(app_commands.Translator):
         context: app_commands.TranslationContext,
     ) -> str | None:
         """Return a translated command string or defer to Discord's English source."""
+        del context
         key = string.extras.get("key")
         if not isinstance(key, str):
             return None

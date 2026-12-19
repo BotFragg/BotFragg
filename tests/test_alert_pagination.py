@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
 from uuid import UUID
@@ -114,6 +115,7 @@ async def test_alert_manager_handles_deletion_between_count_and_fetch(
 
             async def fetch() -> list[object]:
                 """Return the configured result from the fake query or HTTP client."""
+                await asyncio.sleep(0)
                 return []
 
             return fetch().__await__()

@@ -9,6 +9,7 @@ from typing import Any, Concatenate
 
 import discord
 
+
 log = logging.getLogger(__name__)
 
 

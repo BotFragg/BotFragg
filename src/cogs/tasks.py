@@ -6,6 +6,7 @@ import asyncio
 import logging
 import random
 from collections import deque
+from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, time, timedelta
 from functools import partial
 from time import time as unix_time
@@ -21,7 +22,7 @@ from ..models import Account, Alert, User
 from ..monitoring import PlainFormatter
 from ..services.alerts import mark_alert_notified, retry_lookup, run_daily_alerts
 from ..services.analytics import prune_command_analytics
-from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailure
+from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
 from ..services.shop import Offer, ShopData
 from ..services.shop_stats import prune_shop_stats
 from ..services.topgg import post_stats
@@ -34,6 +35,7 @@ from ..views.shop import (
 )
 from ..views.ui import embed, view
 from .extra import ExtraCog
+
 
 log = logging.getLogger(__name__)
 
@@ -113,7 +115,7 @@ class TasksCog(commands.Cog):
         self.version_refresh.change_interval(
             minutes=bot.config.user_agent_interval_minutes
         )
-        self.version_refresh.add_exception_type(HTTPFailure)
+        self.version_refresh.add_exception_type(HTTPFailureError)
         self.analytics_retention.add_exception_type(*TRANSIENT_DATABASE_ERRORS)
         self.daily_alerts.change_interval(time=bot.config.alert_time_utc)
         self.discord_log_handler = DiscordLogHandler()
@@ -251,7 +253,7 @@ class TasksCog(commands.Cog):
                 server_count=len(self.bot.guilds),
                 shard_count=self.bot.shard_count,
             )
-        except HTTPFailure:
+        except HTTPFailureError:
             log.warning("Could not post top.gg stats", exc_info=True)
 
     async def _deliver_daily_alert_result(
@@ -309,7 +311,8 @@ class TasksCog(commands.Cog):
         locale: discord.Locale,
     ) -> bool:
         """DM an owner-scoped skin alert and report whether delivery succeeded."""
-        try:
+
+        async def build_notification() -> tuple[discord.Embed, discord.ui.View]:
             skin_name = self.bot.emoji_service.skin_name(
                 offer.skin.name_for(locale)
                 or self.bot.translator.text(locale, "alert-unknown-skin"),
@@ -353,6 +356,10 @@ class TasksCog(commands.Cog):
                     style=discord.ButtonStyle.danger,
                 )
             )
+            return card, controls
+
+        try:
+            card, controls = await build_notification()
             await target.send(embed=card, view=controls)
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not deliver alert notification", exc_info=True)
@@ -418,10 +425,10 @@ class TasksCog(commands.Cog):
                 self.bot.translator,
                 locale,
             )
-            await target.send(
+            await target.send(  # ty: ignore[no-matching-overload]
                 # Discord accepts None here; its Messageable annotation omits it.
                 embeds=cards,
-                view=controls if controls.children else None,  # type: ignore[arg-type]
+                view=controls if controls.children else None,
             )
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not deliver daily shop notification", exc_info=True)
@@ -458,10 +465,10 @@ class TasksCog(commands.Cog):
         """Refresh the Riot client version, the catalog, and the game metadata."""
         with self.job_health["version_refresh"].track("version_refresh"):
             # One upstream fetch feeds both the request headers and the catalog check.
-            failure: HTTPFailure | None = None
+            failure: HTTPFailureError | None = None
             try:
                 version = await self.bot.auth.refresh_version()
-            except HTTPFailure as exc:
+            except HTTPFailureError as exc:
                 # The catalog has its own, looser parser; let it still run.
                 failure = exc
                 version = None
@@ -495,13 +502,20 @@ class TasksCog(commands.Cog):
                 line = line[:3500]
             lines.append(line)
             length += len(line) + 1
+
+        def messageable_send(
+            channel: object,
+        ) -> Callable[..., Awaitable[object]]:
+            send = getattr(channel, "send", None)
+            if not callable(send):
+                raise TypeError("LOG_CHANNEL_ID must reference a messageable channel")
+            return send
+
         try:
             channel = self.bot.get_channel(
                 self.bot.config.log_channel_id
             ) or await self.bot.fetch_channel(self.bot.config.log_channel_id)
-            send = getattr(channel, "send", None)
-            if not callable(send):
-                raise TypeError("LOG_CHANNEL_ID must reference a messageable channel")
+            send = messageable_send(channel)
             await send(
                 embed=embed(
                     "```\n" + "\n".join(lines) + "\n```",

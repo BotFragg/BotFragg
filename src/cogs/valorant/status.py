@@ -13,9 +13,10 @@ from ...services.accounts import selected_account
 from ...services.valorant_status import (
     SUPPORTED_REGIONS,
     StatusEntry,
-    StatusUnavailable,
+    StatusUnavailableError,
 )
 from ...views.ui import embed, error, timestamp, translated
+
 
 MAX_ENTRIES = 5
 PLATFORM_NAMES = {"windows": "Windows", "ps5": "PlayStation 5", "xbox": "Xbox"}
@@ -78,7 +79,7 @@ class StatusCog(commands.Cog):
             chosen = account.region if account else None
         try:
             data = await self.bot.valorant_status.status(chosen, interaction.locale)
-        except StatusUnavailable:
+        except StatusUnavailableError:
             await error(interaction, "error-riot-services-unavailable")
             return
         card = embed(

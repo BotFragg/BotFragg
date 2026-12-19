@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 import discord
 from tortoise.exceptions import IntegrityError
@@ -12,6 +12,7 @@ from ..models import DevAnnouncement, DevAnnouncementRead, DevMaintenance
 from ..views import OwnedActionButton
 from ..views.ui import view
 from .analytics import personal_data_write
+
 
 if TYPE_CHECKING:
     from ..bot import BotFraggBot
@@ -101,10 +102,11 @@ class DevNotices:
                 user_id=user_id, announcement_id=announcement.id
             ):
                 return None
-            return announcement
         except Exception:
             log.exception("Could not read the pending dev announcement")
             return None
+        else:
+            return announcement
 
     async def mark_read(self, user_id: int, announcement_id: int) -> None:
         """Record that a user read an announcement, ignoring repeated marks."""
@@ -179,23 +181,25 @@ class DevNotices:
         banned = self.bot.moderation.is_banned(
             interaction.user.id, interaction.guild_id
         )
-        try:
-            if await self.bot.is_owner(interaction.user):
+
+        async def send_ban_notice() -> None:
+            card = self.banned_embed(interaction.locale)
+            controls = self.support_view(interaction.locale)
+            if controls is None:
+                await interaction.response.send_message(embed=card, ephemeral=True)
+            else:
+                await interaction.response.send_message(
+                    embed=card, view=controls, ephemeral=True
+                )
+
+        async def decide() -> bool:
+            if await self.bot.is_owner(cast("discord.abc.User", interaction.user)):
                 return True
             if self.bot.moderation.is_pattern_banned(interaction.user.id):
                 return False
             if banned and not _self_service(interaction):
                 try:
-                    card = self.banned_embed(interaction.locale)
-                    controls = self.support_view(interaction.locale)
-                    if controls is None:
-                        await interaction.response.send_message(
-                            embed=card, ephemeral=True
-                        )
-                    else:
-                        await interaction.response.send_message(
-                            embed=card, view=controls, ephemeral=True
-                        )
+                    await send_ban_notice()
                 except Exception:
                     log.exception("Could not deliver the moderation ban notice")
                 return False
@@ -207,18 +211,24 @@ class DevNotices:
                 embed=self.maintenance_embed(interaction.locale), ephemeral=True
             )
             return False
+
+        try:
+            return await decide()
         except Exception:
             log.exception("Could not enforce the interaction gate")
             return not banned
 
     async def deliver(self, interaction: discord.Interaction[Any]) -> None:
         """Send the newest unread announcement privately, swallowing errors."""
-        try:
+
+        async def deliver_announcement() -> None:
             if interaction.type is discord.InteractionType.autocomplete:
                 return
             if _read_action(interaction):
                 return
-            if self._maintenance and not await self.bot.is_owner(interaction.user):
+            if self._maintenance and not await self.bot.is_owner(
+                cast("discord.abc.User", interaction.user)
+            ):
                 return
             announcement = await self.pending_announcement(interaction.user.id)
             if announcement is None:
@@ -244,5 +254,8 @@ class DevNotices:
                 await interaction.response.send_message(
                     embed=card, view=controls, ephemeral=True
                 )
+
+        try:
+            await deliver_announcement()
         except Exception:
             log.exception("Could not deliver the dev announcement")

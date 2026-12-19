@@ -8,6 +8,7 @@ from collections.abc import Awaitable, Callable, Iterator
 from dataclasses import dataclass
 from datetime import UTC, datetime
 from functools import partial
+from typing import cast
 from uuid import UUID
 
 from tortoise.transactions import in_transaction
@@ -20,9 +21,10 @@ from ..models import (
     User,
 )
 from .accounts import daily_shop_user_ids, selected_account
-from .auth import AuthenticationRequired
-from .http import RateLimited
-from .shop import Offer, ShopData, ShopService, ShopUnavailable
+from .auth import AuthenticationRequiredError
+from .http import RateLimitedError
+from .shop import Offer, ShopData, ShopService, ShopUnavailableError
+
 
 MAX_ALERTS_PER_PAGE = 20
 # A long Riot cooldown is reported as a failure instead of stalling the daily run.
@@ -190,7 +192,11 @@ async def first_alert(user_id: int) -> Alert | None:
 async def user_ids_with_alerts() -> set[int]:
     """Return distinct Discord IDs that own at least one alert."""
     # Tortoise's annotation describes tuples even when flat=True returns scalars.
-    return set(await Alert.all().distinct().values_list("account__user_id", flat=True))  # type: ignore[arg-type]
+    ids = cast(
+        "list[int]",
+        await Alert.all().distinct().values_list("account__user_id", flat=True),
+    )
+    return set(ids)
 
 
 async def accounts_for_users(user_ids: list[int]) -> list[Account]:
@@ -207,8 +213,11 @@ async def account_ids_with_alerts(account_ids: list[str]) -> set[str]:
     found: set[str] = set()
     for batch in _batched(account_ids):
         found.update(
-            await Alert.filter(account_id__in=batch).values_list(  # type: ignore[arg-type]
-                "account_id", flat=True
+            cast(
+                "list[str]",
+                await Alert.filter(account_id__in=batch).values_list(
+                    "account_id", flat=True
+                ),
             )
         )
     return found
@@ -276,8 +285,8 @@ async def retry_lookup[T](operation: Callable[[], Awaitable[T]]) -> T:
             return await operation()
         except TRANSIENT_DATABASE_ERRORS:
             delay = 5.0
-        except ShopUnavailable as exc:
-            if not isinstance(exc.__cause__, RateLimited):
+        except ShopUnavailableError as exc:
+            if not isinstance(exc.__cause__, RateLimitedError):
                 raise
             if exc.__cause__.retry_after > MAX_RATE_LIMIT_WAIT_SECONDS:
                 raise
@@ -362,7 +371,7 @@ async def run_daily_alerts(
                 storefront = await retry_lookup(
                     partial(shop.storefront, account, use_cache=False)
                 )
-            except AuthenticationRequired:
+            except AuthenticationRequiredError:
                 summary["expired_logins"] += 1
                 if (
                     not dry_run
@@ -376,7 +385,7 @@ async def run_daily_alerts(
                     summary["delivery_failures"] += expired
                     notified_expired = True
                 continue
-            except ShopUnavailable:
+            except ShopUnavailableError:
                 summary["shop_failures"] += 1
                 continue
 

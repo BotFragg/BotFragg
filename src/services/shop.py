@@ -22,8 +22,9 @@ from .catalog import (
     CatalogService,
     Skin,
 )
-from .http import HTTPClient, HTTPFailure, HTTPResult, RateLimited
-from .quotas import CommandQuota, QuotaExceeded
+from .http import HTTPClient, HTTPFailureError, HTTPResult, RateLimitedError
+from .quotas import CommandQuota, QuotaExceededError
+
 
 if TYPE_CHECKING:
     from .shop_stats import ShopStatsService
@@ -186,20 +187,20 @@ class ShopService:
                 return cached
             try:
                 headers = await self.auth.auth_headers(account)
-            except HTTPFailure as exc:
-                raise ShopUnavailable(str(exc)) from exc
+            except HTTPFailureError as exc:
+                raise ShopUnavailableError(str(exc)) from exc
             signature = hash(frozenset(headers.items()))
             retry = self._retry_at.get(account.puuid)
             if retry and retry[0] == signature and retry[1] > time.monotonic():
-                raise ShopUnavailable("Riot storefront is temporarily unavailable")
+                raise ShopUnavailableError("Riot storefront is temporarily unavailable")
             if quota_user_id is not None and self.quotas is not None:
                 wait = self.quotas.check(quota_user_id, "storefront")
                 if wait is not None:
-                    raise QuotaExceeded(wait)
+                    raise QuotaExceededError(wait)
             try:
                 return await self._fetch_storefront(account, headers)
-            except HTTPFailure as exc:
-                raise ShopUnavailable(str(exc)) from exc
+            except HTTPFailureError as exc:
+                raise ShopUnavailableError(str(exc)) from exc
 
     async def _fetch_storefront(
         self, account: Account, headers: dict[str, str]
@@ -216,20 +217,22 @@ class ShopService:
         panel = _mapping(raw.get("SkinsPanelLayout"))
         if response.status != 200 or not panel:
             if raw.get("errorCode") == "SCHEDULED_DOWNTIME":
-                raise ShopUnavailable("VALORANT is undergoing scheduled maintenance")
-            raise ShopUnavailable("Riot returned an invalid storefront response")
+                raise ShopUnavailableError(
+                    "VALORANT is undergoing scheduled maintenance"
+                )
+            raise ShopUnavailableError("Riot returned an invalid storefront response")
         now = int(time.time())
         duration = _int_at_least(
             panel.get("SingleItemOffersRemainingDurationInSeconds"), 0
         )
         if duration is None:
-            raise ShopUnavailable("Riot returned an invalid storefront duration")
+            raise ShopUnavailableError("Riot returned an invalid storefront duration")
         expires = now + duration
         offer_ids = panel.get("SingleItemOffers")
         if offer_ids is None:
             offer_ids = []
         if not isinstance(offer_ids, list):
-            raise ShopUnavailable("Riot returned invalid daily offers")
+            raise ShopUnavailableError("Riot returned invalid daily offers")
         prices = self._offer_prices(raw)
         offers = [
             Offer(skin, prices.get(str(offer_id), skin.price or 0), expires)
@@ -237,7 +240,7 @@ class ShopService:
             if (skin := self.catalog.get_skin(str(offer_id)))
         ]
         if len(offers) != len(offer_ids):
-            raise ShopUnavailable("Skin catalog is incomplete")
+            raise ShopUnavailableError("Skin catalog is incomplete")
         night_market, night_expires, night_market_incomplete = self._night_market(
             raw, now, expires
         )
@@ -412,7 +415,11 @@ class ShopService:
         signature = hash(frozenset(headers.items()))
         retry = self._retry_at.get(account.puuid)
         if retry and retry[0] == signature and retry[1] > time.monotonic():
-            raise HTTPFailure("Riot storefront is temporarily unavailable")
+            raise HTTPFailureError("Riot storefront is temporarily unavailable")
+
+        def fail_status(status: int) -> None:
+            raise HTTPFailureError(f"Riot storefront failed with status {status}")
+
         try:
             response = await self.http.request(
                 "POST",
@@ -421,12 +428,10 @@ class ShopService:
                 json={},
             )
             if response.status in {408, 425} or response.status >= 500:
-                raise HTTPFailure(
-                    f"Riot storefront failed with status {response.status}"
-                )
-        except RateLimited:
+                fail_status(response.status)
+        except RateLimitedError:
             raise
-        except HTTPFailure:
+        except HTTPFailureError:
             self._retry_at[account.puuid] = (
                 signature,
                 time.monotonic() + STOREFRONT_RETRY_SECONDS,
@@ -449,18 +454,18 @@ class ShopService:
                     headers=request_headers,
                 ),
             )
-        except HTTPFailure as exc:
-            raise ShopUnavailable(str(exc)) from exc
+        except HTTPFailureError as exc:
+            raise ShopUnavailableError(str(exc)) from exc
         if response.status != 200 or not isinstance(response.data, dict):
-            raise ShopUnavailable("Could not fetch the wallet")
+            raise ShopUnavailableError("Could not fetch the wallet")
         balances = response.data.get("Balances")
         if not isinstance(balances, dict):
-            raise ShopUnavailable("Riot returned invalid wallet balances")
+            raise ShopUnavailableError("Riot returned invalid wallet balances")
         values: dict[str, int] = {}
         for name, currency in (("vp", VP_UUID), ("rp", RP_UUID), ("kc", KC_UUID)):
             value = _int_at_least(balances.get(currency, 0), 0)
             if value is None:
-                raise ShopUnavailable("Riot returned invalid wallet balances")
+                raise ShopUnavailableError("Riot returned invalid wallet balances")
             values[name] = value
         return values
 
@@ -513,7 +518,7 @@ class ShopService:
         return prices
 
 
-class ShopUnavailable(RuntimeError):
+class ShopUnavailableError(RuntimeError):
     """Raised when Riot does not return a usable storefront or wallet."""
 
 

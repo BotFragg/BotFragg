@@ -16,11 +16,12 @@ from discord.ext import commands
 from ...bot import BotFraggBot
 from ...models import Account
 from ...services.accounts import account_for_user, selected_account
-from ...services.auth import AuthenticationRequired
-from ...services.crosshair import CrosshairProfile, CrosshairUnavailable
-from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailure
+from ...services.auth import AuthenticationRequiredError
+from ...services.crosshair import CrosshairProfile, CrosshairUnavailableError
+from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
 from ...views.notices import after_interaction
 from ...views.ui import embed, error, translated
+
 
 MAX_OPTIONS = 25
 VIEW_TIMEOUT = 900
@@ -69,20 +70,19 @@ class CrosshairView(discord.ui.View):
         self.account = account
         self.profiles = list(profiles)
         self.selected = selected
-        options = []
-        for profile in self._visible(profiles):
-            options.append(
-                discord.SelectOption(
-                    label=profile.name[:100],
-                    value=str(profile.index),
-                    description=(
-                        translated(interaction, "crosshair-current-profile")
-                        if profile.current
-                        else None
-                    ),
-                    default=profile.index == selected.index,
-                )
+        options = [
+            discord.SelectOption(
+                label=profile.name[:100],
+                value=str(profile.index),
+                description=(
+                    translated(interaction, "crosshair-current-profile")
+                    if profile.current
+                    else None
+                ),
+                default=profile.index == selected.index,
             )
+            for profile in self._visible(profiles)
+        ]
         self.add_item(CrosshairSelect(interaction, options))
         if getattr(interaction, "guild", None) is not None:
             self.add_item(ShareButton(interaction))
@@ -133,7 +133,7 @@ class CrosshairView(discord.ui.View):
             card, file, controls = await self.cog.build_card(
                 interaction, current, self.profiles, profile
             )
-        except CrosshairUnavailable:
+        except CrosshairUnavailableError:
             await error(interaction, "crosshair-unavailable")
             return
         await interaction.response.edit_message(
@@ -149,10 +149,10 @@ class CrosshairView(discord.ui.View):
         await interaction.response.defer()
         try:
             profiles = await self.cog.bot.crosshair.profiles(current, refresh=True)
-        except AuthenticationRequired as exc:
+        except AuthenticationRequiredError as exc:
             await error(interaction, exc)
             return
-        except CrosshairUnavailable, HTTPFailure:
+        except CrosshairUnavailableError, HTTPFailureError:
             await error(interaction, "crosshair-unavailable")
             return
         selected = next(
@@ -163,7 +163,7 @@ class CrosshairView(discord.ui.View):
             card, file, controls = await self.cog.build_card(
                 interaction, current, profiles, selected
             )
-        except CrosshairUnavailable:
+        except CrosshairUnavailableError:
             await error(interaction, "crosshair-unavailable")
             return
         await interaction.edit_original_response(
@@ -184,7 +184,7 @@ class CrosshairView(discord.ui.View):
             card, png = await self.cog.render_card(
                 interaction, self.selected, locale="en-US"
             )
-        except CrosshairUnavailable:
+        except CrosshairUnavailableError:
             await error(interaction, "crosshair-unavailable")
             return
         card.set_footer(text=self.cog.share_footer(interaction))
@@ -279,7 +279,7 @@ class ShareConfirmView(discord.ui.View):
             card, png = await self.cog.render_card(
                 interaction, self.profile, locale="en-US"
             )
-        except CrosshairUnavailable:
+        except CrosshairUnavailableError:
             self.cog.clear_shared(interaction.user.id)
             await error(interaction, "crosshair-unavailable")
             return
@@ -370,10 +370,10 @@ class CrosshairCog(commands.Cog):
             return
         try:
             profiles = await self.bot.crosshair.profiles(account)
-        except AuthenticationRequired as exc:
+        except AuthenticationRequiredError as exc:
             await error(interaction, exc)
             return
-        except CrosshairUnavailable, HTTPFailure:
+        except CrosshairUnavailableError, HTTPFailureError:
             await error(interaction, "crosshair-unavailable")
             return
         current = next(
@@ -383,7 +383,7 @@ class CrosshairCog(commands.Cog):
             card, file, controls = await self.build_card(
                 interaction, account, profiles, current
             )
-        except CrosshairUnavailable:
+        except CrosshairUnavailableError:
             await error(interaction, "crosshair-unavailable")
             return
         await interaction.followup.send(
@@ -423,7 +423,9 @@ class CrosshairCog(commands.Cog):
         try:
             png = await asyncio.to_thread(self.bot.crosshair.render_png, profile)
         except ValueError:
-            raise CrosshairUnavailable("The crosshair could not be rendered") from None
+            raise CrosshairUnavailableError(
+                "The crosshair could not be rendered"
+            ) from None
         card = embed(
             self.bot.translator.text(
                 language, "crosshair-code-block", code=profile.code

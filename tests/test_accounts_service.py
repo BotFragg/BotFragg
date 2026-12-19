@@ -47,7 +47,7 @@ async def test_stale_account_selection_does_not_break_recreated_user(database):
     current = await Account.create(puuid="current", user=owner, username="Current")
     other = await User.create(id=202)
     await Account.create(puuid=old.puuid, user=other, username="New owner")
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Account no longer exists"):
         await select_account(owner.id, old)
     assert (await selected_account(owner.id)).puuid == current.puuid
 
@@ -72,7 +72,7 @@ async def test_selection_rejects_recreated_account_lifetime(database, same_owner
     await old.delete()
     other = owner if same_owner else await User.create(id=202)
     current = await Account.create(puuid=old.puuid, user=other, username="Replacement")
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="Account no longer exists"):
         await select_account(owner.id, old)
     assert (await User.get(id=owner.id)).current_account_id is None
     await select_account(other.id, current)

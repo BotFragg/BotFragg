@@ -8,6 +8,7 @@ import re
 
 from PIL import Image, ImageDraw
 
+
 PALETTE = (
     "FFFFFF",
     "00FF00",

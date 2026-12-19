@@ -9,7 +9,8 @@ from datetime import UTC, datetime
 from typing import Any
 
 from .catalog import DISCORD_TO_VALORANT_LOCALE
-from .http import HTTPClient, HTTPFailure
+from .http import HTTPClient, HTTPFailureError
+
 
 STATUS_URL = (
     "https://valorant.secure.dyn.riotcdn.net/channels/public/x/status/{region}.json"
@@ -20,7 +21,7 @@ DEFAULT_STATUS_LOCALE = "en_US"
 CACHE_TTL_SECONDS = 60
 
 
-class StatusUnavailable(RuntimeError):
+class StatusUnavailableError(RuntimeError):
     """Raised when Riot's status feed cannot be loaded or decoded."""
 
 
@@ -91,7 +92,7 @@ def _datetime(value: Any) -> datetime | None:
     if not isinstance(value, str) or not value:
         return None
     try:
-        parsed = datetime.fromisoformat(value.replace("Z", "+00:00"))
+        parsed = datetime.fromisoformat(value)
     except ValueError:
         return None
     return parsed.replace(tzinfo=UTC) if parsed.tzinfo is None else parsed
@@ -202,14 +203,16 @@ class StatusService:
                 result = await self.http.request(
                     "GET", STATUS_URL.format(region=region)
                 )
-            except HTTPFailure as exc:
-                raise StatusUnavailable("Status feed request failed") from exc
+            except HTTPFailureError as exc:
+                raise StatusUnavailableError("Status feed request failed") from exc
             if result.status != 200 or not isinstance(result.data, dict):
-                raise StatusUnavailable(f"Status feed returned HTTP {result.status}")
+                raise StatusUnavailableError(
+                    f"Status feed returned HTTP {result.status}"
+                )
             payload = result.data
             if not isinstance(payload.get("maintenances", []), list) or not isinstance(
                 payload.get("incidents", []), list
             ):
-                raise StatusUnavailable("Status feed has an invalid shape")
+                raise StatusUnavailableError("Status feed has an invalid shape")
             self._cache[region] = _CacheEntry(expires=now + self.ttl, payload=payload)
             return payload

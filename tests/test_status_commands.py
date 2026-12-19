@@ -13,7 +13,7 @@ from src.cogs.valorant.status import MAX_ENTRIES, StatusCog, _entry_field
 from src.services.valorant_status import (
     RegionStatus,
     StatusEntry,
-    StatusUnavailable,
+    StatusUnavailableError,
 )
 from tests.helpers import (
     RecordingFollowup,
@@ -121,7 +121,7 @@ async def test_status_caps_the_number_of_entries(monkeypatch):
     ("data", "key"),
     [
         (RegionStatus(region="na", entries=()), "status-all-clear"),
-        (StatusUnavailable("down"), "error-riot-services-unavailable"),
+        (StatusUnavailableError("down"), "error-riot-services-unavailable"),
     ],
 )
 async def test_status_reports_empty_or_unavailable_feeds(monkeypatch, data, key):

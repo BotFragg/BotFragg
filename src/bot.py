@@ -33,6 +33,7 @@ from .services.valorant_status import StatusService
 from .views import OwnedActionButton, OwnedSelect
 from .views.ui import quota_error
 
+
 log = logging.getLogger(__name__)
 ComponentHandler = Callable[[discord.Interaction, str], Awaitable[None]]
 EXTENSIONS = (

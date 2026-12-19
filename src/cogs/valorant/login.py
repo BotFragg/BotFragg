@@ -22,6 +22,7 @@ from ...views.ui import (
     view,
 )
 
+
 log = logging.getLogger(__name__)
 _login_locks: WeakValueDictionary[int, asyncio.Lock] = WeakValueDictionary()
 
@@ -113,7 +114,7 @@ class LoginModal(discord.ui.Modal):
         self,
         interaction: discord.Interaction,
         error: Exception,
-        item: discord.ui.Item | None = None,
+        _item: discord.ui.Item | None = None,
         /,
     ) -> None:
         """Report unexpected login-form failures without exposing their details."""

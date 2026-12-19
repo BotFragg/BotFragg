@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 import logging
 import sys
@@ -36,7 +37,7 @@ def test_log_categories_use_operator_names(logger_name, category):
 
 
 @pytest.mark.parametrize(
-    "path, expected",
+    ("path", "expected"),
     [
         (
             "channels/123456789012345678/messages/234567890123456789",
@@ -153,6 +154,7 @@ async def test_log_flush_bounds_single_oversized_record():
     attempts = []
 
     async def send(*, embed):
+        await asyncio.sleep(0)
         attempts.append(len(embed.description))
         if len(embed.description) > 4096:
             raise discord.HTTPException(
@@ -181,6 +183,7 @@ async def test_log_flush_failure_keeps_newest_logs_when_buffer_is_full():
     cog = None
 
     async def send(*, embed):
+        await asyncio.sleep(0)
         cog.discord_log_handler.messages.extend(f"new {i}" for i in range(1000))
         raise discord.HTTPException(NS(status=503, reason="Unavailable"), "retry")
 
@@ -232,11 +235,13 @@ async def test_split_log_retries_preserve_content_and_order(failure, stage):
             raise failure("Synthetic Discord disconnect")
 
     async def send(*, embed):
+        await asyncio.sleep(0)
         attempts.append(embed.description)
         interrupt("send")
         delivered.append(embed.description[4:-4])
 
     async def fetch_channel(_):
+        await asyncio.sleep(0)
         interrupt("fetch")
         return NS(send=send)
 
@@ -321,10 +326,15 @@ def test_plain_logs_scrub_message_values_and_ignore_extras() -> None:
     assert "123456789012345678" not in formatted
 
 
+def _raise_runtime(message: str) -> None:
+    """Raise a runtime error from outside a try block."""
+    raise RuntimeError(message)
+
+
 def test_plain_logs_render_timestamp_level_category_and_traceback() -> None:
     """Verify the operator line format and that tracebacks are scrubbed."""
     try:
-        raise RuntimeError("delivery failed token=Bearer eyJhbGciOi.SECRET.SIG")
+        _raise_runtime("delivery failed token=Bearer eyJhbGciOi.SECRET.SIG")
     except RuntimeError:
         record = logging.LogRecord(
             "src.health",
@@ -347,7 +357,7 @@ def test_plain_logs_render_timestamp_level_category_and_traceback() -> None:
 def test_plain_formatter_does_not_mutate_the_record() -> None:
     """Verify that repeated formatting keeps the traceback for later handlers."""
     try:
-        raise RuntimeError("private database detail")
+        _raise_runtime("private database detail")
     except RuntimeError:
         record = logging.LogRecord(
             "src.cogs.tasks",
@@ -396,6 +406,7 @@ async def test_log_flush_failure_restores_a_partial_batch():
     """A failed send must restore every line when the buffer still had room."""
 
     async def send(*, embed):
+        await asyncio.sleep(0)
         raise discord.HTTPException(NS(status=503, reason="Unavailable"), "retry")
 
     config = NS(

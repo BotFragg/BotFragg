@@ -9,6 +9,7 @@ import discord
 
 from .ui import unexpected_error
 
+
 ACTION_RE = re.compile(
     r"botfragg:(?P<action>[a-z_]+):(?P<owner>\d+):(?P<payload>[^:]*)"
 )
@@ -86,13 +87,13 @@ class OwnedActionButton(discord.ui.DynamicItem[discord.ui.Button], template=ACTI
     @classmethod
     async def from_custom_id(
         cls,
-        interaction: discord.Interaction[Any],
+        _interaction: discord.Interaction[Any],
         item: discord.ui.Item[Any],
         match: re.Match[str],
     ) -> OwnedActionButton:
         """Reconstruct a persistent button from its custom ID and visible style."""
         assert isinstance(item, discord.ui.Button)
-        instance = cls(
+        return cls(
             match["action"],
             int(match["owner"]),
             match["payload"],
@@ -101,7 +102,6 @@ class OwnedActionButton(discord.ui.DynamicItem[discord.ui.Button], template=ACTI
             style=item.style,
             disabled=item.disabled,
         )
-        return instance
 
     async def interaction_check(self, interaction: discord.Interaction[Any]) -> bool:
         """Block maintenance or a ban before rejecting other owners' controls."""

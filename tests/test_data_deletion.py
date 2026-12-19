@@ -6,8 +6,7 @@ import asyncio
 import base64
 import json
 import time
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock, Mock
 from uuid import UUID
 
@@ -508,11 +507,13 @@ async def test_deletedata_clears_cached_shops_after_database_delete(
 
     async def list_accounts(user_id: int) -> list[SimpleNamespace]:
         """Return the configured accounts for the requested Discord user."""
+        await asyncio.sleep(0)
         events.append(("list", user_id))
         return accounts
 
     async def delete_user_data(user_id: int) -> bool:
         """Record deletion of the user's stored data."""
+        await asyncio.sleep(0)
         events.append(("delete", user_id))
         return True
 

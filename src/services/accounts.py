@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from collections.abc import Sequence
+from typing import cast
 
 from asyncpg.exceptions import DeadlockDetectedError
 from tortoise import timezone
@@ -14,6 +15,7 @@ from ..models import (
     User,
 )
 from .analytics import deleting_analytics
+
 
 _USER_PREFERENCE_FIELDS = frozenset(
     {
@@ -39,7 +41,11 @@ async def count_registered_users() -> int:
 async def daily_shop_user_ids() -> set[int]:
     """Return Discord IDs whose saved preference enables daily shop DMs."""
     # Tortoise's annotation describes tuples even when flat=True returns scalars.
-    return set(await User.filter(daily_shop_enabled=True).values_list("id", flat=True))  # type: ignore[arg-type]
+    ids = cast(
+        "list[int]",
+        await User.filter(daily_shop_enabled=True).values_list("id", flat=True),
+    )
+    return set(ids)
 
 
 async def account_for_user(discord_id: int, puuid: str) -> Account | None:

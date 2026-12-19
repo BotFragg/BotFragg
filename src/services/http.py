@@ -16,6 +16,7 @@ import discord
 
 from ..config import Settings
 
+
 log = logging.getLogger(__name__)
 
 # Discord/network failures raised while sending or creating Discord resources.
@@ -80,21 +81,26 @@ class HTTPClient:
     ) -> HTTPResult:
         """Send a request, decode its body, and apply per-host rate-limit backoff.
 
-        Raises:
+        Raises
+        ------
             RuntimeError: If the client has not been started.
-            HTTPFailure: If the request is rate-limited, times out, fails at the
+            HTTPFailureError: If the request is rate-limited, times out, fails at the
                 transport layer, or its response body cannot be decoded.
         """
-        if not self.session:
+        session = self.session
+        if session is None:
             raise RuntimeError("HTTP client is not started")
         host = urlsplit(url).hostname or "unknown"
         retry_at = self._limited_until.get(host, 0)
         if retry_at > time.monotonic():
-            raise RateLimited(retry_at - time.monotonic())
+            raise RateLimitedError(retry_at - time.monotonic())
         if self.config.log_urls:
             log.info("%s %s", method, _safe_log_url(url))
-        try:
-            async with self.session.request(
+
+        async def request_once() -> HTTPResult:
+            if session is None:
+                raise RuntimeError("HTTP client is not started")
+            async with session.request(
                 method, url, headers=headers, json=json, data=data
             ) as response:
                 body: Any = None
@@ -111,14 +117,17 @@ class HTTPClient:
                         self._limited_until.get(host, 0), time.monotonic() + seconds
                     )
                     self._limited_until[host] = retry_at
-                    raise RateLimited(retry_at - time.monotonic())
+                    raise RateLimitedError(retry_at - time.monotonic())
                 return HTTPResult(response.status, body)
+
+        try:
+            return await request_once()
         except TimeoutError as exc:
-            raise HTTPFailure("Request timed out") from exc
+            raise HTTPFailureError("Request timed out") from exc
         except UnicodeDecodeError as exc:
-            raise HTTPFailure("Could not decode HTTP response") from exc
+            raise HTTPFailureError("Could not decode HTTP response") from exc
         except aiohttp.ClientError as exc:
-            raise HTTPFailure(str(exc)) from exc
+            raise HTTPFailureError(str(exc)) from exc
 
     def _retry_after(self, value: str | None) -> int:
         """Parse Retry-After seconds or an HTTP date and clamp the backoff."""
@@ -135,11 +144,11 @@ class HTTPClient:
         return min(max(seconds + 1, 1), self.config.rate_limit_cap_seconds)
 
 
-class HTTPFailure(RuntimeError):
+class HTTPFailureError(RuntimeError):
     """Raised for rate limits, transport/decoding failures, and request timeouts."""
 
 
-class RateLimited(HTTPFailure):
+class RateLimitedError(HTTPFailureError):
     """Expose the remaining host cooldown to callers that can defer a lookup."""
 
     def __init__(self, retry_after: float) -> None:

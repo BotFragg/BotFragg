@@ -147,6 +147,7 @@ async def test_concurrent_login_submissions_cannot_exceed_the_quota() -> None:
     second_deferred = asyncio.Event()
 
     async def mark_deferred(**kwargs: object) -> None:
+        await asyncio.sleep(0)
         second_deferred.set()
 
     second = _localized_interaction(
@@ -184,6 +185,7 @@ async def test_unhandled_interaction_failure_returns_private_localized_error(
     failure = DBConnectionError("Synthetic private database detail")
 
     async def defer(**kwargs):
+        await asyncio.sleep(0)
         if kind == "modal" and not deferred:
             raise failure
         interaction.response.is_done.return_value = True

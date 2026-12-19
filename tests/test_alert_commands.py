@@ -16,7 +16,7 @@ from src.services.auth import AuthService
 from src.services.catalog import CatalogService, Skin
 from src.services.crypto import AuthVault
 from src.services.http import HTTPResult
-from src.services.quotas import QuotaExceeded
+from src.services.quotas import QuotaExceededError
 from src.services.shop import ShopService
 from tests.helpers import _fake_jwt, _localized_bot, _localized_interaction
 
@@ -35,7 +35,7 @@ async def test_testalerts_charges_the_storefront_quota() -> None:
         puuid="alert-account", user=owner, username="Alert#TEST"
     )
     await Alert.create(account=account, skin_uuid=UUID(int=1))
-    shop = NS(storefront=AsyncMock(side_effect=QuotaExceeded(42)))
+    shop = NS(storefront=AsyncMock(side_effect=QuotaExceededError(42)))
     bot = _localized_bot(
         register_component=lambda *_: None,
         auth=NS(ensure=AsyncMock(return_value=NS(success=True))),

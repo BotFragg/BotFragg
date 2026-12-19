@@ -10,14 +10,14 @@ import pytest
 
 from src.cogs.valorant import profile as profile_cog
 from src.cogs.valorant.profile import ProfileCog, _match_block
-from src.services.auth import AuthenticationRequired
+from src.services.auth import AuthenticationRequiredError
 from src.services.catalog import (
     PLAYER_CARD_ITEM_TYPE_ID,
     PLAYER_TITLE_ITEM_TYPE_ID,
     Accessory,
 )
-from src.services.matches import MatchesUnavailable, MatchSummary, PlayerStats
-from src.services.profile import LEVEL_XP_TARGET, PlayerProfile, ProfileUnavailable
+from src.services.matches import MatchesUnavailableError, MatchSummary, PlayerStats
+from src.services.profile import LEVEL_XP_TARGET, PlayerProfile, ProfileUnavailableError
 from src.views.ui import RED, _account_display_name
 from tests.helpers import (
     TEST_LOCALE,
@@ -28,6 +28,7 @@ from tests.helpers import (
     _localized_interaction,
     _text,
 )
+
 
 ACCOUNT = SimpleNamespace(
     puuid="puuid-1",
@@ -247,7 +248,7 @@ async def test_missing_account_asks_for_login(monkeypatch):
 async def test_unavailable_profile_uses_the_riot_error(monkeypatch):
     """A failed profile fetch must use the existing Riot-unavailable message."""
     bot = build_bot()
-    bot.profiles.profile = AsyncMock(side_effect=ProfileUnavailable("down"))
+    bot.profiles.profile = AsyncMock(side_effect=ProfileUnavailableError("down"))
 
     followup = await run(monkeypatch, bot)
 
@@ -258,7 +259,7 @@ async def test_unavailable_profile_uses_the_riot_error(monkeypatch):
 
 async def test_failed_matches_still_render_the_card(monkeypatch):
     """A match-history failure must not hide the rank and level."""
-    bot = build_bot(matches=MatchesUnavailable("down"))
+    bot = build_bot(matches=MatchesUnavailableError("down"))
 
     followup = await run(monkeypatch, bot)
 
@@ -498,7 +499,7 @@ async def test_own_profile_is_not_rate_limited(monkeypatch):
 async def test_a_failed_foreign_fetch_releases_the_slot(monkeypatch):
     """A fetch failure must not spend the caller's cooldown."""
     bot = build_bot()
-    bot.profiles.profile = AsyncMock(side_effect=ProfileUnavailable("down"))
+    bot.profiles.profile = AsyncMock(side_effect=ProfileUnavailableError("down"))
     monkeypatch.setattr(
         profile_cog, "selected_account", AsyncMock(return_value=ACCOUNT)
     )
@@ -550,7 +551,7 @@ async def test_a_refused_foreign_view_releases_the_slot(monkeypatch):
 async def test_an_expired_login_names_who_needs_to_sign_in(monkeypatch, foreign, key):
     """A dead target session must not tell the viewer to log in themselves."""
     bot = build_bot()
-    bot.profiles.profile = AsyncMock(side_effect=AuthenticationRequired("expired"))
+    bot.profiles.profile = AsyncMock(side_effect=AuthenticationRequiredError("expired"))
 
     followup = await run(
         monkeypatch,

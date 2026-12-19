@@ -7,8 +7,7 @@ import base64
 import json
 import time
 import time as clock
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock, Mock
 from urllib.parse import parse_qs, urlparse
 from uuid import UUID
@@ -31,19 +30,19 @@ from src.models import (
 )
 from src.services.accounts import delete_user_data
 from src.services.auth import (
-    AuthenticationRequired,
+    AuthenticationRequiredError,
     AuthService,
     decode_jwt,
     token_expiry,
 )
 from src.services.catalog import Skin
 from src.services.crypto import AuthVault
-from src.services.http import HTTPFailure, HTTPResult, RateLimited
+from src.services.http import HTTPFailureError, HTTPResult, RateLimitedError
 from src.services.moderation import ModerationService
 from src.services.shop import (
     ShopData,
     ShopService,
-    ShopUnavailable,
+    ShopUnavailableError,
 )
 from tests.helpers import (
     RecordingFollowup,
@@ -124,7 +123,7 @@ async def test_auth_failure_cooldown_is_shared_across_entry_points(
         if not recovered:
             now[0] += 5
             if failure == "transport":
-                raise HTTPFailure("Synthetic timeout")
+                raise HTTPFailureError("Synthetic timeout")
             return HTTPResult(503, {})
         return (
             HTTPResult(
@@ -151,12 +150,12 @@ async def test_auth_failure_cooldown_is_shared_across_entry_points(
     results = await asyncio.gather(
         *(operations[index % 3](account) for index in range(10)), return_exceptions=True
     )
-    assert all(isinstance(result, HTTPFailure) for result in results)
+    assert all(isinstance(result, HTTPFailureError) for result in results)
     assert service.http.request.await_count == 1
     assert (await Account.get(puuid=account.puuid)).auth_blob == account.auth_blob
     recovered = True
     now[0] += 29
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.auth_headers(account)
     assert service.http.request.await_count == 1
     now[0] += 1
@@ -169,7 +168,11 @@ async def test_auth_failure_cooldown_is_shared_across_entry_points(
 
 async def test_auth_cooldown_preserves_rate_limit_delay(backend_database):
     service = auth_service(
-        NS(request=AsyncMock(side_effect=[RateLimited(5), HTTPFailure("retry")]))
+        NS(
+            request=AsyncMock(
+                side_effect=[RateLimitedError(5), HTTPFailureError("retry")]
+            )
+        )
     )
     owner = await User.create(id=102)
     account = await Account.create(
@@ -180,10 +183,10 @@ async def test_auth_cooldown_preserves_rate_limit_delay(backend_database):
             {"rso": _fake_access_token(-1), "refresh_token": "old"}
         ),
     )
-    with pytest.raises(RateLimited) as error:
+    with pytest.raises(RateLimitedError) as error:
         await service.auth_headers(account)
     assert error.value.retry_after == 5
-    with pytest.raises(HTTPFailure, match="retry"):
+    with pytest.raises(HTTPFailureError, match="retry"):
         await service.auth_headers(account)
     assert service.http.request.await_count == 2
 
@@ -191,7 +194,7 @@ async def test_auth_cooldown_preserves_rate_limit_delay(backend_database):
 @pytest.mark.parametrize("change", ["relogin", "recreate", "other-account"])
 async def test_new_credentials_bypass_auth_failure_cooldown(backend_database, change):
     service = auth_service(
-        NS(request=AsyncMock(side_effect=HTTPFailure("Synthetic timeout")))
+        NS(request=AsyncMock(side_effect=HTTPFailureError("Synthetic timeout")))
     )
     owner = await User.create(id=103)
     account = await Account.create(
@@ -202,7 +205,7 @@ async def test_new_credentials_bypass_auth_failure_cooldown(backend_database, ch
             {"rso": _fake_access_token(-1), "refresh_token": "old"}
         ),
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.auth_headers(account)
     fresh_blob = service.vault.encrypt(
         {"rso": _fake_access_token(), "refresh_token": "new"}
@@ -240,7 +243,7 @@ async def test_entitlement_cooldown_preserves_rotated_refresh_credentials(
                             "refresh_token": "rotated",
                         },
                     ),
-                    HTTPFailure("Synthetic entitlement outage"),
+                    HTTPFailureError("Synthetic entitlement outage"),
                     HTTPResult(200, {"entitlements_token": "ent"}),
                 ]
             )
@@ -256,11 +259,11 @@ async def test_entitlement_cooldown_preserves_rotated_refresh_credentials(
         ),
     )
     for _ in range(3):
-        with pytest.raises(HTTPFailure):
+        with pytest.raises(HTTPFailureError):
             await service.auth_headers(account)
     assert service.http.request.await_count == 2
     saved = await Account.get(puuid=account.puuid)
-    assert service.vault.decrypt(saved.auth_blob)["refresh_token"] == "rotated"  # noqa: S105
+    assert service.vault.decrypt(saved.auth_blob)["refresh_token"] == "rotated"
     now[0] += 30
     assert (await service.auth_headers(account))["X-Riot-Entitlements-JWT"] == "ent"
     assert service.http.request.await_count == 3
@@ -275,7 +278,7 @@ async def test_deleted_user_cannot_restore_late_auth_failure_state(
     async def request(*args, **kwargs):
         started.set()
         await release.wait()
-        raise HTTPFailure("Synthetic late outage")
+        raise HTTPFailureError("Synthetic late outage")
 
     service = auth_service(NS(request=request))
     owner = await User.create(id=105)
@@ -297,13 +300,13 @@ async def test_deleted_user_cannot_restore_late_auth_failure_state(
             assert await delete_user_data(owner.id)
     finally:
         release.set()
-        with pytest.raises(HTTPFailure):
+        with pytest.raises(HTTPFailureError):
             await asyncio.wait_for(lookup, 1)
     assert not service._retry_at
 
 
 @pytest.mark.usefixtures("database")
-@pytest.mark.parametrize("committed, failures", [(False, 1), (False, 4), (True, 1)])
+@pytest.mark.parametrize(("committed", "failures"), [(False, 1), (False, 4), (True, 1)])
 async def test_rotated_refresh_is_saved_without_repeating_exchange(
     monkeypatch, committed, failures
 ):
@@ -351,7 +354,7 @@ async def test_rotated_refresh_is_saved_without_repeating_exchange(
     headers = await service.auth_headers(account)
     saved = await Account.get(puuid=account.puuid)
     assert headers["X-Riot-Entitlements-JWT"] == "new-ent"
-    assert service.vault.decrypt(saved.auth_blob)["refresh_token"] == "rotated"  # noqa: S105
+    assert service.vault.decrypt(saved.auth_blob)["refresh_token"] == "rotated"
     assert service.http.request.await_count == 2
 
 
@@ -412,7 +415,7 @@ async def test_pending_refresh_respects_newer_credentials_and_deletion(
         else:
             async with service.cancel_logins(owner.id):
                 await delete_user_data(owner.id)
-        with pytest.raises(AuthenticationRequired):
+        with pytest.raises(AuthenticationRequiredError):
             await service.auth_headers(account)
     assert not service._pending_refresh
     service.http.request.assert_awaited_once()
@@ -429,14 +432,14 @@ async def test_unreadable_credentials_are_recoverable_and_preserved(operation):
         auth_blob="invalid-ciphertext",
     )
     auth = auth_service()
-    with pytest.raises(HTTPFailure, match="credentials"):
+    with pytest.raises(HTTPFailureError, match="credentials"):
         await getattr(auth, operation)(account)
     saved = await Account.get(puuid=account.puuid)
     assert saved.auth_blob == "invalid-ciphertext" and saved.auth_version == 0
 
 
 @pytest.mark.parametrize(
-    "operation, phase",
+    ("operation", "phase"),
     [
         (operation, phase)
         for operation in ("ensure", "refresh", "auth_headers")
@@ -543,7 +546,7 @@ async def test_inflight_refresh_respects_successful_deletion(
         resume.set()
         if deletion != "failed":
             if operation == "auth_headers":
-                with pytest.raises(AuthenticationRequired):
+                with pytest.raises(AuthenticationRequiredError):
                     await task
             else:
                 assert not (await task).success
@@ -567,7 +570,7 @@ async def test_inflight_refresh_respects_successful_deletion(
             headers = await service.auth_headers(account)
             assert headers["X-Riot-Entitlements-JWT"] == "new-ent"
             saved = await Account.get(puuid=account.puuid)
-            assert service.vault.decrypt(saved.auth_blob)["refresh_token"] == "rotated"  # noqa: S105
+            assert service.vault.decrypt(saved.auth_blob)["refresh_token"] == "rotated"
             assert not service._pending_refresh
         initial_requests = int(phase == "exchange" or deletion == "failed")
         assert service.http.request.await_count == initial_requests + int(
@@ -658,7 +661,7 @@ async def test_delete_during_refresh_becomes_login_required():
     await asyncio.wait_for(started.wait(), 1)
     await delete_user_data(user.id)
     release.set()
-    with pytest.raises(AuthenticationRequired):
+    with pytest.raises(AuthenticationRequiredError):
         await task
 
 
@@ -683,7 +686,7 @@ async def test_version_refresh_does_not_poison_auth_headers(payload):
     )
     previous = {"riotClientVersion": "last-good-version"}
     auth._version = previous
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await auth.refresh_version()
     assert auth._version == previous
     assert auth.riot_headers["X-Riot-ClientVersion"] == "last-good-version"
@@ -709,7 +712,7 @@ async def test_bad_entitlement_never_becomes_a_persisted_header(database, monkey
         username="Synthetic",
         auth_blob=vault.encrypt({"rso": token(exp=int(time.time()) + 3600)}),
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await auth.auth_headers(account)
     saved = await Account.get(puuid=account.puuid)
     assert saved.auth_blob == account.auth_blob
@@ -722,7 +725,7 @@ async def test_bad_entitlement_never_becomes_a_persisted_header(database, monkey
 
 
 @pytest.mark.parametrize(
-    "endpoint, payload",
+    ("endpoint", "payload"),
     [
         ("_user_info", {"acct": ["malformed"]}),
         ("_user_info", {"acct": {"game_name": 5, "tag_line": "NA"}}),
@@ -737,7 +740,7 @@ async def test_malformed_login_details_are_recoverable(endpoint, payload):
     )
     try:
         result = await getattr(auth, endpoint)({"rso": "synthetic", "idt": "synthetic"})
-    except HTTPFailure:
+    except HTTPFailureError:
         return
     assert result is None
 
@@ -769,7 +772,7 @@ async def test_malformed_refresh_preserves_last_credentials(database, field, val
         username="Synthetic",
         auth_blob=vault.encrypt(old),
     )
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.auth_headers(account)
     saved = await Account.get(puuid=account.puuid)
     assert saved.auth_blob == account.auth_blob
@@ -822,7 +825,7 @@ async def test_refresh_rejection_checks_the_current_login(database, error, login
 
         service._clear_credentials_locked = clear
     if login_phase == "none":
-        with pytest.raises(AuthenticationRequired):
+        with pytest.raises(AuthenticationRequiredError):
             await service.auth_headers(account)
         assert (await Account.get(puuid=account.puuid)).auth_blob is None
     else:
@@ -942,6 +945,7 @@ async def test_login_row_lock_preserves_credentials_against_concurrent_refresh(
         )
 
         async def request(method, url, **kwargs):
+            await asyncio.sleep(0)
             if "grant_type=authorization_code" in kwargs["data"]:
                 return NS(
                     status=200,
@@ -961,6 +965,7 @@ async def test_login_row_lock_preserves_credentials_against_concurrent_refresh(
             )
 
         async def entitlement(auth):
+            await asyncio.sleep(0)
             if auth["rso"] == refresh_token:
                 refresh_entitlement.set()
                 return "old-refresh-ent"
@@ -1039,7 +1044,7 @@ async def test_stale_account_cannot_read_new_owners_credentials(database):
             }
         ),
     )
-    with pytest.raises(AuthenticationRequired):
+    with pytest.raises(AuthenticationRequiredError):
         await auth.auth_headers(old)
     assert not (await auth.ensure(old)).success
     assert not (await auth.refresh(old, force=True)).success
@@ -1116,13 +1121,13 @@ async def test_expired_shop_cache_entry_is_removed_when_auth_fails() -> None:
 
         async def auth_headers(self, _account) -> dict[str, str]:
             """Return the test authorization headers for the fake account."""
-            raise AuthenticationRequired("Riot credentials are unavailable")
+            raise AuthenticationRequiredError("Riot credentials are unavailable")
 
     service = ShopService(SimpleNamespace(use_shop_cache=True), None, Auth(), None)
     account = SimpleNamespace(puuid="expired-shop-auth")
     service._cache[account.puuid] = ShopData([], [], [], int(time.time()) - 1, None)
 
-    with pytest.raises(AuthenticationRequired):
+    with pytest.raises(AuthenticationRequiredError):
         await service.storefront(account)
 
     assert account.puuid not in service._cache
@@ -1214,7 +1219,7 @@ async def test_transients_do_not_become_login_required(stage: str) -> None:
 
         async def request(self, *args, **kwargs):
             """Record request arguments and return the configured HTTP response."""
-            raise HTTPFailure("transport unavailable")
+            raise HTTPFailureError("transport unavailable")
 
     service = AuthService(
         SimpleNamespace(token_refresh_buffer_minutes=5, auto_refresh_tokens=True),
@@ -1222,7 +1227,7 @@ async def test_transients_do_not_become_login_required(stage: str) -> None:
         vault,
     )
 
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.auth_headers(account)
 
     saved = await Account.get(puuid=account.puuid)
@@ -1266,7 +1271,7 @@ async def test_transient_status_does_not_become_login_required(
         vault,
     )
 
-    with pytest.raises(HTTPFailure):
+    with pytest.raises(HTTPFailureError):
         await service.auth_headers(account)
 
 
@@ -1278,11 +1283,11 @@ async def test_shop_wallet_normalizes_transient_auth_failures() -> None:
 
         async def auth_headers(self, _account) -> dict[str, str]:
             """Return the test authorization headers for the fake account."""
-            raise HTTPFailure("transport unavailable")
+            raise HTTPFailureError("transport unavailable")
 
     service = ShopService(SimpleNamespace(), None, FailingAuth(), None)
 
-    with pytest.raises(ShopUnavailable):
+    with pytest.raises(ShopUnavailableError):
         await service.wallet(SimpleNamespace(puuid="wallet-auth"))
 
 
@@ -1425,6 +1430,22 @@ async def test_logged_out_account_can_relogin_below_active_limit() -> None:
 
 
 @pytest.mark.usefixtures("database")
+async def test_invalid_credential_shape_is_reported_as_unreadable() -> None:
+    """A decrypted non-mapping credential blob must surface as an auth failure."""
+    service = auth_service()
+    owner = await User.create(id=401)
+    token = service.vault._fernet.encrypt(b"[]").decode("ascii")
+    account = await Account.create(
+        puuid="invalid-shape", user=owner, username="Invalid#NA", auth_blob=token
+    )
+
+    with pytest.raises(
+        HTTPFailureError, match="Stored Riot credentials cannot be read"
+    ):
+        await service.ensure(account)
+
+
+@pytest.mark.usefixtures("database")
 async def test_logout_clears_credentials_saved_during_refresh() -> None:
     """Verify that logout clears credentials saved during refresh."""
     user = await User.create(id=655)
@@ -1484,10 +1505,12 @@ async def test_testalerts_reports_temporary_auth_failure(
 
     async def selected_account(_user_id: int) -> SimpleNamespace:
         """Return the configured active account for the command under test."""
+        await asyncio.sleep(0)
         return account
 
     async def first_alert(_user_id: int) -> SimpleNamespace:
         """Return the alert fixture used by the command under test."""
+        await asyncio.sleep(0)
         return alert
 
     class Auth:
@@ -1495,7 +1518,7 @@ async def test_testalerts_reports_temporary_auth_failure(
 
         async def ensure(self, _account: object) -> None:
             """Return the configured fake authentication result."""
-            raise HTTPFailure("temporarily unavailable")
+            raise HTTPFailureError("temporarily unavailable")
 
     monkeypatch.setattr("src.cogs.valorant.alerts.selected_account", selected_account)
     monkeypatch.setattr("src.cogs.valorant.alerts.first_alert", first_alert)
@@ -1536,7 +1559,7 @@ def test_jwt_decode_and_expiry() -> None:
 
 @pytest.mark.usefixtures("database")
 @pytest.mark.asyncio
-async def test_login_url_is_reused_until_its_nonce_expires(monkeypatch):
+def test_login_url_is_reused_until_its_nonce_expires(monkeypatch):
     """Reopening /login inside the ten-minute lifetime returns the same URL."""
     now = [1000.0]
     monkeypatch.setattr("src.services.auth.time.monotonic", lambda: now[0])
@@ -1742,7 +1765,7 @@ async def test_disabled_auto_refresh_uses_valid_tokens_and_rejects_expired_ones(
             }
         ),
     )
-    with pytest.raises(AuthenticationRequired):
+    with pytest.raises(AuthenticationRequiredError):
         await service.auth_headers(expired)
     service.http.request.assert_not_awaited()
 
@@ -1764,7 +1787,7 @@ async def test_disabled_auto_refresh_does_not_repair_a_missing_entitlement():
     service._entitlement = AsyncMock(return_value=None)
     service._refresh_locked = AsyncMock()
 
-    with pytest.raises(AuthenticationRequired):
+    with pytest.raises(AuthenticationRequiredError):
         await service.auth_headers(account)
 
     service._refresh_locked.assert_not_awaited()
@@ -1804,7 +1827,7 @@ async def test_transient_exchange_failure_keeps_the_login_attempt_retryable():
     service = auth_service()
     service.login_url(101)
     nonce = service._pending_nonces[101][0]
-    service.http = NS(request=AsyncMock(side_effect=HTTPFailure("synthetic")))
+    service.http = NS(request=AsyncMock(side_effect=HTTPFailureError("synthetic")))
 
     first = await service.redeem_callback(
         101, "http://localhost/redirect?code=synthetic"
@@ -1860,9 +1883,11 @@ async def test_testalerts_reports_a_dropped_dm_connection(monkeypatch):
             return SimpleNamespace(success=True)
 
     async def selected_account(_user_id: int) -> Account:
+        await asyncio.sleep(0)
         return account
 
     async def first_alert(_user_id: int) -> Alert:
+        await asyncio.sleep(0)
         return alert
 
     monkeypatch.setattr("src.cogs.valorant.alerts.selected_account", selected_account)

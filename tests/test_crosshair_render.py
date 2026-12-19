@@ -14,6 +14,7 @@ from src.services.crosshair_render import (
     render_png,
 )
 
+
 GOLDEN = Path(__file__).parent / "fixtures" / "crosshair"
 
 
@@ -268,7 +269,7 @@ GOLDEN_CODES = [
 
 
 @pytest.mark.parametrize(
-    "name, saved, expected", ENCODED, ids=[case[0] for case in ENCODED]
+    ("name", "saved", "expected"), ENCODED, ids=[case[0] for case in ENCODED]
 )
 def test_profile_encodes_to_the_games_code(name, saved, expected):
     """Each real saved profile must produce its known share code."""
@@ -277,7 +278,7 @@ def test_profile_encodes_to_the_games_code(name, saved, expected):
 
 
 @pytest.mark.parametrize(
-    "name, code", GOLDEN_CODES, ids=[case[0] for case in GOLDEN_CODES]
+    ("name", "code"), GOLDEN_CODES, ids=[case[0] for case in GOLDEN_CODES]
 )
 def test_render_matches_api_images(name, code):
     """Rendered primary crosshairs must match the API images pixel for pixel."""

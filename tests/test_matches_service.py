@@ -8,12 +8,13 @@ from unittest.mock import AsyncMock
 
 import pytest
 
-from src.services.http import HTTPFailure, HTTPResult
+from src.services.http import HTTPFailureError, HTTPResult
 from src.services.matches import (
     MATCH_SUMMARY_LIMIT,
     MatchesService,
-    MatchesUnavailable,
+    MatchesUnavailableError,
 )
+
 
 ACCOUNT = SimpleNamespace(puuid="puuid-1", region="eu")
 
@@ -108,6 +109,7 @@ def service(
     )
 
     async def request(_method, url, *, headers=None):
+        await asyncio.sleep(0)
         if "competitiveupdates" in url:
             if isinstance(ranked, Exception):
                 raise ranked
@@ -179,7 +181,7 @@ async def test_match_details_are_cached_across_calls():
 async def test_a_failed_match_detail_is_skipped():
     """One broken match must not hide the rest of the list."""
     instance, _http = service(
-        {"m1": HTTPFailure("down"), "m2": detail()}, match_ids=("m1", "m2")
+        {"m1": HTTPFailureError("down"), "m2": detail()}, match_ids=("m1", "m2")
     )
 
     matches = await instance.recent(ACCOUNT)
@@ -204,7 +206,7 @@ async def test_history_failure_raises():
         http, SimpleNamespace(auth_headers=AsyncMock(return_value={}))
     )
 
-    with pytest.raises(MatchesUnavailable):
+    with pytest.raises(MatchesUnavailableError):
         await instance.recent(ACCOUNT)
 
 
@@ -275,7 +277,7 @@ async def test_ranked_changes_are_cached():
 
 async def test_ranked_changes_fail_soft():
     """A failed RR lookup must not break the match list."""
-    instance, _http = service({}, ranked=HTTPFailure("down"))
+    instance, _http = service({}, ranked=HTTPFailureError("down"))
 
     assert await instance.ranked_changes(ACCOUNT) == {}
 
@@ -288,11 +290,11 @@ async def test_failed_history_is_not_retried_immediately():
         http, SimpleNamespace(auth_headers=AsyncMock(return_value={}))
     )
 
-    with pytest.raises(MatchesUnavailable):
+    with pytest.raises(MatchesUnavailableError):
         await instance.recent(ACCOUNT)
     calls = http.request.await_count
 
-    with pytest.raises(MatchesUnavailable):
+    with pytest.raises(MatchesUnavailableError):
         await instance.recent(ACCOUNT)
 
     assert http.request.await_count == calls
@@ -327,7 +329,7 @@ async def test_a_malformed_round_does_not_break_the_match():
     assert stats.total_hits == 10
 
 
-async def test_failed_match_cooldowns_are_bounded():
+def test_failed_match_cooldowns_are_bounded():
     """Repeated failures must not grow the cooldown table forever."""
     instance, _http = service({})
     match_ids = [f"match-{index}" for index in range(MATCH_SUMMARY_LIMIT + 1)]

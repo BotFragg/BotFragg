@@ -10,10 +10,12 @@ from pathlib import Path
 
 import asyncpg
 
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from src import models
 from src.services.crypto import AuthVault
+
 
 EXPECTED_MIGRATIONS = frozenset(
     path.stem
@@ -35,7 +37,7 @@ async def verify_restore(url: str, key: str) -> dict:
             counts = {
                 table: await connection.fetchval(
                     # Fixed application table names, never user input.
-                    f'SELECT COUNT(*) FROM "{table}"'  # noqa: S608
+                    f'SELECT COUNT(*) FROM "{table}"'  # ruff: ignore[hardcoded-sql-expression]
                 )
                 for table in TABLES
             }

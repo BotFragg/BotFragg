@@ -2,9 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime
-from types import SimpleNamespace
-from types import SimpleNamespace as NS
+from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock
 
 import discord
@@ -317,22 +317,26 @@ async def test_account_switch_hides_name_when_preference_enabled(
 
     async def list_accounts(_user_id: int) -> list[SimpleNamespace]:
         """Return the configured accounts for the requested Discord user."""
+        await asyncio.sleep(0)
         return [target]
 
     async def resolve_account(
         _user_id: int, _value: str, *, accounts: list[SimpleNamespace]
     ) -> SimpleNamespace:
         """Resolve the requested account from the fixture list."""
+        await asyncio.sleep(0)
         assert accounts == [target]
         return target
 
     async def get_user(_user_id: int) -> SimpleNamespace:
         """Return the configured user fixture for the requested Discord ID."""
+        await asyncio.sleep(0)
         return user
 
     async def select_account(_user_id: int, _account: object) -> None:
         """Record the account selected by the command under test."""
-        return None
+        await asyncio.sleep(0)
+        return
 
     monkeypatch.setattr("src.cogs.valorant.accounts.list_accounts", list_accounts)
     monkeypatch.setattr("src.cogs.valorant.accounts.resolve_account", resolve_account)

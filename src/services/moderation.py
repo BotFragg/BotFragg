@@ -13,6 +13,7 @@ from tortoise.transactions import in_transaction
 
 from ..models import Account, ModerationEvent, ModerationPattern, ModerationTarget
 
+
 if TYPE_CHECKING:
     from tortoise.backends.base.client import BaseDBAsyncClient
 
@@ -74,7 +75,7 @@ class ModerationService:
                 "target_type", "target_id"
             )
             raw_patterns = cast(
-                list[str],
+                "list[str]",
                 await ModerationPattern.filter(active=True).values_list(
                     "pattern", flat=True
                 ),
