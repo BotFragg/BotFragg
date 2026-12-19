@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/BotFragg/BotFragg/compare/v2.2.0...v2.2.1) (2026-12-19)
+
+
+### Fixed
+
+* **logging:** improve console and Discord log output ([0c24425](https://github.com/BotFragg/BotFragg/commit/0c244259907d3d79ec8ad16f1373f0aeab539034))
+
 ## [2.2.0](https://github.com/BotFragg/BotFragg/compare/v2.1.0...v2.2.0) (2026-12-19)
 
 
