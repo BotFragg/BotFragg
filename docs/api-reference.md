@@ -3099,7 +3099,7 @@ owner.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L309)
+[Source](../src/services/auth.py#L312)
 
 Serialize credential checks for an account and return its usable auth state.
 
@@ -3107,7 +3107,7 @@ Serialize credential checks for an account and return its usable auth state.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L323)
+[Source](../src/services/auth.py#L326)
 
 Check token lifetime and repair or refresh credentials while holding its lock.
 
@@ -3115,7 +3115,7 @@ Check token lifetime and repair or refresh credentials while holding its lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L355)
+[Source](../src/services/auth.py#L358)
 
 Refresh one account's Riot tokens under its per-account lock.
 
@@ -3123,7 +3123,7 @@ Refresh one account's Riot tokens under its per-account lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L369)
+[Source](../src/services/auth.py#L372)
 
 Refresh tokens with version-checked persistence to protect concurrent updates.
 
@@ -3131,7 +3131,7 @@ Refresh tokens with version-checked persistence to protect concurrent updates.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L463)
+[Source](../src/services/auth.py#L466)
 
 Persist a returned token without repeating its exchange after a DB outage.
 
@@ -3139,7 +3139,7 @@ Persist a returned token without repeating its exchange after a DB outage.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L483)
+[Source](../src/services/auth.py#L486)
 
 Share transient failure cooldowns under the caller's account lock.
 
@@ -3147,7 +3147,7 @@ Share transient failure cooldowns under the caller's account lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L505)
+[Source](../src/services/auth.py#L508)
 
 Remove the selected account's Riot tokens while coordinating with refreshes.
 
@@ -3155,7 +3155,7 @@ Remove the selected account's Riot tokens while coordinating with refreshes.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L518)
+[Source](../src/services/auth.py#L521)
 
 Clear credentials only if the stored auth version still matches the caller.
 
@@ -3163,7 +3163,7 @@ Clear credentials only if the stored auth version still matches the caller.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L526)
+[Source](../src/services/auth.py#L529)
 
 Return fresh Riot authorization headers or raise when login is required.
 
@@ -3171,7 +3171,7 @@ Return fresh Riot authorization headers or raise when login is required.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L554)
+[Source](../src/services/auth.py#L557)
 
 Fetch and persist an entitlement token, optionally refreshing on absence.
 
@@ -3179,7 +3179,7 @@ Fetch and persist an entitlement token, optionally refreshing on absence.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L599)
+[Source](../src/services/auth.py#L602)
 
 Release abandoned login attempts after their ten-minute lifetime.
 
@@ -3187,7 +3187,7 @@ Release abandoned login attempts after their ten-minute lifetime.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L608)
+[Source](../src/services/auth.py#L611)
 
 Fetch the Riot game name and tag line associated with an access token.
 
@@ -3195,7 +3195,7 @@ Fetch the Riot game name and tag line associated with an access token.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L625)
+[Source](../src/services/auth.py#L628)
 
 Request an entitlement token and surface transient Riot failures.
 
@@ -3203,7 +3203,7 @@ Request an entitlement token and surface transient Riot failures.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L650)
+[Source](../src/services/auth.py#L653)
 
 Resolve the VALORANT shard affinity associated with an ID token.
 
@@ -3211,7 +3211,7 @@ Resolve the VALORANT shard affinity associated with an ID token.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L672)
+[Source](../src/services/auth.py#L675)
 
 Build the Riot authentication user agent from the latest client build.
 
@@ -3219,7 +3219,7 @@ Build the Riot authentication user agent from the latest client build.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L682)
+[Source](../src/services/auth.py#L685)
 
 Validate token response fields before using or persisting credentials.
 
@@ -3227,7 +3227,7 @@ Validate token response fields before using or persisting credentials.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L697)
+[Source](../src/services/auth.py#L700)
 
 Decode a JWT payload for claim lookup without performing signature validation.
 
@@ -3235,7 +3235,7 @@ Decode a JWT payload for claim lookup without performing signature validation.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L710)
+[Source](../src/services/auth.py#L713)
 
 Return the token's Unix expiry time, or zero when it cannot be decoded.
 
@@ -3243,7 +3243,7 @@ Return the token's Unix expiry time, or zero when it cannot be decoded.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L718)
+[Source](../src/services/auth.py#L721)
 
 Map missing and LATAM/Brazil affinities to Riot's North America API host.
 
@@ -3251,7 +3251,7 @@ Map missing and LATAM/Brazil affinities to Riot's North America API host.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L723)
+[Source](../src/services/auth.py#L726)
 
 Build a regional VALORANT player-data URL for one API path.
 
@@ -3259,7 +3259,7 @@ Build a regional VALORANT player-data URL for one API path.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L728)
+[Source](../src/services/auth.py#L731)
 
 Raised when a Riot request cannot proceed without a new user login.
 
@@ -3267,7 +3267,7 @@ Raised when a Riot request cannot proceed without a new user login.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L732)
+[Source](../src/services/auth.py#L735)
 
 Return whether Riot rejected the stored entitlement token.
 
@@ -3275,7 +3275,7 @@ Return whether Riot rejected the stored entitlement token.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L741)
+[Source](../src/services/auth.py#L744)
 
 Send authenticated requests together, refreshing once when claims are rejected.
 
@@ -3286,7 +3286,7 @@ several times when Riot rejects every concurrent request.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L770)
+[Source](../src/services/auth.py#L773)
 
 Send an authenticated request, refreshing once when Riot rejects its claims.
 
