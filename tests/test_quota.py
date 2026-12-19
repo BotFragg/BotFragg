@@ -11,12 +11,12 @@ def _quota(monkeypatch, clock: list[float]) -> CommandQuota:
     return CommandQuota()
 
 
-def test_login_allows_fifteen_events_in_the_hour_then_blocks(monkeypatch) -> None:
-    """The sixteenth login inside one hour waits for the oldest event to expire."""
+def test_login_allows_five_events_in_the_hour_then_blocks(monkeypatch) -> None:
+    """The sixth login inside one hour waits for the oldest event to expire."""
     clock = [1000.0]
     quota = _quota(monkeypatch, clock)
 
-    for _ in range(15):
+    for _ in range(5):
         assert quota.check(1, "login") is None
     retry = quota.check(1, "login")
 
@@ -28,7 +28,7 @@ def test_sliding_window_releases_when_the_oldest_event_expires(monkeypatch) -> N
     """A full hourly window admits a new event exactly as its oldest one expires."""
     clock = [1000.0]
     quota = _quota(monkeypatch, clock)
-    for _ in range(15):
+    for _ in range(5):
         quota.record(1, "login")
 
     clock[0] += 3599
@@ -38,17 +38,15 @@ def test_sliding_window_releases_when_the_oldest_event_expires(monkeypatch) -> N
     assert quota.check(1, "login") is None
 
 
-def test_login_blocks_the_fifty_first_event_for_the_daily_window(monkeypatch) -> None:
-    """Fifty logins in a day block the next one even when each hour is under limit."""
+def test_login_blocks_the_sixteenth_event_for_the_daily_window(monkeypatch) -> None:
+    """Fifteen logins in a day block the next one even when each hour is under limit."""
     clock = [0.0]
     quota = _quota(monkeypatch, clock)
     for start in (0.0, 3700.0, 7400.0):
         clock[0] = start
-        for _ in range(15):
+        for _ in range(5):
             quota.record(1, "login")
     clock[0] = 11100.0
-    for _ in range(5):
-        assert quota.check(1, "login") is None
 
     retry = quota.check(1, "login")
 
@@ -60,7 +58,7 @@ def test_retry_after_peeks_without_recording(monkeypatch) -> None:
     """Repeated peeks must not spend capacity that a check would use."""
     clock = [1000.0]
     quota = _quota(monkeypatch, clock)
-    for _ in range(14):
+    for _ in range(4):
         quota.record(1, "login")
 
     for _ in range(100):
@@ -103,11 +101,11 @@ def test_command_usage_allows_thirty_an_hour_and_one_hundred_a_day(monkeypatch) 
     assert retry > 3600
 
 
-def test_failed_login_attempts_block_after_ten_in_ten_minutes(monkeypatch) -> None:
-    """A burst of rejected callbacks must stop after ten attempts."""
+def test_failed_login_attempts_block_after_five_in_ten_minutes(monkeypatch) -> None:
+    """A burst of rejected callbacks must stop after five attempts."""
     clock = [1000.0]
     quota = _quota(monkeypatch, clock)
-    for _ in range(10):
+    for _ in range(5):
         assert quota.check(1, "login_attempt") is None
 
     retry = quota.check(1, "login_attempt")

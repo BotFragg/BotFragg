@@ -168,9 +168,9 @@ def _login_interaction() -> SimpleNamespace:
 
 
 async def test_login_gate_blocks_after_completed_logins_without_recording() -> None:
-    """Fifteen completed logins block the command without extending the quota."""
+    """Five completed logins block the command without extending the quota."""
     quota = CommandQuota()
-    for _ in range(15):
+    for _ in range(5):
         quota.record(42, "login")
     interaction = _login_interaction()
 

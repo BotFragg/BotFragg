@@ -119,7 +119,7 @@ async def test_login_modal_records_a_failed_attempt() -> None:
 async def test_concurrent_login_submissions_cannot_exceed_the_quota() -> None:
     """Two submissions with one slot left must redeem only once."""
     quota = CommandQuota()
-    for _ in range(14):
+    for _ in range(4):
         quota.record(101, "login")
     entered = asyncio.Event()
     release = asyncio.Event()
