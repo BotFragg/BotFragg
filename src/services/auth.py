@@ -269,8 +269,10 @@ class AuthService:
                 )
                 if account and account.user_id != discord_id:
                     return AuthResult(False, error_key="login-account-already-linked")
-                if not account:
-                    count = await Account.filter(user_id=discord_id).count()
+                if account is None or account.auth_blob is None:
+                    count = await Account.filter(
+                        user_id=discord_id, auth_blob__isnull=False
+                    ).count()
                     if count >= self.config.max_accounts_per_user:
                         return AuthResult(
                             False,
@@ -279,6 +281,7 @@ class AuthService:
                                 "max_accounts": self.config.max_accounts_per_user
                             },
                         )
+                if not account:
                     account = await Account.create(
                         puuid=puuid,
                         user=user,

@@ -84,6 +84,32 @@ def refresh_jwt(**claims):
     return f"synthetic.{payload}.synthetic"
 
 
+async def _redeem_login(service: AuthService, discord_id: int, puuid: str):
+    """Complete a login callback for one synthetic Riot account."""
+    service.login_url(discord_id)
+    nonce = service._pending_nonces[discord_id][0]
+    service.http = NS(
+        request=AsyncMock(
+            return_value=HTTPResult(
+                200,
+                {
+                    "access_token": lifetime_jwt(
+                        sub=puuid, exp=int(time.time()) + 3600
+                    ),
+                    "id_token": lifetime_jwt(nonce=nonce),
+                    "refresh_token": "synthetic-refresh",
+                },
+            )
+        )
+    )
+    service._user_info = AsyncMock(return_value={"game_name": puuid, "tag_line": "NA"})
+    service._entitlement = AsyncMock(return_value="synthetic-ent")
+    service._region = AsyncMock(return_value="na")
+    return await service.redeem_callback(
+        discord_id, "http://localhost/redirect?code=synthetic"
+    )
+
+
 @pytest.mark.parametrize("kind", ["refresh", "entitlement"])
 @pytest.mark.parametrize("failure", ["transport", "status"])
 async def test_auth_failure_cooldown_is_shared_across_entry_points(
@@ -1340,6 +1366,62 @@ async def test_concurrent_login_callbacks_respect_account_limit() -> None:
     assert limit_failure.error_key == "login-account-limit"
     assert limit_failure.error_arguments == {"max_accounts": 1}
     assert await Account.filter(user_id=discord_id).count() == 1
+
+
+@pytest.mark.usefixtures("database")
+async def test_logged_out_accounts_do_not_consume_account_limit() -> None:
+    """Verify a logged-out row still leaves room for a new linked account."""
+    user = await User.create(id=301)
+    await Account.create(
+        puuid="logged-out", user=user, username="Old#NA", auth_blob=None
+    )
+    service = auth_service()
+    service.config.max_accounts_per_user = 1
+
+    result = await _redeem_login(service, 301, "new-account")
+
+    assert result.success
+    assert result.account is not None and result.account.puuid == "new-account"
+    assert await Account.filter(user_id=301).count() == 2
+    assert await Account.get(puuid="logged-out")
+
+
+@pytest.mark.usefixtures("database")
+async def test_relogin_of_logged_out_account_respects_active_account_limit() -> None:
+    """Verify re-authenticating a saved row cannot exceed active account capacity."""
+    user = await User.create(id=302)
+    await Account.create(
+        puuid="active", user=user, username="Active#NA", auth_blob="active-blob"
+    )
+    await Account.create(
+        puuid="logged-out", user=user, username="Old#NA", auth_blob=None
+    )
+    service = auth_service()
+    service.config.max_accounts_per_user = 1
+
+    result = await _redeem_login(service, 302, "logged-out")
+
+    assert result.error_key == "login-account-limit"
+    assert result.error_arguments == {"max_accounts": 1}
+    assert 302 in service._pending_nonces
+    assert (await Account.get(puuid="logged-out")).auth_blob is None
+    assert (await Account.get(puuid="active")).auth_blob == "active-blob"
+
+
+@pytest.mark.usefixtures("database")
+async def test_logged_out_account_can_relogin_below_active_limit() -> None:
+    """Verify an existing logged-out row reuses its slot after authentication."""
+    user = await User.create(id=303)
+    await Account.create(puuid="relogin", user=user, username="Old#NA", auth_blob=None)
+    service = auth_service()
+
+    result = await _redeem_login(service, 303, "relogin")
+
+    assert result.success
+    assert await Account.filter(user_id=303).count() == 1
+    saved = await Account.get(puuid="relogin")
+    assert saved.auth_blob is not None
+    assert saved.username == "relogin#NA"
 
 
 @pytest.mark.usefixtures("database")
