@@ -170,7 +170,7 @@ async def benchmark(users: int, invocations: int, repeats: int) -> dict:
             plan = json.loads(
                 await admin.fetchval(
                     # The column comes only from the fixed tuple above, never input.
-                    f'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT command, COUNT(id) FROM commandinvocation WHERE "{scope}" = 1 GROUP BY command'  # ruff: ignore[hardcoded-sql-expression]
+                    f'EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT command, COUNT(id) FROM commandinvocation WHERE "{scope}" = 1 GROUP BY command'  # ruff: ignore[suspicious-sql-string-construction]
                 )
             )[0]
             results[scope + "_plan"] = {

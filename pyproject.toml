@@ -137,15 +137,15 @@ ignore = [
 
     # Docstrings: missing docs (an app doesn't need them everywhere)
     "undocumented-public-module", "undocumented-public-class", "undocumented-public-method", "undocumented-public-function", "undocumented-public-package", "undocumented-magic-method", "undocumented-public-nested-class", "undocumented-public-init",
-    "incorrect-blank-line-before-class",    # 1 blank line before class docstring
-    "multi-line-summary-first-line",    # multi-line docstring starts on first line
-    "missing-trailing-period",    # must end with a period
-    "non-imperative-mood",    # imperative mood
-    "missing-blank-line-after-last-section",    # blank line after last section
+    "incorrect-blank-line-before-class-docstring",    # 1 blank line before class docstring
+    "multiline-docstring-summary-on-separate-line",    # multi-line docstring starts on first line
+    "docstring-summary-without-period",    # must end with a period
+    "non-imperative-docstring-summary",    # imperative mood
+    "missing-blank-line-after-last-docstring-section",    # blank line after last section
 
     # Annotations
-    "missing-type-kwargs",  # **kwargs
-    "missing-return-type-special-method",  # __init__ return type
+    "unannotated-kwargs",  # **kwargs
+    "missing-return-annotation-for-special-method",  # __init__ return type
     "any-type",  # `Any` shows up constantly with discord.py / Tortoise
 
     # Type-checking: discord.py and Tortoise read annotations at runtime
@@ -153,17 +153,17 @@ ignore = [
 
     # Exceptions
     "raise-without-from-inside-except",    # raise ... from in except
-    "raise-vanilla-args",  # long messages in exceptions
+    "raise-exception-with-message",  # long messages in exceptions
 
     # Simplify
     "suppressible-exception",  # contextlib.suppress
-    "if-with-same-arms",  # merge if-else branches
+    "if-with-identical-branches",  # merge if-else branches
 
     # Refurb
-    "read-whole-file", "write-whole-file",
+    "manual-path-read", "manual-path-write",
 
     # Pylint warnings
-    "redefined-loop-name", # overwritten loop variable
+    "redefined-for-or-with-target", # overwritten loop variable
 
     # Imports
     "relative-imports",  # project uses relative imports (295 hits)
@@ -172,18 +172,18 @@ ignore = [
     "logging-f-string",    # f-strings in logging
     "import-outside-top-level", # imports inside functions
     "complex-structure",    # complexity
-    "camelcase-imported-as-constant",    # camelcase imported as constant
+    "camel-case-imported-as-constant",    # camelcase imported as constant
     "pytest-composite-assertion",   # composite assertions
 ]
 unfixable = ["commented-out-code", "unused-variable"]        # never auto-delete code or unused variables
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*.py" = ["assert", "hardcoded-password-string", "hardcoded-password-func-arg", "ARG", "ANN", "D", "private-member-access", "magic-value-comparison"]
+"tests/**/*.py" = ["assert", "hardcoded-password-string", "hardcoded-password-argument", "ARG", "ANN", "D", "private-member-access", "magic-value-comparison"]
 "tools/**/*.py" = ["T20", "subprocess-without-shell-equals-true", "start-process-with-partial-path", "D"]
 "src/views/components.py" = ["assert"]  # assertions narrow callback item types
 # `type` / `id` are slash-command option names. Renaming changes the public API
 # unless paired with @app_commands.rename.
-"src/cogs/dev.py" = ["builtin-argument-shadowing"]
+"src/cogs/dev.py" = ["builtin-parameter-shadowing"]
 
 [tool.ruff.lint.isort]
 combine-as-imports = true

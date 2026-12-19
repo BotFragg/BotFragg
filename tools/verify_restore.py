@@ -37,7 +37,7 @@ async def verify_restore(url: str, key: str) -> dict:
             counts = {
                 table: await connection.fetchval(
                     # Fixed application table names, never user input.
-                    f'SELECT COUNT(*) FROM "{table}"'  # ruff: ignore[hardcoded-sql-expression]
+                    f'SELECT COUNT(*) FROM "{table}"'  # ruff: ignore[suspicious-sql-string-construction]
                 )
                 for table in TABLES
             }
