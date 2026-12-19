@@ -38,7 +38,7 @@ jobs:
       - run: uv sync --all-groups --frozen
       - run: uv run --frozen ruff check .
       - run: uv run --frozen ruff format --check .
-      - run: uv run --frozen mypy
+      - run: uv run --frozen ty check
       - run: uv run --frozen python tools/check_locales.py
       - run: uv run --frozen python tools/generate_api_reference.py --check
       - run: uv run --frozen pytest -q --cov=src --cov-report=term-missing

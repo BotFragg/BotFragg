@@ -21,11 +21,11 @@ dependencies = [
 [dependency-groups]
 dev = [
     "fluent-syntax>=0.19.0",
-    "mypy>=2.4.0",
     "pytest>=8.4.0",
     "pytest-asyncio>=1.1.0",
     "pytest-cov>=7.1.0",
-    "ruff>=0.14.0",
+    "ruff>=0.17.0",
+    "ty>=1.5.0",
 ]
 
 [project.scripts]
@@ -59,32 +59,155 @@ omit = ["src/migrations/*"]
 show_missing = true
 skip_covered = true
 
-[tool.mypy]
-files = ["src"]
-python_version = "3.14"
-check_untyped_defs = true
-warn_unused_ignores = true
-warn_redundant_casts = true
+[tool.ty.environment]
+python-version = "3.14"
 
-[[tool.mypy.overrides]]
-# These dependencies ship no typing metadata; application modules remain checked.
-module = ["asyncpg.*", "psutil"]
-ignore_missing_imports = true
+[tool.ty.src]
+include = ["src"]
+exclude = ["src/migrations"]
+
+[tool.ty.terminal]
+error-on-warning = true
+
+[tool.ty.rules]
+possibly-unresolved-reference = "error"
+redundant-cast = "error"
+unused-ignore-comment = "error"
 
 [tool.ruff]
 target-version = "py314"
+required-version = ">=0.17"
+indent-width = 4
 line-length = 88
+output-format = "concise"
+src = ["."]
+force-exclude = true
+extend-exclude = [
+    "src/migrations",
+    ".uv-cache",
+    "tasks",
+]
 
 [tool.ruff.lint]
-select = ["E4", "E7", "E9", "F", "B", "ASYNC", "S", "UP", "SIM", "I", "C4", "RUF"]
+preview = true
+select = [
+    "A",     # flake8-builtins
+    "ANN",   # annotations
+    "ARG",   # unused arguments
+    "ASYNC", # blocking calls inside coroutines
+    "B",     # bugbear
+    "C4",    # comprehensions
+    "C90",   # mccabe complexity
+    "D",     # pydocstyle
+    "DTZ",   # naive datetimes
+    "E",     # pycodestyle errors
+    "ERA",   # commented-out code
+    "F",     # pyflakes
+    "FLY",   # flynt
+    "FURB",  # refurb
+    "G",     # logging format
+    "I",     # isort
+    "ICN",   # import conventions
+    "ISC",   # implicit string concat
+    "LOG",   # logging misuse
+    "N",     # pep8-naming
+    "PERF",  # perflint
+    "PIE",   # flake8-pie
+    "PLE",   # pylint errors
+    "PLW",   # pylint warnings
+    "PT",    # pytest style
+    "PTH",   # pathlib
+    "Q",     # quotes
+    "RET",   # return
+    "RSE",   # raise
+    "RUF",   # ruff-specific
+    "S",     # bandit
+    "SIM",   # simplify
+    "T20",   # print
+    "TC",    # type-checking
+    "TID",   # tidy imports
+    "TRY",   # exception handling
+    "UP",    # pyupgrade
+    "W",     # pycodestyle warnings
+]
+ignore = [
+    # Formatter-owned
+    "line-too-long",    # line length
+    "missing-trailing-comma",  # trailing comma, conflicts with formatter
+
+    # Docstrings: missing docs (an app doesn't need them everywhere)
+    "undocumented-public-module", "undocumented-public-class", "undocumented-public-method", "undocumented-public-function", "undocumented-public-package", "undocumented-magic-method", "undocumented-public-nested-class", "undocumented-public-init",
+    "incorrect-blank-line-before-class",    # 1 blank line before class docstring
+    "multi-line-summary-first-line",    # multi-line docstring starts on first line
+    "missing-trailing-period",    # must end with a period
+    "non-imperative-mood",    # imperative mood
+    "missing-blank-line-after-last-section",    # blank line after last section
+
+    # Annotations
+    "missing-type-kwargs",  # **kwargs
+    "missing-return-type-special-method",  # __init__ return type
+    "any-type",  # `Any` shows up constantly with discord.py / Tortoise
+
+    # Type-checking: discord.py and Tortoise read annotations at runtime
+    "typing-only-first-party-import", "typing-only-third-party-import", "typing-only-standard-library-import", "runtime-import-in-type-checking-block",
+
+    # Exceptions
+    "raise-without-from-inside-except",    # raise ... from in except
+    "raise-vanilla-args",  # long messages in exceptions
+
+    # Simplify
+    "suppressible-exception",  # contextlib.suppress
+    "if-with-same-arms",  # merge if-else branches
+
+    # Refurb
+    "read-whole-file", "write-whole-file",
+
+    # Pylint warnings
+    "redefined-loop-name", # overwritten loop variable
+
+    # Imports
+    "relative-imports",  # project uses relative imports (295 hits)
+
+    # Staged cleanup: remove one per commit
+    "logging-f-string",    # f-strings in logging
+    "import-outside-top-level", # imports inside functions
+    "complex-structure",    # complexity
+    "camelcase-imported-as-constant",    # camelcase imported as constant
+    "pytest-composite-assertion",   # composite assertions
+]
+unfixable = ["commented-out-code", "unused-variable"]        # never auto-delete code or unused variables
 
 [tool.ruff.lint.per-file-ignores]
-# `assert` is pytest's standard assertion syntax.
-"tests/**/*.py" = ["S101"]
-# These assertions narrow callback item types before accessing their attributes.
-"src/views/components.py" = ["S101"]
-# Keep historical Tortoise migrations unchanged.
-"src/migrations/*.py" = ["I001", "RUF012"]
+"tests/**/*.py" = ["assert", "hardcoded-password-string", "hardcoded-password-func-arg", "ARG", "ANN", "D", "private-member-access", "magic-value-comparison"]
+"tools/**/*.py" = ["T20", "subprocess-without-shell-equals-true", "start-process-with-partial-path", "D"]
+"src/views/components.py" = ["assert"]  # assertions narrow callback item types
+# `type` / `id` are slash-command option names. Renaming changes the public API
+# unless paired with @app_commands.rename.
+"src/cogs/dev.py" = ["builtin-argument-shadowing"]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+lines-after-imports = 2
+known-first-party = ["src"]
+section-order = ["future", "standard-library", "third-party", "first-party", "local-folder"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 12
+
+[tool.ruff.lint.pydocstyle]
+convention = "numpy"                  # match the style your docstrings already use
+
+[tool.ruff.lint.flake8-type-checking]
+# Kept so TC001-003 are safe to enable later
+runtime-evaluated-base-classes = ["tortoise.models.Model", "discord.ui.View", "discord.ui.Modal"]
+runtime-evaluated-decorators = [
+    "discord.app_commands.command",
+    "discord.app_commands.describe",
+    "discord.ext.commands.hybrid_command",
+]
 
 [tool.ruff.format]
-exclude = ["src/migrations/*.py"]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"                  # switch to "lf" after normalizing the repo
+docstring-code-format = true

@@ -13,9 +13,9 @@ repos:
         language: system
         pass_filenames: false
         always_run: true
-      - id: mypy
-        name: Mypy
-        entry: uv run --frozen --no-sync mypy
+      - id: ty
+        name: Ty
+        entry: uv run --frozen --no-sync ty check
         language: system
         pass_filenames: false
         always_run: true

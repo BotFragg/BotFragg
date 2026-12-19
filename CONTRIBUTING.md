@@ -20,14 +20,14 @@ Use Python 3.14 and [uv](https://docs.astral.sh/uv/).
    pre-commit run --all-files
    ```
 
-   The hook runs Ruff, Mypy, the locale check, API-reference freshness,
+   The hook runs Ruff, Ty, the locale check, API-reference freshness,
    pytest, `compileall`, and actionlint for workflow files. PostgreSQL-backed
    tests still skip locally unless `BOTFRAGG_TEST_POSTGRES_URL` is set, as
    described below.
 
    For statement coverage, run `uv run --frozen pytest -q --cov=src --cov-report=term-missing`. CI runs the same coverage command.
 
-Mypy checks every application module, including bodies of unannotated functions.
+Ty checks every application module, including bodies of unannotated functions.
 
 ## PostgreSQL verification
 

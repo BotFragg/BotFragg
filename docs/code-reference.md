@@ -26,7 +26,7 @@ docstring. Regenerate it after application documentation changes with
 | --- | --- |
 | [.dockerignore](../.dockerignore) | Excludes secrets, runtime data, tests, and local caches from Docker build context. |
 | [.env.example](../.env.example) | Lists supported environment settings with safe example values. |
-| [CI workflow](../.github/workflows/ci.yml) | Requires PostgreSQL tests, Mypy, Ruff, locales, API-reference freshness, and Python compilation before image builds. |
+| [CI workflow](../.github/workflows/ci.yml) | Requires PostgreSQL tests, Ty, Ruff, locales, API-reference freshness, and Python compilation before image builds. |
 | [Issue templates](../.github/ISSUE_TEMPLATE/bug_report.yml) | Collects bug reports and feature requests as forms, and routes security reports and setup questions away from public issues. |
 | [Pull request template](../.github/pull_request_template.md) | Lists the CI gates, the generated files, and the wiring each change is expected to keep in step. |
 | [.gitignore](../.gitignore) | Excludes local configuration, data, build products, and test caches from Git. |
@@ -47,7 +47,7 @@ docstring. Regenerate it after application documentation changes with
 | [tos.md](../tos.md) | Contains the bot's terms of service. |
 | [docker-compose.yml](../docker-compose.yml) | Defines the local production-style BotFragg service and persistent data volume. |
 | [main.py](../main.py) | Invokes the application entry point for `python main.py` startup. |
-| [pyproject.toml](../pyproject.toml) | Defines package metadata, dependencies, entry point, Mypy, Ruff, and test settings. |
+| [pyproject.toml](../pyproject.toml) | Defines package metadata, dependencies, entry point, Ty, Ruff, and test settings. |
 | [tools/benchmark_database.py](../tools/benchmark_database.py) | Measures synthetic alert and analytics queries in a disposable PostgreSQL schema. |
 | [tools/check_locales.py](../tools/check_locales.py) | Validates Fluent catalogs, message IDs, placeholders, and localized command names. |
 | [tools/verify_restore.py](../tools/verify_restore.py) | Checks restored model counts, migration history, and encrypted credentials using a read-only transaction. |

@@ -26,7 +26,7 @@ Run these before claiming work is complete (CI order):
 ```sh
 uv run --frozen ruff check .
 uv run --frozen ruff format --check .
-uv run --frozen mypy
+uv run --frozen ty check
 uv run --frozen python tools/check_locales.py
 uv run --frozen python tools/generate_api_reference.py --check
 uv run --frozen pytest -q --cov=src --cov-report=term-missing
@@ -85,6 +85,6 @@ uv run --frozen python -m compileall -q src tests
   values in the message; `extra=` fields are not rendered. Add any new sensitive
   pattern to the message scrubber. Preserve the per-interaction ownership checks
   on every control.
-- Ruff enforces 88 columns and bandit (`S`) rules, and Mypy checks `src` only.
+- Ruff enforces 88 columns and bandit (`S`) rules, and Ty checks `src` only.
   `assert` is allowed only in `tests/**` and `src/views/components.py` (`S101`).
 - Commit subjects follow Conventional Commits (`fix:`, `feat:`, `chore(deps):`).

@@ -23,7 +23,7 @@ data/
 # Test caches
 .pytest_cache/
 .ruff_cache/
-.mypy_cache/
+.ty_cache/
 pytest-of-*/
 .coverage
 .coverage.*

@@ -28,7 +28,7 @@
 
 - [ ] `uv run --frozen ruff check .`
 - [ ] `uv run --frozen ruff format --check .`
-- [ ] `uv run --frozen mypy`
+- [ ] `uv run --frozen ty check`
 - [ ] `uv run --frozen python tools/check_locales.py`
 - [ ] `uv run --frozen python tools/generate_api_reference.py --check`
 - [ ] `uv run --frozen pytest -q`
