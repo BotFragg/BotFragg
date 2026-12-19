@@ -11,6 +11,7 @@ from weakref import WeakValueDictionary
 
 from ..config import Settings
 from ..models import Account
+from ..monitoring import account_label
 from .auth import AuthService, pd_url, request_with_claims_repair
 from .catalog import (
     BUDDY_ITEM_TYPE_ID,
@@ -183,8 +184,25 @@ class ShopService:
                 cached = None
             # Serve the cache before resolving credentials: a Riot auth outage must
             # not discard a storefront that is still valid.
-            if use_cache and self.config.use_shop_cache and cached:
+            cache_enabled = use_cache and self.config.use_shop_cache
+            account_details = (
+                account_label(
+                    getattr(account, "username", None),
+                    getattr(account, "puuid", None),
+                ),
+                getattr(account, "user_id", "unknown"),
+            )
+            if cache_enabled and cached:
+                log.info(
+                    "Shop cache hit for Riot account %s of Discord user %s",
+                    *account_details,
+                )
                 return cached
+            log.info(
+                "Shop cache %s for Riot account %s of Discord user %s",
+                "miss" if cache_enabled else "bypass",
+                *account_details,
+            )
             try:
                 headers = await self.auth.auth_headers(account)
             except HTTPFailureError as exc:
@@ -260,6 +278,17 @@ class ShopService:
         cache_expiries.extend(
             offer.expires for offer in featured_bundles if offer.expires is not None
         )
+        log.info(
+            "Fetched storefront for Riot account %s: %d daily offers, "
+            "%d Night Market offers, %d featured bundles",
+            account_label(
+                getattr(account, "username", None),
+                getattr(account, "puuid", None),
+            ),
+            len(offers),
+            len(night_market),
+            len(featured_bundles),
+        )
         data = ShopData(
             offers=offers,
             accessory=_rows(accessory.get("AccessoryStoreOffers")),
@@ -289,6 +318,14 @@ class ShopService:
             if offer.price > 0:
                 prices.setdefault(offer.skin.offer_uuid or offer.skin.uuid, offer.price)
         if self.catalog.update_prices(prices):
+            log.info(
+                "Catalog prices updated after observing %d storefront items from Riot account %s",
+                len(prices),
+                account_label(
+                    getattr(account, "username", None),
+                    getattr(account, "puuid", None),
+                ),
+            )
             try:
                 await self.catalog.save_snapshot()
             except Exception:

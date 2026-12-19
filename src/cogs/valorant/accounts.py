@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import logging
+
 import discord
 from discord import app_commands
 from discord.ext import commands
@@ -9,6 +11,7 @@ from discord.ext import commands
 from ...bot import BotFraggBot
 from ...localization import BotFraggTranslator
 from ...models import Account
+from ...monitoring import account_label, location_label, user_label
 from ...services.accounts import (
     get_user,
     list_accounts,
@@ -28,6 +31,7 @@ from ...views.ui import (
 )
 
 
+log = logging.getLogger(__name__)
 ACCOUNTS_PER_PAGE = 25
 
 
@@ -147,6 +151,15 @@ class AccountsCog(commands.Cog):
         if already_selected:
             await info(interaction, "account-already-selected", username=username)
             return
+        log.info(
+            "Switched active Riot account for %s in %s to %s in region %s",
+            user_label(interaction.user),
+            location_label(interaction),
+            account_label(
+                getattr(target, "username", None), getattr(target, "puuid", None)
+            ),
+            getattr(target, "region", None) or "unknown",
+        )
         number = next(
             index
             for index, item in enumerate(accounts, 1)

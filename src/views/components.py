@@ -2,12 +2,17 @@
 
 from __future__ import annotations
 
+import logging
 import re
 from typing import Any
 
 import discord
 
+from ..monitoring import location_label, user_label
 from .ui import unexpected_error
+
+
+log = logging.getLogger(__name__)
 
 
 ACTION_RE = re.compile(
@@ -29,6 +34,12 @@ async def _reject_other_owner(
     """Allow the recorded owner and refuse the control to everybody else."""
     if interaction.user.id == owner_id:
         return True
+    log.warning(
+        "Rejected control owned by Discord user %s used by %s in %s",
+        owner_id,
+        user_label(interaction.user),
+        location_label(interaction),
+    )
     await interaction.response.send_message(
         embed=_error_embed(interaction.client.translator.text(interaction.locale, key)),
         ephemeral=True,
@@ -40,6 +51,13 @@ async def _dispatch(
     interaction: discord.Interaction[Any], action: str, payload: str, key: str
 ) -> None:
     """Run the handler registered for an owned control."""
+    log.info(
+        "Component action %s with payload %s used by %s in %s",
+        action,
+        payload or "none",
+        user_label(interaction.user),
+        location_label(interaction),
+    )
     handler = getattr(interaction.client, "component_handlers", {}).get(action)
     if handler is None:
         await interaction.response.send_message(

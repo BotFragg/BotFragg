@@ -2,22 +2,15 @@
 
 from __future__ import annotations
 
-import logging
-
 from .bot import BotFraggBot
 from .config import Settings
-from .monitoring import PlainFormatter
+from .monitoring import configure_logging
 
 
 def main() -> None:
     """Load settings, configure logging, and run the Discord client."""
     config = Settings.from_env()
-    handler = logging.StreamHandler()
-    handler.setFormatter(PlainFormatter())
-    logging.basicConfig(
-        level=logging.INFO,
-        handlers=[handler],
-    )
+    configure_logging()
     bot = BotFraggBot(config)
     bot.run(config.discord_token, log_handler=None)
 

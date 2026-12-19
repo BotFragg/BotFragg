@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import json
 import logging
+import re
 import sys
 from collections import deque
 from datetime import time as daytime
@@ -16,24 +17,69 @@ import pytest
 
 from src import main as entrypoint
 from src.cogs.tasks import DiscordLogHandler, TasksCog
-from src.monitoring import PlainFormatter, _category, _scrub
-
-
-@pytest.mark.parametrize(
-    ("logger_name", "category"),
-    [
-        ("src.cogs.events", "command"),
-        ("src.cogs.events.guild", "guild"),
-        ("src.health", "jobs"),
-        ("src.services.valorant_status", "status"),
-        ("src.services.crosshair_render", "crosshair"),
-        ("discord.gateway", "discord"),
-        ("tortoise.db_client", "database"),
-    ],
+from src.monitoring import (
+    PlainFormatter,
+    _scrub,
+    account_label,
+    location_label,
+    user_label,
 )
-def test_log_categories_use_operator_names(logger_name, category):
-    """Verify that log categories shorten internal module paths."""
-    assert _category(logger_name) == category
+
+
+def test_operational_log_helpers_include_names_and_ids():
+    """Verify operational log labels include both names and identifiers."""
+    user = NS(id=123456789012345678, display_name="Example")
+    guild = NS(id=234567890123456789, name="Example Server")
+    channel = NS(id=345678901234567890, name="general")
+    interaction = NS(
+        user=user,
+        guild=guild,
+        guild_id=guild.id,
+        channel=channel,
+        channel_id=channel.id,
+    )
+
+    assert user_label(user) == "Example (123456789012345678)"
+    assert location_label(interaction) == (
+        "guild Example Server (234567890123456789) / #general (345678901234567890)"
+    )
+    assert (
+        location_label(
+            NS(guild=None, guild_id=None, channel=None, channel_id=345678901234567890)
+        )
+        == "DM (345678901234567890)"
+    )
+    assert account_label("Example#TAG", "123e4567-e89b-12d3-a456-426614174000") == (
+        "Example#TAG (123e4567-e89b-12d3-a456-426614174000)"
+    )
+
+
+def test_colored_console_formatter_adds_level_colors_only_when_requested():
+    """Verify console formatting is colored while channel formatting stays plain."""
+    timestamp = r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3}"
+    record = logging.LogRecord(
+        "src.services.shop", logging.INFO, "shop.py", 1, "cache hit", (), None
+    )
+    warning = logging.LogRecord(
+        "src.services.shop", logging.WARNING, "shop.py", 1, "cache warning", (), None
+    )
+
+    plain = PlainFormatter().format(record)
+    colored = PlainFormatter(color=True).format(record)
+
+    assert re.fullmatch(rf"\[  INFO\] {timestamp} cache hit", plain)
+    assert re.fullmatch(
+        rf"\x1b\[38;5;75m\[ \x1b\[38;5;39m INFO\x1b\[0m \x1b\[38;5;75m\]"
+        rf"\x1b\[0m \x1b\[38;5;240m{timestamp}\x1b\[0m cache hit\x1b\[0m",
+        colored,
+    )
+    assert re.fullmatch(
+        rf"\[  WARN\] {timestamp} cache warning",
+        PlainFormatter().format(warning),
+    )
+    assert "\x1b[38;5;229m[ \x1b[38;5;226m WARN" in PlainFormatter(color=True).format(
+        warning
+    )
 
 
 @pytest.mark.parametrize(
@@ -41,33 +87,33 @@ def test_log_categories_use_operator_names(logger_name, category):
     [
         (
             "channels/123456789012345678/messages/234567890123456789",
-            "channels/[Filtered]/messages/[Filtered]",
+            "channels/123456789012345678/messages/234567890123456789",
         ),
         (
             "guilds/123456789012345678/members/234567890123456789",
-            "guilds/[Filtered]/members/[Filtered]",
+            "guilds/123456789012345678/members/234567890123456789",
         ),
         (
             "guilds/123456789012345678/roles/234567890123456789",
-            "guilds/[Filtered]/roles/[Filtered]",
+            "guilds/123456789012345678/roles/234567890123456789",
         ),
-        ("users/123456789012345678", "users/[Filtered]"),
+        ("users/123456789012345678", "users/123456789012345678"),
         (
             "webhooks/123456789012345678/AUDIT_SYNTHETIC_TOKEN",
-            "webhooks/[Filtered]/[Filtered]",
+            "webhooks/123456789012345678/[Filtered]",
         ),
         (
             "interactions/123456789012345678/AUDIT_SYNTHETIC_TOKEN/callback",
-            "interactions/[Filtered]/[Filtered]/callback",
+            "interactions/123456789012345678/[Filtered]/callback",
         ),
         (
             "applications/123456789012345678/commands",
-            "applications/[Filtered]/commands",
+            "applications/123456789012345678/commands",
         ),
         ("users/@me", "users/@me"),
     ],
 )
-def test_rate_limit_warnings_scrub_discord_url_identifiers(path, expected):
+def test_rate_limit_warnings_preserve_ids_and_scrub_secret_tokens(path, expected):
     url = f"https://discord.com/api/v10/{path}"
     record = logging.LogRecord(
         "discord.http",
@@ -278,7 +324,7 @@ async def test_split_log_retries_preserve_content_and_order(failure, stage):
 
 
 def test_scrub_removes_compact_auth_fields_and_raw_tokens() -> None:
-    """Verify that the log scrubber removes compact auth fields and raw tokens."""
+    """Verify auth values and raw tokens are scrubbed while operational IDs stay."""
     message = (
         "Bearer bearer-secret, refresh_token=refresh-secret, "
         "headerpayload.claimspayload.signaturepayload, "
@@ -293,20 +339,20 @@ def test_scrub_removes_compact_auth_fields_and_raw_tokens() -> None:
             "bearer-secret",
             "refresh-secret",
             "headerpayload.claimspayload.signaturepayload",
-            "123456789012345678",
         )
     )
+    assert "123456789012345678" in scrubbed
 
 
-def test_scrub_removes_riot_puuids() -> None:
-    """Verify that the log scrubber removes Riot PUUIDs."""
+def test_scrub_preserves_riot_puuids() -> None:
+    """Verify that operational log text preserves Riot PUUIDs."""
     puuid = "123e4567-e89b-12d3-a456-426614174000"
 
-    assert _scrub(f"failed for {puuid}") == "failed for [Filtered]"
+    assert _scrub(f"failed for {puuid}") == f"failed for {puuid}"
 
 
-def test_plain_logs_scrub_message_values_and_ignore_extras() -> None:
-    """Verify that message values are scrubbed and extra fields are not rendered."""
+def test_plain_logs_preserve_values_and_ignore_extras() -> None:
+    """Verify message values stay and extra fields are not rendered."""
     puuid = "123e4567-e89b-12d3-a456-426614174000"
     record = logging.LogRecord(
         "src.services.shop",
@@ -321,9 +367,9 @@ def test_plain_logs_scrub_message_values_and_ignore_extras() -> None:
 
     formatted = PlainFormatter().format(record)
 
-    assert " UTC  INFO   [shop] Loaded account [Filtered]" in formatted
+    assert "[  INFO] " in formatted
+    assert f" Loaded account {puuid}" in formatted
     assert "user_id" not in formatted
-    assert "123456789012345678" not in formatted
 
 
 def _raise_runtime(message: str) -> None:
@@ -331,7 +377,7 @@ def _raise_runtime(message: str) -> None:
     raise RuntimeError(message)
 
 
-def test_plain_logs_render_timestamp_level_category_and_traceback() -> None:
+def test_plain_logs_render_timestamp_level_and_traceback() -> None:
     """Verify the operator line format and that tracebacks are scrubbed."""
     try:
         _raise_runtime("delivery failed token=Bearer eyJhbGciOi.SECRET.SIG")
@@ -348,7 +394,12 @@ def test_plain_logs_render_timestamp_level_category_and_traceback() -> None:
 
     formatted = PlainFormatter().format(record)
 
-    assert " UTC  INFO   [jobs] version refresh finished in 0.0s" in formatted
+    assert re.search(
+        r"^\[  INFO\] \d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2}\.\d{3} "
+        r"version refresh finished in 0\.0s$",
+        formatted,
+        re.MULTILINE,
+    )
     assert "SECRET" not in formatted
     assert "Traceback (most recent call last):" in formatted
     assert "delivery failed" in formatted
@@ -373,13 +424,14 @@ def test_plain_formatter_does_not_mutate_the_record() -> None:
     second = PlainFormatter().format(record)
 
     assert first == second
-    assert " UTC  WARN   [jobs] Could not deliver daily shop notification" in second
+    assert "[  WARN] " in second
+    assert " Could not deliver daily shop notification" in second
     assert "private database detail" in second
     assert "Traceback (most recent call last):" in second
 
 
-def test_discord_log_handler_uses_the_scrubbed_plain_formatter() -> None:
-    """Verify that Discord log lines are normalized text with identifiers scrubbed."""
+def test_discord_log_handler_uses_the_plain_formatter() -> None:
+    """Verify Discord log lines preserve operational values without extras."""
     puuid = "123e4567-e89b-12d3-a456-426614174000"
     handler = DiscordLogHandler()
     record = logging.LogRecord(
@@ -396,9 +448,9 @@ def test_discord_log_handler_uses_the_scrubbed_plain_formatter() -> None:
     handler.emit(record)
     line = handler.messages[0]
 
-    assert " UTC  INFO   [shop] Failed for [Filtered]" in line
+    assert "[  INFO] " in line
+    assert f" Failed for {puuid}" in line
     assert "user_id" not in line
-    assert "123456789012345678" not in line
 
 
 @pytest.mark.asyncio

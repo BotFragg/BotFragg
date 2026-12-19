@@ -2,13 +2,19 @@
 
 from __future__ import annotations
 
+import logging
+
 import discord
 from discord import app_commands
 from discord.ext import commands
 
 from ...bot import BotFraggBot
+from ...monitoring import account_label, location_label, user_label
 from ...services.accounts import delete_user_data, list_accounts, resolve_account
 from ...views.ui import account_autocomplete_choices, error, localized_embed
+
+
+log = logging.getLogger(__name__)
 
 
 class LogoutCog(commands.Cog):
@@ -60,6 +66,15 @@ class LogoutCog(commands.Cog):
             # A cache hit is served without credentials, so drop the account's entry.
             await self.bot.shop.clear_cached_storefront(target.puuid)
             self.bot.crosshair.invalidate(target.puuid)
+        log.info(
+            "Logged out Riot account %s in region %s for %s in %s",
+            account_label(
+                getattr(target, "username", None), getattr(target, "puuid", None)
+            ),
+            getattr(target, "region", None) or "unknown",
+            user_label(interaction.user),
+            location_label(interaction),
+        )
         await interaction.followup.send(
             embed=localized_embed(
                 interaction,
@@ -102,6 +117,11 @@ class LogoutCog(commands.Cog):
             ]
             deleted = await delete_user_data(interaction.user.id)
         if not deleted:
+            log.info(
+                "No BotFragg data to delete for %s in %s",
+                user_label(interaction.user),
+                location_label(interaction),
+            )
             await error(
                 interaction,
                 "deletedata-no-data",
@@ -110,6 +130,12 @@ class LogoutCog(commands.Cog):
             return
         for account_id in account_ids:
             await self.bot.shop.clear_cached_storefront(account_id)
+        log.info(
+            "Deleted BotFragg data for %s in %s with %d linked accounts",
+            user_label(interaction.user),
+            location_label(interaction),
+            len(account_ids),
+        )
         await interaction.followup.send(
             embed=localized_embed(
                 interaction,

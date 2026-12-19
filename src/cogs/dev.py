@@ -13,6 +13,7 @@ from discord.ext import commands
 
 from ..bot import BotFraggBot
 from ..models import User
+from ..monitoring import location_label, user_label
 from ..services.analytics import command_stats
 from ..services.dev_notices import READ_ACTION
 from ..services.http import DISCORD_HTTP_ERRORS
@@ -69,6 +70,13 @@ class DevCog(commands.Cog):
             log.exception("Could not persist the maintenance state")
             await error(interaction, "dev-write-failed")
             return
+        log.info(
+            "Set maintenance enabled=%s by %s in %s reason=%r",
+            enabled,
+            user_label(interaction.user),
+            location_label(interaction),
+            reason,
+        )
         card = embed(
             translated(
                 interaction,
@@ -106,6 +114,13 @@ class DevCog(commands.Cog):
             log.exception("Could not publish the dev announcement")
             await error(interaction, "dev-write-failed")
             return
+        log.info(
+            "Published dev announcement %d by %s in %s (%d characters)",
+            announcement.id,
+            user_label(interaction.user),
+            location_label(interaction),
+            len(text),
+        )
         card = embed(
             translated(interaction, "dev-announcement-published", id=announcement.id),
             title=translated(interaction, "dev-announcement-title"),
@@ -130,6 +145,14 @@ class DevCog(commands.Cog):
             log.exception("Could not refresh the catalog or clear the shop caches")
             await error(interaction, "error-command-failed")
             return
+        log.info(
+            "Refreshed catalog with %d skins and %d bundles; cleared %d shop caches by %s in %s",
+            len(self.bot.catalog.skins),
+            len(self.bot.catalog.bundles),
+            cleared,
+            user_label(interaction.user),
+            location_label(interaction),
+        )
         card = embed(
             translated(
                 interaction,
@@ -185,6 +208,13 @@ class DevCog(commands.Cog):
                 await error(interaction, "dev-inspect-server-missing")
                 return
             card = await self._server_card(server)
+        log.info(
+            "Inspected %s %d by %s in %s",
+            type,
+            identifier,
+            user_label(interaction.user),
+            location_label(interaction),
+        )
         await interaction.followup.send(embed=card, ephemeral=True)
 
     async def _notify_moderation_user(
@@ -283,6 +313,15 @@ class DevCog(commands.Cog):
                 count=count,
             )
             return
+        log.info(
+            "Banned %s %d (bans recorded=%d) by %s in %s reason=%r",
+            type,
+            identifier,
+            count,
+            user_label(interaction.user),
+            location_label(interaction),
+            reason,
+        )
         notified = True
         if type == "user":
             notified = await self._notify_moderation_user(identifier, reason=reason)
@@ -357,6 +396,14 @@ class DevCog(commands.Cog):
                 interaction, "dev-unban-not-banned", type=type, id=str(identifier)
             )
             return
+        log.info(
+            "Unbanned %s %d by %s in %s reason=%r",
+            type,
+            identifier,
+            user_label(interaction.user),
+            location_label(interaction),
+            reason,
+        )
         notified = True
         if type == "user":
             notified = await self._notify_moderation_user(
@@ -409,6 +456,13 @@ class DevCog(commands.Cog):
         if not changed:
             await info(interaction, "dev-ban-custom-already", pattern=pattern)
             return
+        log.info(
+            "Banned custom pattern %r by %s in %s reason=%r",
+            pattern,
+            user_label(interaction.user),
+            location_label(interaction),
+            reason,
+        )
         card = embed(translated(interaction, "dev-ban-custom-success", pattern=pattern))
         if reason:
             card.add_field(
@@ -442,6 +496,13 @@ class DevCog(commands.Cog):
         if not changed:
             await info(interaction, "dev-unban-custom-not-banned", pattern=pattern)
             return
+        log.info(
+            "Unbanned custom pattern %r by %s in %s reason=%r",
+            pattern,
+            user_label(interaction.user),
+            location_label(interaction),
+            reason,
+        )
         card = embed(
             translated(interaction, "dev-unban-custom-success", pattern=pattern)
         )

@@ -113,6 +113,8 @@ class ApplicationEmojiService:
             await self.ensure_profile_emojis()
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not warm application emoji cache; using text fallbacks")
+            return
+        log.info("Warmed application emoji cache with %d emojis", len(self._emojis))
 
     async def ensure_profile_emojis(self) -> None:
         """Create the rank, agent, and queue emojis that are still missing."""

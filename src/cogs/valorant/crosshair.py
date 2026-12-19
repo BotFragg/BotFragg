@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import io
+import logging
 import math
 from collections.abc import Sequence
 from time import monotonic
@@ -15,6 +16,7 @@ from discord.ext import commands
 
 from ...bot import BotFraggBot
 from ...models import Account
+from ...monitoring import account_label, location_label, user_label
 from ...services.accounts import account_for_user, selected_account
 from ...services.auth import AuthenticationRequiredError
 from ...services.crosshair import CrosshairProfile, CrosshairUnavailableError
@@ -23,6 +25,7 @@ from ...views.notices import after_interaction
 from ...views.ui import embed, error, translated
 
 
+log = logging.getLogger(__name__)
 MAX_OPTIONS = 25
 VIEW_TIMEOUT = 900
 SHARE_COOLDOWN_SECONDS = 30
@@ -139,6 +142,17 @@ class CrosshairView(discord.ui.View):
         await interaction.response.edit_message(
             embed=card, attachments=[file], view=controls
         )
+        log.info(
+            "Selected crosshair profile %s (%s) for Riot account %s by %s in %s",
+            profile.name,
+            profile.index,
+            account_label(
+                getattr(current, "username", None),
+                getattr(current, "puuid", None),
+            ),
+            user_label(interaction.user),
+            location_label(interaction),
+        )
 
     @after_interaction
     async def refresh_profiles(self, interaction: discord.Interaction) -> None:
@@ -169,6 +183,16 @@ class CrosshairView(discord.ui.View):
         await interaction.edit_original_response(
             embed=card, attachments=[file], view=controls
         )
+        log.info(
+            "Refreshed crosshair profiles for Riot account %s: %d profiles by %s in %s",
+            account_label(
+                getattr(current, "username", None),
+                getattr(current, "puuid", None),
+            ),
+            len(profiles),
+            user_label(interaction.user),
+            location_label(interaction),
+        )
 
     @after_interaction
     async def share_preview(self, interaction: discord.Interaction) -> None:
@@ -196,6 +220,12 @@ class CrosshairView(discord.ui.View):
             file=file,
             view=confirm,
             ephemeral=True,
+        )
+        log.info(
+            "Opened crosshair share preview for profile %s by %s in %s",
+            self.selected.name,
+            user_label(interaction.user),
+            location_label(interaction),
         )
 
 
@@ -293,6 +323,13 @@ class ShareConfirmView(discord.ui.View):
             )
         except DISCORD_HTTP_ERRORS:
             self.cog.clear_shared(interaction.user.id)
+            log.warning(
+                "Could not share crosshair profile %s by %s in %s",
+                self.profile.name,
+                user_label(interaction.user),
+                location_label(interaction),
+                exc_info=True,
+            )
             await error(interaction, "crosshair-share-failed")
             return
         await interaction.response.edit_message(
@@ -300,6 +337,12 @@ class ShareConfirmView(discord.ui.View):
             embed=None,
             attachments=[],
             view=None,
+        )
+        log.info(
+            "Shared crosshair profile %s publicly by %s in %s",
+            self.profile.name,
+            user_label(interaction.user),
+            location_label(interaction),
         )
 
     @discord.ui.button(label="Cancel", style=discord.ButtonStyle.secondary)
@@ -316,6 +359,12 @@ class ShareConfirmView(discord.ui.View):
             embed=None,
             attachments=[],
             view=None,
+        )
+        log.info(
+            "Cancelled crosshair share for profile %s by %s in %s",
+            self.profile.name,
+            user_label(interaction.user),
+            location_label(interaction),
         )
 
 

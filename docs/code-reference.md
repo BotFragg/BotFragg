@@ -78,7 +78,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/health.py](../src/health.py) | Tracks job completion/failures and provides the local container health probe. |
 | [src/localization.py](../src/localization.py) | Loads Fluent catalogs and translates command metadata and response text with English fallback. |
 | [src/main.py](../src/main.py) | Configures process logging before starting the Discord client. |
-| [src/monitoring.py](../src/monitoring.py) | Formats plain-text log lines and strips sensitive data from console and Discord logs. |
+| [src/monitoring.py](../src/monitoring.py) | Configures unified operational logging with colored console output, plain Discord log lines, and credential/sensitive-data filters. |
 | [src/cogs/__init__.py](../src/cogs/__init__.py) | Defines the Discord cog package. |
 | [src/cogs/dev.py](../src/cogs/dev.py) | Implements owner-only maintenance, announcement, cache-refresh, and user/server diagnostic controls. |
 | [src/cogs/events.py](../src/cogs/events.py) | Records command analytics, reports guild lifecycle events, and welcomes new guilds in their system channel. |
@@ -186,7 +186,7 @@ docstring. Regenerate it after application documentation changes with
 | [tests/test_profile_command.py](../tests/test_profile_command.py) | Profile card rendering, privacy, and service error mapping. |
 | [tests/test_profile_service.py](../tests/test_profile_service.py) | Profile parsing, caching, and service errors. |
 | [tests/test_quota.py](../tests/test_quota.py) | Sliding-window command, login, and storefront quota limits, peeks, and cache-miss charging. |
-| [tests/test_monitoring.py](../tests/test_monitoring.py) | Privacy filtering and bounded/retryable Discord log delivery. |
+| [tests/test_monitoring.py](../tests/test_monitoring.py) | Operational log labels/colors, privacy filtering, and bounded/retryable Discord log delivery. |
 | [tests/test_penalties.py](../tests/test_penalties.py) | Private matchmaking-penalties command output, privacy, pagination, and account ownership. |
 | [tests/test_public_account_responses.py](../tests/test_public_account_responses.py) | Public account replies use the current privacy state after every preparation wait. |
 | [tests/test_shard_status_service.py](../tests/test_shard_status_service.py) | Reuse and replacement of saved shard-status messages. |

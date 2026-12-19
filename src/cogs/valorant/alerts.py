@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import logging
 from uuid import UUID
 
 import discord
@@ -9,6 +10,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from ...bot import BotFraggBot
+from ...monitoring import account_label, location_label, user_label
 from ...services.accounts import selected_account
 from ...services.alerts import create_alert, first_alert, list_alerts_page, remove_alert
 from ...services.auth import AuthenticationRequiredError
@@ -28,6 +30,7 @@ from ...views.ui import (
 )
 
 
+log = logging.getLogger(__name__)
 # Marks a remove payload that refreshes from an alert ID instead of a page number.
 # It must not contain ':' because persistent custom IDs cannot carry one.
 ANCHOR_PREFIX = "anchor_"
@@ -98,12 +101,35 @@ class AlertsCog(commands.Cog):
             await error(interaction, "error-not-registered")
             return
         if not created:
+            log.info(
+                "Alert already existed for Riot account %s in %s for %s: skin %s (%s)",
+                account_label(
+                    getattr(account, "username", None),
+                    getattr(account, "puuid", None),
+                ),
+                location_label(interaction),
+                user_label(interaction.user),
+                self._skin_display_name(item, interaction.locale),
+                item.uuid,
+            )
             await info(
                 interaction,
                 "alert-already-exists",
                 skin=self._skin_display_name(item, interaction.locale),
             )
             return
+        log.info(
+            "Created alert %d for %s in %s: skin %s (%s) by %s",
+            alert.id,
+            account_label(
+                getattr(account, "username", None),
+                getattr(account, "puuid", None),
+            ),
+            location_label(interaction),
+            self._skin_display_name(item, interaction.locale),
+            item.uuid,
+            user_label(interaction.user),
+        )
         card = self._created_embed(item, interaction.locale)
         controls = view(
             OwnedActionButton(
@@ -270,6 +296,19 @@ class AlertsCog(commands.Cog):
             await error(interaction, "alert-no-longer-exists")
             return
         skin = self.bot.catalog.get_skin(str(alert.skin_uuid))
+        log.info(
+            "Removed alert %d for Riot account %s in %s: skin %s by %s",
+            alert.id,
+            account_label(
+                getattr(alert.account, "username", None),
+                getattr(alert.account, "puuid", None),
+            ),
+            location_label(interaction),
+            self._skin_display_name(skin, interaction.locale)
+            if skin
+            else str(alert.skin_uuid),
+            user_label(interaction.user),
+        )
         if anchor_id is not None:
             card, controls = await self.manager_view(
                 interaction.user.id,
@@ -350,8 +389,19 @@ class AlertsCog(commands.Cog):
                     embed=embed(translated(interaction, "test-alerts-generic-message"))
                 )
             except DISCORD_HTTP_ERRORS:
+                log.warning(
+                    "Could not send test alert DM to %s in %s",
+                    user_label(interaction.user),
+                    location_label(interaction),
+                    exc_info=True,
+                )
                 await error(interaction, "test-alerts-dm-failed")
                 return
+            log.info(
+                "Sent test alert DM to %s in %s",
+                user_label(interaction.user),
+                location_label(interaction),
+            )
             await interaction.followup.send(
                 embed=embed(translated(interaction, "test-alerts-sent")),
                 ephemeral=True,
@@ -422,8 +472,23 @@ class AlertsCog(commands.Cog):
                 ),
             )
         except DISCORD_HTTP_ERRORS:
+            log.warning(
+                "Could not send test alert DM for Riot account %s to %s in %s",
+                account_label(
+                    getattr(alert.account, "username", None),
+                    getattr(alert.account, "puuid", None),
+                ),
+                user_label(interaction.user),
+                location_label(interaction),
+                exc_info=True,
+            )
             await error(interaction, "test-alerts-dm-failed")
             return
+        log.info(
+            "Sent test alert DM to %s in %s",
+            user_label(interaction.user),
+            location_label(interaction),
+        )
         await interaction.followup.send(
             embed=embed(translated(interaction, "test-alerts-sent")),
             ephemeral=True,

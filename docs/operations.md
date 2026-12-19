@@ -78,20 +78,23 @@ Command analytics and account-data deletion coordinate within one bot process.
 Commands active during a successful deletion cannot recreate their analytics.
 Multiple bot processes require shared deletion coordination.
 
-The console renders plain, scrubbed log lines in this form:
+The console renders unified, scrubbed operational log lines in the
+`discord.http` formatter style with colored level prefixes:
 
 ```text
-2026-11-05 12:34:56 UTC  INFO   [jobs] daily alerts finished in 12.3s
+[  INFO] 2026-11-05 12:34:56.789 daily alerts finished in 12.3s
 ```
 
-The timestamp is UTC, the level is one word, and the bracketed category names
-the subsystem (`command`, `jobs`, `alerts`, `shop`, `catalog`, `discord`,
-`database`, and so on). Messages are sentences with counts and job names rather
-than key/value pairs. Unexpected failures include the full traceback. Application
-log channels receive the same lines. The privacy filter applies to both outputs.
-Frequent log/shard completion messages are omitted to avoid feeding log delivery
-its own logs; their evidence remains in the heartbeat. Job history is
-process-local and resets on restart.
+The timestamp is UTC with millisecond precision, and the level is one word.
+Application and dependency loggers route through the same root operational pipeline. Operational logs include actor, guild, and
+channel names and IDs, Riot account names and PUUIDs, cache hit/miss decisions,
+catalog and price counts, and tracebacks for unexpected failures. Application
+log channels receive the same lines without ANSI colors. The privacy filter
+removes credentials, tokens, authorization codes, callback query values, and
+secret webhook values while preserving operational identifiers. Frequent
+log/shard completion messages are omitted to avoid feeding log delivery its own
+logs; their evidence remains in the heartbeat. Job history is process-local and
+resets on restart.
 
 Failed application emoji creation uses text fallbacks and waits 30 seconds before
 retrying the same emoji. Other emoji names can still be created during that cooldown.

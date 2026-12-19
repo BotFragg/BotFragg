@@ -13,6 +13,7 @@ from discord.ext import commands
 from .config import Settings
 from .database import close_database, connect_database
 from .localization import BotFraggTranslator
+from .monitoring import location_label, user_label
 from .services.accounts import record_user_locale
 from .services.analytics import command_analytics, record_command_invocation
 from .services.auth import AuthService
@@ -166,7 +167,13 @@ class BotFraggCommandTree(app_commands.CommandTree["BotFraggBot"]):
             if command is not None
             else self._command_name(interaction.data or {})
         )
-        log.error(f"/{command_name} failed", exc_info=error)
+        log.error(
+            "/%s failed for %s in %s",
+            command_name,
+            user_label(interaction.user),
+            location_label(interaction),
+            exc_info=error,
+        )
         try:
             card = _command_error_embed(self.client.translator, interaction.locale)
             if interaction.response.is_done():
@@ -298,7 +305,9 @@ class BotFraggBot(commands.AutoShardedBot):
             await self.load_extension(extension)
         await self.tree.set_translator(self.translator)
         if self.config.auto_sync_commands:
-            await self.tree.sync()
+            synced = await self.tree.sync()
+            if isinstance(synced, list):
+                log.info("Synced %d application commands", len(synced))
 
     async def on_ready(self) -> None:
         """Set the online activity and log the connected shard and guild counts."""
@@ -311,12 +320,17 @@ class BotFraggBot(commands.AutoShardedBot):
         shards = self.shard_count or 1
         guilds = len(self.guilds)
         log.info(
-            f"connected with {shards} shard{'s' if shards != 1 else ''} and "
-            f"{guilds} guild{'s' if guilds != 1 else ''}"
+            "Logged in as %s with %d shard%s and %d guild%s",
+            user_label(self.user),
+            shards,
+            "s" if shards != 1 else "",
+            guilds,
+            "s" if guilds != 1 else "",
         )
 
     async def close(self) -> None:
         """Close Discord, Riot HTTP, and database resources in order."""
+        log.info("Shutting down BotFragg")
         async with AsyncExitStack() as stack:
             stack.push_async_callback(close_database)
             stack.push_async_callback(self.riot_http.close)

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import gc
+import logging
 import time
 from types import SimpleNamespace, SimpleNamespace as NS
 from unittest.mock import AsyncMock
@@ -570,6 +571,24 @@ async def test_featured_bundle_cache_expiry_does_not_change_daily_expiry() -> No
     assert fetches == 1
     assert result.expires == now + 3600
     assert result.cache_expires < result.expires
+
+
+async def test_cache_logs_distinguish_bypass_from_miss(caplog) -> None:
+    """An intentional cache bypass must not be logged as a cache miss."""
+    raw = {"SkinsPanelLayout": {"SingleItemOffersRemainingDurationInSeconds": 3600}}
+    shop = make_shop(raw)
+    account = NS(puuid="cache-logs", region="na")
+
+    with caplog.at_level(logging.INFO):
+        await shop.storefront(account, use_cache=False)
+    assert "Shop cache bypass" in caplog.text
+    assert "Shop cache miss" not in caplog.text
+
+    caplog.clear()
+    shop._cache.clear()
+    with caplog.at_level(logging.INFO):
+        await shop.storefront(account)
+    assert "Shop cache miss" in caplog.text
 
 
 async def test_cached_storefront_does_not_consume_quota() -> None:

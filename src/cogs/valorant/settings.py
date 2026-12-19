@@ -2,16 +2,20 @@
 
 from __future__ import annotations
 
+import logging
+
 import discord
 from discord import app_commands
 from discord.ext import commands
 
 from ...bot import BotFraggBot
+from ...monitoring import location_label, user_label
 from ...services.accounts import get_user, update_user_preference
 from ...views import OwnedSelect
 from ...views.ui import embed, error, localized_embed, translated, view
 
 
+log = logging.getLogger(__name__)
 SETTINGS = {
     "daily_shop_enabled": ("Send your shop every day by DM", "setting-daily-shop"),
     "hide_ign": ("Hide in-game name", "setting-hide-ign"),
@@ -148,6 +152,13 @@ class SettingsCog(commands.Cog):
         if not await update_user_preference(interaction.user.id, field, rendered):
             await error(interaction, "error-not-registered")
             return
+        log.info(
+            "Changed setting %s to %s for %s in %s",
+            field,
+            rendered,
+            user_label(interaction.user),
+            location_label(interaction),
+        )
         await interaction.edit_original_response(
             embed=embed(
                 translated(

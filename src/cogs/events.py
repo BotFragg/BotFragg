@@ -10,6 +10,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from ..bot import BotFraggBot
+from ..monitoring import guild_label, location_label, user_label
 from ..services.http import DISCORD_HTTP_ERRORS
 from ..views import timestamp
 from ..views.ui import embed, link_buttons
@@ -36,12 +37,21 @@ class EventsCog(commands.Cog):
         command: app_commands.Command | app_commands.ContextMenu,
     ) -> None:
         """Log completed commands; the command tree coordinates analytics with deletion."""
-        surface = "a guild" if interaction.guild_id else "a DM"
-        log.info(f"/{command.qualified_name} completed in {surface}")
+        log.info(
+            "/%s completed by %s in %s",
+            command.qualified_name,
+            user_label(interaction.user),
+            location_label(interaction),
+        )
 
     @commands.Cog.listener()
     async def on_guild_join(self, guild: discord.Guild) -> None:
         """Welcome the guild in its system channel and log the join."""
+        log.info(
+            "Joined guild %s with %s members",
+            guild_label(guild),
+            getattr(guild, "member_count", "unknown"),
+        )
         await self._log_guild_event(
             guild, self.bot.config.guild_join_log_channel_id, "I've joined a guild!"
         )
@@ -50,6 +60,7 @@ class EventsCog(commands.Cog):
     @commands.Cog.listener()
     async def on_guild_remove(self, guild: discord.Guild) -> None:
         """Send a summary to the channel configured for guild departures."""
+        log.info("Left guild %s", guild_label(guild))
         await self._log_guild_event(
             guild, self.bot.config.guild_leave_log_channel_id, "I've left a guild!"
         )

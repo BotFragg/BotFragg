@@ -5,6 +5,7 @@ from __future__ import annotations
 import asyncio
 import base64
 import json
+import logging
 import secrets
 import time
 from collections.abc import AsyncGenerator, Awaitable, Callable, Mapping, Sequence
@@ -21,6 +22,7 @@ from tortoise.transactions import in_transaction
 
 from ..config import Settings
 from ..models import Account, User
+from ..monitoring import account_label
 from .crypto import AuthVault
 from .http import HTTPClient, HTTPFailureError, HTTPResult, RateLimitedError
 from .moderation import ModerationService
@@ -29,6 +31,7 @@ from .moderation import ModerationService
 CLIENT_ID = "riot-client"
 REDIRECT_URI = "http://localhost/redirect"
 AUTH_RETRY_SECONDS = 30
+log = logging.getLogger(__name__)
 
 
 class TokenData(TypedDict):
@@ -441,6 +444,14 @@ class AuthService:
             if current is None:
                 return AuthResult(False)
             if current.auth_version == expected_version:
+                log.warning(
+                    "Riot credentials rejected for account %s of Discord user %s; clearing stored session",
+                    account_label(
+                        getattr(current, "username", None),
+                        getattr(current, "puuid", None),
+                    ),
+                    getattr(current, "user_id", "unknown"),
+                )
                 await self._clear_credentials_locked(current)
                 current = await account.persisted_row().get_or_none()
             return (
@@ -471,7 +482,17 @@ class AuthService:
             return AuthResult(False)
         if saved.auth_version != expected_version + 1 or saved.auth_blob != encrypted:
             return await self._ensure_locked(saved, cancelled=cancelled)
-        return await self._repair_entitlement(saved, new_auth, cancelled=cancelled)
+        result = await self._repair_entitlement(saved, new_auth, cancelled=cancelled)
+        if result.success:
+            log.info(
+                "Refreshed Riot credentials for account %s of Discord user %s",
+                account_label(
+                    getattr(saved, "username", None),
+                    getattr(saved, "puuid", None),
+                ),
+                getattr(saved, "user_id", "unknown"),
+            )
+        return result
 
     async def _save_pending_refresh(self, account: Account) -> Account | None:
         """Persist a returned token without repeating its exchange after a DB outage."""
@@ -510,6 +531,15 @@ class AuthService:
                 self._retry_at[key] = (
                     account.auth_version,
                     time.monotonic() + AUTH_RETRY_SECONDS,
+                )
+                log.warning(
+                    "Riot credential refresh failed for account %s of Discord user %s",
+                    account_label(
+                        getattr(account, "username", None),
+                        getattr(account, "puuid", None),
+                    ),
+                    getattr(account, "user_id", "unknown"),
+                    exc_info=True,
                 )
             raise
         else:

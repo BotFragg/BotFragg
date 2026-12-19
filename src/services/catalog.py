@@ -411,6 +411,13 @@ class CatalogService:
             await self.refresh()
             return
         self._loaded = True
+        log.info(
+            "Loaded cached VALORANT catalog version %s: %d skins, %d bundles, %d weapons",
+            self.version,
+            len(self.skins),
+            len(self.bundles),
+            len(self.weapons),
+        )
 
     async def _fetch_version(self) -> str:
         """Return the upstream catalog version used to detect a game patch."""
@@ -452,6 +459,14 @@ class CatalogService:
                 and self.skins
                 and self.bundles
             ):
+                log.info(
+                    "VALORANT catalog already current at version %s: "
+                    "%d skins, %d bundles, %d weapons",
+                    self.version,
+                    len(self.skins),
+                    len(self.bundles),
+                    len(self.weapons),
+                )
                 return
             previous = (
                 self.skins,
@@ -522,6 +537,13 @@ class CatalogService:
                         self._cache_format,
                     ) = previous
                 raise
+            log.info(
+                "Updated VALORANT catalog version %s: %d skins, %d bundles, %d weapons",
+                self.version,
+                len(self.skins),
+                len(self.bundles),
+                len(self.weapons),
+            )
 
     async def _fetch_data(self, kind: str) -> list[dict[str, Any]]:
         """Fetch one catalog endpoint and return its validated data rows."""
@@ -590,6 +612,10 @@ class CatalogService:
             }
             self._mission_metadata_loaded_at = time.monotonic()
             self._mission_metadata_retry_at = 0.0
+            log.info(
+                "Refreshed mission metadata with %d missions",
+                len(self._mission_definitions),
+            )
             return self._mission_definitions
 
     async def _game_document(
@@ -724,6 +750,10 @@ class CatalogService:
                 self._game_document(key, endpoint, force=True)
                 for key, endpoint in GAME_METADATA_DOCUMENTS
             )
+        )
+        log.info(
+            "Refreshed VALORANT game metadata: %d documents",
+            len(self._game_metadata_documents),
         )
 
     async def ranks(self) -> dict[int, dict[str, str]]:

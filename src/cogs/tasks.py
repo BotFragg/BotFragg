@@ -19,7 +19,7 @@ from ..bot import BotFraggBot
 from ..database import TRANSIENT_DATABASE_ERRORS, ping_database
 from ..health import HEALTH_PATH, JobHealth, write_health
 from ..models import Account, Alert, User
-from ..monitoring import PlainFormatter
+from ..monitoring import PlainFormatter, account_label, user_label
 from ..services.alerts import mark_alert_notified, retry_lookup, run_daily_alerts
 from ..services.analytics import prune_command_analytics
 from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
@@ -364,6 +364,16 @@ class TasksCog(commands.Cog):
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not deliver alert notification", exc_info=True)
             return False
+        log.info(
+            "Delivered skin alert %d for Riot account %s (skin %s) to %s",
+            alert.id,
+            account_label(
+                getattr(alert.account, "username", None),
+                getattr(alert.account, "puuid", None),
+            ),
+            offer.skin.uuid,
+            user_label(target),
+        )
         return True
 
     async def _send_daily_shop(
@@ -433,6 +443,14 @@ class TasksCog(commands.Cog):
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not deliver daily shop notification", exc_info=True)
             return False
+        log.info(
+            "Delivered daily shop for Riot account %s to %s",
+            account_label(
+                getattr(account, "username", None),
+                getattr(account, "puuid", None),
+            ),
+            user_label(target),
+        )
         return True
 
     async def _credentials_expired(self, user: User) -> int:
@@ -458,6 +476,10 @@ class TasksCog(commands.Cog):
                 "Could not notify user about expired Riot credentials", exc_info=True
             )
             return 1
+        log.info(
+            "Notified %s that Riot credentials expired",
+            user_label(target),
+        )
         return 0
 
     @tasks.loop(minutes=15)

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import asyncio
+import logging
 from collections import defaultdict
 from collections.abc import Awaitable, Callable, Iterator
 from dataclasses import dataclass
@@ -20,12 +21,14 @@ from ..models import (
     AlertNotification,
     User,
 )
+from ..monitoring import account_label
 from .accounts import daily_shop_user_ids, selected_account
 from .auth import AuthenticationRequiredError
 from .http import RateLimitedError
 from .shop import Offer, ShopData, ShopService, ShopUnavailableError
 
 
+log = logging.getLogger(__name__)
 MAX_ALERTS_PER_PAGE = 20
 # A long Riot cooldown is reported as a failure instead of stalling the daily run.
 MAX_RATE_LIMIT_WAIT_SECONDS = 120
@@ -176,7 +179,11 @@ async def list_alerts_page(
 
 async def remove_alert(user_id: int, alert_id: int) -> Alert | None:
     """Delete and return an alert only when it belongs to the requesting user."""
-    alert = await Alert.get_or_none(id=alert_id, account__user_id=user_id)
+    alert = (
+        await Alert.filter(id=alert_id, account__user_id=user_id)
+        .select_related("account")
+        .get_or_none()
+    )
     if alert:
         await alert.delete()
     return alert
@@ -372,6 +379,14 @@ async def run_daily_alerts(
                     partial(shop.storefront, account, use_cache=False)
                 )
             except AuthenticationRequiredError:
+                log.info(
+                    "Daily alert credentials expired for Riot account %s of Discord user %s",
+                    account_label(
+                        getattr(account, "username", None),
+                        getattr(account, "puuid", None),
+                    ),
+                    user_id,
+                )
                 summary["expired_logins"] += 1
                 if (
                     not dry_run
@@ -385,7 +400,16 @@ async def run_daily_alerts(
                     summary["delivery_failures"] += expired
                     notified_expired = True
                 continue
-            except ShopUnavailableError:
+            except ShopUnavailableError as exc:
+                log.warning(
+                    "Daily alert shop lookup failed for Riot account %s of Discord user %s: %s",
+                    account_label(
+                        getattr(account, "username", None),
+                        getattr(account, "puuid", None),
+                    ),
+                    user_id,
+                    exc,
+                )
                 summary["shop_failures"] += 1
                 continue
 
@@ -442,6 +466,11 @@ async def run_daily_alerts(
                 await process(user_id)
             except TRANSIENT_DATABASE_ERRORS:
                 # Replaying the whole run would resend notifications already delivered.
+                log.warning(
+                    "Daily alert database lookup failed for Discord user %s",
+                    user_id,
+                    exc_info=True,
+                )
                 summary["shop_failures"] += 1
 
     async with asyncio.TaskGroup() as task_group:

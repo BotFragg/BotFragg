@@ -12,6 +12,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from ...bot import BotFraggBot
+from ...monitoring import account_label, location_label, user_label
 from ...views import OwnedActionButton
 from ...views.ui import (
     embed,
@@ -64,12 +65,23 @@ class LoginModal(discord.ui.Modal):
                 if retry is None:
                     retry = self.bot.quotas.retry_after(interaction.user.id, "login")
                 if retry is not None:
+                    log.info(
+                        "Riot login blocked by quota for %s in %s",
+                        user_label(interaction.user),
+                        location_label(interaction),
+                    )
                     await quota_error(interaction, retry)
                     return
                 result = await self.bot.auth.redeem_callback(
                     interaction.user.id, str(self.callback_url)
                 )
                 if not result.success or result.account is None:
+                    log.warning(
+                        "Riot login failed for %s in %s: %s",
+                        user_label(interaction.user),
+                        location_label(interaction),
+                        result.error_key or "login-failed",
+                    )
                     self.bot.quotas.record(interaction.user.id, "login_attempt")
                     await interaction.followup.send(
                         embed=embed(
@@ -83,6 +95,16 @@ class LoginModal(discord.ui.Modal):
                     )
                     return
                 self.bot.quotas.record(interaction.user.id, "login")
+                log.info(
+                    "Linked Riot account %s in region %s to %s in %s",
+                    account_label(
+                        getattr(result.account, "username", None),
+                        getattr(result.account, "puuid", None),
+                    ),
+                    getattr(result.account, "region", None) or "unknown",
+                    user_label(interaction.user),
+                    location_label(interaction),
+                )
                 await interaction.followup.send(
                     embed=localized_embed(
                         interaction,
@@ -148,6 +170,11 @@ class LoginCog(commands.Cog):
     async def _send_login_instructions(self, interaction: discord.Interaction) -> None:
         """Send a fresh authorization link and the callback-paste controls privately."""
         await interaction.response.defer(thinking=True, ephemeral=True)
+        log.info(
+            "Started Riot login flow for %s in %s",
+            user_label(interaction.user),
+            location_label(interaction),
+        )
         url = self.bot.auth.login_url(interaction.user.id)
         login_button: discord.ui.Button = discord.ui.Button(
             label=translated(interaction, "login-button"),

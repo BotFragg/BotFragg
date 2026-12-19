@@ -13,6 +13,7 @@ from discord import app_commands
 
 from ..localization import BotFraggTranslator
 from ..models import Account
+from ..monitoring import location_label, user_label
 from ..services.auth import AuthenticationRequiredError
 from ..services.catalog import Accessory, Skin, localized_text
 from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
@@ -170,7 +171,12 @@ async def unexpected_error(
     interaction: discord.Interaction, exception: Exception
 ) -> None:
     """Log an unexpected interaction failure and send a private generic response."""
-    log.error("Interaction failed", exc_info=exception)
+    log.error(
+        "Interaction failed for %s in %s",
+        user_label(getattr(interaction, "user", None)),
+        location_label(interaction),
+        exc_info=exception,
+    )
     try:
         await error(interaction, "error-command-failed")
     except DISCORD_HTTP_ERRORS:
