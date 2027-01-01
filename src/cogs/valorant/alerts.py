@@ -19,6 +19,7 @@ from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
 from ...services.quotas import QuotaExceededError
 from ...services.shop import ShopUnavailableError
 from ...views import OwnedActionButton, timestamp
+from ...views.components import without_clicked_button
 from ...views.ui import (
     EmbedMessage,
     embed,
@@ -327,18 +328,19 @@ class AlertsCog(commands.Cog):
             )
             await interaction.edit_original_response(embed=card, view=controls)
             return
-        await interaction.edit_original_response(view=None)
+        await interaction.edit_original_response(
+            view=without_clicked_button(interaction)
+        )
+        removed = self.bot.translator.text(
+            interaction.locale,
+            "alert-removed",
+            skin=self._skin_display_name(skin, interaction.locale)
+            if skin
+            else translated(interaction, "alert-that-skin"),
+        )
         await interaction.followup.send(
             embed=embed(
-                self.bot.translator.text(
-                    interaction.locale,
-                    "alert-removed",
-                    skin=self._skin_display_name(skin, interaction.locale)
-                    if skin
-                    else self.bot.translator.text(
-                        interaction.locale, "alert-that-skin"
-                    ),
-                ),
+                f"{removed}\n\n• {discord.utils.escape_markdown(alert.account.username)}"
             ),
             ephemeral=True,
         )

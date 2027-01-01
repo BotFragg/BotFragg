@@ -25,6 +25,7 @@ from src.cogs.tasks import (
     TasksCog,
     _dm_locale,
 )
+from src.cogs.valorant.alerts import AlertsCog
 from src.models import (
     Account,
     Alert,
@@ -41,6 +42,7 @@ from src.services.http import HTTPFailureError
 from src.services.shop import Offer, ShopData
 from tests.helpers import (
     _localized_bot,
+    _localized_interaction,
     _NoopModeration,
 )
 
@@ -176,7 +178,7 @@ async def test_delivery_database_failures_are_not_swallowed(
             emoji_service=NS(currency=AsyncMock(return_value="VP")),
         )
     )
-    cog._send_alert = lambda *args: TasksCog._send_alert(cog, *args)
+    cog._send_alerts = lambda *args: TasksCog._send_alerts(cog, *args)
     cog._send_daily_shop = lambda *args: TasksCog._send_daily_shop(cog, *args)
     sleeps = AsyncMock()
     monkeypatch.setattr("src.services.alerts.asyncio.sleep", sleeps)
@@ -185,12 +187,9 @@ async def test_delivery_database_failures_are_not_swallowed(
     with pytest.raises(failure, match="DB outage"):
         await TasksCog._deliver_daily_alert_result(
             cog,
-            owner.id,
             owner,
-            account,
-            ShopData([], [], [], 0, None),
             [] if mode == "daily" else [(alert, Offer(skin, 100, 0))],
-            mode == "daily",
+            (account, ShopData([], [], [], 0, None)) if mode == "daily" else None,
         )
     # Transient failures are retried before the run gives up on this user.
     assert sleeps.await_count == (2 if failure is TimeoutError else 0)
@@ -279,10 +278,13 @@ async def test_clock_daily_job_does_not_replay_after_exhausted_worker_retries(
     )
     await loop._loop(cog)
     assert slots == [today, tomorrow]
-    assert [call.args[2].puuid for call in delivery.await_args_list] == (
-        [accounts[0].puuid, accounts[0].puuid, accounts[1].puuid]
+    assert [
+        [alert.account.puuid for alert, _ in call.args[1]]
+        for call in delivery.await_args_list
+    ] == (
+        [[accounts[0].puuid], [accounts[0].puuid, accounts[1].puuid]]
         if phase == "matches"
-        else [accounts[0].puuid, accounts[1].puuid]
+        else [[accounts[0].puuid, accounts[1].puuid]]
     )
     assert cog.job_health["daily_alerts"].failures == 1
     assert cog.job_health["daily_alerts"].last_success is not None
@@ -298,6 +300,9 @@ async def test_clock_daily_job_does_not_replay_after_exhausted_worker_retries(
         ("alert", "fetch", "delete"),
         ("alert", "fetch", "relink"),
         ("alert", "fetch", "remove"),
+        ("alert", "currency", "remove"),
+        ("alert", "currency", "relink"),
+        ("alert", "currency", "disable_market"),
     ],
 )
 @pytest.mark.usefixtures("backend_database")
@@ -311,6 +316,8 @@ async def test_notifications_recheck_identity_and_preferences(mode, stage, chang
     skin = Skin(str(UUID(int=1)), "offer", "Skin", None, None)
     alert = await Alert.create(account=account, skin_uuid=skin.uuid)
     offer = Offer(skin, 100, 4_000_000_000)
+    if change == "disable_market":
+        offer.discount_price = 50
     target = NS(send=AsyncMock())
 
     async def mutate(wait):
@@ -326,6 +333,8 @@ async def test_notifications_recheck_identity_and_preferences(mode, stage, chang
             )
         elif change == "remove":
             await alert.delete()
+        elif change == "disable_market":
+            await User.filter(id=owner.id).update(night_market_alerts_enabled=False)
         else:
             await User.filter(id=owner.id).update(
                 **(
@@ -354,18 +363,15 @@ async def test_notifications_recheck_identity_and_preferences(mode, stage, chang
         config=NS(link_item_image=False),
     )
     cog = NS(bot=bot)
-    cog._send_alert = lambda *args: TasksCog._send_alert(cog, *args)
+    cog._send_alerts = lambda *args: TasksCog._send_alerts(cog, *args)
     cog._send_daily_shop = lambda *args: TasksCog._send_daily_shop(cog, *args)
     shop = ShopData([offer], [], [], 4_000_000_000, None)
     # The recipient is resolved once, before either delivery helper re-reads its row.
     result = await TasksCog._deliver_daily_alert_result(
         cog,
-        owner.id,
         owner,
-        account,
-        shop,
         [] if mode == "daily" else [(alert, offer)],
-        mode == "daily",
+        (account, shop) if mode == "daily" else None,
     )
     assert result == 0
     target.send.assert_not_awaited()
@@ -954,10 +960,7 @@ async def test_task_notifications_handle_http_errors_while_fetching_user(
 
     delivery_failures = await TasksCog._deliver_daily_alert_result(
         cog,
-        user_id,
-        None,
-        SimpleNamespace(username="Player#NA"),
-        SimpleNamespace(offers=[], expires=0),
+        NS(id=user_id, locale="en-US"),
         [
             (
                 SimpleNamespace(id=1, account=SimpleNamespace(username="Player#NA")),
@@ -967,7 +970,7 @@ async def test_task_notifications_handle_http_errors_while_fetching_user(
                 ),
             )
         ],
-        False,
+        None,
     )
     notice_failures = await TasksCog._credentials_expired(
         cog, NS(id=user_id, locale="en-US")
@@ -1028,18 +1031,18 @@ async def test_alert_dm_uses_the_saved_locale() -> None:
         ),
         config=NS(link_item_image=False),
     )
-    alert = NS(id=1, account=NS(username="Player#TEST", user_id=101))
+    alert = NS(id=1, account=NS(username="Player#TEST", user_id=101, puuid="one"))
 
-    delivered = await TasksCog._send_alert(
+    delivered = await TasksCog._send_alerts(
         SimpleNamespace(bot=bot),
         Target(),
-        alert,
-        Offer(skin, 1775, 4_000_000_000),
+        [(alert, Offer(skin, 1775, 4_000_000_000))],
         discord.Locale.german,
+        "VP",
     )
 
     assert delivered
-    assert "im täglichen Shop" in sent["embed"].description
+    assert "im täglichen Shop" in sent["embeds"][0].description
 
 
 async def test_extra_cog_awaits_cancelled_background_loop() -> None:
@@ -1073,19 +1076,28 @@ async def test_extra_cog_awaits_cancelled_background_loop() -> None:
     assert task.done()
 
 
-@pytest.mark.usefixtures("database")
-async def test_daily_delivery_resolves_the_recipient_once():
-    """One daily run must resolve the Discord user once per recipient, not per alert."""
+@pytest.mark.parametrize("fail", [False, True])
+async def test_daily_delivery_groups_matches_and_marks_only_delivered_offers(
+    backend_database, fail
+):
+    """One DM covers daily and discounted offers, with individual removal controls."""
     owner = await User.create(id=101)
     account = await Account.create(
         puuid="synthetic", user=owner, username="Synthetic#TEST"
     )
-    skin = Skin(str(UUID(int=1)), "offer", "Skin", None, None)
     alerts = [
         await Alert.create(account=account, skin_uuid=UUID(int=index))
         for index in range(1, 4)
     ]
-    target = NS(send=AsyncMock())
+    skins = [
+        Skin(str(a.skin_uuid), "offer", f"Skin {a.id}", None, None) for a in alerts
+    ]
+    offers = [
+        Offer(skins[0], 100, 4_000_000_000),
+        Offer(skins[1], 1775, 4_000_000_100, 1000, 44),
+        Offer(skins[2], 200, 4_000_000_000),
+    ]
+    target = NS(send=AsyncMock(side_effect=OSError("offline") if fail else None))
     fetched: list[int] = []
 
     async def fetch_user(user_id):
@@ -1096,6 +1108,8 @@ async def test_daily_delivery_resolves_the_recipient_once():
     bot = _localized_bot(
         get_user=lambda _user_id: None,
         fetch_user=fetch_user,
+        register_component=lambda *_: None,
+        catalog=NS(get_skin={s.uuid: s for s in skins}.get),
         emoji_service=NS(
             currency=AsyncMock(return_value="VP"),
             skin_name=lambda name, _tier_uuid: name,
@@ -1103,35 +1117,56 @@ async def test_daily_delivery_resolves_the_recipient_once():
         ),
     )
     cog = NS(bot=bot)
-    cog._send_alert = lambda *args: TasksCog._send_alert(cog, *args)
+    cog._send_alerts = lambda *args: TasksCog._send_alerts(cog, *args)
 
     result = await TasksCog._deliver_daily_alert_result(
         cog,
-        owner.id,
+        owner,
+        list(zip(alerts, offers, strict=True)),
         None,
-        account,
-        ShopData([], [], [], 0, None),
-        [(alert, Offer(skin, 100, 0)) for alert in alerts],
-        False,
     )
 
-    assert result == 0
+    assert result == int(fail)
     assert fetched == [owner.id]
-    assert target.send.await_count == 3
+    target.send.assert_awaited_once()
+    if fail:
+        assert not await AlertNotification.exists()
+        return
+    sent = target.send.await_args.kwargs
+    assert len(sent["embeds"]) == 3
+    assert "daily shop" in sent["embeds"][0].description
+    assert "Night Market" in sent["embeds"][1].description
+    assert "1,000" in sent["embeds"][1].description
+    for alert, offer in zip(alerts, offers, strict=True):
+        marker = await AlertNotification.get(account=account, skin_uuid=alert.skin_uuid)
+        assert marker.expires == datetime.fromtimestamp(offer.expires, UTC)
 
-
-@pytest.mark.usefixtures("database")
-async def test_night_market_alert_is_delivered_once_per_live_offer() -> None:
-    """Two daily runs over the same Night Market send one priced DM."""
-    owner = await User.create(id=101)
-    account = await Account.create(
-        puuid="synthetic", user=owner, username="Synthetic#TEST"
+    controls = sent["view"]
+    assert [b.payload for b in controls.children] == [str(a.id) for a in alerts]
+    assert all(b.owner_id == owner.id for b in controls.children)
+    button = controls.children[1]
+    interaction = _localized_interaction(
+        user=NS(id=owner.id),
+        message=NS(
+            components=[discord.ActionRow(row) for row in controls.to_components()]
+        ),
+        data={"custom_id": button.item.custom_id},
+        response=NS(defer=AsyncMock(), is_done=lambda: True),
+        followup=NS(send=AsyncMock()),
     )
-    skin = Skin(str(UUID(int=1)), "offer", "Skin", None, None)
-    alert = await Alert.create(account=account, skin_uuid=skin.uuid)
-    night = Offer(skin, 1775, 4_000_000_000, 1000, 44)
-    target = NS(send=AsyncMock())
-    cog = TasksCog(
+    await AlertsCog(bot).remove_alert(interaction, button.payload)
+    assert not await Alert.exists(id=alerts[1].id)
+    assert await Alert.all().count() == 2
+    remaining = interaction.edit_original_response.await_args.kwargs["view"]
+    assert [c.custom_id for c in remaining.children] == [
+        controls.children[0].item.custom_id,
+        controls.children[2].item.custom_id,
+    ]
+
+
+def _alert_cog(target, storefront):
+    """Run the daily job with a fake Discord recipient and Riot storefront."""
+    return TasksCog(
         _localized_bot(
             config=NS(
                 user_agent_interval_minutes=15,
@@ -1148,12 +1183,122 @@ async def test_night_market_alert_is_delivered_once_per_live_offer() -> None:
                 skin_name=lambda name, _tier_uuid: name,
                 skin_emoji=lambda _tier_uuid: "",
             ),
-            shop=NS(
-                storefront=AsyncMock(
-                    return_value=ShopData([], [], [night], 4_000_000_000, night.expires)
-                )
-            ),
+            shop=NS(storefront=storefront),
         )
+    )
+
+
+@pytest.mark.parametrize("daily_enabled", [False, True])
+async def test_same_skin_across_accounts_shares_one_dm(backend_database, daily_enabled):
+    owner = await User.create(
+        id=101, daily_shop_enabled=daily_enabled, current_account_id="main"
+    )
+    main = await Account.create(puuid="main", user=owner, username="Main#NA")
+    alt = await Account.create(puuid="alt", user=owner, username="Alt#EU")
+    skin = Skin(str(UUID(int=1)), "offer", "Prime Vandal", None, None)
+    first = await Alert.create(account=main, skin_uuid=skin.uuid)
+    second = await Alert.create(account=alt, skin_uuid=skin.uuid)
+    await AlertNotification.create(
+        account=main, skin_uuid=skin.uuid, expires=datetime(2020, 1, 1, tzinfo=UTC)
+    )
+    regular = Offer(skin, 1775, 4_000_000_000)
+    night = Offer(skin, 1775, 4_000_000_100, 1000, 44)
+
+    def storefront(account, *, use_cache):
+        assert not use_cache
+        if account.puuid == main.puuid:
+            return ShopData([regular], [], [], regular.expires, None)
+        return ShopData([], [], [night], regular.expires, night.expires)
+
+    target = NS(send=AsyncMock())
+    cog = _alert_cog(target, AsyncMock(side_effect=storefront))
+    summary = await cog.run_alerts()
+    assert summary["alerts"] == 2 and summary["failures"] == 0
+    assert target.send.await_count == 1 + daily_enabled
+    combined = target.send.await_args_list[0].kwargs
+    cards = combined["embeds"]
+    buttons = combined["view"].children
+    assert len(cards) == len(buttons) == 2
+    for i, (account, alert, offer) in enumerate(
+        ((main, first, regular), (alt, second, night))
+    ):
+        assert account.username in cards[i].description
+        assert skin.name in cards[i].description
+        assert account.username in buttons[i].item.label
+        assert buttons[i].payload == str(alert.id)
+        assert buttons[i].owner_id == owner.id
+        marker = await AlertNotification.get(account=account, skin_uuid=skin.uuid)
+        assert marker.expires == datetime.fromtimestamp(offer.expires, UTC)
+    assert "daily shop" in cards[0].description
+    assert "Night Market" in cards[1].description and "1,000" in cards[1].description
+    if daily_enabled:
+        daily = target.send.await_args_list[1].kwargs
+        assert main.username in daily["embeds"][0].description
+        assert any(b.action == "disable_daily_shop" for b in daily["view"].children)
+    target.send.reset_mock()
+    assert (await cog.run_alerts())["alerts"] == 0
+    assert target.send.await_count == int(daily_enabled)
+
+    interaction = _localized_interaction(
+        user=NS(id=owner.id),
+        message=NS(
+            components=[
+                discord.ActionRow(row) for row in combined["view"].to_components()
+            ]
+        ),
+        data={"custom_id": buttons[1].item.custom_id},
+    )
+    cog.bot.catalog = NS(get_skin=lambda _: skin)
+    cog.bot.register_component = lambda *_: None
+    await AlertsCog(cog.bot).remove_alert(interaction, buttons[1].payload)
+    assert await Alert.exists(id=first.id)
+    assert not await Alert.exists(id=second.id)
+    assert (
+        alt.username in interaction.followup.send.await_args.kwargs["embed"].description
+    )
+    remaining = interaction.edit_original_response.await_args.kwargs["view"]
+    assert [b.custom_id for b in remaining.children] == [buttons[0].item.custom_id]
+
+
+async def test_combined_alerts_retry_only_the_failed_batch(backend_database):
+    owner = await User.create(id=101)
+    skins = [
+        Skin(str(UUID(int=i)), "offer", f"Skin {i}", None, None) for i in range(1, 5)
+    ]
+    for name in ("Main", "Alt", "Third"):
+        account = await Account.create(puuid=name, user=owner, username=f"{name}#NA")
+        for skin in skins:
+            await Alert.create(account=account, skin_uuid=skin.uuid)
+    offers = [Offer(skin, 1775, 4_000_000_000) for skin in skins]
+    target = NS(send=AsyncMock(side_effect=[None, OSError("offline"), None]))
+    cog = _alert_cog(
+        target, AsyncMock(return_value=ShopData(offers, [], [], 4_000_000_000, None))
+    )
+
+    summary = await cog.run_alerts()
+    assert summary["alerts"] == 12 and summary["delivery_failures"] == 1
+    assert await AlertNotification.all().count() == 10
+    assert (await cog.run_alerts())["alerts"] == 2
+    assert await AlertNotification.all().count() == 12
+    batches = [call.kwargs["view"].children for call in target.send.await_args_list]
+    assert [len(batch) for batch in batches] == [10, 2, 2]
+    assert {b.payload for b in batches[1]} == {b.payload for b in batches[2]}
+
+
+@pytest.mark.usefixtures("database")
+async def test_night_market_alert_is_delivered_once_per_live_offer() -> None:
+    """Two daily runs over the same Night Market send one priced DM."""
+    owner = await User.create(id=101)
+    account = await Account.create(
+        puuid="synthetic", user=owner, username="Synthetic#TEST"
+    )
+    skin = Skin(str(UUID(int=1)), "offer", "Skin", None, None)
+    alert = await Alert.create(account=account, skin_uuid=skin.uuid)
+    night = Offer(skin, 1775, 4_000_000_000, 1000, 44)
+    target = NS(send=AsyncMock())
+    cog = _alert_cog(
+        target,
+        AsyncMock(return_value=ShopData([], [], [night], 4_000_000_000, night.expires)),
     )
 
     first = await cog.run_alerts()
@@ -1161,7 +1306,7 @@ async def test_night_market_alert_is_delivered_once_per_live_offer() -> None:
 
     assert first["alerts"] == 1 and second["alerts"] == 0
     target.send.assert_awaited_once()
-    description = target.send.await_args.kwargs["embed"].description
+    description = target.send.await_args.kwargs["embeds"][0].description
     assert "Night Market" in description
     assert "1,000" in description and "1,775" in description
     marker = await AlertNotification.get(

@@ -29,6 +29,7 @@ from src.services.alerts import (
     account_ids_with_alerts,
     create_alert,
     list_alerts_page,
+    mark_alerts_notified,
     matching_alerts_for_skins,
     remove_alert,
     run_daily_alerts,
@@ -134,7 +135,8 @@ async def test_daily_rate_limit_retries_the_account_before_advancing(monkeypatch
     )
     assert summary["shops"] == 2 and summary["failures"] == 0
     delay.assert_awaited_once_with(60)
-    assert [call.args[2].puuid for call in delivery.await_args_list] == [
+    delivery.assert_awaited_once()
+    assert [a.account.puuid for a, _ in delivery.await_args.args[1]] == [
         account.puuid for account in accounts
     ]
 
@@ -174,7 +176,8 @@ async def test_daily_database_retry_does_not_repeat_delivered_accounts(monkeypat
     assert summary["shops"] == 2 and summary["alerts"] == 2
     assert summary["failures"] == 0
     delay.assert_awaited_once_with(5)
-    assert [call.args[2].puuid for call in delivery.await_args_list] == [
+    delivery.assert_awaited_once()
+    assert [a.account.puuid for a, _ in delivery.await_args.args[1]] == [
         account.puuid for account in accounts
     ]
 
@@ -207,7 +210,7 @@ async def test_daily_run_skips_a_banned_user() -> None:
 
     assert summary["users"] == 1
     assert summary["shops"] == 1
-    assert [call.args[0] for call in delivery.await_args_list] == [202]
+    assert [call.args[0].id for call in delivery.await_args_list] == [202]
 
 
 @pytest.mark.usefixtures("database")
@@ -241,6 +244,7 @@ async def test_daily_run_rechecks_the_ban_before_processing() -> None:
 
     assert summary["users"] == 1
     assert summary["shops"] == 0
+    assert (await User.get(id=owner.id)).current_account_id is None
     shop.storefront.assert_not_awaited()
     delivery.assert_not_awaited()
 
@@ -354,7 +358,9 @@ async def test_exhausted_database_retries_do_not_abort_other_users(
     assert summary["shop_failures"] == summary["failures"] == 1
     assert summary["shops"] == 1
     delivery.assert_awaited_once()
-    assert delivery.await_args.args[2].puuid == accounts[1].puuid
+    assert [a.account.puuid for a, _ in delivery.await_args.args[1]] == [
+        accounts[1].puuid
+    ]
 
 
 @pytest.mark.usefixtures("database")
@@ -406,7 +412,7 @@ async def test_unreadable_credentials_do_not_abort_other_daily_accounts():
     )
     assert summary["shop_failures"] == 1 and summary["shops"] == 1
     delivery.assert_awaited_once()
-    assert delivery.await_args.args[2].puuid == good.puuid
+    assert [a.account.puuid for a, _ in delivery.await_args.args[1]] == [good.puuid]
     notice.assert_not_awaited()
     assert (await Account.get(puuid=bad.puuid)).auth_blob == "invalid-ciphertext"
 
@@ -661,7 +667,7 @@ async def test_alert_matching_prefers_the_cheaper_offer(daily_price, expected) -
     )
 
     assert summary["alerts"] == 1
-    matches = delivery.await_args.args[4]
+    matches = delivery.await_args.args[1]
     assert len(matches) == 1 and matches[0][0] == alert
     assert matches[0][1] is (night if expected == "night" else daily)
 
@@ -810,7 +816,9 @@ async def test_expired_login_notice_is_once_per_user_per_run(
                 102,
             ]
             delivery.assert_awaited_once()
-            assert delivery.await_args.args[2].puuid == "valid"
+            assert [a.account.puuid for a, _ in delivery.await_args.args[1]] == [
+                "valid"
+            ]
         notice.reset_mock()
         delivery.reset_mock()
 
@@ -877,16 +885,15 @@ async def test_daily_alert_run_preserves_selection_summary_and_batches_alert_pre
     shop = Shop()
     outcomes: list[tuple[object, ...]] = []
 
-    async def on_shop(user_id, _user, account, _shop, alerts, send_daily_shop):
+    async def on_shop(recipient, alerts, daily_shop):
         """Capture arguments passed to the daily-shop delivery callback."""
         await _original_sleep(0)
         outcomes.append(
             (
                 "shop",
-                user_id,
-                account.puuid,
-                [alert.id for alert, _offer in alerts],
-                send_daily_shop,
+                recipient.id,
+                daily_shop[0].puuid,
+                [(alert.account.puuid, alert.id) for alert, _offer in alerts],
             )
         )
         return 0
@@ -927,27 +934,18 @@ async def test_daily_alert_run_preserves_selection_summary_and_batches_alert_pre
         no_match.puuid,
         failing.puuid,
     }
-    assert [
-        outcome
-        for outcome in outcomes
-        if outcome[0] == "shop" and outcome[2] == daily.puuid
-    ] == [("shop", user.id, daily.puuid, [daily_alert.id], True)]
-    assert [
-        outcome
-        for outcome in outcomes
-        if outcome[0] == "shop" and outcome[2] == matching.puuid
-    ] == [
+    assert [outcome for outcome in outcomes if outcome[0] == "shop"] == [
         (
             "shop",
             user.id,
-            matching.puuid,
-            [first_alert.id, second_alert.id],
-            False,
+            daily.puuid,
+            [
+                (daily.puuid, daily_alert.id),
+                (matching.puuid, first_alert.id),
+                (matching.puuid, second_alert.id),
+            ],
         )
     ]
-    assert not any(
-        outcome[0] == "shop" and outcome[2] == no_match.puuid for outcome in outcomes
-    )
     assert ("credentials", other_user.id) in outcomes
     assert len(batched_account_ids) == 1
     assert set(batched_account_ids[0]) == {
@@ -1038,10 +1036,17 @@ async def test_daily_alert_run_keeps_send_and_delay_order(
             skin_uuid = first_skin if account.puuid == first.puuid else second_skin
             return shop_data(str(skin_uuid))
 
-    async def on_shop(user_id, _user, account, _shop, _alerts, _send_daily_shop):
+    async def on_shop(recipient, alerts, daily_shop):
         """Capture arguments passed to the daily-shop delivery callback."""
         await _original_sleep(0)
-        timeline.append(("send", user_id, account.puuid))
+        timeline.append(
+            (
+                "send",
+                recipient.id,
+                [a.account.puuid for a, _ in alerts],
+                daily_shop[0].puuid,
+            )
+        )
         return 0
 
     async def on_credentials_expired(user):
@@ -1077,12 +1082,11 @@ async def test_daily_alert_run_keeps_send_and_delay_order(
     }
     assert timeline == [
         ("store", first.puuid),
-        ("send", user.id, first.puuid),
         ("delay", 3.0),
         ("store", second.puuid),
-        ("send", user.id, second.puuid),
         ("delay", 3.0),
         ("store", failed.puuid),
+        ("send", user.id, [first.puuid, second.puuid], first.puuid),
     ]
 
 
@@ -1313,6 +1317,15 @@ async def replace_account(old, owner_id=202):
     return await Account.create(
         puuid=old.puuid, user=new_owner, username="Replacement#NA"
     )
+
+
+async def test_sent_alerts_skip_accounts_relinked_during_delivery(backend_database):
+    owner = await User.create(id=101)
+    account = await Account.create(puuid="one", user=owner, username="Original#NA")
+    alert = await Alert.create(account=account, skin_uuid=SKIN_ID)
+    await replace_account(account, owner.id)
+    await mark_alerts_notified(owner.id, [(alert, shop_data(str(SKIN_ID)).offers[0])])
+    assert not await AlertNotification.exists()
 
 
 @pytest.mark.asyncio

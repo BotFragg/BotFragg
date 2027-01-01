@@ -52,6 +52,10 @@ Riot credentials are encrypted at rest, and you can delete your account data at 
 
 > `/dev` is the owner-only operational command group.
 
+Skin alerts for your linked accounts arrive together in one DM, with up to
+ten matches per message. Each match shows the account name. Its removal
+button only removes the alert for that account. Daily shop DMs stay separate.
+
 ## Getting Started
 
 [Add BotFragg to your server](https://botfragg.imkks.fyi/invite). Join the [support server](https://botfragg.imkks.fyi/support) for help and announcements.

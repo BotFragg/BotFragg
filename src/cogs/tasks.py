@@ -10,6 +10,8 @@ from collections import deque
 from collections.abc import Awaitable, Callable
 from datetime import UTC, datetime, time, timedelta
 from functools import partial
+from itertools import batched
+from math import ceil
 from time import time as unix_time
 
 import discord
@@ -21,7 +23,12 @@ from ..database import TRANSIENT_DATABASE_ERRORS, ping_database
 from ..health import HEALTH_PATH, JobHealth, write_health
 from ..models import Account, Alert, User
 from ..monitoring import PlainFormatter, account_label, user_label
-from ..services.alerts import mark_alert_notified, retry_lookup, run_daily_alerts
+from ..services.alerts import (
+    current_alert_matches,
+    mark_alerts_notified,
+    retry_lookup,
+    run_daily_alerts,
+)
 from ..services.analytics import prune_command_analytics
 from ..services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
 from ..services.shop import Offer, ShopData
@@ -39,6 +46,7 @@ from .extra import ExtraCog
 
 
 log = logging.getLogger(__name__)
+ALERTS_PER_DM = 10  # Discord allows up to ten embeds in one message.
 
 
 def _dm_locale(user: User | None) -> discord.Locale:
@@ -260,61 +268,47 @@ class TasksCog(commands.Cog):
 
     async def _deliver_daily_alert_result(
         self,
-        user_id: int,
-        user: User | None,
-        account: Account,
-        shop: ShopData,
+        user: User,
         matches: list[tuple[Alert, Offer]],
-        send_daily_shop: bool,
+        daily_shop: tuple[Account, ShopData] | None,
     ) -> int:
-        """Deliver matching alerts and the optional daily shop; count failed DMs."""
+        """Deliver a user's matches together and their daily shop separately."""
         try:
-            # Resolve once: fetch_user is an API call per alert otherwise.
-            target = self.bot.get_user(user_id) or await self.bot.fetch_user(user_id)
+            target = self.bot.get_user(user.id) or await self.bot.fetch_user(user.id)
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not resolve alert recipient", exc_info=True)
-            return len(matches) + bool(send_daily_shop and user)
-        # One ownership recheck per account instead of one per alert.
-        surviving: dict[int, Alert] = {}
-        if matches:
-            alert_ids = [alert.id for alert, _ in matches]
-            surviving = {
-                alert.id: alert
-                for alert in await retry_lookup(
-                    lambda: Alert.filter(
-                        id__in=alert_ids,
-                        account_id=account.puuid,
-                        account__user_id=user_id,
-                        account__created_at=account.created_at,
-                    ).select_related("account")
-                )
-            }
+            return ceil(len(matches) / ALERTS_PER_DM) + bool(daily_shop)
         failures = 0
         locale = _dm_locale(user)
-        for alert, offer in matches:
-            current = surviving.get(alert.id)
-            if current is None:
-                continue
-            if await self._send_alert(target, current, offer, locale):
-                await retry_lookup(
-                    partial(mark_alert_notified, account, current, offer.expires)
-                )
-            else:
+        for batch in batched(matches, ALERTS_PER_DM, strict=False):
+            try:
+                currency = await self.bot.emoji_service.currency("vp") or "VP"
+            except DISCORD_HTTP_ERRORS:
+                log.warning("Could not prepare skin alerts", exc_info=True)
                 failures += 1
-        if send_daily_shop and user:
-            failures += not await self._send_daily_shop(target, user, account, shop)
+                continue
+            live = await retry_lookup(partial(current_alert_matches, user.id, batch))
+            if not live:
+                continue
+            if not await self._send_alerts(target, live, locale, currency):
+                failures += 1
+                continue
+            await retry_lookup(partial(mark_alerts_notified, user.id, live))
+        if daily_shop:
+            failures += not await self._send_daily_shop(target, user, *daily_shop)
         return failures
 
-    async def _send_alert(
+    async def _send_alerts(
         self,
         target: discord.User | discord.Member,
-        alert: Alert,
-        offer: Offer,
+        matches: list[tuple[Alert, Offer]],
         locale: discord.Locale,
+        currency: str,
     ) -> bool:
-        """DM an owner-scoped skin alert and report whether delivery succeeded."""
+        """Send a user's matching skins with an account-specific button for each."""
 
-        async def build_notification() -> tuple[discord.Embed, discord.ui.View]:
+        def alert_card(alert: Alert, offer: Offer) -> discord.Embed:
+            """Show the skin's own store, expiry, and price."""
             skin_name = self.bot.emoji_service.skin_name(
                 offer.skin.name_for(locale)
                 or self.bot.translator.text(locale, "alert-unknown-skin"),
@@ -326,7 +320,6 @@ class TasksCog(commands.Cog):
                 if offer.discount_price is not None
                 else "alert-notification"
             )
-            currency = await self.bot.emoji_service.currency("vp") or "VP"
             card = embed(
                 self.bot.translator.text(
                     locale,
@@ -349,31 +342,36 @@ class TasksCog(commands.Cog):
             )
             if offer.skin.icon:
                 card.set_thumbnail(url=offer.skin.icon)
-            controls = view(
+            return card
+
+        controls = view()
+        remove = self.bot.translator.text(locale, "alerts-remove-button")
+        multiple_accounts = len({a.account.puuid for a, _ in matches}) > 1
+        cards = []
+        for alert, offer in matches:
+            cards.append(alert_card(alert, offer))
+            label = remove
+            if multiple_accounts:
+                label += f" · {alert.account.username}"
+            if len(matches) > 1:
+                label += f" · {offer.skin.name_for(locale)}"
+            controls.add_item(
                 OwnedActionButton(
                     "remove_alert",
                     alert.account.user_id,
                     str(alert.id),
-                    label=self.bot.translator.text(locale, "alerts-remove-button"),
+                    label=label[:80],
                     style=discord.ButtonStyle.danger,
                 )
             )
-            return card, controls
-
         try:
-            card, controls = await build_notification()
-            await target.send(embed=card, view=controls)
+            await target.send(embeds=cards, view=controls)
         except DISCORD_HTTP_ERRORS:
-            log.warning("Could not deliver alert notification", exc_info=True)
+            log.warning("Could not deliver skin alerts", exc_info=True)
             return False
         log.info(
-            "Delivered skin alert %d for Riot account %s (skin %s) to %s",
-            alert.id,
-            account_label(
-                getattr(alert.account, "username", None),
-                getattr(alert.account, "puuid", None),
-            ),
-            offer.skin.uuid,
+            "Delivered %d skin alerts to %s",
+            len(matches),
             user_label(target),
         )
         return True

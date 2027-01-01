@@ -256,27 +256,63 @@ async def matching_alerts_for_skins(
     return [alert for alert in alerts if alert.skin_uuid not in notified]
 
 
-async def mark_alert_notified(account: Account, alert: Alert, expires: int) -> None:
-    """Record the live offer window an alert notification covered."""
-    async with in_transaction() as connection:
-        current = (
-            await account.persisted_row()
-            .using_db(connection)
+async def current_alert_matches(
+    user_id: int, matches: tuple[tuple[Alert, Offer], ...]
+) -> list[tuple[Alert, Offer]]:
+    """Recheck ownership, identity and Night Market opt-outs before each DM."""
+    current = {
+        alert.id: alert
+        for alert in await Alert.filter(
+            id__in=[alert.id for alert, _ in matches], account__user_id=user_id
+        ).select_related("account__user")
+    }
+    live = []
+    for original, offer in matches:
+        alert = current.get(original.id)
+        if (
+            alert is not None
+            and alert.created_at == original.created_at
+            and alert.account.puuid == original.account.puuid
+            and alert.account.created_at == original.account.created_at
+            and (
+                offer.discount_price is None
+                or alert.account.user.night_market_alerts_enabled
+            )
+        ):
+            live.append((alert, offer))
+    return live
+
+
+async def mark_alerts_notified(
+    user_id: int, matches: list[tuple[Alert, Offer]]
+) -> None:
+    """Record one delivered DM atomically, skipping accounts replaced during send."""
+    async with in_transaction():
+        accounts = await (
+            Account.filter(
+                user_id=user_id, puuid__in={a.account.puuid for a, _ in matches}
+            )
+            .order_by("created_at", "puuid")
             .select_for_update()
-            .get_or_none()
         )
-        if current is None:
-            return
-        await AlertNotification.update_or_create(
-            account=current,
-            skin_uuid=alert.skin_uuid,
-            defaults={"expires": datetime.fromtimestamp(expires, UTC)},
-            using_db=connection,
-        )
+        current = {a.puuid: a.created_at for a in accounts}
+        rows = [
+            AlertNotification(
+                account=alert.account,
+                skin_uuid=alert.skin_uuid,
+                expires=datetime.fromtimestamp(offer.expires, UTC),
+            )
+            for alert, offer in matches
+            if current.get(alert.account.puuid) == alert.account.created_at
+        ]
+        if rows:
+            await AlertNotification.bulk_create(
+                rows, on_conflict=["account_id", "skin_uuid"], update_fields=["expires"]
+            )
 
 
 ShopOutcomeHandler = Callable[
-    [int, User | None, Account, ShopData, list[tuple[Alert, Offer]], bool],
+    [User, list[tuple[Alert, Offer]], tuple[Account, ShopData] | None],
     Awaitable[int],
 ]
 
@@ -316,9 +352,10 @@ async def run_daily_alerts(
 ) -> dict[str, int]:
     """Check eligible accounts with bounded concurrency and report run totals.
 
-    ``dry_run`` performs the lookups without sending notifications. The callbacks
-    handle successful shops and expired credentials and return delivery failure
-    counts. Totals distinguish expired credentials, shop and delivery failures;
+    ``dry_run`` performs the lookups without sending notifications. Each user gets
+    one callback for all matching offers and their optional daily shop. Expired
+    credentials have a separate callback. Both return delivery failure counts.
+    Totals distinguish expired credentials, shop and delivery failures;
     ``failures`` is their sum. ``skip_user`` filters users before account work and
     again before each delivery, so a ban during the run stops further Riot work or
     DMs.
@@ -352,34 +389,58 @@ async def run_daily_alerts(
         lambda: account_ids_with_alerts([account.puuid for account in accounts])
     )
 
+    async def check_account(
+        account: Account, has_alerts: bool
+    ) -> tuple[Account, ShopData, list[tuple[Alert, Offer]]] | None:
+        """Fetch a fresh shop and match offers for the original account owner."""
+        storefront = await retry_lookup(
+            partial(shop.storefront, account, use_cache=False)
+        )
+        summary["shops"] += 1
+        current = await retry_lookup(
+            account.persisted_row().select_related("user").get_or_none
+        )
+        if current is None:
+            return None
+        if not has_alerts:
+            return current, storefront, []
+        offers = _alert_offers(
+            storefront, include_night_market=current.user.night_market_alerts_enabled
+        )
+        found = await retry_lookup(
+            partial(matching_alerts_for_skins, account, list(offers))
+        )
+        return (
+            current,
+            storefront,
+            [(alert, offers[str(alert.skin_uuid)]) for alert in found],
+        )
+
     async def process(user_id: int) -> None:
-        """Check one user's accounts and dispatch any matching shop results."""
-        if skip_user is not None and await skip_user(user_id):
-            return
+        """Collect one user's matches across accounts and deliver them together."""
         user_accounts = accounts_by_user.get(user_id, [])
-        user = user_accounts[0].user if user_accounts else None
-        current = (
-            await retry_lookup(
-                lambda: selected_account(user_id, user=user, accounts=user_accounts)
-            )
-            if user
-            else None
+        if not user_accounts or (skip_user is not None and await skip_user(user_id)):
+            return
+        user = user_accounts[0].user
+        current = await retry_lookup(
+            lambda: selected_account(user_id, user=user, accounts=user_accounts)
         )
         notified_expired = False
-        for account in user_accounts:
+        matches: list[tuple[Alert, Offer]] = []
+        daily_shop: tuple[Account, ShopData] | None = None
+        for index, account in enumerate(user_accounts):
             has_alerts = account.puuid in alerted_accounts
-            send_daily_shop = bool(
-                user
-                and user.daily_shop_enabled
-                and account.puuid == getattr(current, "puuid", None)
+            send_daily_shop = (
+                user.daily_shop_enabled
+                and current is not None
+                and account.puuid == current.puuid
             )
             if not has_alerts and not send_daily_shop:
                 continue
-
+            if index and skip_user is not None and await skip_user(user_id):
+                return
             try:
-                storefront = await retry_lookup(
-                    partial(shop.storefront, account, use_cache=False)
-                )
+                result = await check_account(account, has_alerts)
             except AuthenticationRequiredError:
                 log.info(
                     "Daily alert credentials expired for Riot account %s of Discord user %s",
@@ -414,50 +475,42 @@ async def run_daily_alerts(
                 )
                 summary["shop_failures"] += 1
                 continue
-
-            summary["shops"] += 1
-            current_account = await retry_lookup(
-                account.persisted_row().select_related("user").get_or_none
-            )
-            if current_account is None:
+            except TRANSIENT_DATABASE_ERRORS as exc:
+                # Stop further lookups but still deliver matches already collected.
+                record_database_failure(user_id, exc)
+                break
+            if result is None:
                 continue
-            send_daily_shop = bool(
+            current_account, storefront, found = result
+            user = current_account.user
+            if (
                 send_daily_shop
-                and current_account.user.daily_shop_enabled
-                and current_account.user.current_account_id == account.puuid
-            )
-            offers_by_uuid: dict[str, Offer] = {}
-            matches: list[tuple[Alert, Offer]] = []
-            if has_alerts:
-                offers_by_uuid = _alert_offers(
-                    storefront,
-                    include_night_market=(
-                        current_account.user.night_market_alerts_enabled
-                    ),
-                )
-                found = await retry_lookup(
-                    partial(matching_alerts_for_skins, account, list(offers_by_uuid))
-                )
-                matches = [
-                    (alert, offers_by_uuid[str(alert.skin_uuid)]) for alert in found
-                ]
-                summary["alerts"] += len(matches)
-
-            if not dry_run and (matches or send_daily_shop):
-                if skip_user is not None and await skip_user(user_id):
-                    return
-                # Await into a local: `+= await f()` races with other workers.
-                failed = await on_shop(
-                    user_id,
-                    current_account.user,
-                    current_account,
-                    storefront,
-                    matches,
-                    send_daily_shop,
-                )
-                summary["delivery_failures"] += failed
+                and user.daily_shop_enabled
+                and user.current_account_id == account.puuid
+            ):
+                daily_shop = (current_account, storefront)
+            matches.extend(found)
+            summary["alerts"] += len(found)
             if delay_between_alerts_seconds:
                 await asyncio.sleep(delay_between_alerts_seconds)
+
+        if dry_run:
+            return
+        if matches or daily_shop:
+            if skip_user is not None and await skip_user(user_id):
+                return
+            # Await into a local: `+= await f()` races with other workers.
+            failed = await on_shop(user, matches, daily_shop)
+            summary["delivery_failures"] += failed
+
+    def record_database_failure(user_id: int, exc: Exception) -> None:
+        """Count an exhausted database operation without replaying deliveries."""
+        log.warning(
+            "Daily alert database lookup failed for Discord user %s",
+            user_id,
+            exc_info=exc,
+        )
+        summary["shop_failures"] += 1
 
     user_iterator = iter(user_ids)
 
@@ -466,14 +519,8 @@ async def run_daily_alerts(
         for user_id in user_iterator:
             try:
                 await process(user_id)
-            except TRANSIENT_DATABASE_ERRORS:
-                # Replaying the whole run would resend notifications already delivered.
-                log.warning(
-                    "Daily alert database lookup failed for Discord user %s",
-                    user_id,
-                    exc_info=True,
-                )
-                summary["shop_failures"] += 1
+            except TRANSIENT_DATABASE_ERRORS as exc:
+                record_database_failure(user_id, exc)
 
     async with asyncio.TaskGroup() as task_group:
         for _ in range(min(alert_concurrency, len(user_ids))):
