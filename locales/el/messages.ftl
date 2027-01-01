@@ -212,7 +212,7 @@ battlepass-reward-type-flex = Flex
 battlepass-reward-type-currency = Νόμισμα
 battlepass-reward-type-finished = Ολοκληρώθηκε
 battlepass-reward-type-unknown = Άγνωστο
-battlepass-xp-progress = `\`{ $progress }/{ $target }\`` { $bar }
+battlepass-xp-progress = `{ $progress }/{ $target }` { $bar }
 missions-title = Οι αποστολές σας
 missions-empty = Δεν έχετε ενεργές αποστολές.
 missions-group-expires = { $kind } · Λήγει { $timestamp }
@@ -224,7 +224,7 @@ mission-default = Αποστολή
 missions-xp = { $xp } XP
 missions-xp-unavailable = Το XP δεν είναι διαθέσιμο
 missions-title-reward = **{ $title } · { $reward }**
-missions-progress = { $bar } `\`{ $progress }/{ $target }\``
+missions-progress = { $bar } `{ $progress }/{ $target }`
 missions-progress-unavailable = Η πρόοδος δεν είναι διαθέσιμη
 
 penalties-title = Ποινές matchmaking

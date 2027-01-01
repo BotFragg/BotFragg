@@ -212,7 +212,7 @@ battlepass-reward-type-flex = Flex
 battlepass-reward-type-currency = Валута
 battlepass-reward-type-finished = Завършено
 battlepass-reward-type-unknown = Неизвестно
-battlepass-xp-progress = `\`{ $progress }/{ $target }\`` { $bar }
+battlepass-xp-progress = `{ $progress }/{ $target }` { $bar }
 missions-title = Мисиите ви
 missions-empty = Нямате активни мисии.
 missions-group-expires = { $kind } · Изтича { $timestamp }
@@ -224,7 +224,7 @@ mission-default = Мисия
 missions-xp = { $xp } XP
 missions-xp-unavailable = XP не е налично
 missions-title-reward = **{ $title } · { $reward }**
-missions-progress = { $bar } `\`{ $progress }/{ $target }\``
+missions-progress = { $bar } `{ $progress }/{ $target }`
 missions-progress-unavailable = Напредъкът не е наличен
 
 penalties-title = Наказания в matchmaking

@@ -212,7 +212,7 @@ battlepass-reward-type-flex = Flex
 battlepass-reward-type-currency = Měna
 battlepass-reward-type-finished = Dokončeno
 battlepass-reward-type-unknown = Neznámé
-battlepass-xp-progress = `\`{ $progress }/{ $target }\`` { $bar }
+battlepass-xp-progress = `{ $progress }/{ $target }` { $bar }
 missions-title = Vaše mise
 missions-empty = Nemáte žádné aktivní mise.
 missions-group-expires = { $kind } · Vyprší { $timestamp }
@@ -224,7 +224,7 @@ mission-default = Mise
 missions-xp = { $xp } ZK
 missions-xp-unavailable = ZK nejsou dostupné
 missions-title-reward = **{ $title } · { $reward }**
-missions-progress = { $bar } `\`{ $progress }/{ $target }\``
+missions-progress = { $bar } `{ $progress }/{ $target }`
 missions-progress-unavailable = Postup není dostupný
 
 penalties-title = Postihy v matchmakingu
