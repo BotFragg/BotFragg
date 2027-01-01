@@ -139,6 +139,13 @@ link-github = Repozitář na GitHubu
 
 staff-owner-only = Tento příkaz je vyhrazen vlastníkovi bota.
 
+dev-maintenance-title = Probíhá údržba
+dev-maintenance-description = Právě probíhá údržba. Zkus to prosím za chvíli.
+dev-maintenance-reason = Důvod
+dev-announcement-title = Novinky od BotFragg
+dev-announcement-read-button = Označit jako přečtené
+dev-announcement-read = Zprávu jsem označil jako přečtenou.
+
 alert-already-exists = **{ $skin }** již máte v upozorněních.
 alert-created = Upozornění pro **{ $skin }** bylo vytvořeno.
 alert-control-invalid = Toto ovládání upozornění není platné.

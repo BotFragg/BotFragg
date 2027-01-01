@@ -139,6 +139,13 @@ link-github = GitHub 저장소
 
 staff-owner-only = 이 명령어는 봇 소유자만 사용할 수 있습니다.
 
+dev-maintenance-title = 점검 중
+dev-maintenance-description = 지금은 점검 중이에요. 잠시 후 다시 시도해 주세요.
+dev-maintenance-reason = 점검 사유
+dev-announcement-title = BotFragg 소식
+dev-announcement-read-button = 읽음으로 표시
+dev-announcement-read = 읽음으로 표시했어요.
+
 alert-already-exists = **{ $skin }** 스킨은 이미 알림 목록에 있습니다.
 alert-created = **{ $skin }** 스킨 알림을 생성했습니다.
 alert-control-invalid = 이 알림 컨트롤이 잘못되었습니다.

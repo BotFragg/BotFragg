@@ -139,6 +139,13 @@ link-github = GitHub-repositorio
 
 staff-owner-only = Tämä komento on rajattu botin omistajalle.
 
+dev-maintenance-title = Huolto käynnissä
+dev-maintenance-description = Huolto on parhaillaan käynnissä. Yritä myöhemmin uudelleen.
+dev-maintenance-reason = Syy
+dev-announcement-title = BotFraggin uutiset
+dev-announcement-read-button = Merkitse luetuksi
+dev-announcement-read = Merkitsin viestin luetuksi.
+
 alert-already-exists = **{ $skin }** on jo hälytyksissäsi.
 alert-created = Hälytys luotu skinille **{ $skin }**.
 alert-control-invalid = Tämä hälytyksen hallintatoiminto ei kelpaa.

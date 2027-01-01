@@ -139,6 +139,13 @@ link-github = Репозиторий GitHub
 
 staff-owner-only = Эта команда доступна только владельцу бота.
 
+dev-maintenance-title = Технические работы
+dev-maintenance-description = Сейчас идут технические работы. Попробуйте чуть позже.
+dev-maintenance-reason = Причина
+dev-announcement-title = Новости BotFragg
+dev-announcement-read-button = Отметить как прочитанное
+dev-announcement-read = Я отметил сообщение как прочитанное.
+
 alert-already-exists = **{ $skin }** уже есть в списке ваших оповещений.
 alert-created = Создано оповещение для **{ $skin }**.
 alert-control-invalid = Это управление оповещением недействительно.

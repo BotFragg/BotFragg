@@ -139,6 +139,13 @@ link-github = GitHub-adattár
 
 staff-owner-only = Ez a parancs csak a bot tulajdonosának érhető el.
 
+dev-maintenance-title = Karbantartás
+dev-maintenance-description = Épp karbantartás zajlik. Próbáld újra később.
+dev-maintenance-reason = Ok
+dev-announcement-title = BotFragg-hírek
+dev-announcement-read-button = Megjelölés olvasottként
+dev-announcement-read = Olvasottnak jelöltem az üzenetet.
+
 alert-already-exists = **{ $skin }** már szerepel az értesítéseid között.
 alert-created = Értesítést állítottunk be ehhez: **{ $skin }**.
 alert-control-invalid = Ez az értesítésvezérlő érvénytelen.

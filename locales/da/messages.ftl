@@ -139,6 +139,13 @@ link-github = GitHub-repository
 
 staff-owner-only = Denne kommando er kun tilgængelig for botens ejer.
 
+dev-maintenance-title = Vedligeholdelse i gang
+dev-maintenance-description = BotFragg er ved at blive vedligeholdt. Prøv igen om lidt.
+dev-maintenance-reason = Årsag
+dev-announcement-title = Nyt fra BotFragg
+dev-announcement-read-button = Markér som læst
+dev-announcement-read = Jeg har markeret beskeden som læst.
+
 alert-already-exists = **{ $skin }** er allerede på din liste over notifikationer.
 alert-created = Der er oprettet en notifikation for **{ $skin }**.
 alert-control-invalid = Denne notifikationskontrol er ugyldig.

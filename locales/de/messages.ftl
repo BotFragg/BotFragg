@@ -139,6 +139,13 @@ link-github = GitHub-Repository
 
 staff-owner-only = Dieser Befehl ist nur für den Bot-Eigentümer verfügbar.
 
+dev-maintenance-title = Wartungsarbeiten
+dev-maintenance-description = Ich werde gerade gewartet. Versuch es bitte später noch mal.
+dev-maintenance-reason = Grund
+dev-announcement-title = Neuigkeiten von BotFragg
+dev-announcement-read-button = Als gelesen markieren
+dev-announcement-read = Ich habe die Nachricht als gelesen markiert.
+
 alert-already-exists = **{ $skin }** steht bereits auf deiner Benachrichtigungsliste.
 alert-created = Benachrichtigung für **{ $skin }** erstellt.
 alert-control-invalid = Diese Benachrichtigungssteuerung ist ungültig.

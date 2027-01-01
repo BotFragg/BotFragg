@@ -139,6 +139,13 @@ link-github = Repositori GitHub
 
 staff-owner-only = Perintah ini hanya dapat digunakan oleh pemilik bot.
 
+dev-maintenance-title = Sedang dalam pemeliharaan
+dev-maintenance-description = BotFragg sedang dalam pemeliharaan. Silakan coba lagi nanti.
+dev-maintenance-reason = Alasan
+dev-announcement-title = Kabar dari BotFragg
+dev-announcement-read-button = Tandai sudah dibaca
+dev-announcement-read = Pesan ini sudah kutandai sebagai dibaca.
+
 alert-already-exists = **{ $skin }** sudah ada di daftar notifikasi Anda.
 alert-created = Notifikasi dibuat untuk **{ $skin }**.
 alert-control-invalid = Kontrol notifikasi ini tidak valid.

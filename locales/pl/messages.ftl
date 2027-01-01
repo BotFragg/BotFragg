@@ -139,6 +139,13 @@ link-github = Repozytorium GitHub
 
 staff-owner-only = To polecenie jest dostępne tylko dla właściciela bota.
 
+dev-maintenance-title = Przerwa techniczna
+dev-maintenance-description = Trwają prace techniczne. Spróbuj ponownie za chwilę.
+dev-maintenance-reason = Powód
+dev-announcement-title = Wiadomości od BotFragg
+dev-announcement-read-button = Oznacz jako przeczytane
+dev-announcement-read = Oznaczyłem wiadomość jako przeczytaną.
+
 alert-already-exists = **{ $skin }** jest już na liście alertów.
 alert-created = Utworzono alert dla **{ $skin }**.
 alert-control-invalid = Ten przycisk alertu jest nieprawidłowy.

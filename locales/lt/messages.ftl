@@ -139,6 +139,13 @@ link-github = „GitHub“ saugykla
 
 staff-owner-only = Ši komanda skirta tik boto savininkui.
 
+dev-maintenance-title = Vyksta priežiūros darbai
+dev-maintenance-description = Šiuo metu vyksta priežiūros darbai. Bandyk dar kartą kiek vėliau.
+dev-maintenance-reason = Priežastis
+dev-announcement-title = „BotFragg“ naujienos
+dev-announcement-read-button = Pažymėti kaip perskaitytą
+dev-announcement-read = Pažymėjau žinutę kaip perskaitytą.
+
 alert-already-exists = **{ $skin }** jau yra tavo pranešimų sąraše.
 alert-created = Sukurtas pranešimas apie **{ $skin }**.
 alert-control-invalid = Šis pranešimo valdiklis neteisingas.

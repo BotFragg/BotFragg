@@ -139,6 +139,13 @@ link-github = ที่เก็บ GitHub
 
 staff-owner-only = คำสั่งนี้จำกัดเฉพาะเจ้าของบอท
 
+dev-maintenance-title = กำลังปรับปรุงระบบ
+dev-maintenance-description = BotFragg กำลังปรับปรุงระบบ ลองอีกครั้งในอีกสักครู่นะ
+dev-maintenance-reason = เหตุผล
+dev-announcement-title = ข่าวจาก BotFragg
+dev-announcement-read-button = ทำเครื่องหมายว่าอ่านแล้ว
+dev-announcement-read = ฉันทำเครื่องหมายว่าอ่านแล้วให้เรียบร้อย
+
 alert-already-exists = **{ $skin }** อยู่ในการแจ้งเตือนของคุณแล้ว
 alert-created = สร้างการแจ้งเตือนสำหรับ **{ $skin }** แล้ว
 alert-control-invalid = ตัวควบคุมการแจ้งเตือนนี้ไม่ถูกต้อง

@@ -139,6 +139,13 @@ link-github = GitHub-repository
 
 staff-owner-only = Deze opdracht is alleen beschikbaar voor de bot-eigenaar.
 
+dev-maintenance-title = Onderhoud bezig
+dev-maintenance-description = Ik ben even in onderhoud. Probeer het later nog eens.
+dev-maintenance-reason = Reden
+dev-announcement-title = Nieuws van BotFragg
+dev-announcement-read-button = Markeren als gelezen
+dev-announcement-read = Ik heb dit bericht als gelezen gemarkeerd.
+
 alert-already-exists = **{ $skin }** staat al bij je meldingen.
 alert-created = Melding aangemaakt voor **{ $skin }**.
 alert-control-invalid = Deze meldingsbediening is ongeldig.

@@ -139,6 +139,13 @@ link-github = GitHub 儲存庫
 
 staff-owner-only = 此指令僅限機器人擁有者使用。
 
+dev-maintenance-title = 維護中
+dev-maintenance-description = 我正在維護中，請稍後再試。
+dev-maintenance-reason = 維護原因
+dev-announcement-title = 來自 BotFragg 的消息
+dev-announcement-read-button = 標示為已讀
+dev-announcement-read = 已將這則訊息標示為已讀。
+
 alert-already-exists = **{ $skin }** 已在你的通知清單中。
 alert-created = 已建立 **{ $skin }** 的造型通知。
 alert-control-invalid = 此通知控制項無效。

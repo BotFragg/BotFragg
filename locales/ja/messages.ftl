@@ -139,6 +139,13 @@ link-github = GitHubリポジトリ
 
 staff-owner-only = このコマンドはボットの所有者専用です。
 
+dev-maintenance-title = メンテナンス中
+dev-maintenance-description = ただいまメンテナンス中です。しばらくしてからもう一度お試しください。
+dev-maintenance-reason = 理由
+dev-announcement-title = BotFraggからのお知らせ
+dev-announcement-read-button = 既読にする
+dev-announcement-read = お知らせを既読にしました。
+
 alert-already-exists = **{ $skin }** はすでにアラートに登録されています。
 alert-created = **{ $skin }** のアラートを作成しました。
 alert-control-invalid = このアラートの操作は無効です。

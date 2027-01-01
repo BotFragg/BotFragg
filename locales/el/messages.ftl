@@ -139,6 +139,13 @@ link-github = Αποθετήριο GitHub
 
 staff-owner-only = Αυτή η εντολή είναι διαθέσιμη μόνο στον ιδιοκτήτη του bot.
 
+dev-maintenance-title = Συντήρηση σε εξέλιξη
+dev-maintenance-description = Γίνονται εργασίες συντήρησης. Δοκιμάστε ξανά σε λίγο.
+dev-maintenance-reason = Λόγος
+dev-announcement-title = Νέα από το BotFragg
+dev-announcement-read-button = Σήμανση ως αναγνωσμένο
+dev-announcement-read = Σημείωσα το μήνυμα ως αναγνωσμένο.
+
 alert-already-exists = Το **{ $skin }** βρίσκεται ήδη στις ειδοποιήσεις σας.
 alert-created = Δημιουργήθηκε ειδοποίηση για το **{ $skin }**.
 alert-control-invalid = Αυτός ο χειρισμός ειδοποίησης δεν είναι έγκυρος.

@@ -139,6 +139,13 @@ link-github = GitHub-repositorium
 
 staff-owner-only = Denne kommandoen er bare tilgjengelig for botens eier.
 
+dev-maintenance-title = Vedlikehold pågår
+dev-maintenance-description = Det pågår vedlikehold akkurat nå. Prøv igjen om litt.
+dev-maintenance-reason = Årsak
+dev-announcement-title = Nytt fra BotFragg
+dev-announcement-read-button = Merk som lest
+dev-announcement-read = Jeg har merket meldingen som lest.
+
 alert-already-exists = **{ $skin }** finnes allerede i varslene dine.
 alert-created = Varsel opprettet for **{ $skin }**.
 alert-control-invalid = Denne varselhandlingen er ugyldig.

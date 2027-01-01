@@ -139,6 +139,13 @@ link-github = Depozitul GitHub
 
 staff-owner-only = Această comandă este rezervată proprietarului botului.
 
+dev-maintenance-title = Mentenanță în curs
+dev-maintenance-description = BotFragg este în mentenanță. Încearcă din nou puțin mai târziu.
+dev-maintenance-reason = Motiv
+dev-announcement-title = Noutăți de la BotFragg
+dev-announcement-read-button = Marchează ca citit
+dev-announcement-read = Am marcat mesajul ca citit.
+
 alert-already-exists = **{ $skin }** se află deja în lista ta de alerte.
 alert-created = Alertă creată pentru **{ $skin }**.
 alert-control-invalid = Acest control pentru alertă nu este valid.

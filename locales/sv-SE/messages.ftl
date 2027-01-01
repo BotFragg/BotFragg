@@ -139,6 +139,13 @@ link-github = GitHub-repo
 
 staff-owner-only = Det här kommandot är endast tillgängligt för botägaren.
 
+dev-maintenance-title = Underhåll pågår
+dev-maintenance-description = Underhåll pågår just nu. Försök igen om en stund.
+dev-maintenance-reason = Anledning
+dev-announcement-title = Nytt från BotFragg
+dev-announcement-read-button = Markera som läst
+dev-announcement-read = Jag har markerat meddelandet som läst.
+
 alert-already-exists = **{ $skin }** finns redan bland dina aviseringar.
 alert-created = En avisering har skapats för **{ $skin }**.
 alert-control-invalid = Den här aviseringskontrollen är ogiltig.

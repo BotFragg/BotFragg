@@ -139,6 +139,13 @@ link-github = GitHub 仓库
 
 staff-owner-only = 此命令仅限机器人所有者使用。
 
+dev-maintenance-title = 正在维护
+dev-maintenance-description = 我正在维护中，请稍后再试。
+dev-maintenance-reason = 维护原因
+dev-announcement-title = 来自 BotFragg 的消息
+dev-announcement-read-button = 标为已读
+dev-announcement-read = 这条消息已标为已读。
+
 alert-already-exists = **{ $skin }** 已在你的提醒中。
 alert-created = 已为 **{ $skin }** 创建提醒。
 alert-control-invalid = 此提醒控件无效。

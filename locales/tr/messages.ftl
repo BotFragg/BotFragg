@@ -139,6 +139,13 @@ link-github = GitHub deposu
 
 staff-owner-only = Bu komut yalnızca bot sahibine açıktır.
 
+dev-maintenance-title = Bakım sürüyor
+dev-maintenance-description = Şu anda bakımdayım. Lütfen biraz sonra tekrar deneyin.
+dev-maintenance-reason = Neden
+dev-announcement-title = BotFragg’den haberler
+dev-announcement-read-button = Okundu olarak işaretle
+dev-announcement-read = Mesajı okundu olarak işaretledim.
+
 alert-already-exists = **{ $skin }** zaten uyarılarınızda bulunuyor.
 alert-created = **{ $skin }** için uyarı oluşturuldu.
 alert-control-invalid = Bu uyarı denetimi geçersiz.

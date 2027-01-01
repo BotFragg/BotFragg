@@ -139,6 +139,13 @@ link-github = GitHub रिपॉज़िटरी
 
 staff-owner-only = यह कमांड केवल बॉट के मालिक के लिए है।
 
+dev-maintenance-title = मेंटेनेंस चल रहा है
+dev-maintenance-description = BotFragg का मेंटेनेंस चल रहा है। थोड़ी देर में फिर कोशिश करें।
+dev-maintenance-reason = वजह
+dev-announcement-title = BotFragg की ओर से अपडेट
+dev-announcement-read-button = पढ़ा हुआ मानें
+dev-announcement-read = मैंने इस मैसेज को पढ़ा हुआ मार्क कर दिया है।
+
 alert-already-exists = **{ $skin }** पहले से ही आपके अलर्ट में है।
 alert-created = **{ $skin }** के लिए अलर्ट बनाया गया।
 alert-control-invalid = यह अलर्ट कंट्रोल अमान्य है।

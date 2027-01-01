@@ -139,6 +139,13 @@ link-github = Kho lưu trữ GitHub
 
 staff-owner-only = Lệnh này chỉ dành cho chủ sở hữu bot.
 
+dev-maintenance-title = Đang bảo trì
+dev-maintenance-description = BotFragg đang bảo trì. Bạn thử lại sau nhé.
+dev-maintenance-reason = Lý do
+dev-announcement-title = Tin từ BotFragg
+dev-announcement-read-button = Đánh dấu đã đọc
+dev-announcement-read = Mình đã đánh dấu tin nhắn này là đã đọc.
+
 alert-already-exists = **{ $skin }** đã có trong danh sách cảnh báo của bạn.
 alert-created = Đã tạo cảnh báo cho **{ $skin }**.
 alert-control-invalid = Tùy chọn cảnh báo này không hợp lệ.

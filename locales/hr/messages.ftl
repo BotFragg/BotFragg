@@ -139,6 +139,13 @@ link-github = GitHub repozitorij
 
 staff-owner-only = Ova je naredba dostupna samo vlasniku bota.
 
+dev-maintenance-title = Održavanje u tijeku
+dev-maintenance-description = U tijeku je održavanje. Pokušaj ponovno malo kasnije.
+dev-maintenance-reason = Razlog
+dev-announcement-title = Novosti iz BotFragga
+dev-announcement-read-button = Označi kao pročitano
+dev-announcement-read = Označio sam poruku kao pročitanu.
+
 alert-already-exists = **{ $skin }** već je na popisu tvojih obavijesti.
 alert-created = Obavijest za **{ $skin }** je postavljena.
 alert-control-invalid = Ova kontrola obavijesti nije valjana.

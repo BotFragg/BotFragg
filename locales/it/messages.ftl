@@ -139,6 +139,13 @@ link-github = Repository GitHub
 
 staff-owner-only = Questo comando è riservato al proprietario del bot.
 
+dev-maintenance-title = Manutenzione in corso
+dev-maintenance-description = Sono in manutenzione. Riprova tra poco.
+dev-maintenance-reason = Motivo
+dev-announcement-title = Novità da BotFragg
+dev-announcement-read-button = Segna come letto
+dev-announcement-read = Fatto! Ho segnato il messaggio come letto.
+
 alert-already-exists = La skin **{ $skin }** è già presente nei tuoi avvisi.
 alert-created = Avviso creato per **{ $skin }**.
 alert-control-invalid = Questo controllo dell’avviso non è valido.
