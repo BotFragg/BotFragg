@@ -24,6 +24,10 @@ SETTINGS = {
         "Alert me when a skin is in the Night Market",
         "setting-night-market-alerts",
     ),
+    "alert_all_accounts": (
+        "Create new skin alerts for all linked accounts by default",
+        "setting-alert-all-accounts",
+    ),
     "others_can_view_profile": (
         "Allow others to view your profile with /profile",
         "setting-share-profile",

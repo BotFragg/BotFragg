@@ -80,6 +80,8 @@ command-testalerts-name = 测试提醒
 command-testalerts-description = 验证提醒私信能否正常送达
 
 option-account-account-name = 账号
+option-alert-account-name = 账号
+option-alert-account-description = 选择一个或所有账号。留空则使用已保存的设置。
 option-account-account-description = 要切换到的已关联 VALORANT 账号
 option-alert-skin-name = 皮肤
 option-alert-skin-description = 要接收提醒的皮肤
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = 此皮肤已不再可用。
 alert-test-message = **{ $skin }** 已出现在 **{ $username }** 的每日商店中，将售卖至 { $timestamp }。
 alerts-empty = 你当前没有生效中的提醒。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = 所有账号
+setting-alert-all-accounts = 默认给所有已关联的账号创建新皮肤提醒
 daily-shop-disable-button = 关闭每日商店私信
 daily-shop-disabled = 已关闭每日商店私信。你的皮肤提醒设置未变。
 alerts-title = 你的提醒

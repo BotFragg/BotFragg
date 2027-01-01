@@ -80,6 +80,8 @@ command-testalerts-name = testaa-hälytykset
 command-testalerts-description = Tarkista, voidaanko hälytykset lähettää yksityisviestinä
 
 option-account-account-name = tili
+option-alert-account-name = tili
+option-alert-account-description = Valitse yksi tai kaikki tilit. Jätä tyhjäksi, jos haluat käyttää asetuksiasi.
 option-account-account-description = Tili, johon haluat vaihtaa
 option-alert-skin-name = skini
 option-alert-skin-description = Skini, josta haluat hälytyksen
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Tämä skini ei ole enää saatavilla.
 alert-test-message = **{ $skin }** on käyttäjän **{ $username }** päivän kaupassa ja saatavilla { $timestamp } asti.
 alerts-empty = Sinulla ei ole aktiivisia hälytyksiä.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Kaikki tilit
+setting-alert-all-accounts = Luo uudet skini-ilmoitukset oletuksena kaikille liitetyille tileille
 daily-shop-disable-button = Poista päivittäiset kauppaviestit käytöstä
 daily-shop-disabled = Päivittäiset kauppaviestit on poistettu käytöstä. Skini-ilmoituksesi eivät muuttuneet.
 alerts-title = Hälytyksesi

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import logging
+from itertools import batched
 from uuid import UUID
 
 import discord
@@ -11,8 +12,14 @@ from discord.ext import commands
 
 from ...bot import BotFraggBot
 from ...monitoring import account_label, location_label, user_label
-from ...services.accounts import selected_account
-from ...services.alerts import create_alert, first_alert, list_alerts_page, remove_alert
+from ...services.accounts import get_user, list_accounts, selected_account
+from ...services.alerts import (
+    ALL_ACCOUNTS,
+    create_skin_alerts,
+    first_alert,
+    list_alerts_page,
+    remove_alert,
+)
 from ...services.auth import AuthenticationRequiredError
 from ...services.catalog import Skin
 from ...services.http import DISCORD_HTTP_ERRORS, HTTPFailureError
@@ -22,6 +29,7 @@ from ...views import OwnedActionButton, timestamp
 from ...views.components import without_clicked_button
 from ...views.ui import (
     EmbedMessage,
+    account_autocomplete_choices,
     embed,
     error,
     info,
@@ -63,6 +71,18 @@ class AlertsCog(commands.Cog):
             )
         ][:25]
 
+    async def account_autocomplete(
+        self, interaction: discord.Interaction, current: str
+    ) -> list[app_commands.Choice[str]]:
+        """Offer the caller's linked accounts and a one-time all-accounts choice."""
+        choices = account_autocomplete_choices(
+            await list_accounts(interaction.user.id), current
+        )
+        label = translated(interaction, "alert-all-accounts")
+        if current.casefold() in label.casefold() or current.casefold() == ALL_ACCOUNTS:
+            choices.insert(0, app_commands.Choice(name=label, value=ALL_ACCOUNTS))
+        return choices[:25]
+
     @app_commands.command(
         name=app_commands.locale_str("alert", key="command-alert-name"),
         description=app_commands.locale_str(
@@ -70,20 +90,27 @@ class AlertsCog(commands.Cog):
         ),
     )
     @app_commands.rename(
-        skin=app_commands.locale_str("skin", key="option-alert-skin-name")
+        skin=app_commands.locale_str("skin", key="option-alert-skin-name"),
+        account=app_commands.locale_str("account", key="option-alert-account-name"),
     )
     @app_commands.describe(
         skin=app_commands.locale_str(
             "Skin to receive an alert for",
             key="option-alert-skin-description",
-        )
+        ),
+        account=app_commands.locale_str(
+            "Choose a linked account or all accounts. Leave blank to use your settings.",
+            key="option-alert-account-description",
+        ),
     )
-    @app_commands.autocomplete(skin=skin_autocomplete)
-    async def alert(self, interaction: discord.Interaction, skin: str) -> None:
-        """Create a skin alert for the caller's active account and show a remove control."""
+    @app_commands.autocomplete(skin=skin_autocomplete, account=account_autocomplete)
+    async def alert(
+        self, interaction: discord.Interaction, skin: str, account: str | None = None
+    ) -> None:
+        """Add a skin alert for the requested account or the user's saved default."""
         await interaction.response.defer(thinking=True, ephemeral=True)
-        account = await selected_account(interaction.user.id)
-        if not account:
+        user = await get_user(interaction.user.id)
+        if not user:
             await error(interaction, "error-not-registered")
             return
         item = self.bot.catalog.get_skin(skin)
@@ -95,53 +122,51 @@ class AlertsCog(commands.Cog):
         if not item:
             await error(interaction, "alert-skin-not-found")
             return
-        skin_uuid = UUID(item.uuid)
         try:
-            alert, created = await create_alert(interaction.user.id, account, skin_uuid)
+            added = await create_skin_alerts(user, UUID(item.uuid), account)
         except ValueError:
-            await error(interaction, "error-not-registered")
-            return
-        if not created:
-            log.info(
-                "Alert already existed for Riot account %s in %s for %s: skin %s (%s)",
-                account_label(
-                    getattr(account, "username", None),
-                    getattr(account, "puuid", None),
-                ),
-                location_label(interaction),
-                user_label(interaction.user),
-                self._skin_name(item, interaction.locale),
-                item.uuid,
+            await error(
+                interaction,
+                "account-not-found" if account is not None else "error-not-registered",
             )
+            return
+        if not added:
             await info(
                 interaction,
                 "alert-already-exists",
                 skin=self._skin_display_name(item, interaction.locale),
             )
             return
-        log.info(
-            "Created alert %d for %s in %s: skin %s (%s) by %s",
-            alert.id,
-            account_label(
-                getattr(account, "username", None),
-                getattr(account, "puuid", None),
-            ),
-            location_label(interaction),
-            self._skin_name(item, interaction.locale),
-            item.uuid,
-            user_label(interaction.user),
-        )
-        card = self._created_embed(item, interaction.locale)
-        controls = view(
-            OwnedActionButton(
-                "remove_alert",
-                interaction.user.id,
-                str(alert.id),
-                label=translated(interaction, "alerts-remove-button"),
-                style=discord.ButtonStyle.danger,
-            )
-        )
-        await interaction.followup.send(embed=card, view=controls)
+        remove = translated(interaction, "alerts-remove-button")
+        # Discord accepts five rows of five buttons per message.
+        for batch in batched(added, 25, strict=False):
+            card = self._created_embed(item, interaction.locale)
+            controls = view()
+            names = []
+            for alert in batch:
+                target = alert.account
+                log.info(
+                    "Created alert %d for %s in %s: skin %s (%s) by %s",
+                    alert.id,
+                    account_label(target.username, target.puuid),
+                    location_label(interaction),
+                    self._skin_name(item, interaction.locale),
+                    item.uuid,
+                    user_label(interaction.user),
+                )
+                names.append(f"• {discord.utils.escape_markdown(target.username)}")
+                label = remove if len(added) == 1 else f"{remove} · {target.username}"
+                controls.add_item(
+                    OwnedActionButton(
+                        "remove_alert",
+                        user.id,
+                        str(alert.id),
+                        label=label[:80],
+                        style=discord.ButtonStyle.danger,
+                    )
+                )
+            card.description = (f"{card.description}\n\n" + "\n".join(names))[:4096]
+            await interaction.followup.send(embed=card, view=controls, ephemeral=True)
 
     @app_commands.command(
         name=app_commands.locale_str("alerts", key="command-alerts-name"),

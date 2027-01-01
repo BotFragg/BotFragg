@@ -80,6 +80,8 @@ command-testalerts-name = ertesites-teszt
 command-testalerts-description = Ellenőrizd, hogy elküldhetők-e az értesítések privát üzenetben
 
 option-account-account-name = fiok
+option-alert-account-name = fiok
+option-alert-account-description = Válassz egy fiókot vagy az összeset. Hagyd üresen a beállításaid használatához.
 option-account-account-description = A kapcsolt VALORANT-fiók, amelyre váltani szeretnél
 option-alert-skin-name = skin
 option-alert-skin-description = Skin, amelyről értesítést szeretnél kapni
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Ez a skin már nem érhető el.
 alert-test-message = **{ $skin }** **{ $username }** napi boltjában van, és { $timestamp } időpontig érhető el.
 alerts-empty = Nincsenek aktív értesítéseid.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Összes fiók
+setting-alert-all-accounts = Alapból minden kapcsolt fiókra kérek új skinértesítéseket
 daily-shop-disable-button = Napi bolti üzenetek kikapcsolása
 daily-shop-disabled = A napi bolti üzenetek kikapcsolva. A skinekről szóló értesítéseid nem változtak.
 alerts-title = Értesítéseid

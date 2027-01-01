@@ -80,6 +80,8 @@ command-testalerts-name = prova-avvisi
 command-testalerts-description = Verifica se è possibile inviare gli avvisi tramite messaggio privato
 
 option-account-account-name = account
+option-alert-account-name = account
+option-alert-account-description = Scegli un account o tutti. Lascia vuoto per usare le tue impostazioni.
 option-account-account-description = Account VALORANT collegato a cui vuoi passare
 option-alert-skin-name = skin
 option-alert-skin-description = Skin per cui vuoi ricevere un avviso
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Questa skin non è più disponibile.
 alert-test-message = **{ $skin }** è nel negozio giornaliero di **{ $username }** e sarà disponibile fino al { $timestamp }.
 alerts-empty = Non hai avvisi attivi.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Tutti gli account
+setting-alert-all-accounts = Crea i nuovi avvisi sulle skin per tutti gli account collegati per impostazione predefinita
 daily-shop-disable-button = Disattiva i messaggi giornalieri del negozio
 daily-shop-disabled = I messaggi giornalieri del negozio sono disattivati. I tuoi avvisi sulle skin restano invariati.
 alerts-title = I tuoi avvisi

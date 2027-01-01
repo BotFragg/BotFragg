@@ -223,7 +223,7 @@ async def test_bundle_item_price_migration_preserves_skin_prices(migration_url):
 
 
 async def test_alert_preferences_are_backfilled_for_existing_users(migration_url):
-    """Keep Night Market alerts on and expiry reminders unsent after upgrades."""
+    """Keep Night Market alerts on and all-account alerts opt-in after upgrades."""
     apps = TORTOISE_CONFIG["apps"]
     await Tortoise.init(
         config={
@@ -257,6 +257,7 @@ async def test_alert_preferences_are_backfilled_for_existing_users(migration_url
         user = await User.get(id=101)
         account = await Account.get(puuid="main")
         assert user.night_market_alerts_enabled is True
+        assert user.alert_all_accounts is False
         assert account.expiry_notice_sent is False
         assert account.auth_version == 3
     finally:
@@ -586,6 +587,15 @@ def test_native_initial_migration_matches_current_models() -> None:
     assert expiry_field.model_name == "Account"
     assert expiry_field.name == "expiry_notice_sent"
     assert expiry_field.field.db_default is False
+
+    all_accounts = importlib.import_module("src.migrations.0019_add_alert_all_accounts")
+    assert all_accounts.Migration.dependencies == [
+        ("models", "0018_add_expiry_notice_sent")
+    ]
+    (preference,) = all_accounts.Migration.operations
+    assert preference.model_name == "User"
+    assert preference.name == "alert_all_accounts"
+    assert preference.field.db_default is False
 
 
 async def test_connect_database_uses_passed_settings(

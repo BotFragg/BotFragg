@@ -80,6 +80,8 @@ command-testalerts-name = δοκιμή-ειδοποιήσεων
 command-testalerts-description = Ελέγξτε αν μπορούν να παραδοθούν προσωπικά μηνύματα ειδοποιήσεων
 
 option-account-account-name = λογαριασμός
+option-alert-account-name = λογαριασμός
+option-alert-account-description = Επίλεξε έναν ή όλους τους λογαριασμούς. Άφησέ το κενό για να ισχύσουν οι ρυθμίσεις σου.
 option-account-account-description = Ο συνδεδεμένος λογαριασμός VALORANT στον οποίο θέλετε να αλλάξετε
 option-alert-skin-name = skin
 option-alert-skin-description = Το skin για το οποίο θέλετε να λαμβάνετε ειδοποίηση
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Αυτό το skin δεν είναι πλέο�
 alert-test-message = Το skin **{ $skin }** είναι διαθέσιμο στο ημερήσιο κατάστημα του λογαριασμού **{ $username }** έως { $timestamp }.
 alerts-empty = Δεν έχετε ενεργές ειδοποιήσεις.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Όλοι οι λογαριασμοί
+setting-alert-all-accounts = Νέες ειδοποιήσεις για skin σε όλους τους συνδεδεμένους λογαριασμούς από προεπιλογή
 daily-shop-disable-button = Διακοπή καθημερινών μηνυμάτων καταστήματος
 daily-shop-disabled = Τα καθημερινά μηνύματα για το κατάστημα απενεργοποιήθηκαν. Οι ειδοποιήσεις σου για skin παραμένουν ως έχουν.
 alerts-title = Οι ειδοποιήσεις σας

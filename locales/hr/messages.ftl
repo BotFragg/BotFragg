@@ -80,6 +80,8 @@ command-testalerts-name = testiraj-obavijesti
 command-testalerts-description = Provjeri mogu li se obavijesti slati privatnom porukom
 
 option-account-account-name = racun
+option-alert-account-name = racun
+option-alert-account-description = Odaberi jedan ili sve račune. Ostavi prazno za svoje postavke.
 option-account-account-description = Povezani VALORANT račun na koji želiš prijeći
 option-alert-skin-name = skin
 option-alert-skin-description = Skin za koji želiš primati obavijesti
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Ovaj skin više nije dostupan.
 alert-test-message = **{ $skin }** nalazi se u dnevnoj trgovini korisnika **{ $username }** i bit će dostupan do { $timestamp }.
 alerts-empty = Nemaš aktivnih obavijesti.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Svi računi
+setting-alert-all-accounts = Prema zadanim postavkama stvaraj nove obavijesti o skinovima za sve povezane račune
 daily-shop-disable-button = Isključi dnevne poruke o trgovini
 daily-shop-disabled = Dnevne poruke o trgovini su isključene. Tvoje obavijesti o skinovima ostaju iste.
 alerts-title = Tvoje obavijesti

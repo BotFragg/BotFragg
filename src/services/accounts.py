@@ -20,6 +20,7 @@ from .analytics import deleting_analytics
 _USER_PREFERENCE_FIELDS = frozenset(
     {
         "daily_shop_enabled",
+        "alert_all_accounts",
         "hide_ign",
         "night_market_alerts_enabled",
         "others_can_view_profile",

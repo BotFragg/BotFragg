@@ -80,6 +80,8 @@ command-testalerts-name = тест-оповещений
 command-testalerts-description = Проверить, доставляются ли оповещения личными сообщениями
 
 option-account-account-name = аккаунт
+option-alert-account-name = аккаунт
+option-alert-account-description = Выбери один или все аккаунты. Оставь поле пустым, чтобы применить свои настройки.
 option-account-account-description = Подключённый аккаунт VALORANT, на который нужно переключиться
 option-alert-skin-name = скин
 option-alert-skin-description = Скин, о появлении которого нужно сообщать
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Этот скин больше недосту�
 alert-test-message = Скин **{ $skin }** доступен в ежедневном магазине игрока **{ $username }** до { $timestamp }.
 alerts-empty = У вас нет активных оповещений.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Все аккаунты
+setting-alert-all-accounts = По умолчанию создавать новые уведомления о скинах для всех привязанных аккаунтов
 daily-shop-disable-button = Отключить ежедневные сообщения о магазине
 daily-shop-disabled = Ежедневные сообщения о магазине отключены. Настройки уведомлений о скинах не изменились.
 alerts-title = Ваши оповещения

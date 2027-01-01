@@ -80,6 +80,8 @@ command-testalerts-name = 測試通知
 command-testalerts-description = 驗證通知私訊是否能送達
 
 option-account-account-name = 帳號
+option-alert-account-name = 帳號
+option-alert-account-description = 選擇一個或所有帳號。留空則套用你的設定。
 option-account-account-description = 要切換的已連結 VALORANT 帳號
 option-alert-skin-name = 造型
 option-alert-skin-description = 要接收通知的造型
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = 此造型已無法取得。
 alert-test-message = **{ $skin }** 出現在 **{ $username }** 的每日商店，將販售至 { $timestamp }。
 alerts-empty = 你沒有使用中的通知。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = 所有帳號
+setting-alert-all-accounts = 預設為所有已連結的帳號建立新的造型提醒
 daily-shop-disable-button = 關閉每日商店私訊
 daily-shop-disabled = 已關閉每日商店私訊。你的造型提醒設定未變更。
 alerts-title = 你的通知

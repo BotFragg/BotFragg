@@ -80,6 +80,8 @@ command-testalerts-name = uyarıları-test-et
 command-testalerts-description = Uyarıların özel mesaj olarak gönderilip gönderilemediğini kontrol edin
 
 option-account-account-name = hesap
+option-alert-account-name = hesap
+option-alert-account-description = Bir hesap veya tüm hesapları seç. Ayarlarını kullanmak için boş bırak.
 option-account-account-description = Geçiş yapılacak bağlı VALORANT hesabı
 option-alert-skin-name = kaplama
 option-alert-skin-description = Hakkında uyarı almak istediğiniz kaplama
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Bu kaplama artık mevcut değil.
 alert-test-message = **{ $skin }**, **{ $username }** adlı kullanıcının günlük mağazasında { $timestamp } tarihine kadar mevcut.
 alerts-empty = Etkin bir uyarınız yok.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Tüm hesaplar
+setting-alert-all-accounts = Yeni kaplama bildirimlerini varsayılan olarak tüm bağlı hesaplar için oluştur
 daily-shop-disable-button = Günlük mağaza mesajlarını kapat
 daily-shop-disabled = Günlük mağaza mesajları kapatıldı. Kaplama bildirimlerin değişmedi.
 alerts-title = Uyarılarınız

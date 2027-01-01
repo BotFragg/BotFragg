@@ -80,6 +80,8 @@ command-testalerts-name = test-alertow
 command-testalerts-description = Sprawdź, czy można wysyłać alerty w wiadomościach prywatnych
 
 option-account-account-name = konto
+option-alert-account-name = konto
+option-alert-account-description = Wybierz jedno lub wszystkie konta. Pozostaw puste, aby użyć swoich ustawień.
 option-account-account-description = Połączone konto VALORANT, na które chcesz się przełączyć
 option-alert-skin-name = skin
 option-alert-skin-description = Skin, o którym chcesz otrzymywać alerty
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Ten skin nie jest już dostępny.
 alert-test-message = **{ $skin }** jest w dziennym sklepie użytkownika **{ $username }** i będzie dostępny do { $timestamp }.
 alerts-empty = Nie masz aktywnych alertów.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Wszystkie konta
+setting-alert-all-accounts = Domyślnie twórz nowe powiadomienia o skórkach dla wszystkich połączonych kont
 daily-shop-disable-button = Wyłącz codzienne wiadomości o sklepie
 daily-shop-disabled = Codzienne wiadomości o sklepie są wyłączone. Twoje powiadomienia o skórkach pozostają bez zmian.
 alerts-title = Twoje alerty

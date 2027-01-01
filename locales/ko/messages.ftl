@@ -80,6 +80,8 @@ command-testalerts-name = 알림테스트
 command-testalerts-description = 알림 DM이 전달되는지 확인합니다
 
 option-account-account-name = 계정
+option-alert-account-name = 계정
+option-alert-account-description = 계정 하나 또는 모든 계정을 선택하세요. 비워 두면 저장된 설정이 적용됩니다.
 option-account-account-description = 전환할 연동 VALORANT 계정
 option-alert-skin-name = 스킨
 option-alert-skin-description = 알림을 받을 스킨
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = 이 스킨은 더 이상 사용할 수 없습�
 alert-test-message = **{ $username }** 님의 일일 상점에 **{ $skin }** 스킨이 등장했습니다. { $timestamp }까지 구매할 수 있습니다.
 alerts-empty = 활성 알림이 없습니다.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = 모든 계정
+setting-alert-all-accounts = 기본적으로 연결된 모든 계정에 새 스킨 알림 만들기
 daily-shop-disable-button = 일일 상점 DM 끄기
 daily-shop-disabled = 일일 상점 DM을 껐습니다. 스킨 알림 설정은 그대로 유지됩니다.
 alerts-title = 내 알림

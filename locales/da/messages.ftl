@@ -80,6 +80,8 @@ command-testalerts-name = test-notifikation
 command-testalerts-description = Kontrollér, om notifikationer kan sendes som private beskeder
 
 option-account-account-name = konto
+option-alert-account-name = konto
+option-alert-account-description = Vælg én eller alle konti. Lad feltet stå tomt for at bruge dine indstillinger.
 option-account-account-description = Tilknyttet VALORANT-konto, du vil skifte til
 option-alert-skin-name = skin
 option-alert-skin-description = Skin, du vil have en notifikation om
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Dette skin er ikke længere tilgængeligt.
 alert-test-message = **{ $skin }** er i **{ $username }**s daglige butik og kan købes indtil { $timestamp }.
 alerts-empty = Du har ingen aktive notifikationer.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Alle konti
+setting-alert-all-accounts = Opret som standard nye skinnotifikationer for alle tilknyttede konti
 daily-shop-disable-button = Slå daglige butiksbeskeder fra
 daily-shop-disabled = Daglige butiksbeskeder er slået fra. Dine skinnotifikationer er uændrede.
 alerts-title = Dine notifikationer

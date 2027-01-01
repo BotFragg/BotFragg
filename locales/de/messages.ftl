@@ -80,6 +80,8 @@ command-testalerts-name = test-benachrichtigung
 command-testalerts-description = Prüfe, ob Benachrichtigungen als Direktnachricht gesendet werden können
 
 option-account-account-name = konto
+option-alert-account-name = konto
+option-alert-account-description = Wähle ein Konto oder alle Konten. Leer lassen, um deine Einstellungen zu verwenden.
 option-account-account-description = Verknüpftes VALORANT-Konto, zu dem du wechseln möchtest
 option-alert-skin-name = skin
 option-alert-skin-description = Skin, für den du eine Benachrichtigung erhalten möchtest
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Dieser Skin ist nicht mehr verfügbar.
 alert-test-message = **{ $skin }** ist im täglichen Shop von **{ $username }** und bis { $timestamp } verfügbar.
 alerts-empty = Du hast keine aktiven Benachrichtigungen.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Alle Konten
+setting-alert-all-accounts = Neue Skin-Benachrichtigungen standardmäßig für alle verknüpften Konten erstellen
 daily-shop-disable-button = Tägliche Shop-DMs deaktivieren
 daily-shop-disabled = Tägliche Shop-DMs sind deaktiviert. Deine Skin-Benachrichtigungen bleiben unverändert.
 alerts-title = Deine Benachrichtigungen

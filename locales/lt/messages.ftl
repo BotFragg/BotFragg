@@ -80,6 +80,8 @@ command-testalerts-name = tikrinti-pranesimus
 command-testalerts-description = Patikrink, ar galima siųsti pranešimus privačiomis žinutėmis
 
 option-account-account-name = paskyra
+option-alert-account-name = paskyra
+option-alert-account-description = Pasirink vieną arba visas paskyras. Palik tuščią, jei nori naudoti savo nustatymus.
 option-account-account-description = Susieta „VALORANT“ paskyra, į kurią nori persijungti
 option-alert-skin-name = skinas
 option-alert-skin-description = Ginklo išvaizda, apie kurią nori gauti pranešimą
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Ši ginklo išvaizda nebepasiekiama.
 alert-test-message = **{ $skin }** yra naudotojo **{ $username }** dienos parduotuvėje ir bus pasiekiama iki { $timestamp }.
 alerts-empty = Neturi aktyvių pranešimų.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Visos paskyros
+setting-alert-all-accounts = Pagal numatytuosius nustatymus kurti naujus išvaizdų įspėjimus visoms susietoms paskyroms
 daily-shop-disable-button = Išjungti kasdienes parduotuvės žinutes
 daily-shop-disabled = Kasdienės parduotuvės žinutės išjungtos. Pranešimai apie išvaizdas nepasikeitė.
 alerts-title = Tavo pranešimai

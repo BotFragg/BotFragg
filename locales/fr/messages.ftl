@@ -80,6 +80,8 @@ command-testalerts-name = tester-alertes
 command-testalerts-description = Vérifie que les messages privés d’alerte peuvent être envoyés
 
 option-account-account-name = compte
+option-alert-account-name = compte
+option-alert-account-description = Choisis un compte ou tous les comptes. Laisse vide pour utiliser tes paramètres.
 option-account-account-description = Compte VALORANT associé vers lequel basculer
 option-alert-skin-name = skin
 option-alert-skin-description = Skin pour lequel tu souhaites recevoir une alerte
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Ce skin n’est plus disponible.
 alert-test-message = **{ $skin }** est dans la boutique quotidienne de **{ $username }** et sera disponible jusqu’au { $timestamp }.
 alerts-empty = Tu n’as aucune alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Tous les comptes
+setting-alert-all-accounts = Créer par défaut les nouvelles alertes de skins pour tous les comptes liés
 daily-shop-disable-button = Désactiver les MP quotidiens de la boutique
 daily-shop-disabled = Les MP quotidiens de la boutique sont désactivés. Tes alertes de skins restent inchangées.
 alerts-title = Tes alertes

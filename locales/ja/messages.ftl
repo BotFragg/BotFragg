@@ -80,6 +80,8 @@ command-testalerts-name = アラートテスト
 command-testalerts-description = アラートのDMを受信できるか確認する
 
 option-account-account-name = アカウント
+option-alert-account-name = アカウント
+option-alert-account-description = 1つまたはすべてのアカウントを選択します。空欄の場合は設定に従います。
 option-account-account-description = 切り替える連携済みVALORANTアカウント
 option-alert-skin-name = スキン
 option-alert-skin-description = アラートを受け取るスキン
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = このスキンはもう入手できません�
 alert-test-message = **{ $skin }** が **{ $username }** のデイリーストアに登場しています。{ $timestamp } まで購入できます。
 alerts-empty = 有効なアラートはありません。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = すべてのアカウント
+setting-alert-all-accounts = スキン通知を新規作成するとき、既定ですべての連携アカウントを対象にする
 daily-shop-disable-button = デイリーショップのDMを停止
 daily-shop-disabled = デイリーショップのDMを停止しました。スキンの通知設定は変更されていません。
 alerts-title = アラート一覧

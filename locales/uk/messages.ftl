@@ -80,6 +80,8 @@ command-testalerts-name = тест-сповіщень
 command-testalerts-description = Перевірте, чи доставляються сповіщення в особисті повідомлення
 
 option-account-account-name = акаунт
+option-alert-account-name = акаунт
+option-alert-account-description = Вибери один або всі облікові записи. Залиш поле порожнім, щоб застосувати свої налаштування.
 option-account-account-description = Пов'язаний акаунт VALORANT, на який перемкнутися
 option-alert-skin-name = скін
 option-alert-skin-description = Скін, для якого отримувати сповіщення
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Цей скін більше недоступ�
 alert-test-message = **{ $skin }** є в щоденній крамниці **{ $username }** і буде доступний до { $timestamp }.
 alerts-empty = У вас немає активних сповіщень.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Усі облікові записи
+setting-alert-all-accounts = Типово створювати нові сповіщення про скіни для всіх прив’язаних облікових записів
 daily-shop-disable-button = Вимкнути щоденні повідомлення про магазин
 daily-shop-disabled = Щоденні повідомлення про магазин вимкнено. Сповіщення про скіни залишилися без змін.
 alerts-title = Ваші сповіщення

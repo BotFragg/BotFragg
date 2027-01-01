@@ -80,6 +80,8 @@ command-testalerts-name = ทดสอบแจ้งเตือน
 command-testalerts-description = ตรวจสอบว่าสามารถส่งข้อความแจ้งเตือนได้
 
 option-account-account-name = บัญชี
+option-alert-account-name = บัญชี
+option-alert-account-description = เลือกหนึ่งบัญชีหรือทุกบัญชี เว้นว่างไว้เพื่อใช้การตั้งค่าของคุณ
 option-account-account-description = บัญชี VALORANT ที่เชื่อมโยงเพื่อสลับไปใช้
 option-alert-skin-name = สกิน
 option-alert-skin-description = สกินที่ต้องการรับการแจ้งเตือน
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = สกินนี้ไม่พร้อม�
 alert-test-message = **{ $skin }** อยู่ในร้านค้าประจำวันของ **{ $username }** และจะวางจำหน่ายถึง { $timestamp }
 alerts-empty = คุณไม่มีการแจ้งเตือนที่ใช้งานอยู่
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = ทุกบัญชี
+setting-alert-all-accounts = สร้างการแจ้งเตือนสกินใหม่สำหรับทุกบัญชีที่เชื่อมโยงเป็นค่าเริ่มต้น
 daily-shop-disable-button = ปิด DM ร้านค้ารายวัน
 daily-shop-disabled = ปิด DM ร้านค้ารายวันแล้ว การแจ้งเตือนสกินของคุณยังเหมือนเดิม
 alerts-title = การแจ้งเตือนของคุณ

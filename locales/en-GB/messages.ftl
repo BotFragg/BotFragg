@@ -80,6 +80,8 @@ command-testalerts-name = testalerts
 command-testalerts-description = Verify that alert DMs can be delivered
 
 option-account-account-name = account
+option-alert-account-name = account
+option-alert-account-description = Choose one account or all accounts. Leave blank to use your settings.
 option-account-account-description = Linked VALORANT account to switch to
 option-alert-skin-name = skin
 option-alert-skin-description = Skin to receive an alert for
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = This skin is no longer available.
 alert-test-message = **{ $skin }** is in **{ $username }**'s daily shop and will be available until { $timestamp }.
 alerts-empty = You have no active alerts.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = All accounts
+setting-alert-all-accounts = Create new skin alerts for all linked accounts by default
 daily-shop-disable-button = Disable daily shop DMs
 daily-shop-disabled = Daily shop DMs are off. Your skin alerts are unchanged.
 alerts-title = Your Alerts

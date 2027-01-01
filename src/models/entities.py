@@ -17,6 +17,7 @@ class User(Model):
     # responses must use interaction.locale.
     locale = fields.CharField(max_length=16, default="en-US")
     daily_shop_enabled = fields.BooleanField(default=False)
+    alert_all_accounts = fields.BooleanField(default=False, db_default=False)
     night_market_alerts_enabled = fields.BooleanField(default=True)
     hide_ign = fields.BooleanField(default=False)
     others_can_view_shop = fields.BooleanField(default=False)

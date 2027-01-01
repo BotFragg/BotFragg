@@ -80,6 +80,8 @@ command-testalerts-name = अलर्ट-टेस्ट
 command-testalerts-description = सत्यापित करें कि अलर्ट DM भेजे जा सकते हैं
 
 option-account-account-name = खाता
+option-alert-account-name = खाता
+option-alert-account-description = एक या सभी खाते चुनें। अपनी सेटिंग इस्तेमाल करने के लिए खाली छोड़ें।
 option-account-account-description = बदलने के लिए जुड़ा VALORANT खाता
 option-alert-skin-name = स्किन
 option-alert-skin-description = अलर्ट पाने के लिए स्किन
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = यह स्किन अब उपलब्�
 alert-test-message = **{ $skin }** **{ $username }** की रोज़ाना शॉप में है और { $timestamp } तक उपलब्ध रहेगी।
 alerts-empty = आपका कोई सक्रिय अलर्ट नहीं है।
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = सभी खाते
+setting-alert-all-accounts = डिफ़ॉल्ट रूप से सभी लिंक किए गए खातों के लिए नए स्किन अलर्ट बनाएँ
 daily-shop-disable-button = शॉप के रोज़ाना DM बंद करें
 daily-shop-disabled = शॉप के रोज़ाना DM बंद हैं। आपके स्किन अलर्ट में कोई बदलाव नहीं हुआ है।
 alerts-title = आपके अलर्ट

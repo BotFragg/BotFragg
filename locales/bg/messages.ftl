@@ -80,6 +80,8 @@ command-testalerts-name = тест-на-известия
 command-testalerts-description = Проверете дали известията могат да бъдат изпращани с лично съобщение
 
 option-account-account-name = акаунт
+option-alert-account-name = акаунт
+option-alert-account-description = Избери един или всички акаунти. Остави празно, за да използваш настройките си.
 option-account-account-description = Свързаният VALORANT акаунт, към който да превключите
 option-alert-skin-name = скин
 option-alert-skin-description = Скин, за който да получавате известие
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Този skin вече не е наличен.
 alert-test-message = Скинът **{ $skin }** е в дневния магазин на акаунта **{ $username }** и ще бъде наличен до { $timestamp }.
 alerts-empty = Нямате активни известия.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Всички акаунти
+setting-alert-all-accounts = По подразбиране създавай известия за скинове за всички свързани акаунти
 daily-shop-disable-button = Спри дневните съобщения за магазина
 daily-shop-disabled = Дневните съобщения за магазина са спрени. Известията ти за скинове остават без промяна.
 alerts-title = Известията ви

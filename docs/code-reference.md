@@ -116,6 +116,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/migrations/0016_add_shop_stats.py](../src/migrations/0016_add_shop_stats.py) | Adds deduplicated storefront observations and learned skin prices. |
 | [src/migrations/0017_generalize_item_prices.py](../src/migrations/0017_generalize_item_prices.py) | Generalizes the learned price table for skins and non-skin bundle items. |
 | [src/migrations/0018_add_expiry_notice_sent.py](../src/migrations/0018_add_expiry_notice_sent.py) | Tracks successful session expiry notices per Riot account. |
+| [src/migrations/0019_add_alert_all_accounts.py](../src/migrations/0019_add_alert_all_accounts.py) | Adds the opt-in default for creating alerts across linked accounts. |
 | [src/models/__init__.py](../src/models/__init__.py) | Re-exports model classes for application code. |
 | [src/models/entities.py](../src/models/entities.py) | Defines ORM records and uniqueness constraints. |
 | [src/services/__init__.py](../src/services/__init__.py) | Defines the service package. |

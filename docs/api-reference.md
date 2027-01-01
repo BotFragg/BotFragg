@@ -834,7 +834,7 @@ Commands for creating, viewing, removing, and testing skin alerts.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `module`
 
-[Source](../src/cogs/valorant/alerts.py#L40)
+[Source](../src/cogs/valorant/alerts.py#L48)
 
 Manage owner-scoped alert records and their persistent Discord controls.
 
@@ -842,7 +842,7 @@ Manage owner-scoped alert records and their persistent Discord controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L43)
+[Source](../src/cogs/valorant/alerts.py#L51)
 
 Bind the bot and register persistent alert-management actions.
 
@@ -850,23 +850,31 @@ Bind the bot and register persistent alert-management actions.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L49)
+[Source](../src/cogs/valorant/alerts.py#L57)
 
 Return catalog skin matches suitable for Discord's autocomplete limit.
 
-### `async def alert(self, interaction: discord.Interaction, skin: str) -> None`
+### `async def account_autocomplete(self, interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]`
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L82)
+[Source](../src/cogs/valorant/alerts.py#L74)
 
-Create a skin alert for the caller's active account and show a remove control.
+Offer the caller's linked accounts and a one-time all-accounts choice.
+
+### `async def alert(self, interaction: discord.Interaction, skin: str, account: str | None = None) -> None`
+
+**Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
+
+[Source](../src/cogs/valorant/alerts.py#L107)
+
+Add a skin alert for the requested account or the user's saved default.
 
 ### `async def alerts(self, interaction: discord.Interaction) -> None`
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L152)
+[Source](../src/cogs/valorant/alerts.py#L177)
 
 Show the caller's paginated alerts and owner-bound management controls.
 
@@ -874,7 +882,7 @@ Show the caller's paginated alerts and owner-bound management controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L166)
+[Source](../src/cogs/valorant/alerts.py#L191)
 
 Build the confirmation card for a newly created skin alert.
 
@@ -882,7 +890,7 @@ Build the confirmation card for a newly created skin alert.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L178)
+[Source](../src/cogs/valorant/alerts.py#L203)
 
 Return the plain localized skin name without its tier emoji.
 
@@ -890,7 +898,7 @@ Return the plain localized skin name without its tier emoji.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L186)
+[Source](../src/cogs/valorant/alerts.py#L211)
 
 Return a skin name prefixed with its tier emoji, if one exists.
 
@@ -898,7 +906,7 @@ Return a skin name prefixed with its tier emoji, if one exists.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L194)
+[Source](../src/cogs/valorant/alerts.py#L219)
 
 Return a button emoji for a skin tier when one is available.
 
@@ -906,7 +914,7 @@ Return a button emoji for a skin tier when one is available.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L200)
+[Source](../src/cogs/valorant/alerts.py#L225)
 
 Render one alert page with per-alert removal and optional page controls.
 
@@ -914,7 +922,7 @@ Render one alert page with per-alert removal and optional page controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L273)
+[Source](../src/cogs/valorant/alerts.py#L298)
 
 Remove the selected owner-scoped alert and refresh or dismiss its controls.
 
@@ -922,7 +930,7 @@ Remove the selected owner-scoped alert and refresh or dismiss its controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L348)
+[Source](../src/cogs/valorant/alerts.py#L373)
 
 Validate a page payload and update the alert-management message.
 
@@ -930,7 +938,7 @@ Validate a page payload and update the alert-management message.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L385)
+[Source](../src/cogs/valorant/alerts.py#L410)
 
 Send a test DM, using the caller's live alert when one exists.
 
@@ -938,7 +946,7 @@ Send a test DM, using the caller's live alert when one exists.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `module`
 
-[Source](../src/cogs/valorant/alerts.py#L501)
+[Source](../src/cogs/valorant/alerts.py#L526)
 
 Register the skin-alert commands and their persistent handlers.
 
@@ -1634,7 +1642,7 @@ Private commands for viewing and changing user display and shop preferences.
 
 **Scope:** `src/cogs/valorant/settings.py` · `module`
 
-[Source](../src/cogs/valorant/settings.py#L38)
+[Source](../src/cogs/valorant/settings.py#L42)
 
 Present user preferences and handle their owner-scoped select menu.
 
@@ -1642,7 +1650,7 @@ Present user preferences and handle their owner-scoped select menu.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L49)
+[Source](../src/cogs/valorant/settings.py#L53)
 
 Bind the bot and register the persistent preference-selection action.
 
@@ -1650,7 +1658,7 @@ Bind the bot and register the persistent preference-selection action.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L55)
+[Source](../src/cogs/valorant/settings.py#L59)
 
 Turn off daily shop DMs without changing any saved skin alerts.
 
@@ -1658,7 +1666,7 @@ Turn off daily shop DMs without changing any saved skin alerts.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L76)
+[Source](../src/cogs/valorant/settings.py#L80)
 
 Show the caller's saved preferences in an ephemeral response.
 
@@ -1666,7 +1674,7 @@ Show the caller's saved preferences in an ephemeral response.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L124)
+[Source](../src/cogs/valorant/settings.py#L128)
 
 Present Yes/No options for the caller's selected preference.
 
@@ -1674,7 +1682,7 @@ Present Yes/No options for the caller's selected preference.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L159)
+[Source](../src/cogs/valorant/settings.py#L163)
 
 Validate and persist a setting selection, then update its confirmation.
 
@@ -1682,7 +1690,7 @@ Validate and persist a setting selection, then update its confirmation.
 
 **Scope:** `src/cogs/valorant/settings.py` · `module`
 
-[Source](../src/cogs/valorant/settings.py#L194)
+[Source](../src/cogs/valorant/settings.py#L198)
 
 Register the user preference commands and selection handler.
 
@@ -2470,6 +2478,18 @@ Remember delivered Riot session expiry notices across daily runs.
 
 Start existing accounts with no recorded expiry notice.
 
+## `src/migrations/0019_add_alert_all_accounts.py`
+
+Make creating skin alerts for every linked Riot account opt-in.
+
+### `class Migration(migrations.Migration)`
+
+**Scope:** `src/migrations/0019_add_alert_all_accounts.py` · `module`
+
+[Source](../src/migrations/0019_add_alert_all_accounts.py#L7)
+
+Keep the selected-account default for new and existing users.
+
 ## `src/migrations/__init__.py`
 
 Tortoise migration package for the BotFragg database schema.
@@ -2494,7 +2514,7 @@ Store Discord preferences and the selected linked VALORANT account.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L30)
+[Source](../src/models/entities.py#L31)
 
 Store a user's Riot identity and encrypted authentication payload.
 
@@ -2502,7 +2522,7 @@ Store a user's Riot identity and encrypted authentication payload.
 
 **Scope:** `src/models/entities.py` · `Account`
 
-[Source](../src/models/entities.py#L33)
+[Source](../src/models/entities.py#L34)
 
 Scope access to this account's original owner and creation time.
 
@@ -2510,7 +2530,7 @@ Scope access to this account's original owner and creation time.
 
 **Scope:** `src/models/entities.py` · `Account`
 
-[Source](../src/models/entities.py#L54)
+[Source](../src/models/entities.py#L55)
 
 Index the owner column used by every account lookup.
 
@@ -2518,7 +2538,7 @@ Index the owner column used by every account lookup.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L60)
+[Source](../src/models/entities.py#L61)
 
 Store a skin alert belonging to one linked Riot account.
 
@@ -2526,7 +2546,7 @@ Store a skin alert belonging to one linked Riot account.
 
 **Scope:** `src/models/entities.py` · `Alert`
 
-[Source](../src/models/entities.py#L63)
+[Source](../src/models/entities.py#L64)
 
 Scope access to this alert and its account's original identity.
 
@@ -2534,7 +2554,7 @@ Scope access to this alert and its account's original identity.
 
 **Scope:** `src/models/entities.py` · `Alert`
 
-[Source](../src/models/entities.py#L80)
+[Source](../src/models/entities.py#L81)
 
 Prevent duplicate alerts for the same account and skin.
 
@@ -2542,7 +2562,7 @@ Prevent duplicate alerts for the same account and skin.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L86)
+[Source](../src/models/entities.py#L87)
 
 Record the live offer window an account was already alerted about.
 
@@ -2553,7 +2573,7 @@ alert within the same offer window does not repeat the notification.
 
 **Scope:** `src/models/entities.py` · `AlertNotification`
 
-[Source](../src/models/entities.py#L100)
+[Source](../src/models/entities.py#L101)
 
 Keep one live offer marker per account and skin.
 
@@ -2561,7 +2581,7 @@ Keep one live offer marker per account and skin.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L106)
+[Source](../src/models/entities.py#L107)
 
 Store a completed command and its optional guild and channel context.
 
@@ -2569,7 +2589,7 @@ Store a completed command and its optional guild and channel context.
 
 **Scope:** `src/models/entities.py` · `CommandInvocation`
 
-[Source](../src/models/entities.py#L117)
+[Source](../src/models/entities.py#L118)
 
 Index creation time so retention can prune old analytics efficiently.
 
@@ -2577,7 +2597,7 @@ Index creation time so retention can prune old analytics efficiently.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L123)
+[Source](../src/models/entities.py#L124)
 
 Map each configured Discord channel to its persistent status message.
 
@@ -2585,7 +2605,7 @@ Map each configured Discord channel to its persistent status message.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L130)
+[Source](../src/models/entities.py#L131)
 
 Store the singleton maintenance mode and its operator audit details.
 
@@ -2593,7 +2613,7 @@ Store the singleton maintenance mode and its operator audit details.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L140)
+[Source](../src/models/entities.py#L141)
 
 Retain an operator-published announcement for private delivery.
 
@@ -2601,7 +2621,7 @@ Retain an operator-published announcement for private delivery.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L149)
+[Source](../src/models/entities.py#L150)
 
 Record that a Discord user has read a specific announcement.
 
@@ -2609,7 +2629,7 @@ Record that a Discord user has read a specific announcement.
 
 **Scope:** `src/models/entities.py` · `DevAnnouncementRead`
 
-[Source](../src/models/entities.py#L157)
+[Source](../src/models/entities.py#L158)
 
 Allow one read marker per user and announcement with indexed lookups.
 
@@ -2617,7 +2637,7 @@ Allow one read marker per user and announcement with indexed lookups.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L164)
+[Source](../src/models/entities.py#L165)
 
 Store the current ban state for one Discord user or server.
 
@@ -2625,7 +2645,7 @@ Store the current ban state for one Discord user or server.
 
 **Scope:** `src/models/entities.py` · `ModerationTarget`
 
-[Source](../src/models/entities.py#L176)
+[Source](../src/models/entities.py#L177)
 
 Keep one state row per target.
 
@@ -2633,7 +2653,7 @@ Keep one state row per target.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L182)
+[Source](../src/models/entities.py#L183)
 
 Retain an append-only ban or unban audit entry.
 
@@ -2641,7 +2661,7 @@ Retain an append-only ban or unban audit entry.
 
 **Scope:** `src/models/entities.py` · `ModerationEvent`
 
-[Source](../src/models/entities.py#L193)
+[Source](../src/models/entities.py#L194)
 
 Index the target and time used by history lookups.
 
@@ -2649,7 +2669,7 @@ Index the target and time used by history lookups.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L199)
+[Source](../src/models/entities.py#L200)
 
 Store an owner-managed custom regex rule that bans linked users.
 
@@ -2657,7 +2677,7 @@ Store an owner-managed custom regex rule that bans linked users.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L211)
+[Source](../src/models/entities.py#L212)
 
 Store one deduplicated storefront offer observation for public insights.
 
@@ -2665,7 +2685,7 @@ Store one deduplicated storefront offer observation for public insights.
 
 **Scope:** `src/models/entities.py` · `ShopOfferObservation`
 
-[Source](../src/models/entities.py#L227)
+[Source](../src/models/entities.py#L228)
 
 Deduplicate offers per shop window and index time-based queries.
 
@@ -2673,7 +2693,7 @@ Deduplicate offers per shop window and index time-based queries.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L236)
+[Source](../src/models/entities.py#L237)
 
 Store the latest standard VP price observed for a skin or bundle item.
 
@@ -2781,7 +2801,7 @@ Persistence operations for user preferences, Riot accounts, and account-data del
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L31)
+[Source](../src/services/accounts.py#L32)
 
 Return the stored BotFragg user for a Discord ID, if one exists.
 
@@ -2789,7 +2809,7 @@ Return the stored BotFragg user for a Discord ID, if one exists.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L36)
+[Source](../src/services/accounts.py#L37)
 
 Count users with a stored BotFragg profile.
 
@@ -2797,7 +2817,7 @@ Count users with a stored BotFragg profile.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L41)
+[Source](../src/services/accounts.py#L42)
 
 Return Discord IDs whose saved preference enables daily shop DMs.
 
@@ -2805,7 +2825,7 @@ Return Discord IDs whose saved preference enables daily shop DMs.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L51)
+[Source](../src/services/accounts.py#L52)
 
 Return a Riot account only when it belongs to the requested Discord user.
 
@@ -2813,7 +2833,7 @@ Return a Riot account only when it belongs to the requested Discord user.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L56)
+[Source](../src/services/accounts.py#L57)
 
 Update one allowlisted Boolean preference and refresh the user's timestamp.
 
@@ -2821,7 +2841,7 @@ Update one allowlisted Boolean preference and refresh the user's timestamp.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L66)
+[Source](../src/services/accounts.py#L67)
 
 Store the caller's Discord locale for background direct messages.
 
@@ -2829,7 +2849,7 @@ Store the caller's Discord locale for background direct messages.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L75)
+[Source](../src/services/accounts.py#L76)
 
 Return the active account, choosing the oldest account when none is selected.
 
@@ -2841,7 +2861,7 @@ conditional so a concurrent selection is not overwritten.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L145)
+[Source](../src/services/accounts.py#L146)
 
 Return a user's Riot accounts in creation order.
 
@@ -2849,7 +2869,7 @@ Return a user's Riot accounts in creation order.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L150)
+[Source](../src/services/accounts.py#L151)
 
 Resolve an account by PUUID, case-insensitive name, or one-based position.
 
@@ -2857,7 +2877,7 @@ Resolve an account by PUUID, case-insensitive name, or one-based position.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L177)
+[Source](../src/services/accounts.py#L178)
 
 Set a user's active account after verifying that the account is theirs.
 
@@ -2865,7 +2885,7 @@ Set a user's active account after verifying that the account is theirs.
 
 **Scope:** `src/services/accounts.py` · `module`
 
-[Source](../src/services/accounts.py#L203)
+[Source](../src/services/accounts.py#L204)
 
 Delete the user's account data, keeping operational analytics.
 
@@ -2881,7 +2901,7 @@ Persistence and orchestration for alerts.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L39)
+[Source](../src/services/alerts.py#L44)
 
 Split IDs so a single query cannot exceed the bind-argument limit.
 
@@ -2889,7 +2909,7 @@ Split IDs so a single query cannot exceed the bind-argument limit.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L45)
+[Source](../src/services/alerts.py#L50)
 
 Return the price a purchase actually charges.
 
@@ -2897,7 +2917,7 @@ Return the price a purchase actually charges.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L50)
+[Source](../src/services/alerts.py#L55)
 
 Return the cheapest offer per skin across the daily shop and Night Market.
 
@@ -2905,7 +2925,7 @@ Return the cheapest offer per skin across the daily shop and Night Market.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L69)
+[Source](../src/services/alerts.py#L74)
 
 Hold one bounded page of alerts and its normalized pagination metadata.
 
@@ -2913,15 +2933,23 @@ Hold one bounded page of alerts and its normalized pagination metadata.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L80)
+[Source](../src/services/alerts.py#L85)
 
 Create an account-scoped skin alert or return the existing duplicate.
+
+### `async def create_skin_alerts(user: User, skin_uuid: UUID, account: str | None) -> list[Alert]`
+
+**Scope:** `src/services/alerts.py` · `module`
+
+[Source](../src/services/alerts.py#L105)
+
+Create missing alerts on the requested accounts without switching accounts.
 
 ### `async def _alert_boundary_page(user_id: int, anchor_id: int, page_size: int, *, forward: bool, inclusive: bool = False) -> list[Alert]`
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L100)
+[Source](../src/services/alerts.py#L153)
 
 Return the page that starts at, after, or before one alert ID.
 
@@ -2929,7 +2957,7 @@ Return the page that starts at, after, or before one alert ID.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L126)
+[Source](../src/services/alerts.py#L179)
 
 Fetch an owner-scoped alert page, wrapping page indexes and bounding size.
 
@@ -2943,7 +2971,7 @@ same window after one of its rows is removed.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L182)
+[Source](../src/services/alerts.py#L235)
 
 Delete and return an alert only when it belongs to the requesting user.
 
@@ -2951,7 +2979,7 @@ Delete and return an alert only when it belongs to the requesting user.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L194)
+[Source](../src/services/alerts.py#L247)
 
 Return a user's first alert with its linked account loaded.
 
@@ -2959,7 +2987,7 @@ Return a user's first alert with its linked account loaded.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L201)
+[Source](../src/services/alerts.py#L254)
 
 Return distinct Discord IDs that own at least one alert.
 
@@ -2967,7 +2995,7 @@ Return distinct Discord IDs that own at least one alert.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L211)
+[Source](../src/services/alerts.py#L264)
 
 Return accounts eligible for daily checks in creation order for one user batch.
 
@@ -2975,7 +3003,7 @@ Return accounts eligible for daily checks in creation order for one user batch.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L220)
+[Source](../src/services/alerts.py#L273)
 
 Return only the supplied account IDs that currently have alerts.
 
@@ -2983,7 +3011,7 @@ Return only the supplied account IDs that currently have alerts.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L235)
+[Source](../src/services/alerts.py#L288)
 
 Fetch alerts for live offers this account has not already been told about.
 
@@ -2991,7 +3019,7 @@ Fetch alerts for live offers this account has not already been told about.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L259)
+[Source](../src/services/alerts.py#L312)
 
 Recheck ownership, identity and Night Market opt-outs before each DM.
 
@@ -2999,7 +3027,7 @@ Recheck ownership, identity and Night Market opt-outs before each DM.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L286)
+[Source](../src/services/alerts.py#L339)
 
 Record one delivered DM atomically, skipping accounts replaced during send.
 
@@ -3007,7 +3035,7 @@ Record one delivered DM atomically, skipping accounts replaced during send.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L322)
+[Source](../src/services/alerts.py#L375)
 
 Retry transient lookups up to three times without replaying deliveries.
 
@@ -3018,7 +3046,7 @@ and report the affected accounts as failures.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L343)
+[Source](../src/services/alerts.py#L396)
 
 Check eligible accounts with bounded concurrency and report run totals.
 

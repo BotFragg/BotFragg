@@ -22,7 +22,11 @@ from ..models import (
     User,
 )
 from ..monitoring import account_label
-from .accounts import daily_shop_user_ids, selected_account
+from .accounts import (
+    daily_shop_user_ids,
+    resolve_account,
+    selected_account,
+)
 from .auth import AuthenticationRequiredError
 from .http import RateLimitedError
 from .shop import Offer, ShopData, ShopService, ShopUnavailableError
@@ -30,6 +34,7 @@ from .shop import Offer, ShopData, ShopService, ShopUnavailableError
 
 log = logging.getLogger(__name__)
 MAX_ALERTS_PER_PAGE = 20
+ALL_ACCOUNTS = "all"
 # A long Riot cooldown is reported as a failure instead of stalling the daily run.
 MAX_RATE_LIMIT_WAIT_SECONDS = 120
 # asyncpg rejects more than 32,767 bind arguments in one statement.
@@ -95,6 +100,54 @@ async def create_alert(
         return await Alert.get_or_create(
             account=current, skin_uuid=skin_uuid, using_db=connection
         )
+
+
+async def create_skin_alerts(
+    user: User, skin_uuid: UUID, account: str | None
+) -> list[Alert]:
+    """Create missing alerts on the requested accounts without switching accounts."""
+    if account is not None:
+        account = account.strip()
+        if not account:
+            raise ValueError("Empty account selection")
+    all_accounts = (
+        user.alert_all_accounts
+        if account is None
+        else account.casefold() == ALL_ACCOUNTS
+    )
+    if not all_accounts:
+        target = (
+            await selected_account(user.id, user=user)
+            if account is None
+            else await resolve_account(user.id, account)
+        )
+        if target is None or not await User.exists(
+            id=user.id, created_at=user.created_at
+        ):
+            raise ValueError("Account not found")
+        alert, created = await create_alert(user.id, target, skin_uuid)
+        return [alert] if created else []
+
+    # Lock in a consistent order so concurrent requests agree on missing alerts.
+    async with in_transaction():
+        accounts = await (
+            Account.filter(user_id=user.id, user__created_at=user.created_at)
+            .order_by("created_at", "puuid")
+            .select_for_update(of=("account",))
+        )
+        if not accounts:
+            raise ValueError("No linked accounts")
+        existing = set(
+            await Alert.filter(
+                account_id__in=[target.puuid for target in accounts],
+                skin_uuid=skin_uuid,
+            ).values_list("account_id", flat=True)
+        )
+        return [
+            await Alert.create(account=target, skin_uuid=skin_uuid)
+            for target in accounts
+            if target.puuid not in existing
+        ]
 
 
 async def _alert_boundary_page(

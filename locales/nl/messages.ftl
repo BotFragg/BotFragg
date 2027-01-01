@@ -80,6 +80,8 @@ command-testalerts-name = test-meldingen
 command-testalerts-description = Controleer of meldingen via privéberichten kunnen worden bezorgd
 
 option-account-account-name = account
+option-alert-account-name = account
+option-alert-account-description = Kies één of alle accounts. Laat leeg om je instellingen te gebruiken.
 option-account-account-description = Gekoppeld VALORANT-account waarnaar je wilt overschakelen
 option-alert-skin-name = skin
 option-alert-skin-description = Skin waarvoor je een melding wilt ontvangen
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Deze skin is niet meer beschikbaar.
 alert-test-message = **{ $skin }** ligt in de dagelijkse winkel van **{ $username }** en is beschikbaar tot { $timestamp }.
 alerts-empty = Je hebt geen actieve meldingen.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Alle accounts
+setting-alert-all-accounts = Standaard nieuwe skinmeldingen maken voor alle gekoppelde accounts
 daily-shop-disable-button = Dagelijkse winkelberichten uitzetten
 daily-shop-disabled = Dagelijkse winkelberichten zijn uitgeschakeld. Je skinmeldingen zijn niet gewijzigd.
 alerts-title = Je meldingen

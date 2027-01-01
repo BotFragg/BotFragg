@@ -28,6 +28,7 @@ from src.services.accounts import (
 from src.services.alerts import (
     account_ids_with_alerts,
     create_alert,
+    create_skin_alerts,
     list_alerts_page,
     mark_alerts_notified,
     matching_alerts_for_skins,
@@ -439,6 +440,27 @@ async def test_create_alert_returns_existing_record_for_duplicate() -> None:
     assert other_account_alert.id != alert.id
     with pytest.raises(ValueError, match="Account does not belong"):
         await create_alert(other.id, first, skin_uuid)
+
+
+async def test_all_account_alerts_ignore_duplicates_and_replaced_users(
+    backend_database,
+):
+    owner = await User.create(id=101, alert_all_accounts=True)
+    for name in ("first", "second"):
+        await Account.create(puuid=name, user=owner, username=name)
+    results = await asyncio.gather(
+        create_skin_alerts(owner, SKIN_ID, None),
+        create_skin_alerts(owner, SKIN_ID, "all"),
+    )
+    assert sorted(map(len, results)) == [0, 2]
+    assert await Alert.all().count() == 2
+
+    await replace_account(await Account.get(puuid="first"), owner.id)
+    with pytest.raises(ValueError, match="No linked accounts"):
+        await create_skin_alerts(owner, SKIN_ID, None)
+    with pytest.raises(ValueError, match="Account not found"):
+        await create_skin_alerts(owner, SKIN_ID, "first")
+    assert not await Alert.exists()
 
 
 @pytest.mark.usefixtures("database")

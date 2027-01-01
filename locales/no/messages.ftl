@@ -80,6 +80,8 @@ command-testalerts-name = test-varsler
 command-testalerts-description = Sjekk om varsler kan sendes som private meldinger
 
 option-account-account-name = konto
+option-alert-account-name = konto
+option-alert-account-description = Velg én eller alle kontoer. La feltet stå tomt for å bruke innstillingene dine.
 option-account-account-description = Tilkoblet VALORANT-konto du vil bytte til
 option-alert-skin-name = skin
 option-alert-skin-description = Skinet du vil få varsel om
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Dette skinet er ikke lenger tilgjengelig.
 alert-test-message = **{ $skin }** er i den daglige butikken til **{ $username }** og er tilgjengelig til { $timestamp }.
 alerts-empty = Du har ingen aktive varsler.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Alle kontoer
+setting-alert-all-accounts = Opprett nye skinvarsler for alle tilknyttede kontoer som standard
 daily-shop-disable-button = Slå av daglige butikkmeldinger
 daily-shop-disabled = Daglige butikkmeldinger er slått av. Skinvarslene dine er uendret.
 alerts-title = Varslene dine

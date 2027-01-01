@@ -25,7 +25,79 @@ from tests.helpers import _fake_jwt, _localized_bot, _localized_interaction
 def test_alert_keeps_qotix_direct_skin_input() -> None:
     """Verify that alert keeps Qotix direct skin input."""
     command = AlertsCog.alert
-    assert [parameter.name for parameter in command.parameters] == ["skin"]
+    assert [(p.name, p.required) for p in command.parameters] == [
+        ("skin", True),
+        ("account", False),
+    ]
+    assert all(p.autocomplete for p in command.parameters)
+
+
+async def test_alert_account_choice_overrides_the_default_without_switching(
+    backend_database,
+):
+    owner = await User.create(id=101, current_account_id="main")
+    other = await User.create(id=102)
+    await Account.create(puuid="main", user=owner, username="Main#NA")
+    await Account.create(puuid="alt", user=owner, username="Alt#EU")
+    await Account.create(puuid="foreign", user=other, username="Other#EU")
+    bot = _localized_bot(
+        register_component=lambda *_: None,
+        catalog=NS(get_skin=lambda uuid: Skin(uuid, "offer", "Skin", None, None)),
+        emoji_service=NS(skin_name=lambda name, _tier: name),
+    )
+    cog = AlertsCog(bot)
+    interaction = _localized_interaction(user=NS(id=owner.id))
+    choices = await cog.account_autocomplete(interaction, "")
+    assert {choice.value for choice in choices} == {"all", "main", "alt"}
+
+    async def add(index, account=None):
+        skin = UUID(int=index)
+        await AlertsCog.alert.callback(cog, interaction, str(skin), account)
+        return set(
+            await Alert.filter(skin_uuid=skin).values_list("account_id", flat=True)
+        )
+
+    assert await add(1) == {"main"}
+    assert await add(2, "Alt#EU") == {"alt"}
+    assert await add(2, "all") == {"main", "alt"}
+    assert "Main#NA" in interaction.followup.send.await_args.kwargs["embed"].description
+    assert await add(2, "all") == {"main", "alt"}
+    assert "already" in interaction.followup.send.await_args.kwargs["embed"].description
+    assert not (await User.get(id=owner.id)).alert_all_accounts
+
+    await User.filter(id=owner.id).update(alert_all_accounts=True)
+    assert await add(3) == {"main", "alt"}
+    result = interaction.followup.send.await_args.kwargs
+    assert result["ephemeral"]
+    assert [b.owner_id for b in result["view"].children] == [101, 101]
+    assert all(n in result["embed"].description for n in ("Main#NA", "Alt#EU"))
+    assert await add(4, "alt") == {"alt"}
+    assert await add(5, "foreign") == set()
+    assert await add(6, " ") == set()
+    assert (await User.get(id=owner.id)).current_account_id == "main"
+    assert await Alert.filter(skin_uuid=UUID(int=1)).count() == 1
+
+
+@pytest.mark.usefixtures("database")
+async def test_all_accounts_caps_menu_and_keeps_every_removal_button():
+    owner = await User.create(id=101)
+    for i in range(26):
+        await Account.create(puuid=str(i), user=owner, username=f"Account{i}#NA")
+    bot = _localized_bot(
+        register_component=lambda *_: None,
+        catalog=NS(get_skin=lambda uuid: Skin(uuid, "offer", "Skin", None, None)),
+        emoji_service=NS(skin_name=lambda name, _tier: name),
+    )
+    cog = AlertsCog(bot)
+    interaction = _localized_interaction(user=NS(id=owner.id))
+    choices = await cog.account_autocomplete(interaction, "")
+    assert len(choices) == 25 and choices[0].value == "all"
+    await AlertsCog.alert.callback(cog, interaction, str(UUID(int=1)), "all")
+    confirmations = [call.kwargs for call in interaction.followup.send.await_args_list]
+    assert [len(m["view"].children) for m in confirmations] == [25, 1]
+    assert all(m["ephemeral"] for m in confirmations)
+    buttons = [b for m in confirmations for b in m["view"].children]
+    assert len({b.payload for b in buttons}) == 26
 
 
 @pytest.mark.usefixtures("backend_database")

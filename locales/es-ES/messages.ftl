@@ -80,6 +80,8 @@ command-testalerts-name = probar-alertas
 command-testalerts-description = Comprueba si se pueden enviar alertas por mensaje directo
 
 option-account-account-name = cuenta
+option-alert-account-name = cuenta
+option-alert-account-description = Elige una cuenta o todas. Déjalo en blanco para usar tus ajustes.
 option-account-account-description = Cuenta de VALORANT vinculada a la que quieres cambiar
 option-alert-skin-name = skin
 option-alert-skin-description = Skin para la que quieres recibir una alerta
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Esta skin ya no está disponible.
 alert-test-message = **{ $skin }** está en la tienda diaria de **{ $username }** y estará disponible hasta { $timestamp }.
 alerts-empty = No tienes alertas activas.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Todas las cuentas
+setting-alert-all-accounts = Crear nuevas alertas de skins para todas las cuentas vinculadas de forma predeterminada
 daily-shop-disable-button = Desactivar mensajes diarios de la tienda
 daily-shop-disabled = Se han desactivado los mensajes diarios de la tienda. Tus alertas de skins siguen igual.
 alerts-title = Tus alertas

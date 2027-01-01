@@ -80,6 +80,8 @@ command-testalerts-name = thử-cảnh-báo
 command-testalerts-description = Kiểm tra xem có thể gửi cảnh báo qua tin nhắn trực tiếp hay không
 
 option-account-account-name = tài-khoản
+option-alert-account-name = tài-khoản
+option-alert-account-description = Chọn một hoặc tất cả tài khoản. Để trống để dùng cài đặt của bạn.
 option-account-account-description = Tài khoản VALORANT đã liên kết để chuyển sang
 option-alert-skin-name = skin
 option-alert-skin-description = Skin bạn muốn nhận cảnh báo
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Skin này không còn trong danh mục.
 alert-test-message = **{ $skin }** có trong cửa hàng hằng ngày của **{ $username }** đến { $timestamp }.
 alerts-empty = Bạn không có cảnh báo nào đang hoạt động.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Tất cả tài khoản
+setting-alert-all-accounts = Mặc định tạo thông báo skin mới cho tất cả tài khoản đã liên kết
 daily-shop-disable-button = Tắt tin nhắn cửa hàng hằng ngày
 daily-shop-disabled = Đã tắt tin nhắn cửa hàng hằng ngày. Thông báo về skin của bạn không thay đổi.
 alerts-title = Cảnh báo của bạn

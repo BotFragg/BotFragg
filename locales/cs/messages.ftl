@@ -80,6 +80,8 @@ command-testalerts-name = testovat-upozornění
 command-testalerts-description = Ověřit, zda lze doručit soukromé zprávy s upozorněními
 
 option-account-account-name = účet
+option-alert-account-name = účet
+option-alert-account-description = Vyber jeden nebo všechny účty. Prázdné pole použije tvé nastavení.
 option-account-account-description = Propojený účet VALORANT, na který se chcete přepnout
 option-alert-skin-name = skin
 option-alert-skin-description = Skin, na který chcete dostávat upozornění
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Tento skin již není dostupný.
 alert-test-message = Skin **{ $skin }** se nachází v denním obchodě hráče **{ $username }** a bude dostupný do { $timestamp }.
 alerts-empty = Nemáte žádná aktivní upozornění.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Všechny účty
+setting-alert-all-accounts = Ve výchozím nastavení vytvářet upozornění na skiny pro všechny propojené účty
 daily-shop-disable-button = Vypnout denní zprávy o obchodě
 daily-shop-disabled = Denní zprávy o obchodě jsou vypnuté. Upozornění na skiny zůstávají beze změny.
 alerts-title = Vaše upozornění

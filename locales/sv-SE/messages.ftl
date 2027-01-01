@@ -80,6 +80,8 @@ command-testalerts-name = testa-aviseringar
 command-testalerts-description = Kontrollera om aviseringar kan skickas som direktmeddelanden
 
 option-account-account-name = konto
+option-alert-account-name = konto
+option-alert-account-description = Välj ett eller alla konton. Lämna tomt för att använda dina inställningar.
 option-account-account-description = Länkat VALORANT-konto att byta till
 option-alert-skin-name = skin
 option-alert-skin-description = Skin du vill få en avisering om
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Det här skinnet är inte längre tillgänglig
 alert-test-message = **{ $skin }** finns i den dagliga butiken för **{ $username }** till { $timestamp }.
 alerts-empty = Du har inga aktiva aviseringar.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Alla konton
+setting-alert-all-accounts = Skapa som standard nya skinaviseringar för alla länkade konton
 daily-shop-disable-button = Stäng av dagliga butiksmeddelanden
 daily-shop-disabled = Dagliga butiksmeddelanden är avstängda. Dina skinaviseringar är oförändrade.
 alerts-title = Dina aviseringar

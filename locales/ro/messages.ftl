@@ -80,6 +80,8 @@ command-testalerts-name = testează-alertele
 command-testalerts-description = Verifică dacă alertele pot fi trimise prin mesaje directe.
 
 option-account-account-name = cont
+option-alert-account-name = cont
+option-alert-account-description = Alege un cont sau toate conturile. Lasă câmpul gol pentru a folosi setările tale.
 option-account-account-description = Contul VALORANT conectat pe care vrei să îl selectezi
 option-alert-skin-name = skin
 option-alert-skin-description = Skinul pentru care vrei să primești o alertă
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Acest skin nu mai este disponibil.
 alert-test-message = **{ $skin }** se află în magazinul zilnic al contului **{ $username }** și va fi disponibil până la { $timestamp }.
 alerts-empty = Nu ai alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Toate conturile
+setting-alert-all-accounts = Creează implicit alerte noi de skinuri pentru toate conturile asociate
 daily-shop-disable-button = Dezactivează mesajele zilnice despre magazin
 daily-shop-disabled = Mesajele zilnice despre magazin sunt dezactivate. Alertele tale pentru skinuri rămân neschimbate.
 alerts-title = Alertele tale

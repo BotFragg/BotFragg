@@ -80,6 +80,8 @@ command-testalerts-name = uji-notifikasi
 command-testalerts-description = Periksa apakah pesan langsung notifikasi dapat dikirim
 
 option-account-account-name = akun
+option-alert-account-name = akun
+option-alert-account-description = Pilih satu atau semua akun. Kosongkan untuk menggunakan pengaturanmu.
 option-account-account-description = Akun VALORANT tertaut yang ingin Anda jadikan akun aktif
 option-alert-skin-name = skin
 option-alert-skin-description = Skin yang ingin Anda dapatkan notifikasinya
@@ -149,6 +151,8 @@ alert-skin-no-longer-in-catalog = Skin ini sudah tidak tersedia.
 alert-test-message = **{ $skin }** ada di toko harian **{ $username }** dan tersedia sampai { $timestamp }.
 alerts-empty = Anda tidak memiliki notifikasi aktif.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
+alert-all-accounts = Semua akun
+setting-alert-all-accounts = Buat notifikasi skin baru untuk semua akun tertaut secara default
 daily-shop-disable-button = Nonaktifkan DM toko harian
 daily-shop-disabled = DM toko harian dinonaktifkan. Notifikasi skin kamu tidak berubah.
 alerts-title = Notifikasi Anda
