@@ -597,6 +597,16 @@ def test_native_initial_migration_matches_current_models() -> None:
     assert preference.name == "alert_all_accounts"
     assert preference.field.db_default is False
 
+    metadata = importlib.import_module("src.migrations.0020_sync_model_options")
+    assert metadata.Migration.dependencies == [
+        ("models", "0019_add_alert_all_accounts")
+    ]
+    analytics, prices = metadata.Migration.operations
+    assert analytics.name == "CommandInvocation"
+    assert [index.fields for index in analytics.options["indexes"]] == [["created_at"]]
+    assert prices.name == "ItemPrice"
+    assert prices.options["pk_attr"] == "item_uuid"
+
 
 async def test_connect_database_uses_passed_settings(
     monkeypatch: pytest.MonkeyPatch,

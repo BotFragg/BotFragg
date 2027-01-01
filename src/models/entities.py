@@ -15,13 +15,13 @@ class User(Model):
     current_account_id = fields.CharField(max_length=64, null=True)
     # Last locale seen on a successful command; background DMs only. Live
     # responses must use interaction.locale.
-    locale = fields.CharField(max_length=16, default="en-US")
+    locale = fields.CharField(max_length=16, default="en-US", db_default="en-US")
     daily_shop_enabled = fields.BooleanField(default=False)
     alert_all_accounts = fields.BooleanField(default=False, db_default=False)
-    night_market_alerts_enabled = fields.BooleanField(default=True)
+    night_market_alerts_enabled = fields.BooleanField(default=True, db_default=True)
     hide_ign = fields.BooleanField(default=False)
     others_can_view_shop = fields.BooleanField(default=False)
-    others_can_view_profile = fields.BooleanField(default=False)
+    others_can_view_profile = fields.BooleanField(default=False, db_default=False)
     created_at = fields.DatetimeField(auto_now_add=True)
     updated_at = fields.DatetimeField(auto_now=True)
 
@@ -238,6 +238,6 @@ class ItemPrice(Model):
     """Store the latest standard VP price observed for a skin or bundle item."""
 
     item_uuid = fields.CharField(max_length=64, primary_key=True)
-    item_type = fields.CharField(max_length=32, default="skin")
+    item_type = fields.CharField(max_length=32, default="skin", db_default="skin")
     price = fields.IntField()
     observed_at = fields.DatetimeField(auto_now=True)

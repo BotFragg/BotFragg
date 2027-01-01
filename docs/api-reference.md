@@ -2498,6 +2498,18 @@ Make creating skin alerts for every linked Riot account opt-in.
 
 Keep the selected-account default for new and existing users.
 
+## `src/migrations/0020_sync_model_options.py`
+
+Sync migration state with the existing analytics index and item price model.
+
+### `class Migration(migrations.Migration)`
+
+**Scope:** `src/migrations/0020_sync_model_options.py` · `module`
+
+[Source](../src/migrations/0020_sync_model_options.py#L8)
+
+Record model metadata without changing tables or recreating indexes.
+
 ## `src/migrations/__init__.py`
 
 Tortoise migration package for the BotFragg database schema.
