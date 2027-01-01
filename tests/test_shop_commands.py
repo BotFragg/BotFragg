@@ -12,13 +12,14 @@ import pytest
 
 from src.cogs.tasks import TasksCog
 from src.cogs.valorant import shop as shop_module
+from src.cogs.valorant.settings import SettingsCog
 from src.cogs.valorant.shop import (
     BalanceCog,
     NightMarketCog,
     ShopCog,
 )
 from src.localization import BotFraggTranslator
-from src.models import Account, User
+from src.models import Account, Alert, User
 from src.services.catalog import (
     Accessory,
     Bundle,
@@ -946,6 +947,32 @@ async def test_daily_shop_dm_includes_store_controls() -> None:
         username="Player#NA",
         timestamp=timestamp(4_000_000_000),
     )
+    button = next(c for c in controls.children if c.action == "disable_daily_shop")
+    assert button.owner_id == owner.id
+    assert button.item.label == bot.translator.text(
+        discord.Locale.german, "daily-shop-disable-button"
+    )
+    alert = await Alert.create(
+        account=account, skin_uuid="00000000-0000-0000-0000-000000000001"
+    )
+    interaction = _localized_interaction(
+        user=NS(id=owner.id),
+        message=NS(
+            components=[discord.ActionRow(row) for row in controls.to_components()]
+        ),
+        data={"custom_id": button.item.custom_id},
+        response=NS(defer=AsyncMock(), is_done=lambda: True),
+        followup=NS(send=AsyncMock()),
+    )
+    await SettingsCog(bot).disable_daily_shop(interaction, button.payload)
+    assert not (await User.get(id=owner.id)).daily_shop_enabled
+    assert await Alert.exists(id=alert.id)
+    updated = interaction.edit_original_response.await_args.kwargs["view"]
+    assert {child.custom_id for child in updated.children} == {
+        selector.item.custom_id,
+        *mode_buttons,
+    }
+    assert interaction.followup.send.await_args.kwargs["ephemeral"]
 
 
 def test_shop_account_selector_hides_names_when_requested() -> None:

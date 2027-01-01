@@ -403,6 +403,7 @@ class TasksCog(commands.Cog):
             return True
         account = current
         locale = _dm_locale(current.user)
+        controls = view()
         try:
             cards = offer_cards(
                 self.bot.translator.text(
@@ -419,7 +420,6 @@ class TasksCog(commands.Cog):
                 emoji_service=self.bot.emoji_service,
                 locale=locale,
             )
-            controls = discord.ui.View(timeout=None)
             add_skin_selector(
                 controls,
                 user.id,
@@ -437,11 +437,14 @@ class TasksCog(commands.Cog):
                 self.bot.translator,
                 locale,
             )
-            await target.send(  # ty: ignore[no-matching-overload]
-                # Discord accepts None here; its Messageable annotation omits it.
-                embeds=cards,
-                view=controls if controls.children else None,
+            controls.add_item(
+                OwnedActionButton(
+                    "disable_daily_shop",
+                    user.id,
+                    label=self.bot.translator.text(locale, "daily-shop-disable-button"),
+                )
             )
+            await target.send(embeds=cards, view=controls)
         except DISCORD_HTTP_ERRORS:
             log.warning("Could not deliver daily shop notification", exc_info=True)
             return False

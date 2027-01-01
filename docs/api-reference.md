@@ -662,7 +662,7 @@ DM the selected account's daily shop and report delivery success.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L458)
+[Source](../src/cogs/tasks.py#L461)
 
 Notify a user that credentials expired and return the delivery failure count.
 
@@ -670,7 +670,7 @@ Notify a user that credentials expired and return the delivery failure count.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L488)
+[Source](../src/cogs/tasks.py#L491)
 
 Refresh the Riot client version, the catalog, and the game metadata.
 
@@ -678,7 +678,7 @@ Refresh the Riot client version, the catalog, and the game metadata.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L508)
+[Source](../src/cogs/tasks.py#L511)
 
 Measure log delivery, preserving the queue after Discord failures.
 
@@ -686,7 +686,7 @@ Measure log delivery, preserving the queue after Discord failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L513)
+[Source](../src/cogs/tasks.py#L516)
 
 Take the next code-block message body from buffered log lines.
 
@@ -694,7 +694,7 @@ Take the next code-block message body from buffered log lines.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L528)
+[Source](../src/cogs/tasks.py#L531)
 
 Restore a failed batch without dropping newer buffered log lines.
 
@@ -702,7 +702,7 @@ Restore a failed batch without dropping newer buffered log lines.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L542)
+[Source](../src/cogs/tasks.py#L545)
 
 Send buffered log lines to Discord and requeue them after delivery failures.
 
@@ -710,7 +710,7 @@ Send buffered log lines to Discord and requeue them after delivery failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L597)
+[Source](../src/cogs/tasks.py#L600)
 
 Publish Discord, database, and scheduled-job health for Docker and operators.
 
@@ -718,7 +718,7 @@ Publish Discord, database, and scheduled-job health for Docker and operators.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L648)
+[Source](../src/cogs/tasks.py#L651)
 
 Rotate the bot's presence through the shuffled status texts.
 
@@ -726,7 +726,7 @@ Rotate the bot's presence through the shuffled status texts.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L658)
+[Source](../src/cogs/tasks.py#L661)
 
 Return the next text, cycling activity types so each stays balanced.
 
@@ -734,7 +734,7 @@ Return the next text, cycling activity types so each stays balanced.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L670)
+[Source](../src/cogs/tasks.py#L673)
 
 Shuffle each type's texts and choose a fresh rotating type order.
 
@@ -742,7 +742,7 @@ Shuffle each type's texts and choose a fresh rotating type order.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L692)
+[Source](../src/cogs/tasks.py#L695)
 
 Wait for Discord readiness before starting any background job.
 
@@ -750,7 +750,7 @@ Wait for Discord readiness before starting any background job.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L697)
+[Source](../src/cogs/tasks.py#L700)
 
 Register the background-task cog with the bot.
 
@@ -1634,7 +1634,7 @@ Private commands for viewing and changing user display and shop preferences.
 
 **Scope:** `src/cogs/valorant/settings.py` · `module`
 
-[Source](../src/cogs/valorant/settings.py#L37)
+[Source](../src/cogs/valorant/settings.py#L38)
 
 Present user preferences and handle their owner-scoped select menu.
 
@@ -1642,15 +1642,23 @@ Present user preferences and handle their owner-scoped select menu.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L48)
+[Source](../src/cogs/valorant/settings.py#L49)
 
 Bind the bot and register the persistent preference-selection action.
+
+### `async def disable_daily_shop(self, interaction: discord.Interaction, _payload: str) -> None`
+
+**Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
+
+[Source](../src/cogs/valorant/settings.py#L55)
+
+Turn off daily shop DMs without changing any saved skin alerts.
 
 ### `async def settings_view(self, interaction: discord.Interaction) -> None`
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L59)
+[Source](../src/cogs/valorant/settings.py#L76)
 
 Show the caller's saved preferences in an ephemeral response.
 
@@ -1658,7 +1666,7 @@ Show the caller's saved preferences in an ephemeral response.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L107)
+[Source](../src/cogs/valorant/settings.py#L124)
 
 Present Yes/No options for the caller's selected preference.
 
@@ -1666,7 +1674,7 @@ Present Yes/No options for the caller's selected preference.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L142)
+[Source](../src/cogs/valorant/settings.py#L159)
 
 Validate and persist a setting selection, then update its confirmation.
 
@@ -1674,7 +1682,7 @@ Validate and persist a setting selection, then update its confirmation.
 
 **Scope:** `src/cogs/valorant/settings.py` · `module`
 
-[Source](../src/cogs/valorant/settings.py#L177)
+[Source](../src/cogs/valorant/settings.py#L194)
 
 Register the user preference commands and selection handler.
 
@@ -5504,11 +5512,19 @@ Persistent interactive controls scoped to the Discord user who created them.
 
 Build the persistent select custom ID shared by menus and their handlers.
 
-### `async def _reject_other_owner(interaction: discord.Interaction[Any], owner_id: int, key: str) -> bool`
+### `def without_clicked_button(interaction: discord.Interaction[Any]) -> discord.ui.View | None`
 
 **Scope:** `src/views/components.py` · `module`
 
 [Source](../src/views/components.py#L31)
+
+Keep the other controls when a DM action has been completed.
+
+### `async def _reject_other_owner(interaction: discord.Interaction[Any], owner_id: int, key: str) -> bool`
+
+**Scope:** `src/views/components.py` · `module`
+
+[Source](../src/views/components.py#L47)
 
 Allow the recorded owner and refuse the control to everybody else.
 
@@ -5516,7 +5532,7 @@ Allow the recorded owner and refuse the control to everybody else.
 
 **Scope:** `src/views/components.py` · `module`
 
-[Source](../src/views/components.py#L50)
+[Source](../src/views/components.py#L66)
 
 Run the handler registered for an owned control.
 
@@ -5524,7 +5540,7 @@ Run the handler registered for an owned control.
 
 **Scope:** `src/views/components.py` · `module`
 
-[Source](../src/views/components.py#L77)
+[Source](../src/views/components.py#L93)
 
 Create a persistent button whose action can only be used by its owner.
 
@@ -5532,7 +5548,7 @@ Create a persistent button whose action can only be used by its owner.
 
 **Scope:** `src/views/components.py` · `OwnedActionButton`
 
-[Source](../src/views/components.py#L80)
+[Source](../src/views/components.py#L96)
 
 Build a stable custom ID containing the action, owner, and payload.
 
@@ -5540,7 +5556,7 @@ Build a stable custom ID containing the action, owner, and payload.
 
 **Scope:** `src/views/components.py` · `OwnedActionButton`
 
-[Source](../src/views/components.py#L106)
+[Source](../src/views/components.py#L122)
 
 Reconstruct a persistent button from its custom ID and visible style.
 
@@ -5548,7 +5564,7 @@ Reconstruct a persistent button from its custom ID and visible style.
 
 **Scope:** `src/views/components.py` · `OwnedActionButton`
 
-[Source](../src/views/components.py#L124)
+[Source](../src/views/components.py#L140)
 
 Block maintenance or a ban before rejecting other owners' controls.
 
@@ -5556,7 +5572,7 @@ Block maintenance or a ban before rejecting other owners' controls.
 
 **Scope:** `src/views/components.py` · `OwnedActionButton`
 
-[Source](../src/views/components.py#L132)
+[Source](../src/views/components.py#L148)
 
 Dispatch the button action to its registered handler inside a trace.
 
@@ -5564,7 +5580,7 @@ Dispatch the button action to its registered handler inside a trace.
 
 **Scope:** `src/views/components.py` · `module`
 
-[Source](../src/views/components.py#L139)
+[Source](../src/views/components.py#L155)
 
 Read the values actually offered by this message's matching select menu.
 
@@ -5572,7 +5588,7 @@ Read the values actually offered by this message's matching select menu.
 
 **Scope:** `src/views/components.py` · `module`
 
-[Source](../src/views/components.py#L153)
+[Source](../src/views/components.py#L169)
 
 Create a persistent select menu whose action is restricted to its owner.
 
@@ -5580,7 +5596,7 @@ Create a persistent select menu whose action is restricted to its owner.
 
 **Scope:** `src/views/components.py` · `OwnedSelect`
 
-[Source](../src/views/components.py#L156)
+[Source](../src/views/components.py#L172)
 
 Build a stable custom ID and a translated placeholder when options are empty.
 
@@ -5588,7 +5604,7 @@ Build a stable custom ID and a translated placeholder when options are empty.
 
 **Scope:** `src/views/components.py` · `OwnedSelect`
 
-[Source](../src/views/components.py#L188)
+[Source](../src/views/components.py#L204)
 
 Reconstruct a persistent select menu from its ID and current options.
 
@@ -5596,7 +5612,7 @@ Reconstruct a persistent select menu from its ID and current options.
 
 **Scope:** `src/views/components.py` · `OwnedSelect`
 
-[Source](../src/views/components.py#L207)
+[Source](../src/views/components.py#L223)
 
 Block maintenance or a ban before rejecting other owners' controls.
 
@@ -5604,7 +5620,7 @@ Block maintenance or a ban before rejecting other owners' controls.
 
 **Scope:** `src/views/components.py` · `OwnedSelect`
 
-[Source](../src/views/components.py#L215)
+[Source](../src/views/components.py#L231)
 
 Dispatch the selected value with the menu payload to its registered handler.
 
@@ -5612,7 +5628,7 @@ Dispatch the selected value with the menu payload to its registered handler.
 
 **Scope:** `src/views/components.py` · `module`
 
-[Source](../src/views/components.py#L226)
+[Source](../src/views/components.py#L242)
 
 Build a compact red embed for an invalid or unavailable component action.
 

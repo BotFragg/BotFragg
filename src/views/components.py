@@ -28,6 +28,22 @@ def select_custom_id(action: str, owner_id: int, payload: str) -> str:
     return f"botfragg_select:{action}:{owner_id}:{payload}"
 
 
+def without_clicked_button(
+    interaction: discord.Interaction[Any],
+) -> discord.ui.View | None:
+    """Keep the other controls when a DM action has been completed."""
+    if interaction.message is None or interaction.data is None:
+        return None
+    clicked = interaction.data.get("custom_id")
+    # Persistent callbacks are registered globally, so this copy can time out.
+    controls = discord.ui.View.from_message(interaction.message)
+    for item in controls.children:
+        if isinstance(item, discord.ui.Button) and item.custom_id == clicked:
+            controls.remove_item(item)
+            break
+    return controls if controls.children else None
+
+
 async def _reject_other_owner(
     interaction: discord.Interaction[Any], owner_id: int, key: str
 ) -> bool:

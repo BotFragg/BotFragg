@@ -71,7 +71,9 @@ changing the expiry displayed in Discord.
 
 Incomplete Night Market catalogs leave the daily shop usable, report Night Market
 as unavailable, and are not cached. Skin alerts match both the daily shop and
-the Night Market; when the same skin is in both, the cheaper offer is reported.
+the Night Market. When the same skin is in both, the cheaper offer is reported.
+The daily shop DM includes a button that disables daily shop delivery without
+changing skin alerts.
 `AlertNotification` records the offer expiry each successful DM covered, so an
 alert is not repeated while that offer is still live. The marker is keyed by
 account and skin, survives alert removal, and is only written after delivery

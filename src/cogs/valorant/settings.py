@@ -12,7 +12,8 @@ from ...bot import BotFraggBot
 from ...monitoring import location_label, user_label
 from ...services.accounts import get_user, update_user_preference
 from ...views import OwnedSelect
-from ...views.ui import embed, error, localized_embed, translated, view
+from ...views.components import without_clicked_button
+from ...views.ui import embed, error, info, localized_embed, translated, view
 
 
 log = logging.getLogger(__name__)
@@ -49,6 +50,22 @@ class SettingsCog(commands.Cog):
         """Bind the bot and register the persistent preference-selection action."""
         self.bot = bot
         bot.register_component("setting", self.setting_selected)
+        bot.register_component("disable_daily_shop", self.disable_daily_shop)
+
+    async def disable_daily_shop(
+        self, interaction: discord.Interaction, _payload: str
+    ) -> None:
+        """Turn off daily shop DMs without changing any saved skin alerts."""
+        await interaction.response.defer()
+        if not await update_user_preference(
+            interaction.user.id, "daily_shop_enabled", False
+        ):
+            await error(interaction, "error-not-registered")
+            return
+        await interaction.edit_original_response(
+            view=without_clicked_button(interaction)
+        )
+        await info(interaction, "daily-shop-disabled")
 
     @settings_group.command(
         name=app_commands.locale_str("view", key="command-settings-view-name"),
