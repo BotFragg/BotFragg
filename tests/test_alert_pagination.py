@@ -46,7 +46,7 @@ async def test_alert_manager_preserves_order_and_page_wrapping() -> None:
     cog = AlertsCog(bot)
 
     page, controls = await cog.manager_view(user.id, 1, discord.Locale.american_english)
-    assert page.description == "**3.** **Skin 3**\n**4.** **Skin 4**"
+    assert page.description == "**3.** **Skin 3** · One#NA\n**4.** **Skin 4** · One#NA"
     assert controls is not None
     assert [
         button.payload for button in controls.children if button.action == "alert_page"
@@ -61,15 +61,18 @@ async def test_alert_manager_preserves_order_and_page_wrapping() -> None:
     wrapped_forward, _ = await cog.manager_view(
         user.id, 3, discord.Locale.american_english
     )
-    assert wrapped_back.description == "**5.** **Skin 5**"
-    assert wrapped_forward.description == "**1.** **Skin 1**\n**2.** **Skin 2**"
+    assert wrapped_back.description == "**5.** **Skin 5** · One#NA"
+    assert (
+        wrapped_forward.description
+        == "**1.** **Skin 1** · One#NA\n**2.** **Skin 2** · One#NA"
+    )
 
     bot.config.alerts_per_page = 5
     single_page, single_controls = await cog.manager_view(
         user.id, 0, discord.Locale.american_english
     )
     assert single_page.description == "\n".join(
-        f"**{index}.** **Skin {index}**" for index in range(1, 6)
+        f"**{index}.** **Skin {index}** · One#NA" for index in range(1, 6)
     )
     assert single_controls is not None
     assert len(single_controls.children) == 5
@@ -93,6 +96,10 @@ async def test_alert_manager_handles_deletion_between_count_and_fetch(
         def __init__(self) -> None:
             """Seed a stale count before the page fetch returns no remaining rows."""
             self.counts = iter((1, 0))
+
+        def select_related(self, relation: str) -> Query:
+            assert relation == "account"
+            return self
 
         def order_by(self, *_args: object) -> Query:
             """Record the requested ordering and return this query stub."""
@@ -209,6 +216,18 @@ async def _alert_cog_with_alerts(count: int) -> tuple[AlertsCog, User, list[Aler
         register_component=lambda *_args: None,
     )
     return AlertsCog(bot), user, alerts
+
+
+@pytest.mark.usefixtures("database")
+async def test_same_skin_on_two_accounts_has_distinct_rows_and_controls():
+    cog, user, alerts = await _alert_cog_with_alerts(1)
+    other = await Account.create(puuid="other", user=user, username="Alt_One#EU")
+    await Alert.create(account=other, skin_uuid=alerts[0].skin_uuid)
+
+    card, controls = await cog.manager_view(user.id, 0, discord.Locale.american_english)
+    assert "One#NA" in card.description
+    assert discord.utils.escape_markdown(other.username) in card.description
+    assert [item.item.label for item in controls.children] == ["1. Skin 1", "2. Skin 1"]
 
 
 @pytest.mark.usefixtures("database")

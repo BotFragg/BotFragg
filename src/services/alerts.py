@@ -110,11 +110,13 @@ async def _alert_boundary_page(
         boundary = {"id__gte": anchor_id} if inclusive else {"id__gt": anchor_id}
         return await (
             Alert.filter(account__user_id=user_id, **boundary)
+            .select_related("account")
             .order_by("id")
             .limit(page_size)
         )
     rows = await (
         Alert.filter(account__user_id=user_id, id__lt=anchor_id)
+        .select_related("account")
         .order_by("-id")
         .limit(page_size)
     )
@@ -139,7 +141,7 @@ async def list_alerts_page(
     same window after one of its rows is removed.
     """
     page_size = max(1, min(page_size, MAX_ALERTS_PER_PAGE))
-    rows = Alert.filter(account__user_id=user_id)
+    rows = Alert.filter(account__user_id=user_id).select_related("account")
     total = await rows.count()
     if not total:
         return AlertPage([], 0, 0, 0, page_size)

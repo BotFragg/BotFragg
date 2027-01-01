@@ -222,12 +222,28 @@ class AlertsCog(commands.Cog):
             )
         visible = page_data.alerts
         lines: list[str] = []
+        controls = view()
         for number, alert in enumerate(visible, page_data.start):
             skin = self.bot.catalog.get_skin(str(alert.skin_uuid))
-            name = self._skin_display_name(skin, locale)
             lines.append(
                 self.bot.translator.text(
-                    locale, "alerts-list-entry", number=number, name=name
+                    locale,
+                    "alerts-list-entry",
+                    number=number,
+                    name=self._skin_display_name(skin, locale),
+                    username=discord.utils.escape_markdown(alert.account.username),
+                )
+            )
+            controls.add_item(
+                OwnedActionButton(
+                    "remove_alert",
+                    user_id,
+                    # Anchor the refresh to this window's first alert, not a page
+                    # number: a removed alert shifts every offset below it.
+                    f"{alert.id},{ANCHOR_PREFIX}{visible[0].id}",
+                    label=f"{number}. {self._skin_name(skin, locale)}"[:80],
+                    emoji=self._skin_emoji(skin),
+                    style=discord.ButtonStyle.danger,
                 )
             )
         card = embed(
@@ -240,25 +256,6 @@ class AlertsCog(commands.Cog):
             and skin.icon
         ):
             card.set_thumbnail(url=skin.icon)
-        controls = discord.ui.View(timeout=None)
-        for alert in visible:
-            skin = self.bot.catalog.get_skin(str(alert.skin_uuid))
-            skin_name = skin.name_for(locale) if skin else ""
-            controls.add_item(
-                OwnedActionButton(
-                    "remove_alert",
-                    user_id,
-                    # Anchor the refresh to this window's first alert, not a page
-                    # number: a removed alert shifts every offset below it.
-                    f"{alert.id},{ANCHOR_PREFIX}{visible[0].id}",
-                    label=(
-                        skin_name
-                        or self.bot.translator.text(locale, "alert-unknown-skin")
-                    )[:80],
-                    emoji=self._skin_emoji(skin),
-                    style=discord.ButtonStyle.danger,
-                )
-            )
         if page_data.pages > 1:
             controls.add_item(
                 OwnedActionButton(

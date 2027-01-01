@@ -914,7 +914,7 @@ Render one alert page with per-alert removal and optional page controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L275)
+[Source](../src/cogs/valorant/alerts.py#L272)
 
 Remove the selected owner-scoped alert and refresh or dismiss its controls.
 
@@ -922,7 +922,7 @@ Remove the selected owner-scoped alert and refresh or dismiss its controls.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L349)
+[Source](../src/cogs/valorant/alerts.py#L346)
 
 Validate a page payload and update the alert-management message.
 
@@ -930,7 +930,7 @@ Validate a page payload and update the alert-management message.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `AlertsCog`
 
-[Source](../src/cogs/valorant/alerts.py#L386)
+[Source](../src/cogs/valorant/alerts.py#L383)
 
 Send a test DM, using the caller's live alert when one exists.
 
@@ -938,7 +938,7 @@ Send a test DM, using the caller's live alert when one exists.
 
 **Scope:** `src/cogs/valorant/alerts.py` · `module`
 
-[Source](../src/cogs/valorant/alerts.py#L502)
+[Source](../src/cogs/valorant/alerts.py#L499)
 
 Register the skin-alert commands and their persistent handlers.
 
@@ -2917,7 +2917,7 @@ Return the page that starts at, after, or before one alert ID.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L124)
+[Source](../src/services/alerts.py#L126)
 
 Fetch an owner-scoped alert page, wrapping page indexes and bounding size.
 
@@ -2931,7 +2931,7 @@ same window after one of its rows is removed.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L180)
+[Source](../src/services/alerts.py#L182)
 
 Delete and return an alert only when it belongs to the requesting user.
 
@@ -2939,7 +2939,7 @@ Delete and return an alert only when it belongs to the requesting user.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L192)
+[Source](../src/services/alerts.py#L194)
 
 Return a user's first alert with its linked account loaded.
 
@@ -2947,7 +2947,7 @@ Return a user's first alert with its linked account loaded.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L199)
+[Source](../src/services/alerts.py#L201)
 
 Return distinct Discord IDs that own at least one alert.
 
@@ -2955,7 +2955,7 @@ Return distinct Discord IDs that own at least one alert.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L209)
+[Source](../src/services/alerts.py#L211)
 
 Return the accounts of one bounded user batch in creation order.
 
@@ -2963,7 +2963,7 @@ Return the accounts of one bounded user batch in creation order.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L218)
+[Source](../src/services/alerts.py#L220)
 
 Return only the supplied account IDs that currently have alerts.
 
@@ -2971,7 +2971,7 @@ Return only the supplied account IDs that currently have alerts.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L233)
+[Source](../src/services/alerts.py#L235)
 
 Fetch alerts for live offers this account has not already been told about.
 
@@ -2979,7 +2979,7 @@ Fetch alerts for live offers this account has not already been told about.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L257)
+[Source](../src/services/alerts.py#L259)
 
 Record the live offer window an alert notification covered.
 
@@ -2987,7 +2987,7 @@ Record the live offer window an alert notification covered.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L284)
+[Source](../src/services/alerts.py#L286)
 
 Retry transient lookups up to three times without replaying deliveries.
 
@@ -2998,7 +2998,7 @@ and report the affected accounts as failures.
 
 **Scope:** `src/services/alerts.py` · `module`
 
-[Source](../src/services/alerts.py#L305)
+[Source](../src/services/alerts.py#L307)
 
 Check eligible accounts with bounded concurrency and report run totals.
 

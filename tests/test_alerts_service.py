@@ -554,6 +554,10 @@ async def test_alert_page_uses_a_bounded_owner_scoped_query(
         offset_value = 0
         limit_value = 0
 
+        def select_related(self, relation: str) -> Query:
+            assert relation == "account"
+            return self
+
         def order_by(self, *_args: object) -> Query:
             """Record the requested ordering and return this query stub."""
             return self
