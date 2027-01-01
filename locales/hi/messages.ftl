@@ -376,7 +376,7 @@ setting-share-profile = दूसरों को `/प्रोफ़ाइल`
 profile-cooldown = आप { $seconds } सेकंड बाद दूसरी प्रोफ़ाइल देख सकते हैं।
 
 command-loadout-name = लोडआउट
-command-loadout-description = अपनी लैस VALORANT स्किन देखें
+command-loadout-description = देखें कि आपने VALORANT में कौन सी स्किन लगाई हैं
 loadout-group-sidearms = साइडआर्म्स
 loadout-group-smgs-shotguns = SMG और शॉटगन
 loadout-group-rifles = राइफल्स
@@ -384,8 +384,8 @@ loadout-group-snipers-heavy = स्नाइपर और हेवी
 loadout-group-melee = मेली
 loadout-group-other = अन्य
 loadout-empty = कोई थीम वाली स्किन लैस नहीं है
-loadout-video-placeholder = लैस स्किन का निरीक्षण करें
-loadout-video-selection-invalid = यह वीडियो अब उपलब्ध नहीं है। `/लोडआउट` फिर से चलाएँ।
+loadout-video-placeholder = वीडियो देखने के लिए कोई स्किन चुनें
+loadout-video-selection-invalid = यह वीडियो अब उपलब्ध नहीं है। दूसरा वीडियो चुनने के लिए `/लोडआउट` चलाएँ।
 
 # top.gg vote
 command-vote-name = वोट

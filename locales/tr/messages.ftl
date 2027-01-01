@@ -368,7 +368,7 @@ setting-share-profile = Başkalarının `/profil` ile profilini görmesine izin 
 profile-cooldown = { $seconds } saniye sonra başka bir profile bakabilirsiniz.
 
 command-loadout-name = ekipman
-command-loadout-description = Kuşandığın VALORANT kaplamalarını gösterir
+command-loadout-description = Kuşandığınız VALORANT kaplamalarını görüntüleyin
 loadout-group-sidearms = Tabancalar
 loadout-group-smgs-shotguns = Hafif makineli tüfekler ve av tüfekleri
 loadout-group-rifles = Tüfekler
@@ -377,7 +377,7 @@ loadout-group-melee = Yakın dövüş
 loadout-group-other = Diğer
 loadout-empty = Kuşanılmış temalı kaplama yok
 loadout-video-placeholder = Kuşanılmış bir kaplamayı incele
-loadout-video-selection-invalid = Bu video artık mevcut değil. `/loadout` komutunu yeniden çalıştır.
+loadout-video-selection-invalid = Bu video artık kullanılamıyor. `/ekipman` komutuyla başka bir video seçin.
 
 # top.gg vote
 command-vote-name = oy-ver

@@ -378,7 +378,7 @@ loadout-group-melee = 近战武器
 loadout-group-other = 其他
 loadout-empty = 未装备主题皮肤
 loadout-video-placeholder = 检视已装备的皮肤
-loadout-video-selection-invalid = 此视频已不可用。请重新运行 `/配装`。
+loadout-video-selection-invalid = 这个视频已无法播放，请用 `/配装` 选择其他视频。
 
 # top.gg vote
 command-vote-name = 投票

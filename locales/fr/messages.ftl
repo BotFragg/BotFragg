@@ -319,7 +319,7 @@ balance-kc = Crédits Kingdom
 command-status-name = statut
 command-status-description = Affiche l'état des services VALORANT pour une région
 option-status-region-name = région
-option-status-region-description = Région à vérifier (par défaut, celle de votre compte)
+option-status-region-description = Région à vérifier (celle de ton compte par défaut)
 status-title = Statut VALORANT — { $region }
 status-all-clear = Aucun incident ni maintenance actif n'a été signalé.
 status-more = { $count ->
@@ -328,18 +328,18 @@ status-more = { $count ->
 }
 
 command-crosshair-name = reticule
-command-crosshair-description = Affichez et copiez vos réticules du jeu
+command-crosshair-description = Affiche et copie tes réticules de jeu
 command-crosshair-view-name = voir
 command-crosshair-view-description = Affiche le profil de réticule, le code d'export et un aperçu
 crosshair-title = Réticule — { $name }
 crosshair-code-block = ```{ $code }```
-crosshair-select-placeholder = Choisissez un profil de réticule
+crosshair-select-placeholder = Choisis un profil de réticule
 crosshair-current-profile = Profil actuel
 crosshair-more-profiles = { $count ->
     [one] Un autre profil n’est pas affiché
     *[other] { $count } autres profils ne sont pas affichés
 }
-crosshair-unavailable = Impossible de charger vos réglages de réticule. Réessayez plus tard.
+crosshair-unavailable = Je n’ai pas pu charger tes réglages de réticule. Réessaie plus tard.
 crosshair-share-button = Partager
 crosshair-refresh-button = Actualiser
 crosshair-share-preview-description = C'est exactement ce qui sera publié dans ce salon.
@@ -390,7 +390,7 @@ loadout-group-melee = Corps à corps
 loadout-group-other = Autres
 loadout-empty = Aucun skin thématique équipé
 loadout-video-placeholder = Inspecter un skin équipé
-loadout-video-selection-invalid = Cette vidéo n'est plus disponible. Relance `/loadout`.
+loadout-video-selection-invalid = Cette vidéo n’est plus disponible. Relance `/équipement` pour en choisir une autre.
 
 # top.gg vote
 command-vote-name = vote

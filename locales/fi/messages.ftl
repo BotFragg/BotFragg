@@ -384,7 +384,7 @@ loadout-group-melee = Lähitaistelu
 loadout-group-other = Muut
 loadout-empty = Teemaskineja ei ole varustettu
 loadout-video-placeholder = Tarkastele varustettua skiniä
-loadout-video-selection-invalid = Tämä video ei ole enää saatavilla. Suorita `/loadout` uudelleen.
+loadout-video-selection-invalid = Video ei ole enää saatavilla. Valitse toinen komennolla `/varustus`.
 
 # top.gg vote
 command-vote-name = äänestä

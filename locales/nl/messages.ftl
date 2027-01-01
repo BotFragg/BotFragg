@@ -390,7 +390,7 @@ loadout-group-melee = Nabij gevecht
 loadout-group-other = Overig
 loadout-empty = Geen thematische skins uitgerust
 loadout-video-placeholder = Bekijk een uitgeruste skin
-loadout-video-selection-invalid = Deze video is niet meer beschikbaar. Voer `/loadout` opnieuw uit.
+loadout-video-selection-invalid = Deze video is niet meer beschikbaar. Kies een andere met `/uitrusting`.
 
 # top.gg vote
 command-vote-name = stem

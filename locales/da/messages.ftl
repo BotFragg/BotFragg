@@ -390,7 +390,7 @@ loadout-group-melee = Nærkamp
 loadout-group-other = Andet
 loadout-empty = Ingen tema-skins udstyret
 loadout-video-placeholder = Se et udstyret skin
-loadout-video-selection-invalid = Denne video er ikke længere tilgængelig. Kør `/loadout` igen.
+loadout-video-selection-invalid = Videoen er ikke længere tilgængelig. Vælg en anden med `/udstyr`.
 
 # top.gg vote
 command-vote-name = stem

@@ -401,7 +401,7 @@ loadout-group-melee = Na blízko
 loadout-group-other = Ostatní
 loadout-empty = Nemáš vybavené žádné tématické skiny
 loadout-video-placeholder = Prohlédnout vybavený skin
-loadout-video-selection-invalid = Toto video už není dostupné. Spusť `/loadout` znovu.
+loadout-video-selection-invalid = Tohle video už není dostupné. Vyber jiné pomocí `/výbava`.
 
 # top.gg vote
 command-vote-name = hlasuj

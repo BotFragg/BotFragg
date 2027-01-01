@@ -378,7 +378,7 @@ loadout-group-melee = 近接
 loadout-group-other = その他
 loadout-empty = テーマスキンは装備されていません
 loadout-video-placeholder = 装備中のスキンを選択
-loadout-video-selection-invalid = この動画はもう利用できません。`/ロードアウト` をもう一度実行してください。
+loadout-video-selection-invalid = この動画はもう見られません。`/ロードアウト` で別の動画を選んでください。
 
 # top.gg vote
 command-vote-name = 投票

@@ -377,7 +377,7 @@ loadout-group-melee = Cận chiến
 loadout-group-other = Khác
 loadout-empty = Chưa trang bị skin chủ đề nào
 loadout-video-placeholder = Xem skin đang trang bị
-loadout-video-selection-invalid = Video này không còn khả dụng. Chạy lại `/loadout`.
+loadout-video-selection-invalid = Video này không còn khả dụng. Dùng `/trangbị` để chọn video khác nhé.
 
 # top.gg vote
 command-vote-name = bình-chọn

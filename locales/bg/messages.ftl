@@ -390,7 +390,7 @@ loadout-group-melee = Близък бой
 loadout-group-other = Други
 loadout-empty = Няма екипирани тематични скинове
 loadout-video-placeholder = Прегледайте екипиран скин
-loadout-video-selection-invalid = Това видео вече не е налично. Използвайте `/loadout` отново.
+loadout-video-selection-invalid = Това видео вече не е достъпно. Изберете друго чрез `/екипировка`.
 
 # top.gg vote
 command-vote-name = гласувай

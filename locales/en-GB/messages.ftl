@@ -342,18 +342,18 @@ crosshair-more-profiles = { $count ->
 crosshair-unavailable = Your crosshair settings could not be loaded. Try again later.
 crosshair-share-button = Share
 crosshair-refresh-button = Refresh
-crosshair-share-preview-description = This is exactly what will be posted in this channel.
+crosshair-share-preview-description = Here’s what I’ll post in this channel if you choose **Post**.
 crosshair-share-post = Post
 crosshair-share-cancel = Cancel
 crosshair-share-success = Crosshair shared.
-crosshair-share-cancelled = Share cancelled.
+crosshair-share-cancelled = Cancelled. I didn’t post your crosshair.
 crosshair-share-guild-only = Crosshairs can only be shared in a server channel.
 crosshair-share-no-permission = BotFragg cannot post images in this channel.
 crosshair-share-cooldown = { $seconds ->
     [one] You can share again in { $seconds } second.
     *[other] You can share again in { $seconds } seconds.
 }
-crosshair-share-failed = The crosshair could not be shared.
+crosshair-share-failed = I couldn’t share your crosshair. Please try again.
 
 command-profile-name = profile
 command-profile-description = View a VALORANT profile
@@ -390,7 +390,7 @@ loadout-group-melee = Melee
 loadout-group-other = Other
 loadout-empty = No themed skins equipped
 loadout-video-placeholder = Inspect an equipped skin
-loadout-video-selection-invalid = This video is no longer available. Run `/loadout` again.
+loadout-video-selection-invalid = That video is no longer available. Use `/loadout` to pick another one.
 
 # top.gg vote
 command-vote-name = vote

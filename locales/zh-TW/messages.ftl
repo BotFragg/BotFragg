@@ -378,7 +378,7 @@ loadout-group-melee = 近戰武器
 loadout-group-other = 其他
 loadout-empty = 未裝備主題造型
 loadout-video-placeholder = 檢視已裝備的造型
-loadout-video-selection-invalid = 此影片已無法取得。請重新執行 `/裝備`。
+loadout-video-selection-invalid = 這部影片已無法播放，請用 `/裝備` 選擇其他影片。
 
 # top.gg vote
 command-vote-name = 投票

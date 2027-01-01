@@ -392,7 +392,7 @@ profile-cooldown = { $seconds ->
 }
 
 command-loadout-name = снаряжение
-command-loadout-description = Показывает ваши надетые скины VALORANT
+command-loadout-description = Посмотрите, какие скины вы используете в VALORANT
 loadout-group-sidearms = Пистолеты
 loadout-group-smgs-shotguns = Пистолеты-пулемёты и дробовики
 loadout-group-rifles = Винтовки
@@ -401,7 +401,7 @@ loadout-group-melee = Ближний бой
 loadout-group-other = Другое
 loadout-empty = Нет надетых тематических скинов
 loadout-video-placeholder = Осмотреть надетый скин
-loadout-video-selection-invalid = Это видео больше недоступно. Запустите `/loadout` снова.
+loadout-video-selection-invalid = Это видео больше недоступно. Выберите другое с помощью `/снаряжение`.
 
 # top.gg vote
 command-vote-name = голосовать

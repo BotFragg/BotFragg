@@ -402,7 +402,7 @@ loadout-group-melee = Ближній бій
 loadout-group-other = Інше
 loadout-empty = Немає екіпірованих тематичних скінів
 loadout-video-placeholder = Оглянути екіпірований скін
-loadout-video-selection-invalid = Це відео більше недоступне. Запустіть `/екіпірування` знову.
+loadout-video-selection-invalid = Це відео вже недоступне. Виберіть інше за допомогою `/екіпірування`.
 
 # top.gg vote
 command-vote-name = голосувати

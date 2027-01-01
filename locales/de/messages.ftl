@@ -390,7 +390,7 @@ loadout-group-melee = Nahkampf
 loadout-group-other = Sonstiges
 loadout-empty = Keine thematischen Skins ausgerüstet
 loadout-video-placeholder = Ausgerüsteten Skin ansehen
-loadout-video-selection-invalid = Dieses Video ist nicht mehr verfügbar. Führe `/loadout` erneut aus.
+loadout-video-selection-invalid = Dieses Video ist nicht mehr verfügbar. Wähle mit `/ausrüstung` ein anderes aus.
 
 # top.gg vote
 command-vote-name = abstimmen

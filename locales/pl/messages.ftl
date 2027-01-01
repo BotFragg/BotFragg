@@ -400,7 +400,7 @@ loadout-group-melee = Walka wręcz
 loadout-group-other = Inne
 loadout-empty = Brak założonych skinów tematycznych
 loadout-video-placeholder = Sprawdź założony skin
-loadout-video-selection-invalid = Ten film nie jest już dostępny. Uruchom `/loadout` ponownie.
+loadout-video-selection-invalid = Ten film nie jest już dostępny. Użyj `/ekwipunek`, aby wybrać inny.
 
 # top.gg vote
 command-vote-name = zagłosuj

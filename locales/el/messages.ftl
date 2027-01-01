@@ -390,7 +390,7 @@ loadout-group-melee = Σώμα με σώμα
 loadout-group-other = Άλλα
 loadout-empty = Δεν έχεις εξοπλισμένα θεματικά σκιν
 loadout-video-placeholder = Δες ένα εξοπλισμένο σκιν
-loadout-video-selection-invalid = Αυτό το βίντεο δεν είναι πλέον διαθέσιμο. Εκτέλεσε ξανά `/loadout`.
+loadout-video-selection-invalid = Αυτό το βίντεο δεν είναι πια διαθέσιμο. Επιλέξτε άλλο με την εντολή `/εξοπλισμός`.
 
 # top.gg vote
 command-vote-name = ψήφισε

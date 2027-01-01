@@ -397,7 +397,7 @@ loadout-group-melee = Corp la corp
 loadout-group-other = Altele
 loadout-empty = Niciun skin tematic echipat
 loadout-video-placeholder = Inspectează un skin echipat
-loadout-video-selection-invalid = Acest videoclip nu mai este disponibil. Rulează din nou `/loadout`.
+loadout-video-selection-invalid = Acest videoclip nu mai este disponibil. Folosește `/echipament` pentru a alege altul.
 
 # top.gg vote
 command-vote-name = votează

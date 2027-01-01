@@ -390,7 +390,7 @@ loadout-group-melee = Cuerpo a cuerpo
 loadout-group-other = Otros
 loadout-empty = No hay skins temáticas equipadas
 loadout-video-placeholder = Inspecciona una skin equipada
-loadout-video-selection-invalid = Este vídeo ya no está disponible. Vuelve a usar `/loadout`.
+loadout-video-selection-invalid = Este video ya no está disponible. Usa `/equipamiento` para elegir otro.
 
 # top.gg vote
 command-vote-name = vota

@@ -399,7 +399,7 @@ loadout-group-melee = Artimoji kova
 loadout-group-other = Kita
 loadout-empty = Nėra aprengtų teminių skinų
 loadout-video-placeholder = Peržiūrėti aprengtą skiną
-loadout-video-selection-invalid = Šis vaizdo įrašas nebepasiekiamas. Paleisk `/loadout` dar kartą.
+loadout-video-selection-invalid = Šis vaizdo įrašas nebeprieinamas. Pasirink kitą su `/įranga`.
 
 # top.gg vote
 command-vote-name = balsuok

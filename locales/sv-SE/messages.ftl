@@ -390,7 +390,7 @@ loadout-group-melee = Närstrid
 loadout-group-other = Övrigt
 loadout-empty = Inga temaskins är utrustade
 loadout-video-placeholder = Granska en utrustad skin
-loadout-video-selection-invalid = Den här videon är inte längre tillgänglig. Kör `/loadout` igen.
+loadout-video-selection-invalid = Den här videon är inte längre tillgänglig. Välj en annan med `/utrustning`.
 
 # top.gg vote
 command-vote-name = rösta

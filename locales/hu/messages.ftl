@@ -381,7 +381,7 @@ loadout-group-melee = Közelharc
 loadout-group-other = Egyéb
 loadout-empty = Nincs felszerelt tematikus skin
 loadout-video-placeholder = Felszerelt skin megtekintése
-loadout-video-selection-invalid = Ez a videó már nem elérhető. Futtasd újra a `/loadout` parancsot.
+loadout-video-selection-invalid = Ez a videó már nem érhető el. Válassz másikat a `/felszerelés` paranccsal.
 
 # top.gg vote
 command-vote-name = szavazz

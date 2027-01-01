@@ -378,7 +378,7 @@ loadout-group-melee = อาวุธระยะประชิด
 loadout-group-other = อื่น ๆ
 loadout-empty = ไม่ได้ติดตั้งสกินเฉพาะธีม
 loadout-video-placeholder = ตรวจดูสกินที่ติดตั้งอยู่
-loadout-video-selection-invalid = วิดีโอนี้ไม่พร้อมใช้งานแล้ว รัน `/ชุดอุปกรณ์` อีกครั้ง
+loadout-video-selection-invalid = วิดีโอนี้ไม่พร้อมให้ดูแล้ว ใช้ `/ชุดอุปกรณ์` เพื่อเลือกวิดีโออื่นนะ
 
 # top.gg vote
 command-vote-name = โหวต

@@ -397,7 +397,7 @@ loadout-group-melee = Blizina
 loadout-group-other = Ostalo
 loadout-empty = Nema opremljenih tematskih skinova
 loadout-video-placeholder = Pregledaj opremljeni skin
-loadout-video-selection-invalid = Ovaj video više nije dostupan. Ponovno pokreni `/loadout`.
+loadout-video-selection-invalid = Ovaj video više nije dostupan. Odaberi drugi naredbom `/oprema`.
 
 # top.gg vote
 command-vote-name = glasaj

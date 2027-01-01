@@ -378,7 +378,7 @@ loadout-group-melee = 근접 무기
 loadout-group-other = 기타
 loadout-empty = 장착한 테마 스킨이 없습니다
 loadout-video-placeholder = 장착한 스킨 검사하기
-loadout-video-selection-invalid = 이 영상은 더 이상 사용할 수 없습니다. `/장비`를 다시 실행하세요.
+loadout-video-selection-invalid = 더 이상 볼 수 없는 영상이에요. `/장비` 명령어로 다른 영상을 선택해 주세요.
 
 # top.gg vote
 command-vote-name = 투표

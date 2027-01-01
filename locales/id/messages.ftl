@@ -319,7 +319,7 @@ balance-kc = Kingdom Credits
 command-status-name = status
 command-status-description = Menampilkan status layanan VALORANT untuk suatu wilayah
 option-status-region-name = wilayah
-option-status-region-description = Wilayah yang diperiksa (default: wilayah akunmu)
+option-status-region-description = Wilayah yang ingin diperiksa (default mengikuti wilayah akun Anda)
 status-title = Status VALORANT — { $region }
 status-all-clear = Tidak ada insiden atau pemeliharaan aktif yang dilaporkan.
 status-more = { $count ->
@@ -327,7 +327,7 @@ status-more = { $count ->
 }
 
 command-crosshair-name = crosshair
-command-crosshair-description = Lihat dan salin crosshair dalam game kamu
+command-crosshair-description = Lihat dan salin crosshair Anda
 command-crosshair-view-name = lihat
 command-crosshair-view-description = Menampilkan profil crosshair, kode ekspor, dan pratinjau
 crosshair-title = Crosshair — { $name }
@@ -371,7 +371,7 @@ setting-share-profile = Izinkan orang lain melihat profilmu dengan `/profil`
 profile-cooldown = Anda bisa melihat profil lain dalam { $seconds } detik.
 
 command-loadout-name = perlengkapan
-command-loadout-description = Menampilkan skin VALORANT yang kamu pakai
+command-loadout-description = Lihat skin VALORANT yang Anda gunakan
 loadout-group-sidearms = Pistol
 loadout-group-smgs-shotguns = SMG & Shotgun
 loadout-group-rifles = Senapan
@@ -380,7 +380,7 @@ loadout-group-melee = Jarak Dekat
 loadout-group-other = Lainnya
 loadout-empty = Tidak ada skin tematik yang dipakai
 loadout-video-placeholder = Periksa skin yang dipakai
-loadout-video-selection-invalid = Video ini tidak tersedia lagi. Jalankan `/loadout` lagi.
+loadout-video-selection-invalid = Video ini sudah tidak tersedia. Gunakan `/perlengkapan` untuk memilih video lain.
 
 # top.gg vote
 command-vote-name = vote
