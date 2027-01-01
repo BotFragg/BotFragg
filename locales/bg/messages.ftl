@@ -1,11 +1,16 @@
 error-command-quota = Твърде много команди наведнъж. Опитайте отново { $timestamp }.
 error-command-failed = Не успях да изпълня заявката ви. Опитайте пак.
+error-unexpected-failure = { error-command-failed }
+
+    _Според разработчика ми на неговия компютър работи. Блазе му на компютъра._
 error-bot-starting = Още се стартирам. Опитайте пак след малко.
 error-not-registered = Първо свържете акаунта си в Riot чрез `/вход`.
 error-account-unavailable = Този акаунт вече не е наличен.
 error-riot-auth-temporarily-unavailable = Удостоверяването в Riot временно не е налично. Моля, опитайте отново по-късно.
 error-riot-login-expired = Сесията ви в Riot изтече. Влезте отново чрез `/вход`.
 error-riot-services-unavailable = Услугите на Riot временно не са налични. Моля, опитайте отново по-късно.
+
+    _Riot наказва ли и собствените си сървъри за AFK?_
 
 common-direct-message = Лично съобщение
 common-next = Напред

@@ -1,11 +1,16 @@
 error-command-quota = Terlalu banyak perintah sekaligus. Coba lagi { $timestamp }.
 error-command-failed = Saya belum bisa memproses permintaan Anda. Silakan coba lagi.
+error-unexpected-failure = { error-command-failed }
+
+    _Kata developer saya, di komputernya lancar. Enak sekali jadi komputernya._
 error-bot-starting = Saya masih bersiap. Coba lagi sebentar lagi.
 error-not-registered = Hubungkan akun Riot Anda terlebih dahulu dengan `/masuk`.
 error-account-unavailable = Akun ini sudah tidak tersedia.
 error-riot-auth-temporarily-unavailable = Autentikasi Riot sedang tidak tersedia. Silakan coba lagi nanti.
 error-riot-login-expired = Sesi Riot Anda sudah berakhir. Masuk lagi dengan `/masuk`.
 error-riot-services-unavailable = Layanan Riot sedang tidak tersedia. Silakan coba lagi nanti.
+
+    _Kalau server Riot AFK, kena penalti juga, nggak?_
 
 common-direct-message = Pesan langsung
 common-next = Berikutnya

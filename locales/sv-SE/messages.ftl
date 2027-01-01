@@ -1,11 +1,16 @@
 error-command-quota = Du har använt för många kommandon i rad. Försök igen { $timestamp }.
 error-command-failed = Jag kunde inte slutföra din begäran. Försök igen.
+error-unexpected-failure = { error-command-failed }
+
+    _Min utvecklare säger att det funkar på hans dator. Vilken tur för den._
 error-bot-starting = Jag håller på att starta. Försök igen om en stund.
 error-not-registered = Anslut först ditt Riot-konto med `/logga-in`.
 error-account-unavailable = Det här kontot är inte längre tillgängligt.
 error-riot-auth-temporarily-unavailable = Riots autentiseringstjänst är inte tillgänglig just nu. Försök igen senare.
 error-riot-login-expired = Din Riot-session har gått ut. Logga in igen med `/logga-in`.
 error-riot-services-unavailable = Riots tjänster är inte tillgängliga just nu. Försök igen senare.
+
+    _Får Riots egna servrar också straff för att vara AFK?_
 
 common-direct-message = Direktmeddelande
 common-next = Nästa

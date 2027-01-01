@@ -1,11 +1,16 @@
 error-command-quota = Panaudojai per daug komandų iš eilės. Bandyk dar kartą { $timestamp }.
 error-command-failed = Nepavyko įvykdyti tavo užklausos. Bandyk dar kartą.
+error-unexpected-failure = { error-command-failed }
+
+    _Mano kūrėjas sako, kad jo kompiuteryje veikia. Pasisekė tam kompiuteriui._
 error-bot-starting = Dar paleidžiamas „BotFragg“. Po akimirkos bandyk dar kartą.
 error-not-registered = Pirmiausia susiek savo „Riot“ paskyrą komanda `/prisijungti`.
 error-account-unavailable = Ši paskyra nebepasiekiama.
 error-riot-auth-temporarily-unavailable = „Riot“ autentifikavimas laikinai nepasiekiamas. Bandyk dar kartą vėliau.
 error-riot-login-expired = Tavo „Riot“ seansas baigėsi. Prisijunk iš naujo su `/prisijungti`.
 error-riot-services-unavailable = „Riot“ paslaugos šiuo metu nepasiekiamos. Bandyk dar kartą vėliau.
+
+    _Ar „Riot“ skiria AFK baudas ir savo serveriams?_
 
 common-direct-message = Privati žinutė
 common-next = Kitas

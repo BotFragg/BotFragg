@@ -1,11 +1,16 @@
 error-command-quota = コマンドの実行回数が上限に達しました。{ $timestamp }にもう一度お試しください。
 error-command-failed = リクエストを処理できませんでした。もう一度お試しください。
+error-unexpected-failure = { error-command-failed }
+
+    _開発者いわく「自分のPCでは動く」。いいなあ、そのPC。_
 error-bot-starting = ただいま起動中です。少し待ってからもう一度お試しください。
 error-not-registered = まずは `/ログイン` でRiotアカウントを連携してください。
 error-account-unavailable = このアカウントは利用できなくなりました。
 error-riot-auth-temporarily-unavailable = 現在Riotの認証を利用できません。しばらくしてからもう一度お試しください。
 error-riot-login-expired = Riotのセッションが切れました。`/ログイン` でもう一度ログインしてください。
 error-riot-services-unavailable = 現在Riotのサービスを利用できません。しばらくしてからもう一度お試しください。
+
+    _Riotのサーバーも離席ペナルティの対象ですか？_
 
 common-direct-message = ダイレクトメッセージ
 common-next = 次へ

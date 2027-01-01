@@ -1,11 +1,16 @@
 error-command-quota = Bạn đã dùng quá nhiều lệnh liên tiếp. Thử lại { $timestamp } nhé.
 error-command-failed = Mình chưa xử lý được yêu cầu này. Bạn thử lại nhé.
+error-unexpected-failure = { error-command-failed }
+
+    _Dev của mình bảo máy dev chạy ngon mà. Đúng là máy nhà người ta._
 error-bot-starting = Mình đang khởi động. Bạn đợi một chút rồi thử lại nhé.
 error-not-registered = Trước tiên, hãy dùng `/đăng-nhập` để liên kết tài khoản Riot của bạn.
 error-account-unavailable = Tài khoản này không còn khả dụng.
 error-riot-auth-temporarily-unavailable = Dịch vụ xác thực Riot hiện không khả dụng. Vui lòng thử lại sau.
 error-riot-login-expired = Phiên đăng nhập Riot của bạn đã hết hạn. Dùng `/đăng-nhập` để đăng nhập lại nhé.
 error-riot-services-unavailable = Các dịch vụ Riot hiện không khả dụng. Vui lòng thử lại sau.
+
+    _Máy chủ của Riot AFK thì có bị phạt không nhỉ?_
 
 common-direct-message = Tin nhắn trực tiếp
 common-next = Tiếp theo

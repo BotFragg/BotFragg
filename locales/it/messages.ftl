@@ -1,11 +1,16 @@
 error-command-quota = Hai usato troppi comandi di seguito. Riprova { $timestamp }.
 error-command-failed = Non sono riuscito a completare la richiesta. Riprova.
+error-unexpected-failure = { error-command-failed }
+
+    _Il mio dev dice che sul suo PC funziona. Beato il suo PC._
 error-bot-starting = Mi sto ancora avviando. Riprova tra un attimo.
 error-not-registered = Prima collega il tuo account Riot con `/accedi`.
 error-account-unavailable = Questo account non è più disponibile.
 error-riot-auth-temporarily-unavailable = L’autenticazione Riot non è al momento disponibile. Riprova più tardi.
 error-riot-login-expired = La tua sessione Riot è scaduta. Accedi di nuovo con `/accedi`.
 error-riot-services-unavailable = I servizi Riot non sono al momento disponibili. Riprova più tardi.
+
+    _Riot penalizza anche i suoi server quando vanno AFK?_
 
 common-direct-message = Messaggio privato
 common-next = Avanti

@@ -1,11 +1,16 @@
 error-command-quota = 你连续用了太多次命令，请{ $timestamp }再试。
 error-command-failed = 我没能完成这次请求，请再试一次。
+error-unexpected-failure = { error-command-failed }
+
+    _开发者说：“在我电脑上明明能跑啊。”真羡慕那台电脑。_
 error-bot-starting = 我还在启动，稍等一下再试吧。
 error-not-registered = 请先用 `/登录` 关联你的 Riot 账号。
 error-account-unavailable = 此账号已不可用。
 error-riot-auth-temporarily-unavailable = Riot 身份验证当前不可用，请稍后再试。
 error-riot-login-expired = 你的 Riot 登录已过期，请用 `/登录` 重新登录。
 error-riot-services-unavailable = Riot 服务当前不可用，请稍后再试。
+
+    _Riot 会给自家服务器发挂机处罚吗？_
 
 common-direct-message = 私信
 common-next = 下一页

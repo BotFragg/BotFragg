@@ -1,11 +1,16 @@
 error-command-quota = Käytit liian monta komentoa peräkkäin. Yritä uudelleen { $timestamp }.
 error-command-failed = En saanut pyyntöäsi käsiteltyä. Yritä uudelleen.
+error-unexpected-failure = { error-command-failed }
+
+    _Kehittäjäni mukaan tämä toimii hänen koneellaan. Onnekas kone._
 error-bot-starting = Käynnistyn vielä. Kokeile hetken kuluttua uudelleen.
 error-not-registered = Yhdistä ensin Riot-tilisi komennolla `/kirjaudu`.
 error-account-unavailable = Tämä tili ei ole enää käytettävissä.
 error-riot-auth-temporarily-unavailable = Riotin kirjautumispalvelu ei ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen.
 error-riot-login-expired = Riot-istuntosi on vanhentunut. Kirjaudu uudelleen komennolla `/kirjaudu`.
 error-riot-services-unavailable = Riotin palvelut eivät ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen.
+
+    _Saavatko Riotinkin palvelimet AFK-rangaistuksia?_
 
 common-direct-message = Yksityisviesti
 common-next = Seuraava

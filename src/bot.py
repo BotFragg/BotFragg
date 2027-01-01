@@ -62,7 +62,7 @@ def _command_error_embed(
 ) -> discord.Embed:
     """Build the generic, user-safe response shown after an unhandled command error."""
     return discord.Embed(
-        description=translator.text(locale, "error-command-failed"),
+        description=translator.text(locale, "error-unexpected-failure"),
         colour=0xFD4553,
     )
 

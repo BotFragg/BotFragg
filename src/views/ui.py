@@ -180,7 +180,7 @@ async def unexpected_error(
         exc_info=exception,
     )
     try:
-        await error(interaction, "error-command-failed")
+        await error(interaction, "error-unexpected-failure")
     except DISCORD_HTTP_ERRORS:
         log.warning("Could not deliver interaction error response", exc_info=True)
 

@@ -1,11 +1,16 @@
 error-command-quota = Za dużo poleceń naraz. Spróbuj ponownie { $timestamp }.
 error-command-failed = Nie udało mi się wykonać tej prośby. Spróbuj jeszcze raz.
+error-unexpected-failure = { error-command-failed }
+
+    _Mój programista mówi, że u niego działa. Szczęściarz._
 error-bot-starting = Jeszcze się uruchamiam. Spróbuj za chwilę.
 error-not-registered = Najpierw połącz swoje konto Riot za pomocą `/zaloguj`.
 error-account-unavailable = To konto nie jest już dostępne.
 error-riot-auth-temporarily-unavailable = Uwierzytelnianie Riot jest tymczasowo niedostępne. Spróbuj ponownie później.
 error-riot-login-expired = Twoja sesja Riot wygasła. Zaloguj się ponownie przez `/zaloguj`.
 error-riot-services-unavailable = Usługi Riot są obecnie niedostępne. Spróbuj ponownie później.
+
+    _Czy Riot daje też swoim serwerom kary za AFK?_
 
 common-direct-message = Wiadomość prywatna
 common-next = Dalej

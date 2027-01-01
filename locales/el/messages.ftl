@@ -1,11 +1,16 @@
 error-command-quota = Δώσατε πολλές εντολές στη σειρά. Δοκιμάστε ξανά { $timestamp }.
 error-command-failed = Δεν μπόρεσα να ολοκληρώσω το αίτημά σας. Δοκιμάστε ξανά.
+error-unexpected-failure = { error-command-failed }
+
+    _Ο προγραμματιστής μου λέει ότι στον υπολογιστή του δουλεύει. Τυχερός υπολογιστής._
 error-bot-starting = Ακόμα ξεκινάω. Δοκιμάστε ξανά σε λίγο.
 error-not-registered = Συνδέστε πρώτα τον λογαριασμό σας στη Riot με την εντολή `/σύνδεση`.
 error-account-unavailable = Αυτός ο λογαριασμός δεν είναι πλέον διαθέσιμος.
 error-riot-auth-temporarily-unavailable = Η ταυτοποίηση Riot δεν είναι διαθέσιμη αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.
 error-riot-login-expired = Η σύνδεσή σας στη Riot έληξε. Συνδεθείτε ξανά με την εντολή `/σύνδεση`.
 error-riot-services-unavailable = Οι υπηρεσίες Riot δεν είναι διαθέσιμες αυτήν τη στιγμή. Δοκιμάστε ξανά αργότερα.
+
+    _Η Riot δίνει ποινές AFK και στους δικούς της διακομιστές;_
 
 common-direct-message = Προσωπικό μήνυμα
 common-next = Επόμενο

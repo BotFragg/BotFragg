@@ -1,11 +1,16 @@
 error-command-quota = Ai folosit prea multe comenzi la rând. Încearcă din nou { $timestamp }.
 error-command-failed = Nu am putut finaliza cererea. Încearcă din nou.
+error-unexpected-failure = { error-command-failed }
+
+    _Dezvoltatorul meu zice că la el merge. Norocosul._
 error-bot-starting = Încă pornesc. Încearcă din nou în câteva clipe.
 error-not-registered = Mai întâi, conectează-ți contul Riot cu `/conectare`.
 error-account-unavailable = Acest cont nu mai este disponibil.
 error-riot-auth-temporarily-unavailable = Autentificarea Riot nu este disponibilă momentan. Încearcă din nou mai târziu.
 error-riot-login-expired = Sesiunea Riot a expirat. Autentifică-te din nou cu `/conectare`.
 error-riot-services-unavailable = Serviciile Riot nu sunt disponibile momentan. Încearcă din nou mai târziu.
+
+    _Riot își penalizează și propriile servere când sunt AFK?_
 
 common-direct-message = Mesaj direct
 common-next = Următorul

@@ -1,11 +1,16 @@
 error-command-quota = Příliš mnoho příkazů za sebou. Zkus to znovu { $timestamp }.
 error-command-failed = Žádost se mi nepodařilo vyřídit. Zkus to znovu.
+error-unexpected-failure = { error-command-failed }
+
+    _Můj vývojář říká, že u něj to funguje. Ten se má._
 error-bot-starting = Ještě se spouštím. Zkus to za chvíli.
 error-not-registered = Nejdřív propoj svůj účet Riot pomocí `/přihlásit`.
 error-account-unavailable = Tento účet již není dostupný.
 error-riot-auth-temporarily-unavailable = Ověření u Riot je momentálně nedostupné. Zkuste to prosím později.
 error-riot-login-expired = Přihlášení k účtu Riot vypršelo. Přihlas se znovu pomocí `/přihlásit`.
 error-riot-services-unavailable = Služby Riot jsou momentálně nedostupné. Zkuste to prosím později.
+
+    _Dává Riot tresty za AFK i vlastním serverům?_
 
 common-direct-message = Soukromá zpráva
 common-next = Další

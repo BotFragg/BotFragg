@@ -1,11 +1,16 @@
 error-command-quota = Je hebt te veel opdrachten achter elkaar gebruikt. Probeer het { $timestamp } opnieuw.
 error-command-failed = Ik kon je verzoek niet afronden. Probeer het nog eens.
+error-unexpected-failure = { error-command-failed }
+
+    _Mijn ontwikkelaar zegt dat het op zijn pc werkt. Die pc boft maar._
 error-bot-starting = Ik ben nog aan het opstarten. Probeer het zo nog eens.
 error-not-registered = Koppel eerst je Riot-account met `/inloggen`.
 error-account-unavailable = Dit account is niet meer beschikbaar.
 error-riot-auth-temporarily-unavailable = Riot-authenticatie is tijdelijk niet beschikbaar. Probeer het later opnieuw.
 error-riot-login-expired = Je Riot-sessie is verlopen. Log opnieuw in met `/inloggen`.
 error-riot-services-unavailable = Riot-services zijn momenteel niet beschikbaar. Probeer het later opnieuw.
+
+    _Geeft Riot zijn eigen servers ook een straf als ze AFK zijn?_
 
 common-direct-message = Privébericht
 common-next = Volgende

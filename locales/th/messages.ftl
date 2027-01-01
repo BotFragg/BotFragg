@@ -1,11 +1,16 @@
 error-command-quota = คุณใช้คำสั่งติดต่อกันมากเกินไป ลองอีกครั้ง{ $timestamp }
 error-command-failed = ฉันทำตามคำขอนี้ไม่สำเร็จ ลองอีกครั้งนะ
+error-unexpected-failure = { error-command-failed }
+
+    _คนเขียนบอตบอกว่าเครื่องเขาใช้ได้นะ อิจฉาเครื่องนั้นจัง_
 error-bot-starting = ฉันกำลังเริ่มทำงาน รอสักครู่แล้วลองอีกครั้งนะ
 error-not-registered = ใช้ `/เข้าสู่ระบบ` เพื่อเชื่อมบัญชี Riot ก่อนนะ
 error-account-unavailable = บัญชีนี้ไม่พร้อมใช้งานแล้ว
 error-riot-auth-temporarily-unavailable = การยืนยันตัวตนกับ Riot ไม่พร้อมใช้งานในขณะนี้ กรุณาลองอีกครั้งภายหลัง
 error-riot-login-expired = เซสชัน Riot ของคุณหมดอายุแล้ว ใช้ `/เข้าสู่ระบบ` เพื่อเข้าสู่ระบบอีกครั้ง
 error-riot-services-unavailable = บริการของ Riot ไม่พร้อมใช้งานในขณะนี้ กรุณาลองอีกครั้งภายหลัง
+
+    _Riot ลงโทษเซิร์ฟเวอร์ตัวเองเวลา AFK ด้วยไหมนะ?_
 
 common-direct-message = ข้อความส่วนตัว
 common-next = ถัดไป

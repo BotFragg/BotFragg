@@ -1,11 +1,16 @@
 error-command-quota = Art arda çok fazla komut kullandınız. { $timestamp } tekrar deneyin.
 error-command-failed = İsteğinizi yerine getiremedim. Lütfen tekrar deneyin.
+error-unexpected-failure = { error-command-failed }
+
+    _Geliştiricim kendi bilgisayarında çalıştığını söylüyor. Ne şanslı bilgisayar._
 error-bot-starting = Henüz hazır değilim. Birazdan tekrar deneyin.
 error-not-registered = Önce `/giriş-yap` komutuyla Riot hesabınızı bağlayın.
 error-account-unavailable = Bu hesap artık kullanılamıyor.
 error-riot-auth-temporarily-unavailable = Riot kimlik doğrulaması şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.
 error-riot-login-expired = Riot oturumunuz sona erdi. `/giriş-yap` komutuyla tekrar giriş yapın.
 error-riot-services-unavailable = Riot hizmetleri şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.
+
+    _Riot kendi sunucularına da AFK cezası veriyor mu?_
 
 common-direct-message = Özel mesaj
 common-next = Sonraki

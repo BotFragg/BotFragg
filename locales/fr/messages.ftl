@@ -1,11 +1,16 @@
 error-command-quota = Un peu trop de commandes à la fois. Réessaie { $timestamp }.
 error-command-failed = Je n’ai pas pu terminer ta demande. Réessaie, s’il te plaît.
+error-unexpected-failure = { error-command-failed }
+
+    _Mon dev dit que ça marche sur son PC. Il en a de la chance, son PC._
 error-bot-starting = Je suis en train de démarrer. Réessaie dans un instant.
 error-not-registered = Commence par lier ton compte Riot avec `/connexion`.
 error-account-unavailable = Ce compte n’est plus disponible.
 error-riot-auth-temporarily-unavailable = L’authentification Riot est temporairement indisponible. Réessaie plus tard.
 error-riot-login-expired = Ta session Riot a expiré. Reconnecte-toi avec `/connexion`.
 error-riot-services-unavailable = Les services Riot sont actuellement indisponibles. Réessaie plus tard.
+
+    _Riot donne aussi des pénalités AFK à ses propres serveurs ?_
 
 common-direct-message = Message privé
 common-next = Suivant

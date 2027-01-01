@@ -1,11 +1,16 @@
 error-command-quota = You are using BotFragg too quickly. Try again { $timestamp }.
 error-command-failed = I couldn’t finish that request. Please try again.
+error-unexpected-failure = { error-command-failed }
+
+    _My dev says it works on their machine. Lucky machine._
 error-bot-starting = I’m still starting up. Give me a moment and try again.
 error-not-registered = Use `/login` to connect your Riot account first.
 error-account-unavailable = This account is no longer available.
 error-riot-auth-temporarily-unavailable = Riot authentication is currently unavailable. Please try again later.
 error-riot-login-expired = Your Riot session expired. Use `/login` to sign back in.
 error-riot-services-unavailable = Riot services are currently unavailable. Please try again later.
+
+    _Does Riot give its own servers AFK penalties?_
 
 common-direct-message = Direct message
 common-next = Next

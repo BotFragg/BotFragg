@@ -1,11 +1,16 @@
 error-command-quota = Забагато команд поспіль. Спробуйте знову { $timestamp }.
 error-command-failed = Не вдалося виконати запит. Спробуйте ще раз.
+error-unexpected-failure = { error-command-failed }
+
+    _Мій розробник каже, що в нього все працює. Щастить же людям._
 error-bot-starting = Я ще запускаюся. Спробуйте за мить.
 error-not-registered = Спершу прив’яжіть обліковий запис Riot за допомогою `/увійти`.
 error-account-unavailable = Цей акаунт більше недоступний.
 error-riot-auth-temporarily-unavailable = Автентифікація Riot зараз недоступна. Спробуйте пізніше.
 error-riot-login-expired = Сеанс Riot завершився. Увійдіть знову за допомогою `/увійти`.
 error-riot-services-unavailable = Сервіси Riot зараз недоступні. Спробуйте пізніше.
+
+    _А своїм серверам Riot теж виписує штрафи за AFK?_
 
 common-direct-message = Особисте повідомлення
 common-next = Далі

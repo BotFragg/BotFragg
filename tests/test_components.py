@@ -222,7 +222,7 @@ async def test_unhandled_interaction_failure_returns_private_localized_error(
     sent = send.call_args.kwargs
     assert sent["ephemeral"] is True
     assert sent["embed"].description == interaction.client.translator.text(
-        interaction.locale, "error-command-failed"
+        interaction.locale, "error-unexpected-failure"
     )
     assert "Synthetic private database detail" not in sent["embed"].description
     assert any(

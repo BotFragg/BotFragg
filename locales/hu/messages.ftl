@@ -1,11 +1,16 @@
 error-command-quota = Túl sok parancsot adtál ki egymás után. Próbáld újra { $timestamp }.
 error-command-failed = Nem tudtam teljesíteni a kérésedet. Próbáld újra.
+error-unexpected-failure = { error-command-failed }
+
+    _A fejlesztőm szerint nála működik. Jó neki._
 error-bot-starting = Még indulok. Próbáld újra egy kicsit később.
 error-not-registered = Először kapcsold össze a Riot-fiókodat a `/bejelentkezes` paranccsal.
 error-account-unavailable = Ez a fiók már nem érhető el.
 error-riot-auth-temporarily-unavailable = A Riot-hitelesítés átmenetileg nem érhető el. Próbáld újra később.
 error-riot-login-expired = Lejárt a Riot-munkameneted. Jelentkezz be újra a `/bejelentkezes` paranccsal.
 error-riot-services-unavailable = A Riot szolgáltatásai jelenleg nem érhetők el. Próbáld újra később.
+
+    _A Riot a saját szervereinek is oszt AFK-büntetést?_
 
 common-direct-message = Privát üzenet
 common-next = Következő

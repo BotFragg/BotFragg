@@ -1,11 +1,16 @@
 error-command-quota = 명령어를 너무 빠르게 사용했어요. { $timestamp } 다시 시도해 주세요.
 error-command-failed = 요청을 처리하지 못했어요. 다시 시도해 주세요.
+error-unexpected-failure = { error-command-failed }
+
+    _개발자는 자기 컴퓨터에선 잘 된대요. 부럽네요, 그 컴퓨터._
 error-bot-starting = 아직 시작하는 중이에요. 잠시 후 다시 시도해 주세요.
 error-not-registered = 먼저 `/로그인` 명령어로 Riot 계정을 연결해 주세요.
 error-account-unavailable = 이 계정은 더 이상 사용할 수 없습니다.
 error-riot-auth-temporarily-unavailable = 현재 Riot 인증을 사용할 수 없습니다. 나중에 다시 시도해 주세요.
 error-riot-login-expired = Riot 로그인 세션이 만료됐어요. `/로그인` 명령어로 다시 로그인해 주세요.
 error-riot-services-unavailable = 현재 Riot 서비스를 사용할 수 없습니다. 나중에 다시 시도해 주세요.
+
+    _Riot 서버도 자리 비움 페널티를 받나요?_
 
 common-direct-message = 다이렉트 메시지
 common-next = 다음

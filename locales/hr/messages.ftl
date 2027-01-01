@@ -1,11 +1,16 @@
 error-command-quota = Previše naredbi zaredom. Pokušaj ponovno { $timestamp }.
 error-command-failed = Nisam uspio obraditi tvoj zahtjev. Pokušaj ponovno.
+error-unexpected-failure = { error-command-failed }
+
+    _Moj programer kaže da kod njega radi. Blago njemu._
 error-bot-starting = Još se pokrećem. Pokušaj ponovno za trenutak.
 error-not-registered = Najprije poveži svoj Riot račun naredbom `/prijava`.
 error-account-unavailable = Ovaj račun više nije dostupan.
 error-riot-auth-temporarily-unavailable = Riotova autentifikacija trenutačno nije dostupna. Pokušaj ponovno poslije.
 error-riot-login-expired = Tvoja Riot sesija je istekla. Ponovno se prijavi naredbom `/prijava`.
 error-riot-services-unavailable = Riotove usluge trenutačno nisu dostupne. Pokušaj ponovno poslije.
+
+    _Kažnjava li Riot i svoje servere kad su AFK?_
 
 common-direct-message = Privatna poruka
 common-next = Sljedeće

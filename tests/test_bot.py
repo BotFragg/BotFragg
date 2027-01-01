@@ -138,9 +138,11 @@ async def test_unhandled_app_command_error_returns_ephemeral_response() -> None:
         RuntimeError("unexpected"),
     )
 
-    assert interaction.response.sent[0]["embed"].description == _text(
-        "error-command-failed"
-    )
+    sent = interaction.response.sent[0]
+    assert sent["ephemeral"] is True
+    description = sent["embed"].description
+    assert description == _text("error-unexpected-failure")
+    assert description.startswith(_text("error-command-failed") + "\n\n")
 
 
 def _login_tree(quota: CommandQuota) -> BotFraggCommandTree:

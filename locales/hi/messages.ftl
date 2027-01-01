@@ -1,11 +1,16 @@
 error-command-quota = आपने लगातार कई कमांड चलाए हैं। { $timestamp } फिर कोशिश करें।
 error-command-failed = मैं यह अनुरोध पूरा नहीं कर पाया। फिर से कोशिश करें।
+error-unexpected-failure = { error-command-failed }
+
+    _मेरे डेवलपर का कहना है कि उनके PC पर तो चल रहा है। खुशकिस्मत PC है।_
 error-bot-starting = मैं अभी शुरू हो रहा हूँ। थोड़ी देर में फिर कोशिश करें।
 error-not-registered = पहले `/लॉगिन` से अपना Riot खाता जोड़ें।
 error-account-unavailable = यह खाता अब उपलब्ध नहीं है।
 error-riot-auth-temporarily-unavailable = Riot प्रमाणीकरण अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।
 error-riot-login-expired = आपका Riot सेशन खत्म हो गया है। `/लॉगिन` से दोबारा लॉग इन करें।
 error-riot-services-unavailable = Riot सेवाएँ अभी उपलब्ध नहीं हैं। कृपया बाद में पुनः प्रयास करें।
+
+    _क्या Riot अपने सर्वर को भी AFK की पेनल्टी देता है?_
 
 common-direct-message = डायरेक्ट मैसेज
 common-next = अगला
