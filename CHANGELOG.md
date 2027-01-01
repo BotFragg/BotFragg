@@ -1,5 +1,38 @@
 # Changelog
 
+## [2.3.0](https://github.com/BotFragg/BotFragg/compare/v2.2.0...v2.3.0) (2027-01-01)
+
+
+### Added
+
+* **accounts:** switch linked accounts from the accounts dropdown ([42dd1d8](https://github.com/BotFragg/BotFragg/commit/42dd1d871ec90e1a48f40e47b92b3a66406a53b7))
+* **alerts:** group skin matches across accounts in one DM ([8ff01bb](https://github.com/BotFragg/BotFragg/commit/8ff01bb03b4d914a710976c470032216465d4449))
+* **alerts:** show the linked account on each alert in /alerts ([816098c](https://github.com/BotFragg/BotFragg/commit/816098c893f28ca5fb35973317f496be2ea26ff5))
+* **alerts:** target one or all linked accounts with a saved default ([3e78d6c](https://github.com/BotFragg/BotFragg/commit/3e78d6ca4f5f9f90cddf1b41c6373bcead672999))
+* **cli:** add a single-step migration rollback with preview ([5bc2ac8](https://github.com/BotFragg/BotFragg/commit/5bc2ac813ad324f8db8004376d3218303ef6c442))
+* **cli:** expose Tortoise migration generation and application through uv ([aba4e1a](https://github.com/BotFragg/BotFragg/commit/aba4e1aea58e118cf62c7a4a744cf779ca8b04e2))
+* **errors:** add localized punchlines after bot and Riot failures ([4c07e98](https://github.com/BotFragg/BotFragg/commit/4c07e982f1215c1305dc25be40bf76e03939ffa7))
+* **i18n:** add light humor to test DMs and battle pass completion ([dc1527e](https://github.com/BotFragg/BotFragg/commit/dc1527ed8943c93bcfc272f76fabb6479fa43c96))
+* **i18n:** clarify sharing and notification controls ([2a932c1](https://github.com/BotFragg/BotFragg/commit/2a932c171cf5abc1336f8c43e5dc5268dee66cac))
+* **i18n:** clarify sign-in and linked account replies ([7f4a7f7](https://github.com/BotFragg/BotFragg/commit/7f4a7f77b45e2d2166655a094786b22885e7721a))
+* **i18n:** localize donation and voting prompts ([b1f4b1f](https://github.com/BotFragg/BotFragg/commit/b1f4b1fb410cb1d62438aa1f106a1885615ad8ab))
+* **i18n:** localize rate limits and clarify interaction errors ([b581430](https://github.com/BotFragg/BotFragg/commit/b581430f4f9826ef17634fc2aaee96d36bccb345))
+* **i18n:** personalize shop and alert replies across locales ([b4d95da](https://github.com/BotFragg/BotFragg/commit/b4d95da20c798cc421ff97da92911ce400426d1f))
+* **i18n:** translate maintenance and announcement notices for players ([37ef64a](https://github.com/BotFragg/BotFragg/commit/37ef64a1fec0567ffe31992b6fb5ea980dac4b36))
+* **settings:** toggle preferences directly from the settings menu ([c8dfca9](https://github.com/BotFragg/BotFragg/commit/c8dfca999c6e073977adfa4f0e24ece3562b61b9))
+* **shop:** let users disable daily shop DMs from the message ([17442f0](https://github.com/BotFragg/BotFragg/commit/17442f0c75c37b20abe976ac7af631dd71a6c0f3))
+
+
+### Fixed
+
+* **auth:** send one expiry reminder per session and skip expired accounts ([d1b9e5a](https://github.com/BotFragg/BotFragg/commit/d1b9e5ab3b30496c33474acd42e05fbe2cea980e))
+* **i18n:** correct localized command hints and sharing prompts ([d0532e6](https://github.com/BotFragg/BotFragg/commit/d0532e66bf7edce039e7e111f9c875ca9c50c7c7))
+* **i18n:** handle singular and plural cooldowns and profile counts ([be67bd0](https://github.com/BotFragg/BotFragg/commit/be67bd01fd19f47b53f4cbc203d4cf7652ab914a))
+* **i18n:** restore mission and battle pass progress formatting ([9739f02](https://github.com/BotFragg/BotFragg/commit/9739f024bf13e93ba78774001bce398f3fefe765))
+* **logging:** improve console and Discord log output ([0c24425](https://github.com/BotFragg/BotFragg/commit/0c244259907d3d79ec8ad16f1373f0aeab539034))
+* **migrations:** align model defaults and record existing index metadata ([779ed64](https://github.com/BotFragg/BotFragg/commit/779ed64d41d18e45019ea98b0956fc592b3251b5))
+* **shop:** deduplicate observations from fresh daily lookups ([265f0d7](https://github.com/BotFragg/BotFragg/commit/265f0d76e138a211dea895584f603b862f0fa9b8))
+
 ## [2.2.0](https://github.com/BotFragg/BotFragg/compare/v2.1.0...v2.2.0) (2026-12-19)
 
 
