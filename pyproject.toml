@@ -32,6 +32,7 @@ dev = [
 botfragg = "src.main:main"
 makemigrations = "src.database:makemigrations"
 migrate = "src.database:migrate"
+rollback = "src.database:rollback"
 
 [tool.tortoise]
 tortoise_orm = "src.database.TORTOISE_CONFIG"

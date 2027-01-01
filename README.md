@@ -139,6 +139,10 @@ without recording migrations. Only use `uv run migrate models <migration> --fake
 after a backup and verification that the database already matches that migration.
 This records the history through the named migration without running its SQL.
 
+Use `uv run rollback --dry-run` to preview the last applied migration.
+`uv run rollback` undoes **one migration**. Back up first, since reversing a
+migration can drop columns or tables and their data.
+
 ### 3. Deploy with Docker Compose
 
 1. In `.env`, set `APP_ENV=production`, `DISCORD_TOKEN`, `TOKEN_ENCRYPTION_KEY`, and `DATABASE_URL`. The database URL must point to a PostgreSQL instance reachable from the bot container.

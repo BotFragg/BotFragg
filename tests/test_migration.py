@@ -52,6 +52,46 @@ def test_migration_commands_forward_options_and_exit_status(
     )
 
 
+async def test_rollback_undoes_only_the_last_applied_migration(migration_url, capsys):
+    """Check an empty database, preview, two single steps, and reapplication."""
+    apps = TORTOISE_CONFIG["apps"]
+    await Tortoise.init(
+        config={"connections": {"default": migration_url}, "apps": apps}
+    )
+    try:
+        executor = MigrationExecutor(connections.get("default"), apps)
+        history = executor.recorder.applied_migrations
+        await database.rollback_latest(executor, dry_run=False)
+        assert "No migrations" in capsys.readouterr().out
+        await executor.migrate()
+        applied = await history()
+        await database.rollback_latest(executor, dry_run=True)
+        assert applied[-1].name in capsys.readouterr().out
+        assert await history() == applied
+        for count in (1, 2):
+            await database.rollback_latest(executor, dry_run=False)
+            assert await history() == applied[:-count]
+        await executor.migrate()
+        assert await history() == applied
+    finally:
+        await Tortoise.close_connections()
+
+
+async def test_rollback_refuses_a_plan_with_multiple_steps():
+    executor = SimpleNamespace(
+        recorder=SimpleNamespace(
+            applied_migrations=AsyncMock(
+                return_value=[MigrationTarget("models", "latest")]
+            )
+        ),
+        plan=AsyncMock(return_value=[object(), object()]),
+        migrate=AsyncMock(),
+    )
+    with pytest.raises(SystemExit, match="Check migration history"):
+        await database.rollback_latest(executor, dry_run=False)
+    executor.migrate.assert_not_awaited()
+
+
 async def test_migrations_apply_write_delete_and_rollback(migration_url):
     """Exercise the actual migration chain and model constraints on both backends."""
     url = migration_url

@@ -2022,7 +2022,7 @@ Database URL normalization, Tortoise setup, and shard-status persistence.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L32)
+[Source](../src/database.py#L36)
 
 Resolve relative SQLite paths against the repository root.
 
@@ -2030,7 +2030,7 @@ Resolve relative SQLite paths against the repository root.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L44)
+[Source](../src/database.py#L48)
 
 Build the ORM configuration for the supplied application settings.
 
@@ -2038,7 +2038,7 @@ Build the ORM configuration for the supplied application settings.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L63)
+[Source](../src/database.py#L67)
 
 Forward command options and exit status to the Tortoise CLI.
 
@@ -2046,7 +2046,7 @@ Forward command options and exit status to the Tortoise CLI.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L71)
+[Source](../src/database.py#L75)
 
 Generate migrations from changes to the BotFragg models.
 
@@ -2054,15 +2054,31 @@ Generate migrations from changes to the BotFragg models.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L76)
+[Source](../src/database.py#L80)
 
 Apply pending migrations to the configured BotFragg database.
+
+### `def rollback() -> None`
+
+**Scope:** `src/database.py` · `module`
+
+[Source](../src/database.py#L85)
+
+Undo only the last migration applied to the configured database.
+
+### `async def rollback_latest(executor: MigrationExecutor, *, dry_run: bool) -> None`
+
+**Scope:** `src/database.py` · `module`
+
+[Source](../src/database.py#L105)
+
+Verify the plan goes back exactly one step before changing the schema.
 
 ### `async def connect_database(config: Settings, *, generate_schemas: bool = False) -> None`
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L81)
+[Source](../src/database.py#L130)
 
 Initialize Tortoise and optionally create missing development schemas.
 
@@ -2070,7 +2086,7 @@ Initialize Tortoise and optionally create missing development schemas.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L88)
+[Source](../src/database.py#L137)
 
 Run a minimal query against the default database connection.
 
@@ -2078,7 +2094,7 @@ Run a minimal query against the default database connection.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L93)
+[Source](../src/database.py#L142)
 
 Close all Tortoise database connections.
 
@@ -2086,7 +2102,7 @@ Close all Tortoise database connections.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L98)
+[Source](../src/database.py#L147)
 
 Return the saved status-message ID for a channel, if one exists.
 
@@ -2094,7 +2110,7 @@ Return the saved status-message ID for a channel, if one exists.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L104)
+[Source](../src/database.py#L153)
 
 Create or update the status-message reference for a channel.
 

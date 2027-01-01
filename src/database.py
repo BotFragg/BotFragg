@@ -2,8 +2,10 @@
 
 from __future__ import annotations
 
+import argparse
 import asyncio
 import sys
+from typing import cast
 
 from asyncpg.exceptions import (
     AdminShutdownError,
@@ -12,7 +14,9 @@ from asyncpg.exceptions import (
     PostgresConnectionError,
 )
 from tortoise import Tortoise, connections
+from tortoise.context import TortoiseContext
 from tortoise.exceptions import DBConnectionError
+from tortoise.migrations.executor import MigrationExecutor, MigrationTarget
 
 from .config import ROOT, Settings, settings
 from .models import ShardStatusMessage
@@ -76,6 +80,51 @@ def makemigrations() -> int:
 def migrate() -> int:
     """Apply pending migrations to the configured BotFragg database."""
     return _run_tortoise("migrate")
+
+
+def rollback() -> None:
+    """Undo only the last migration applied to the configured database."""
+    parser = argparse.ArgumentParser(
+        prog="uv run rollback", description=rollback.__doc__
+    )
+    parser.add_argument("--dry-run", action="store_true", help="Preview the rollback.")
+    args = parser.parse_args()
+
+    async def run() -> None:
+        """Open the same database used by the migration command."""
+        async with TortoiseContext() as context:
+            await context.init(config=TORTOISE_CONFIG)
+            await ping_database()
+            apps = cast("dict[str, dict]", TORTOISE_CONFIG["apps"])
+            executor = MigrationExecutor(connections.get("default"), apps)
+            await rollback_latest(executor, dry_run=args.dry_run)
+
+    asyncio.run(run())
+
+
+async def rollback_latest(executor: MigrationExecutor, *, dry_run: bool) -> None:
+    """Verify the plan goes back exactly one step before changing the schema."""
+    applied = [
+        key.name
+        for key in await executor.recorder.applied_migrations()
+        if key.app_label == "models"
+    ]
+    if not applied:
+        sys.stdout.write("No migrations to roll back.\n")
+        return
+    # Tortoise keeps the target migration. __first__ removes even the first one.
+    previous = applied[-2] if len(applied) > 1 else "__first__"
+    targets = [MigrationTarget("models", previous)]
+    plan = await executor.plan(targets)
+    if len(plan) != 1 or not plan[0].backward or plan[0].migration.name != applied[-1]:
+        raise SystemExit(
+            "Cannot safely roll back one migration. Check migration history."
+        )
+    if dry_run:
+        sys.stdout.write(f"Would roll back models.{applied[-1]}.\n")
+        return
+    await executor.migrate(targets, direction="backward")
+    sys.stdout.write(f"Rolled back models.{applied[-1]}.\n")
 
 
 async def connect_database(config: Settings, *, generate_schemas: bool = False) -> None:
