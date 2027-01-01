@@ -153,6 +153,7 @@ alerts-empty = Du hast keine aktiven Benachrichtigungen.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle Konten
 setting-alert-all-accounts = Neue Skin-Benachrichtigungen standardmäßig für alle verknüpften Konten erstellen
+settings-toggle-placeholder = Wähle eine Einstellung zum Umschalten
 daily-shop-disable-button = Tägliche Shop-DMs deaktivieren
 daily-shop-disabled = Tägliche Shop-DMs sind deaktiviert. Deine Skin-Benachrichtigungen bleiben unverändert.
 alerts-title = Deine Benachrichtigungen

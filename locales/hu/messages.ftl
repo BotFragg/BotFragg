@@ -153,6 +153,7 @@ alerts-empty = Nincsenek aktív értesítéseid.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Összes fiók
 setting-alert-all-accounts = Alapból minden kapcsolt fiókra kérek új skinértesítéseket
+settings-toggle-placeholder = Válassz egy beállítást a be- vagy kikapcsoláshoz
 daily-shop-disable-button = Napi bolti üzenetek kikapcsolása
 daily-shop-disabled = A napi bolti üzenetek kikapcsolva. A skinekről szóló értesítéseid nem változtak.
 alerts-title = Értesítéseid

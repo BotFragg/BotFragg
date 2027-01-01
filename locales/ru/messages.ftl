@@ -153,6 +153,7 @@ alerts-empty = У вас нет активных оповещений.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Все аккаунты
 setting-alert-all-accounts = По умолчанию создавать новые уведомления о скинах для всех привязанных аккаунтов
+settings-toggle-placeholder = Выбери настройку, чтобы включить или выключить её
 daily-shop-disable-button = Отключить ежедневные сообщения о магазине
 daily-shop-disabled = Ежедневные сообщения о магазине отключены. Настройки уведомлений о скинах не изменились.
 alerts-title = Ваши оповещения

@@ -153,6 +153,7 @@ alerts-empty = 有効なアラートはありません。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = すべてのアカウント
 setting-alert-all-accounts = スキン通知を新規作成するとき、既定ですべての連携アカウントを対象にする
+settings-toggle-placeholder = 切り替える設定を選択
 daily-shop-disable-button = デイリーショップのDMを停止
 daily-shop-disabled = デイリーショップのDMを停止しました。スキンの通知設定は変更されていません。
 alerts-title = アラート一覧

@@ -54,7 +54,7 @@ Riot credentials are encrypted at rest, and you can delete your account data at 
 
 `/alert` uses your selected Riot account by default. Choose an account or
 **All accounts** for a single alert without switching accounts. In
-`/settings set`, you can make **All accounts** the default for new alerts.
+`/settings view`, you can make **All accounts** the default for new alerts.
 This covers the accounts linked when you create the alert. Existing alerts
 stay unchanged and can be managed individually in `/alerts`.
 

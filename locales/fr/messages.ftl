@@ -153,6 +153,7 @@ alerts-empty = Tu n’as aucune alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tous les comptes
 setting-alert-all-accounts = Créer par défaut les nouvelles alertes de skins pour tous les comptes liés
+settings-toggle-placeholder = Choisis un paramètre à activer ou désactiver
 daily-shop-disable-button = Désactiver les MP quotidiens de la boutique
 daily-shop-disabled = Les MP quotidiens de la boutique sont désactivés. Tes alertes de skins restent inchangées.
 alerts-title = Tes alertes

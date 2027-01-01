@@ -153,6 +153,7 @@ alerts-empty = Neturi aktyvių pranešimų.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Visos paskyros
 setting-alert-all-accounts = Pagal numatytuosius nustatymus kurti naujus išvaizdų įspėjimus visoms susietoms paskyroms
+settings-toggle-placeholder = Pasirink nustatymą, kurį nori perjungti
 daily-shop-disable-button = Išjungti kasdienes parduotuvės žinutes
 daily-shop-disabled = Kasdienės parduotuvės žinutės išjungtos. Pranešimai apie išvaizdas nepasikeitė.
 alerts-title = Tavo pranešimai

@@ -153,6 +153,7 @@ alerts-empty = No tienes alertas activas.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Todas las cuentas
 setting-alert-all-accounts = Crear nuevas alertas de skins para todas las cuentas vinculadas de forma predeterminada
+settings-toggle-placeholder = Elige una opción para activarla o desactivarla
 daily-shop-disable-button = Desactivar mensajes diarios de la tienda
 daily-shop-disabled = Se desactivaron los mensajes diarios de la tienda. Tus alertas de skins siguen igual.
 alerts-title = Tus alertas

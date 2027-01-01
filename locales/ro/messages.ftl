@@ -153,6 +153,7 @@ alerts-empty = Nu ai alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Toate conturile
 setting-alert-all-accounts = Creează implicit alerte noi de skinuri pentru toate conturile asociate
+settings-toggle-placeholder = Alege o setare pentru a o activa sau dezactiva
 daily-shop-disable-button = Dezactivează mesajele zilnice despre magazin
 daily-shop-disabled = Mesajele zilnice despre magazin sunt dezactivate. Alertele tale pentru skinuri rămân neschimbate.
 alerts-title = Alertele tale

@@ -153,6 +153,7 @@ alerts-empty = Anda tidak memiliki notifikasi aktif.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Semua akun
 setting-alert-all-accounts = Buat notifikasi skin baru untuk semua akun tertaut secara default
+settings-toggle-placeholder = Pilih pengaturan yang ingin diaktifkan atau dinonaktifkan
 daily-shop-disable-button = Nonaktifkan DM toko harian
 daily-shop-disabled = DM toko harian dinonaktifkan. Notifikasi skin kamu tidak berubah.
 alerts-title = Notifikasi Anda

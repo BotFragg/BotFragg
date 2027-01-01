@@ -153,6 +153,7 @@ alerts-empty = 你当前没有生效中的提醒。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 所有账号
 setting-alert-all-accounts = 默认给所有已关联的账号创建新皮肤提醒
+settings-toggle-placeholder = 选择要开启或关闭的设置
 daily-shop-disable-button = 关闭每日商店私信
 daily-shop-disabled = 已关闭每日商店私信。你的皮肤提醒设置未变。
 alerts-title = 你的提醒

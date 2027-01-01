@@ -153,6 +153,7 @@ alerts-empty = 활성 알림이 없습니다.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 모든 계정
 setting-alert-all-accounts = 기본적으로 연결된 모든 계정에 새 스킨 알림 만들기
+settings-toggle-placeholder = 켜거나 끌 설정을 선택하세요
 daily-shop-disable-button = 일일 상점 DM 끄기
 daily-shop-disabled = 일일 상점 DM을 껐습니다. 스킨 알림 설정은 그대로 유지됩니다.
 alerts-title = 내 알림

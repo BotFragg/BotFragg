@@ -153,6 +153,7 @@ alerts-empty = Nie masz aktywnych alertów.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Wszystkie konta
 setting-alert-all-accounts = Domyślnie twórz nowe powiadomienia o skórkach dla wszystkich połączonych kont
+settings-toggle-placeholder = Wybierz ustawienie do przełączenia
 daily-shop-disable-button = Wyłącz codzienne wiadomości o sklepie
 daily-shop-disabled = Codzienne wiadomości o sklepie są wyłączone. Twoje powiadomienia o skórkach pozostają bez zmian.
 alerts-title = Twoje alerty

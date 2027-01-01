@@ -153,6 +153,7 @@ alerts-empty = Bạn không có cảnh báo nào đang hoạt động.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tất cả tài khoản
 setting-alert-all-accounts = Mặc định tạo thông báo skin mới cho tất cả tài khoản đã liên kết
+settings-toggle-placeholder = Chọn cài đặt để bật hoặc tắt
 daily-shop-disable-button = Tắt tin nhắn cửa hàng hằng ngày
 daily-shop-disabled = Đã tắt tin nhắn cửa hàng hằng ngày. Thông báo về skin của bạn không thay đổi.
 alerts-title = Cảnh báo của bạn

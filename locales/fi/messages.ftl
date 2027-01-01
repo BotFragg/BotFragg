@@ -153,6 +153,7 @@ alerts-empty = Sinulla ei ole aktiivisia hälytyksiä.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Kaikki tilit
 setting-alert-all-accounts = Luo uudet skini-ilmoitukset oletuksena kaikille liitetyille tileille
+settings-toggle-placeholder = Valitse muutettava asetus
 daily-shop-disable-button = Poista päivittäiset kauppaviestit käytöstä
 daily-shop-disabled = Päivittäiset kauppaviestit on poistettu käytöstä. Skini-ilmoituksesi eivät muuttuneet.
 alerts-title = Hälytyksesi

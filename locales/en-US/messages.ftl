@@ -211,6 +211,7 @@ alerts-empty = You have no active alerts.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = All accounts
 setting-alert-all-accounts = Create new skin alerts for all linked accounts by default
+settings-toggle-placeholder = Choose a setting to toggle
 daily-shop-disable-button = Disable daily shop DMs
 daily-shop-disabled = Daily shop DMs are off. Your skin alerts are unchanged.
 alerts-title = Your Alerts

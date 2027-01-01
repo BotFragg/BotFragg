@@ -153,6 +153,7 @@ alerts-empty = Du har inga aktiva aviseringar.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alla konton
 setting-alert-all-accounts = Skapa som standard nya skinaviseringar för alla länkade konton
+settings-toggle-placeholder = Välj en inställning att slå på eller av
 daily-shop-disable-button = Stäng av dagliga butiksmeddelanden
 daily-shop-disabled = Dagliga butiksmeddelanden är avstängda. Dina skinaviseringar är oförändrade.
 alerts-title = Dina aviseringar

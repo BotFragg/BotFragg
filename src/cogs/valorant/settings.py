@@ -11,7 +11,7 @@ from discord.ext import commands
 from ...bot import BotFraggBot
 from ...monitoring import location_label, user_label
 from ...services.accounts import get_user, update_user_preference
-from ...views import OwnedSelect
+from ...views import OwnedSelect, select_custom_id, selected_values
 from ...views.components import without_clicked_button
 from ...views.ui import embed, error, info, localized_embed, translated, view
 
@@ -78,8 +78,14 @@ class SettingsCog(commands.Cog):
         ),
     )
     async def settings_view(self, interaction: discord.Interaction) -> None:
-        """Show the caller's saved preferences in an ephemeral response."""
+        """Open the caller's interactive preferences in a private response."""
         await interaction.response.defer(thinking=True, ephemeral=True)
+        await self._show_settings(interaction, edit=False)
+
+    async def _show_settings(
+        self, interaction: discord.Interaction, *, edit: bool
+    ) -> None:
+        """Show current values and the explicit change each menu item will make."""
         user = await get_user(interaction.user.id)
         if not user:
             await error(interaction, "error-not-registered")
@@ -89,16 +95,34 @@ class SettingsCog(commands.Cog):
             "settings-view-description",
             title_key="settings-view-title",
         )
+        yes = translated(interaction, "common-yes")
+        no = translated(interaction, "common-no")
+        options = []
         for field, (_, label_key) in SETTINGS.items():
-            result.add_field(
-                name=translated(interaction, label_key),
-                value=translated(
-                    interaction,
-                    "common-yes" if getattr(user, field) else "common-no",
-                ),
-                inline=True,
+            label = translated(interaction, label_key)
+            enabled = getattr(user, field)
+            current, new = (yes, no) if enabled else (no, yes)
+            result.add_field(name=label, value=current, inline=True)
+            options.append(
+                discord.SelectOption(
+                    label=label[:100],
+                    description=f"{current} → {new}",
+                    value=f"{field}|{str(not enabled).lower()}",
+                )
             )
-        await interaction.followup.send(embed=result, ephemeral=True)
+        controls = view(
+            OwnedSelect(
+                "setting",
+                user.id,
+                "view",
+                placeholder=translated(interaction, "settings-toggle-placeholder"),
+                options=options,
+            )
+        )
+        if edit:
+            await interaction.edit_original_response(embed=result, view=controls)
+        else:
+            await interaction.followup.send(embed=result, view=controls, ephemeral=True)
 
     @settings_group.command(
         name=app_commands.locale_str("set", key="command-settings-set-name"),
@@ -165,7 +189,14 @@ class SettingsCog(commands.Cog):
     ) -> None:
         """Validate and persist a setting selection, then update its confirmation."""
         await interaction.response.defer()
-        field, value = payload.split("|", 1)
+        refresh = payload.startswith("view|")
+        if refresh:
+            payload = payload.removeprefix("view|")
+            menu = select_custom_id("setting", interaction.user.id, "view")
+            if payload not in selected_values(interaction, menu):
+                await error(interaction, "settings-unknown-setting")
+                return
+        field, _, value = payload.partition("|")
         if field not in SETTINGS or value not in {"true", "false"}:
             await error(interaction, "settings-unknown-setting")
             return
@@ -180,6 +211,9 @@ class SettingsCog(commands.Cog):
             user_label(interaction.user),
             location_label(interaction),
         )
+        if refresh:
+            await self._show_settings(interaction, edit=True)
+            return
         await interaction.edit_original_response(
             embed=embed(
                 translated(

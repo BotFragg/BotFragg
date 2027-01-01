@@ -15,6 +15,7 @@ from src.cogs.valorant.settings import SETTINGS, SettingsCog
 from src.localization import BotFraggTranslator
 from src.services.auth import AuthService
 from src.services.crypto import AuthVault
+from tests.helpers import _localized_bot, _localized_interaction
 
 
 def token(**claims):
@@ -118,6 +119,43 @@ async def test_callback_without_a_code_is_a_localized_failure():
     result = await auth.redeem_callback(101, "http://localhost/redirect")
     assert result.error_key == "login-code-missing"
     assert auth.http.request.await_count == 0
+
+
+async def test_settings_view_toggles_only_the_selected_preference(backend_database):
+    from src.models import User
+
+    owner = await User.create(id=101, daily_shop_enabled=True)
+    handlers = {}
+    cog = SettingsCog(_localized_bot(register_component=handlers.__setitem__))
+    interaction = _localized_interaction(user=NS(id=owner.id))
+    await SettingsCog.settings_view.callback(cog, interaction)
+    sent = interaction.followup.send.await_args.kwargs
+    assert sent["ephemeral"]
+
+    async def choose(controls, value):
+        menu = controls.children[0]
+        assert menu.owner_id == owner.id
+        interaction.message = NS(
+            components=[discord.ActionRow(row) for row in controls.to_components()]
+        )
+        await handlers[menu.action](interaction, f"{menu.payload}|{value}")
+
+    controls = sent["view"]
+    assert "alert_all_accounts|true" in [
+        o.value for o in controls.children[0].item.options
+    ]
+    await choose(controls, "alert_all_accounts|true")
+    assert (await User.get(id=owner.id)).alert_all_accounts
+    updated = interaction.edit_original_response.await_args.kwargs["view"]
+    assert "alert_all_accounts|false" in [
+        o.value for o in updated.children[0].item.options
+    ]
+    await choose(updated, "alert_all_accounts|true")
+    assert interaction.edit_original_response.await_count == 1
+    await choose(updated, "alert_all_accounts|false")
+    current = await User.get(id=owner.id)
+    assert not current.alert_all_accounts and current.daily_shop_enabled
+    assert not current.others_can_view_shop
 
 
 @pytest.mark.usefixtures("database")

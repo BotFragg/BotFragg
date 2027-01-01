@@ -1668,13 +1668,21 @@ Turn off daily shop DMs without changing any saved skin alerts.
 
 [Source](../src/cogs/valorant/settings.py#L80)
 
-Show the caller's saved preferences in an ephemeral response.
+Open the caller's interactive preferences in a private response.
+
+### `async def _show_settings(self, interaction: discord.Interaction, *, edit: bool) -> None`
+
+**Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
+
+[Source](../src/cogs/valorant/settings.py#L85)
+
+Show current values and the explicit change each menu item will make.
 
 ### `async def settings_set(self, interaction: discord.Interaction, setting: app_commands.Choice[str]) -> None`
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L128)
+[Source](../src/cogs/valorant/settings.py#L152)
 
 Present Yes/No options for the caller's selected preference.
 
@@ -1682,7 +1690,7 @@ Present Yes/No options for the caller's selected preference.
 
 **Scope:** `src/cogs/valorant/settings.py` · `SettingsCog`
 
-[Source](../src/cogs/valorant/settings.py#L163)
+[Source](../src/cogs/valorant/settings.py#L187)
 
 Validate and persist a setting selection, then update its confirmation.
 
@@ -1690,7 +1698,7 @@ Validate and persist a setting selection, then update its confirmation.
 
 **Scope:** `src/cogs/valorant/settings.py` · `module`
 
-[Source](../src/cogs/valorant/settings.py#L198)
+[Source](../src/cogs/valorant/settings.py#L232)
 
 Register the user preference commands and selection handler.
 

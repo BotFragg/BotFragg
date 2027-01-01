@@ -153,6 +153,7 @@ alerts-empty = Nemáte žádná aktivní upozornění.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Všechny účty
 setting-alert-all-accounts = Ve výchozím nastavení vytvářet upozornění na skiny pro všechny propojené účty
+settings-toggle-placeholder = Vyber nastavení, které chceš přepnout
 daily-shop-disable-button = Vypnout denní zprávy o obchodě
 daily-shop-disabled = Denní zprávy o obchodě jsou vypnuté. Upozornění na skiny zůstávají beze změny.
 alerts-title = Vaše upozornění

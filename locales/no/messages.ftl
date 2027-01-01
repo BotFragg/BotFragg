@@ -153,6 +153,7 @@ alerts-empty = Du har ingen aktive varsler.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle kontoer
 setting-alert-all-accounts = Opprett nye skinvarsler for alle tilknyttede kontoer som standard
+settings-toggle-placeholder = Velg en innstilling du vil slå av eller på
 daily-shop-disable-button = Slå av daglige butikkmeldinger
 daily-shop-disabled = Daglige butikkmeldinger er slått av. Skinvarslene dine er uendret.
 alerts-title = Varslene dine

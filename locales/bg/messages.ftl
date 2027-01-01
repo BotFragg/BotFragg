@@ -153,6 +153,7 @@ alerts-empty = Нямате активни известия.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Всички акаунти
 setting-alert-all-accounts = По подразбиране създавай известия за скинове за всички свързани акаунти
+settings-toggle-placeholder = Избери настройка за промяна
 daily-shop-disable-button = Спри дневните съобщения за магазина
 daily-shop-disabled = Дневните съобщения за магазина са спрени. Известията ти за скинове остават без промяна.
 alerts-title = Известията ви

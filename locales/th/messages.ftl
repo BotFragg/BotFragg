@@ -153,6 +153,7 @@ alerts-empty = คุณไม่มีการแจ้งเตือนท�
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = ทุกบัญชี
 setting-alert-all-accounts = สร้างการแจ้งเตือนสกินใหม่สำหรับทุกบัญชีที่เชื่อมโยงเป็นค่าเริ่มต้น
+settings-toggle-placeholder = เลือกการตั้งค่าที่ต้องการเปิดหรือปิด
 daily-shop-disable-button = ปิด DM ร้านค้ารายวัน
 daily-shop-disabled = ปิด DM ร้านค้ารายวันแล้ว การแจ้งเตือนสกินของคุณยังเหมือนเดิม
 alerts-title = การแจ้งเตือนของคุณ

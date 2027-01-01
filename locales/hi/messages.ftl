@@ -153,6 +153,7 @@ alerts-empty = आपका कोई सक्रिय अलर्ट नह�
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = सभी खाते
 setting-alert-all-accounts = डिफ़ॉल्ट रूप से सभी लिंक किए गए खातों के लिए नए स्किन अलर्ट बनाएँ
+settings-toggle-placeholder = चालू या बंद करने के लिए एक सेटिंग चुनें
 daily-shop-disable-button = शॉप के रोज़ाना DM बंद करें
 daily-shop-disabled = शॉप के रोज़ाना DM बंद हैं। आपके स्किन अलर्ट में कोई बदलाव नहीं हुआ है।
 alerts-title = आपके अलर्ट

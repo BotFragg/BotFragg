@@ -153,6 +153,7 @@ alerts-empty = 你沒有使用中的通知。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 所有帳號
 setting-alert-all-accounts = 預設為所有已連結的帳號建立新的造型提醒
+settings-toggle-placeholder = 選擇要開啟或關閉的設定
 daily-shop-disable-button = 關閉每日商店私訊
 daily-shop-disabled = 已關閉每日商店私訊。你的造型提醒設定未變更。
 alerts-title = 你的通知

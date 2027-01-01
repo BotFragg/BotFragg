@@ -153,6 +153,7 @@ alerts-empty = Nemaš aktivnih obavijesti.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Svi računi
 setting-alert-all-accounts = Prema zadanim postavkama stvaraj nove obavijesti o skinovima za sve povezane račune
+settings-toggle-placeholder = Odaberi postavku koju želiš uključiti ili isključiti
 daily-shop-disable-button = Isključi dnevne poruke o trgovini
 daily-shop-disabled = Dnevne poruke o trgovini su isključene. Tvoje obavijesti o skinovima ostaju iste.
 alerts-title = Tvoje obavijesti

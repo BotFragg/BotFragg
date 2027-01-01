@@ -153,6 +153,7 @@ alerts-empty = Δεν έχετε ενεργές ειδοποιήσεις.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Όλοι οι λογαριασμοί
 setting-alert-all-accounts = Νέες ειδοποιήσεις για skin σε όλους τους συνδεδεμένους λογαριασμούς από προεπιλογή
+settings-toggle-placeholder = Επίλεξε ρύθμιση για αλλαγή
 daily-shop-disable-button = Διακοπή καθημερινών μηνυμάτων καταστήματος
 daily-shop-disabled = Τα καθημερινά μηνύματα για το κατάστημα απενεργοποιήθηκαν. Οι ειδοποιήσεις σου για skin παραμένουν ως έχουν.
 alerts-title = Οι ειδοποιήσεις σας

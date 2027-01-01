@@ -153,6 +153,7 @@ alerts-empty = Etkin bir uyarınız yok.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tüm hesaplar
 setting-alert-all-accounts = Yeni kaplama bildirimlerini varsayılan olarak tüm bağlı hesaplar için oluştur
+settings-toggle-placeholder = Açmak veya kapatmak istediğin ayarı seç
 daily-shop-disable-button = Günlük mağaza mesajlarını kapat
 daily-shop-disabled = Günlük mağaza mesajları kapatıldı. Kaplama bildirimlerin değişmedi.
 alerts-title = Uyarılarınız

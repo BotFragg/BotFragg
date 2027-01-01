@@ -153,6 +153,7 @@ alerts-empty = Je hebt geen actieve meldingen.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle accounts
 setting-alert-all-accounts = Standaard nieuwe skinmeldingen maken voor alle gekoppelde accounts
+settings-toggle-placeholder = Kies een instelling om aan of uit te zetten
 daily-shop-disable-button = Dagelijkse winkelberichten uitzetten
 daily-shop-disabled = Dagelijkse winkelberichten zijn uitgeschakeld. Je skinmeldingen zijn niet gewijzigd.
 alerts-title = Je meldingen
