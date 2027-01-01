@@ -53,6 +53,7 @@ command-bundles-name = csomagok
 command-bundles-description = Az üzletben jelenleg kiemelt csomagok megtekintése
 command-deletedata-name = adatok-torlese
 command-deletedata-description = BotFragg-adataid végleges törlése
+command-donate-description = Támogasd a BotFragg fejlesztését
 command-help-name = sugo
 command-help-description = A BotFragg elérhető parancsainak megtekintése
 command-links-name = linkek
@@ -131,6 +132,9 @@ help-category-misc = Egyéb
 help-category-valorant = VALORANT
 links-title = 🔗 Linkek
 links-description = Az alábbi gombokkal érheted el a BotFragg forrásait.
+donate-title = 💜 A BotFragg támogatása
+donate-description = A BotFragg ingyenes és nyílt forráskódú. Ha szeretnéd támogatni a fejlesztést, válassz az alábbi lehetőségek közül.
+
 link-invite = BotFragg meghívása
 link-support = Támogatói szerver
 link-vote = Szavazz a BotFraggra

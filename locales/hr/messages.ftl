@@ -53,6 +53,7 @@ command-bundles-name = paketi
 command-bundles-description = Prikaži pakete koji su trenutačno istaknuti u trgovini
 command-deletedata-name = obrisi-podatke
 command-deletedata-description = Trajno izbriši svoje BotFragg podatke
+command-donate-description = Podrži razvoj BotFragga
 command-help-name = pomoc
 command-help-description = Prikaži dostupne BotFragg naredbe
 command-links-name = poveznice
@@ -131,6 +132,9 @@ help-category-misc = Ostalo
 help-category-valorant = VALORANT
 links-title = 🔗 Poveznice
 links-description = Upotrijebi gumbe u nastavku za pristup BotFragg resursima.
+donate-title = 💜 Podrži BotFragg
+donate-description = BotFragg je besplatan i otvorenog koda. Ako želiš podržati razvoj, odaberi jednu od opcija u nastavku.
+
 link-invite = Pozovi BotFragg
 link-support = Poslužitelj za podršku
 link-vote = Glasaj za BotFragg

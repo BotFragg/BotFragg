@@ -53,6 +53,7 @@ command-bundles-name = バンドル
 command-bundles-description = ストアで販売中のバンドルを表示する
 command-deletedata-name = データ削除
 command-deletedata-description = BotFraggのデータを完全に削除する
+command-donate-description = BotFraggの開発を支援する
 command-help-name = ヘルプ
 command-help-description = 利用可能なBotFraggのコマンドを表示する
 command-links-name = リンク
@@ -131,6 +132,9 @@ help-category-misc = その他
 help-category-valorant = VALORANT
 links-title = 🔗 リンク
 links-description = 下のボタンからBotFraggのリソースにアクセスできます。
+donate-title = 💜 BotFraggを応援する
+donate-description = BotFraggは無料のオープンソースプロジェクトです。開発を応援していただける方は、下のボタンから支援方法を選んでください。
+
 link-invite = BotFraggを招待
 link-support = サポートサーバー
 link-vote = BotFraggに投票

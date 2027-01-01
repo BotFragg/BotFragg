@@ -53,6 +53,7 @@ command-bundles-name = pachete
 command-bundles-description = Vezi pachetele aflate în prim-plan în magazin
 command-deletedata-name = șterge-date
 command-deletedata-description = Șterge definitiv datele tale BotFragg
+command-donate-description = Susține dezvoltarea BotFragg
 command-help-name = ajutor
 command-help-description = Vezi comenzile BotFragg disponibile
 command-links-name = linkuri
@@ -131,6 +132,9 @@ help-category-misc = Diverse
 help-category-valorant = VALORANT
 links-title = 🔗 Linkuri
 links-description = Folosește butoanele de mai jos pentru a accesa resursele BotFragg.
+donate-title = 💜 Susține BotFragg
+donate-description = BotFragg este gratuit și are codul sursă deschis. Dacă vrei să susții dezvoltarea, alege una dintre opțiunile de mai jos.
+
 link-invite = Invită BotFragg
 link-support = Server de asistență
 link-vote = Votează pentru BotFragg

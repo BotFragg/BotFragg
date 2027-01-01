@@ -53,6 +53,7 @@ command-bundles-name = balíčky
 command-bundles-description = Zobrazit balíčky aktuálně dostupné v obchodě
 command-deletedata-name = smazat-data
 command-deletedata-description = Trvale smazat vaše data v BotFragg
+command-donate-description = Podpoř vývoj BotFragg
 command-help-name = nápověda
 command-help-description = Zobrazit dostupné příkazy BotFragg
 command-links-name = odkazy
@@ -131,6 +132,9 @@ help-category-misc = Různé
 help-category-valorant = VALORANT
 links-title = 🔗 Odkazy
 links-description = Tlačítky níže otevřete odkazy BotFragg.
+donate-title = 💜 Podpoř BotFragg
+donate-description = BotFragg je zdarma a má otevřený zdrojový kód. Pokud chceš podpořit vývoj, vyber si jednu z možností níže.
+
 link-invite = Pozvat BotFragg
 link-support = Podpůrný server
 link-vote = Hlasovat pro BotFragg

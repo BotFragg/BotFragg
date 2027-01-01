@@ -53,6 +53,7 @@ command-bundles-name = paketler
 command-bundles-description = Mağazada şu anda öne çıkan paketleri görüntüleyin
 command-deletedata-name = verileri-sil
 command-deletedata-description = BotFragg verilerinizi kalıcı olarak silin
+command-donate-description = BotFragg’in geliştirilmesine destek olun
 command-help-name = yardım
 command-help-description = Kullanılabilir BotFragg komutlarını görüntüleyin
 command-links-name = bağlantılar
@@ -131,6 +132,9 @@ help-category-misc = Diğer
 help-category-valorant = VALORANT
 links-title = 🔗 Bağlantılar
 links-description = BotFragg kaynaklarına erişmek için aşağıdaki düğmeleri kullanın.
+donate-title = 💜 BotFragg’e destek olun
+donate-description = BotFragg ücretsiz ve açık kaynaklıdır. Geliştirilmesine destek olmak isterseniz aşağıdaki seçeneklerden birini seçebilirsiniz.
+
 link-invite = BotFragg'ı davet et
 link-support = Destek sunucusu
 link-vote = BotFragg'a oy ver

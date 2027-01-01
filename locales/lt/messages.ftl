@@ -53,6 +53,7 @@ command-bundles-name = rinkiniai
 command-bundles-description = Peržiūrėk parduotuvėje šiuo metu siūlomus rinkinius
 command-deletedata-name = istrinti-duomenis
 command-deletedata-description = Visam laikui ištrink savo „BotFragg“ duomenis
+command-donate-description = Prisidėk prie „BotFragg“ kūrimo
 command-help-name = pagalba
 command-help-description = Peržiūrėk „BotFragg“ komandas
 command-links-name = nuorodos
@@ -131,6 +132,9 @@ help-category-misc = Kita
 help-category-valorant = VALORANT
 links-title = 🔗 Nuorodos
 links-description = Naudok apačioje esančius mygtukus, kad pasiektum „BotFragg“ išteklius.
+donate-title = 💜 Paremk „BotFragg“
+donate-description = „BotFragg“ yra nemokamas atvirojo kodo projektas. Jei nori prisidėti prie jo kūrimo, pasirink vieną iš būdų žemiau.
+
 link-invite = Pakviesti „BotFragg“
 link-support = Pagalbos serveris
 link-vote = Balsuoti už „BotFragg“

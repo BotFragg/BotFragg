@@ -53,6 +53,7 @@ command-bundles-name = 번들
 command-bundles-description = 상점에 현재 등장한 번들을 확인합니다
 command-deletedata-name = 데이터삭제
 command-deletedata-description = BotFragg 데이터를 영구적으로 삭제합니다
+command-donate-description = BotFragg 개발 후원하기
 command-help-name = 도움말
 command-help-description = 사용 가능한 BotFragg 명령어를 확인합니다
 command-links-name = 링크
@@ -131,6 +132,9 @@ help-category-misc = 기타
 help-category-valorant = VALORANT
 links-title = 🔗 링크
 links-description = 아래 버튼을 사용해 BotFragg 리소스에 접속하세요.
+donate-title = 💜 BotFragg 후원하기
+donate-description = BotFragg는 무료 오픈 소스 프로젝트예요. 개발을 후원하고 싶다면 아래에서 방법을 선택해 주세요.
+
 link-invite = BotFragg 초대
 link-support = 지원 서버
 link-vote = BotFragg에 투표

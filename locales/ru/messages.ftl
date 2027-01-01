@@ -53,6 +53,7 @@ command-bundles-name = наборы
 command-bundles-description = Посмотреть наборы, которые сейчас доступны в магазине
 command-deletedata-name = удалить-данные
 command-deletedata-description = Безвозвратно удалить ваши данные BotFragg
+command-donate-description = Поддержать разработку BotFragg
 command-help-name = помощь
 command-help-description = Посмотреть доступные команды BotFragg
 command-links-name = ссылки
@@ -131,6 +132,9 @@ help-category-misc = Разное
 help-category-valorant = VALORANT
 links-title = 🔗 Ссылки
 links-description = Используйте кнопки ниже, чтобы открыть ресурсы BotFragg.
+donate-title = 💜 Поддержать BotFragg
+donate-description = BotFragg — бесплатный проект с открытым исходным кодом. Если хотите помочь с разработкой, выберите способ поддержки ниже.
+
 link-invite = Пригласить BotFragg
 link-support = Сервер поддержки
 link-vote = Проголосовать за BotFragg

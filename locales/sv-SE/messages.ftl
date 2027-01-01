@@ -53,6 +53,7 @@ command-bundles-name = paket
 command-bundles-description = Visa paket som finns i butiken just nu
 command-deletedata-name = radera-data
 command-deletedata-description = Radera dina BotFragg-data permanent
+command-donate-description = Stöd utvecklingen av BotFragg
 command-help-name = hjälp
 command-help-description = Visa tillgängliga BotFragg-kommandon
 command-links-name = länkar
@@ -131,6 +132,9 @@ help-category-misc = Övrigt
 help-category-valorant = VALORANT
 links-title = 🔗 Länkar
 links-description = Använd knapparna nedan för att öppna BotFraggs resurser.
+donate-title = 💜 Stöd BotFragg
+donate-description = BotFragg är gratis och har öppen källkod. Om du vill stödja utvecklingen kan du välja ett alternativ nedan.
+
 link-invite = Bjud in BotFragg
 link-support = Supportserver
 link-vote = Rösta på BotFragg

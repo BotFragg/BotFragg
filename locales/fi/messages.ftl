@@ -53,6 +53,7 @@ command-bundles-name = paketit
 command-bundles-description = Näytä kaupassa tällä hetkellä olevat paketit
 command-deletedata-name = poista-tiedot
 command-deletedata-description = Poista BotFragg-tietosi pysyvästi
+command-donate-description = Tue BotFraggin kehitystä
 command-help-name = ohje
 command-help-description = Näytä saatavilla olevat BotFragg-komennot
 command-links-name = linkit
@@ -131,6 +132,9 @@ help-category-misc = Muut
 help-category-valorant = VALORANT
 links-title = 🔗 Linkit
 links-description = Avaa BotFraggin resurssit alla olevilla painikkeilla.
+donate-title = 💜 Tue BotFraggia
+donate-description = BotFragg on ilmainen ja sen lähdekoodi on avoin. Jos haluat tukea kehitystä, valitse alta sinulle sopiva tapa.
+
 link-invite = Kutsu BotFragg
 link-support = Tukipalvelin
 link-vote = Äänestä BotFraggia

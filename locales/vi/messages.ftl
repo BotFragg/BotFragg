@@ -53,6 +53,7 @@ command-bundles-name = gói
 command-bundles-description = Xem các gói đang được bày bán trong cửa hàng
 command-deletedata-name = xóa-dữ-liệu
 command-deletedata-description = Xóa vĩnh viễn dữ liệu BotFragg của bạn
+command-donate-description = Hỗ trợ phát triển BotFragg
 command-help-name = trợ-giúp
 command-help-description = Xem các lệnh BotFragg hiện có
 command-links-name = liên-kết
@@ -131,6 +132,9 @@ help-category-misc = Khác
 help-category-valorant = VALORANT
 links-title = 🔗 Liên kết
 links-description = Dùng các nút bên dưới để truy cập tài nguyên của BotFragg.
+donate-title = 💜 Ủng hộ BotFragg
+donate-description = BotFragg miễn phí và có mã nguồn mở. Nếu muốn hỗ trợ phát triển, bạn có thể chọn một trong các cách bên dưới.
+
 link-invite = Mời BotFragg
 link-support = Máy chủ hỗ trợ
 link-vote = Bình chọn cho BotFragg

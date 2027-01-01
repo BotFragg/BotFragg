@@ -53,6 +53,7 @@ command-bundles-name = packs
 command-bundles-description = Consulte les packs actuellement à la une dans la boutique
 command-deletedata-name = supprimer-donnees
 command-deletedata-description = Supprime définitivement tes données BotFragg
+command-donate-description = Aide au développement de BotFragg
 command-help-name = aide
 command-help-description = Consulte les commandes BotFragg disponibles
 command-links-name = liens
@@ -131,6 +132,9 @@ help-category-misc = Divers
 help-category-valorant = VALORANT
 links-title = 🔗 Liens
 links-description = Utilise les boutons ci-dessous pour accéder aux ressources de BotFragg.
+donate-title = 💜 Soutenir BotFragg
+donate-description = BotFragg est gratuit et open source. Si tu veux soutenir son développement, choisis l’une des options ci-dessous.
+
 link-invite = Inviter BotFragg
 link-support = Serveur d’assistance
 link-vote = Voter pour BotFragg
@@ -402,8 +406,8 @@ loadout-video-selection-invalid = Cette vidéo n’est plus disponible. Relance 
 
 # top.gg vote
 command-vote-name = vote
-command-vote-description = Votez pour BotFragg sur top.gg
-vote-description = Votez toutes les 12 heures pour aider plus de joueurs à trouver BotFragg.
+command-vote-description = Vote pour BotFragg sur top.gg
+vote-description = Tu peux voter toutes les 12 heures pour faire découvrir BotFragg à d’autres joueurs.
 vote-not-configured = Le vote n'est pas configuré pour ce bot.
 join-vote = Votez pour BotFragg sur top.gg pour aider plus de joueurs à le trouver.
 moderation-unbanned = Tu n’es plus banni de BotFragg.

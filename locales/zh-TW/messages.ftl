@@ -53,6 +53,7 @@ command-bundles-name = 組合包
 command-bundles-description = 查看商店目前精選的組合包
 command-deletedata-name = 刪除資料
 command-deletedata-description = 永久刪除你的 BotFragg 資料
+command-donate-description = 支持 BotFragg 的開發
 command-help-name = 說明
 command-help-description = 查看 BotFragg 可用的指令
 command-links-name = 連結
@@ -131,6 +132,9 @@ help-category-misc = 其他
 help-category-valorant = VALORANT
 links-title = 🔗 連結
 links-description = 使用下方按鈕前往 BotFragg 的相關資源。
+donate-title = 💜 支持 BotFragg
+donate-description = BotFragg 免費且開放原始碼。如果你想支持開發，可以在下方選擇贊助方式。
+
 link-invite = 邀請 BotFragg
 link-support = 支援伺服器
 link-vote = 為 BotFragg 投票

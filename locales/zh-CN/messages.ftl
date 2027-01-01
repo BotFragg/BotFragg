@@ -53,6 +53,7 @@ command-bundles-name = 套装
 command-bundles-description = 查看商店当前上架的套装
 command-deletedata-name = 删除数据
 command-deletedata-description = 永久删除你的 BotFragg 数据
+command-donate-description = 支持 BotFragg 的开发
 command-help-name = 帮助
 command-help-description = 查看可用的 BotFragg 命令
 command-links-name = 链接
@@ -131,6 +132,9 @@ help-category-misc = 其他
 help-category-valorant = VALORANT
 links-title = 🔗 链接
 links-description = 使用下方按钮访问 BotFragg 资源。
+donate-title = 💜 支持 BotFragg
+donate-description = BotFragg 免费且开源。如果你想支持开发，可以在下方选择赞助方式。
+
 link-invite = 邀请 BotFragg
 link-support = 支持服务器
 link-vote = 为 BotFragg 投票

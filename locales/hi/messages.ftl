@@ -53,6 +53,7 @@ command-bundles-name = बंडल्स
 command-bundles-description = स्टोर में अभी फ़ीचर्ड बंडल देखें
 command-deletedata-name = डेटा-मिटाएँ
 command-deletedata-description = अपना BotFragg डेटा स्थायी रूप से हटाएँ
+command-donate-description = BotFragg को बेहतर बनाने में मदद करें
 command-help-name = सहायता
 command-help-description = BotFragg के उपलब्ध कमांड देखें
 command-links-name = लिंक
@@ -131,6 +132,9 @@ help-category-misc = विविध
 help-category-valorant = VALORANT
 links-title = 🔗 लिंक
 links-description = BotFragg संसाधनों तक पहुँचने के लिए नीचे दिए बटनों का उपयोग करें।
+donate-title = 💜 BotFragg का साथ दें
+donate-description = BotFragg मुफ़्त और ओपन सोर्स है। अगर आप इसके विकास में मदद करना चाहते हैं तो नीचे कोई विकल्प चुनें।
+
 link-invite = BotFragg को आमंत्रित करें
 link-support = सहायता सर्वर
 link-vote = BotFragg को वोट दें

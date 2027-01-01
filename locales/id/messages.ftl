@@ -53,6 +53,7 @@ command-bundles-name = paket
 command-bundles-description = Lihat paket yang sedang ditampilkan di toko
 command-deletedata-name = hapus-data
 command-deletedata-description = Hapus data BotFragg Anda secara permanen
+command-donate-description = Dukung pengembangan BotFragg
 command-help-name = bantuan
 command-help-description = Lihat perintah BotFragg yang tersedia
 command-links-name = tautan
@@ -131,6 +132,9 @@ help-category-misc = Lain-lain
 help-category-valorant = VALORANT
 links-title = 🔗 Tautan
 links-description = Gunakan tombol di bawah untuk membuka sumber daya BotFragg.
+donate-title = 💜 Dukung BotFragg
+donate-description = BotFragg gratis dan bersumber terbuka. Kalau ingin membantu pengembangannya, pilih salah satu cara di bawah ini.
+
 link-invite = Undang BotFragg
 link-support = Server bantuan
 link-vote = Beri suara untuk BotFragg

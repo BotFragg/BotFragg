@@ -53,6 +53,7 @@ command-bundles-name = pakiety
 command-bundles-description = Wyświetl pakiety dostępne obecnie w sklepie
 command-deletedata-name = usun-dane
 command-deletedata-description = Trwale usuń swoje dane z BotFragg
+command-donate-description = Wesprzyj rozwój BotFragg
 command-help-name = pomoc
 command-help-description = Wyświetl dostępne polecenia BotFragg
 command-links-name = linki
@@ -131,6 +132,9 @@ help-category-misc = Różne
 help-category-valorant = VALORANT
 links-title = 🔗 Linki
 links-description = Użyj przycisków poniżej, aby otworzyć zasoby BotFragg.
+donate-title = 💜 Wesprzyj BotFragg
+donate-description = BotFragg jest darmowy i ma otwarty kod źródłowy. Jeśli chcesz wesprzeć jego rozwój, wybierz jedną z opcji poniżej.
+
 link-invite = Zaproś BotFragg
 link-support = Serwer pomocy
 link-vote = Zagłosuj na BotFragg
