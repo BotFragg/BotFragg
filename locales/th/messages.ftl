@@ -343,7 +343,7 @@ crosshair-share-success = แชร์เป้าเล็งแล้ว
 crosshair-share-cancelled = ยกเลิกการแชร์แล้ว
 crosshair-share-guild-only = แชร์เป้าเล็งได้เฉพาะในช่องของเซิร์ฟเวอร์เท่านั้น
 crosshair-share-no-permission = BotFragg ไม่สามารถโพสต์รูปภาพในช่องนี้ได้
-crosshair-share-cooldown = รอ { $seconds } วินาทีก่อนแชร์อีกครั้ง
+crosshair-share-cooldown = คุณแชร์อีกครั้งได้ในอีก { $seconds } วินาที
 crosshair-share-failed = ไม่สามารถแชร์เป้าเล็งได้
 
 command-profile-name = โปรไฟล์
@@ -366,7 +366,7 @@ profile-user-not-sharing = ผู้ใช้รายนั้นไม่ไ�
 profile-user-login-expired = ผู้ใช้รายนั้นต้องลงชื่อเข้าใช้ Riot อีกครั้ง
 profile-user-not-registered = ผู้ใช้รายนั้นยังไม่ได้เชื่อมโยงบัญชี Riot
 setting-share-profile = อนุญาตให้ผู้อื่นดูโปรไฟล์ของคุณด้วย `/โปรไฟล์`
-profile-cooldown = รอ { $seconds } วินาทีก่อนดูโปรไฟล์อื่น
+profile-cooldown = คุณดูโปรไฟล์อื่นได้ในอีก { $seconds } วินาที
 
 command-loadout-name = ชุดอุปกรณ์
 command-loadout-description = ดูสกิน VALORANT ที่คุณติดตั้งอยู่

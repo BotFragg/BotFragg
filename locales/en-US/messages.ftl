@@ -395,7 +395,10 @@ crosshair-title = Crosshair — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Choose a crosshair profile
 crosshair-current-profile = Current profile
-crosshair-more-profiles = { $count } more profiles are not shown
+crosshair-more-profiles = { $count ->
+    [one] 1 more profile isn’t shown
+    *[other] { $count } more profiles aren’t shown
+}
 crosshair-unavailable = Your crosshair settings could not be loaded. Try again later.
 
 crosshair-share-button = Share
@@ -407,7 +410,10 @@ crosshair-share-success = Crosshair shared.
 crosshair-share-cancelled = Share cancelled.
 crosshair-share-guild-only = Crosshairs can only be shared in a server channel.
 crosshair-share-no-permission = BotFragg cannot post images in this channel.
-crosshair-share-cooldown = Wait { $seconds } seconds before sharing again.
+crosshair-share-cooldown = { $seconds ->
+    [one] You can share again in { $seconds } second.
+    *[other] You can share again in { $seconds } seconds.
+}
 crosshair-share-failed = The crosshair could not be shared.
 crosshair-public-footer = Shared by { $user }
 
@@ -431,7 +437,10 @@ profile-user-not-sharing = That user does not share their profile.
 profile-user-login-expired = That user needs to sign in to Riot again.
 profile-user-not-registered = That user has not linked a Riot account.
 setting-share-profile = Allow others to view your profile with `/profile`
-profile-cooldown = Wait { $seconds } seconds before viewing another profile.
+profile-cooldown = { $seconds ->
+    [one] Wait { $seconds } second before checking another profile.
+    *[other] Wait { $seconds } seconds before checking another profile.
+}
 
 command-loadout-name = loadout
 command-loadout-description = View your equipped VALORANT skins

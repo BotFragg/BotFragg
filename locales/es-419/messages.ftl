@@ -335,7 +335,10 @@ crosshair-title = Mira — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Elige un perfil de mira
 crosshair-current-profile = Perfil actual
-crosshair-more-profiles = No se muestran { $count } perfiles más
+crosshair-more-profiles = { $count ->
+    [one] No se muestra 1 perfil más
+    *[other] No se muestran { $count } perfiles más
+}
 crosshair-unavailable = No se pudo cargar la configuración de la mira. Inténtalo más tarde.
 crosshair-share-button = Compartir
 crosshair-refresh-button = Actualizar
@@ -346,7 +349,10 @@ crosshair-share-success = Mira compartida.
 crosshair-share-cancelled = Compartir cancelado.
 crosshair-share-guild-only = Las miras solo se pueden compartir en un canal de servidor.
 crosshair-share-no-permission = BotFragg no puede publicar imágenes en este canal.
-crosshair-share-cooldown = Espera { $seconds } segundos antes de volver a compartir.
+crosshair-share-cooldown = { $seconds ->
+    [one] Podrás volver a compartir en { $seconds } segundo.
+    *[other] Podrás volver a compartir en { $seconds } segundos.
+}
 crosshair-share-failed = No se pudo compartir la mira.
 
 command-profile-name = perfil
@@ -369,7 +375,10 @@ profile-user-not-sharing = Ese usuario no comparte su perfil.
 profile-user-login-expired = Ese usuario debe iniciar sesión en Riot de nuevo.
 profile-user-not-registered = Ese usuario no ha vinculado una cuenta de Riot.
 setting-share-profile = Permitir que otros vean tu perfil con `/perfil`
-profile-cooldown = Espera { $seconds } segundos antes de ver otro perfil.
+profile-cooldown = { $seconds ->
+    [one] Podrás ver otro perfil en { $seconds } segundo.
+    *[other] Podrás ver otro perfil en { $seconds } segundos.
+}
 
 command-loadout-name = equipamiento
 command-loadout-description = Muestra tus skins equipadas de VALORANT

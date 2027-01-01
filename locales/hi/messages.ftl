@@ -335,7 +335,10 @@ crosshair-title = क्रॉसहेयर — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = क्रॉसहेयर प्रोफ़ाइल चुनें
 crosshair-current-profile = वर्तमान प्रोफ़ाइल
-crosshair-more-profiles = { $count } और प्रोफ़ाइलें नहीं दिखाई गई हैं
+crosshair-more-profiles = { $count ->
+    [one] 1 और प्रोफ़ाइल नहीं दिख रही है
+    *[other] { $count } और प्रोफ़ाइलें नहीं दिख रही हैं
+}
 crosshair-unavailable = आपकी क्रॉसहेयर सेटिंग्स लोड नहीं की जा सकीं। बाद में पुनः प्रयास करें।
 
 crosshair-share-button = साझा करें
@@ -347,7 +350,7 @@ crosshair-share-success = क्रॉसहेयर साझा किया 
 crosshair-share-cancelled = साझा करना रद्द किया गया।
 crosshair-share-guild-only = क्रॉसहेयर केवल सर्वर चैनल में ही साझा किए जा सकते हैं।
 crosshair-share-no-permission = BotFragg इस चैनल में इमेज पोस्ट नहीं कर सकता।
-crosshair-share-cooldown = दोबारा साझा करने से पहले { $seconds } सेकंड प्रतीक्षा करें।
+crosshair-share-cooldown = आप { $seconds } सेकंड बाद फिर से शेयर कर सकते हैं।
 crosshair-share-failed = क्रॉसहेयर साझा नहीं किया जा सका।
 
 command-profile-name = प्रोफ़ाइल
@@ -370,7 +373,7 @@ profile-user-not-sharing = वह यूज़र अपनी प्रोफ�
 profile-user-login-expired = उस यूज़र को फिर से Riot में साइन इन करना होगा।
 profile-user-not-registered = उस यूज़र ने Riot खाता नहीं जोड़ा है।
 setting-share-profile = दूसरों को `/प्रोफ़ाइल` से आपकी प्रोफ़ाइल देखने दें
-profile-cooldown = दूसरी प्रोफ़ाइल देखने से पहले { $seconds } सेकंड प्रतीक्षा करें।
+profile-cooldown = आप { $seconds } सेकंड बाद दूसरी प्रोफ़ाइल देख सकते हैं।
 
 command-loadout-name = लोडआउट
 command-loadout-description = अपनी लैस VALORANT स्किन देखें

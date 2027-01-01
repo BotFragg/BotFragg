@@ -343,7 +343,11 @@ crosshair-title = Taikiklis — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Pasirink taikiklio profilį
 crosshair-current-profile = Dabartinis profilis
-crosshair-more-profiles = Dar { $count } profiliai nerodomi
+crosshair-more-profiles = { $count ->
+    [one] Dar { $count } profilis nerodomas
+    [few] Dar { $count } profiliai nerodomi
+    *[other] Dar { $count } profilių nerodoma
+}
 crosshair-unavailable = Taikiklio nustatymų įkelti nepavyko. Bandyk vėliau.
 crosshair-share-button = Bendrinti
 crosshair-refresh-button = Atnaujinti
@@ -354,7 +358,10 @@ crosshair-share-success = Taikiklis bendrinamas.
 crosshair-share-cancelled = Bendrinimas atšauktas.
 crosshair-share-guild-only = Taikiklius galima bendrinti tik serverio kanale.
 crosshair-share-no-permission = BotFragg negali skelbti paveikslėlių šiame kanale.
-crosshair-share-cooldown = Palauk { $seconds } sek. prieš bendrindamas vėl.
+crosshair-share-cooldown = { $seconds ->
+    [one] Vėl galėsi bendrinti po { $seconds } sekundės.
+    *[other] Vėl galėsi bendrinti po { $seconds } sekundžių.
+}
 crosshair-share-failed = Taikiklio bendrinti nepavyko.
 
 command-profile-name = profilis
@@ -377,7 +384,10 @@ profile-user-not-sharing = Šis naudotojas nesidalija savo profiliu.
 profile-user-login-expired = Tas naudotojas turi iš naujo prisijungti prie Riot.
 profile-user-not-registered = Šis naudotojas neprisijungė Riot paskyros.
 setting-share-profile = Leisti kitiems matyti tavo profilį su `/profilis`
-profile-cooldown = Palauk { $seconds } sekundžių prieš peržiūrėdamas kitą profilį.
+profile-cooldown = { $seconds ->
+    [one] Kitą profilį galėsi peržiūrėti po { $seconds } sekundės.
+    *[other] Kitą profilį galėsi peržiūrėti po { $seconds } sekundžių.
+}
 
 command-loadout-name = įranga
 command-loadout-description = Rodo tavo naudojamus VALORANT skinus

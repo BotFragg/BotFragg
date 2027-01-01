@@ -346,7 +346,7 @@ crosshair-share-success = Célkereszt megosztva.
 crosshair-share-cancelled = Megosztás megszakítva.
 crosshair-share-guild-only = Célkeresztet csak szervercsatornán lehet megosztani.
 crosshair-share-no-permission = A BotFragg nem tud képeket közzétenni ezen a csatornán.
-crosshair-share-cooldown = Várj { $seconds } másodpercet a következő megosztás előtt.
+crosshair-share-cooldown = { $seconds } másodperc múlva újra megoszthatod a célkeresztet.
 crosshair-share-failed = A célkeresztet nem sikerült megosztani.
 
 command-profile-name = profil
@@ -369,7 +369,7 @@ profile-user-not-sharing = Ez a felhasználó nem osztja meg a profilját.
 profile-user-login-expired = Ennek a felhasználónak újra be kell jelentkeznie a Riotba.
 profile-user-not-registered = Ez a felhasználó nem kapcsolt Riot-fiókot.
 setting-share-profile = Mások is megtekinthessék a profilodat a `/profil` paranccsal
-profile-cooldown = Várj { $seconds } másodpercet, mielőtt más profilját megnézed.
+profile-cooldown = { $seconds } másodperc múlva megnézhetsz egy másik profilt.
 
 command-loadout-name = felszerelés
 command-loadout-description = Megmutatja a felszerelt VALORANT-skinjeidet

@@ -343,7 +343,7 @@ crosshair-share-success = 准星已分享。
 crosshair-share-cancelled = 已取消分享。
 crosshair-share-guild-only = 准星只能在服务器频道中分享。
 crosshair-share-no-permission = BotFragg 无法在此频道发布图片。
-crosshair-share-cooldown = 请等待 { $seconds } 秒后再分享。
+crosshair-share-cooldown = { $seconds } 秒后就可以再次分享了。
 crosshair-share-failed = 无法分享准星。
 
 command-profile-name = 个人资料
@@ -366,7 +366,7 @@ profile-user-not-sharing = 该用户未共享其个人资料。
 profile-user-login-expired = 该用户需要重新登录 Riot。
 profile-user-not-registered = 该用户尚未关联 Riot 账号。
 setting-share-profile = 允许他人通过 `/个人资料` 查看你的资料
-profile-cooldown = 请等待 { $seconds } 秒后再查看其他用户的资料。
+profile-cooldown = { $seconds } 秒后就可以查看其他人的资料了。
 
 command-loadout-name = 配装
 command-loadout-description = 查看你已装备的 VALORANT 皮肤

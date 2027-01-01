@@ -335,7 +335,10 @@ crosshair-title = Tähtäin — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Valitse tähtäinprofiili
 crosshair-current-profile = Nykyinen profiili
-crosshair-more-profiles = { $count } muuta profiilia ei näytetä
+crosshair-more-profiles = { $count ->
+    [one] 1 muu profiili ei näy
+    *[other] { $count } muuta profiilia ei näy
+}
 crosshair-unavailable = Tähtäinasetuksia ei voitu ladata. Yritä myöhemmin uudelleen.
 crosshair-share-button = Jaa
 crosshair-refresh-button = Päivitä
@@ -346,7 +349,7 @@ crosshair-share-success = Tähtäin jaettu.
 crosshair-share-cancelled = Jakaminen peruutettu.
 crosshair-share-guild-only = Tähtäimiä voi jakaa vain palvelimen kanavalla.
 crosshair-share-no-permission = BotFragg ei voi julkaista kuvia tällä kanavalla.
-crosshair-share-cooldown = Odota { $seconds } sekuntia ennen uutta jakoa.
+crosshair-share-cooldown = Voit jakaa uudelleen { $seconds } sekunnin kuluttua.
 crosshair-share-failed = Tähtäintä ei voitu jakaa.
 
 command-profile-name = profiili
@@ -369,7 +372,7 @@ profile-user-not-sharing = Tämä käyttäjä ei jaa profiiliaan.
 profile-user-login-expired = Kyseisen käyttäjän täytyy kirjautua Riotiin uudelleen.
 profile-user-not-registered = Tämä käyttäjä ei ole yhdistänyt Riot-tiliä.
 setting-share-profile = Salli muiden nähdä profiilisi komennolla `/profiili`
-profile-cooldown = Odota { $seconds } sekuntia ennen toisen profiilin katsomista.
+profile-cooldown = Voit katsoa toista profiilia { $seconds } sekunnin kuluttua.
 
 command-loadout-name = varustus
 command-loadout-description = Näytä varustetut VALORANT-skinit

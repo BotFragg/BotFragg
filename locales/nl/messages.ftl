@@ -335,7 +335,10 @@ crosshair-title = Crosshair — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Kies een crosshair-profiel
 crosshair-current-profile = Huidig profiel
-crosshair-more-profiles = { $count } andere profielen worden niet getoond
+crosshair-more-profiles = { $count ->
+    [one] 1 ander profiel wordt niet getoond
+    *[other] { $count } andere profielen worden niet getoond
+}
 crosshair-unavailable = Je crosshair-instellingen konden niet worden geladen. Probeer het later opnieuw.
 crosshair-share-button = Delen
 crosshair-refresh-button = Vernieuwen
@@ -346,7 +349,10 @@ crosshair-share-success = Crosshair gedeeld.
 crosshair-share-cancelled = Delen geannuleerd.
 crosshair-share-guild-only = Crosshairs kunnen alleen in een serverkanaal worden gedeeld.
 crosshair-share-no-permission = BotFragg kan geen afbeeldingen in dit kanaal plaatsen.
-crosshair-share-cooldown = Wacht { $seconds } seconden voordat je opnieuw deelt.
+crosshair-share-cooldown = { $seconds ->
+    [one] Je kunt over { $seconds } seconde opnieuw delen.
+    *[other] Je kunt over { $seconds } seconden opnieuw delen.
+}
 crosshair-share-failed = De crosshair kon niet worden gedeeld.
 
 command-profile-name = profiel
@@ -369,7 +375,10 @@ profile-user-not-sharing = Die gebruiker deelt het profiel niet.
 profile-user-login-expired = Die gebruiker moet zich opnieuw bij Riot aanmelden.
 profile-user-not-registered = Die gebruiker heeft geen Riot-account gekoppeld.
 setting-share-profile = Sta anderen toe je profiel te bekijken met `/profiel`
-profile-cooldown = Wacht { $seconds } seconden voordat je een ander profiel bekijkt.
+profile-cooldown = { $seconds ->
+    [one] Je kunt over { $seconds } seconde een ander profiel bekijken.
+    *[other] Je kunt over { $seconds } seconden een ander profiel bekijken.
+}
 
 command-loadout-name = uitrusting
 command-loadout-description = Toont je uitgeruste VALORANT-skins

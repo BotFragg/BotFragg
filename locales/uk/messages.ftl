@@ -343,7 +343,11 @@ crosshair-title = Приціл — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Виберіть профіль прицілу
 crosshair-current-profile = Поточний профіль
-crosshair-more-profiles = Не показано профілів: { $count }
+crosshair-more-profiles = { $count ->
+    [one] Не показано ще { $count } профіль
+    [few] Не показано ще { $count } профілі
+    *[other] Не показано ще { $count } профілів
+}
 crosshair-unavailable = Не вдалося завантажити ваші налаштування прицілу. Спробуйте пізніше.
 
 crosshair-share-button = Поділитися
@@ -355,7 +359,11 @@ crosshair-share-success = Приціл опубліковано.
 crosshair-share-cancelled = Публікацію скасовано.
 crosshair-share-guild-only = Прицілами можна поділитися лише в каналі сервера.
 crosshair-share-no-permission = BotFragg не може публікувати зображення в цьому каналі.
-crosshair-share-cooldown = Зачекайте { $seconds } сек. перед повторним поширенням.
+crosshair-share-cooldown = { $seconds ->
+    [one] Знову поділитися прицілом можна через { $seconds } секунду.
+    [few] Знову поділитися прицілом можна через { $seconds } секунди.
+    *[other] Знову поділитися прицілом можна через { $seconds } секунд.
+}
 crosshair-share-failed = Не вдалося поділитися прицілом.
 
 command-profile-name = профіль
@@ -378,7 +386,11 @@ profile-user-not-sharing = Цей користувач не ділиться с�
 profile-user-login-expired = Цьому користувачеві потрібно знову ввійти в Riot.
 profile-user-not-registered = Цей користувач не пов'язав акаунт Riot.
 setting-share-profile = Дозволити іншим переглядати ваш профіль через `/профіль`
-profile-cooldown = Зачекайте { $seconds } сек. перед переглядом іншого профілю.
+profile-cooldown = { $seconds ->
+    [one] Інший профіль можна переглянути через { $seconds } секунду.
+    [few] Інший профіль можна переглянути через { $seconds } секунди.
+    *[other] Інший профіль можна переглянути через { $seconds } секунд.
+}
 
 command-loadout-name = екіпірування
 command-loadout-description = Перегляньте свої екіпіровані скіни VALORANT

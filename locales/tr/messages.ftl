@@ -342,7 +342,7 @@ crosshair-share-success = Nişangah paylaşıldı.
 crosshair-share-cancelled = Paylaşım iptal edildi.
 crosshair-share-guild-only = Nişangahlar yalnızca sunucu kanalında paylaşılabilir.
 crosshair-share-no-permission = BotFragg bu kanalda görsel yayınlayamaz.
-crosshair-share-cooldown = Tekrar paylaşmadan önce { $seconds } saniye bekle.
+crosshair-share-cooldown = { $seconds } saniye sonra tekrar paylaşabilirsiniz.
 crosshair-share-failed = Nişangah paylaşılamadı.
 
 command-profile-name = profil
@@ -365,7 +365,7 @@ profile-user-not-sharing = Bu kullanıcı profilini paylaşmıyor.
 profile-user-login-expired = Bu kullanıcının Riot'a yeniden giriş yapması gerekiyor.
 profile-user-not-registered = Bu kullanıcı bir Riot hesabı bağlamamış.
 setting-share-profile = Başkalarının `/profil` ile profilini görmesine izin ver
-profile-cooldown = Başka bir profili görüntülemeden önce { $seconds } saniye bekle.
+profile-cooldown = { $seconds } saniye sonra başka bir profile bakabilirsiniz.
 
 command-loadout-name = ekipman
 command-loadout-description = Kuşandığın VALORANT kaplamalarını gösterir

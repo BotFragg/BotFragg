@@ -343,7 +343,11 @@ crosshair-title = Прицел — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Выберите профиль прицела
 crosshair-current-profile = Текущий профиль
-crosshair-more-profiles = Ещё { $count } профилей не показаны
+crosshair-more-profiles = { $count ->
+    [one] Не показан ещё { $count } профиль
+    [few] Не показаны ещё { $count } профиля
+    *[other] Не показано ещё { $count } профилей
+}
 crosshair-unavailable = Не удалось загрузить настройки прицела. Попробуйте позже.
 crosshair-share-button = Поделиться
 crosshair-refresh-button = Обновить
@@ -354,7 +358,11 @@ crosshair-share-success = Прицел опубликован.
 crosshair-share-cancelled = Публикация отменена.
 crosshair-share-guild-only = Прицелами можно делиться только в канале сервера.
 crosshair-share-no-permission = BotFragg не может публиковать изображения в этом канале.
-crosshair-share-cooldown = Подождите { $seconds } секунд перед повторной публикацией.
+crosshair-share-cooldown = { $seconds ->
+    [one] Поделиться прицелом снова можно через { $seconds } секунду.
+    [few] Поделиться прицелом снова можно через { $seconds } секунды.
+    *[other] Поделиться прицелом снова можно через { $seconds } секунд.
+}
 crosshair-share-failed = Не удалось поделиться прицелом.
 
 command-profile-name = профиль
@@ -377,7 +385,11 @@ profile-user-not-sharing = Этот пользователь не делится
 profile-user-login-expired = Этому пользователю нужно снова войти в Riot.
 profile-user-not-registered = Этот пользователь не привязал аккаунт Riot.
 setting-share-profile = Разрешить другим смотреть ваш профиль через `/профиль`
-profile-cooldown = Подождите { $seconds } секунд, прежде чем смотреть другой профиль.
+profile-cooldown = { $seconds ->
+    [one] Посмотреть другой профиль можно через { $seconds } секунду.
+    [few] Посмотреть другой профиль можно через { $seconds } секунды.
+    *[other] Посмотреть другой профиль можно через { $seconds } секунд.
+}
 
 command-loadout-name = снаряжение
 command-loadout-description = Показывает ваши надетые скины VALORANT

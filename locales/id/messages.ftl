@@ -345,7 +345,7 @@ crosshair-share-success = Crosshair dibagikan.
 crosshair-share-cancelled = Berbagi dibatalkan.
 crosshair-share-guild-only = Crosshair hanya dapat dibagikan di kanal server.
 crosshair-share-no-permission = BotFragg tidak dapat memposting gambar di kanal ini.
-crosshair-share-cooldown = Tunggu { $seconds } detik sebelum membagikan lagi.
+crosshair-share-cooldown = Anda bisa berbagi lagi dalam { $seconds } detik.
 crosshair-share-failed = Crosshair tidak dapat dibagikan.
 
 command-profile-name = profil
@@ -368,7 +368,7 @@ profile-user-not-sharing = Pengguna tersebut tidak membagikan profilnya.
 profile-user-login-expired = Pengguna tersebut harus masuk ke Riot lagi.
 profile-user-not-registered = Pengguna tersebut belum menautkan akun Riot.
 setting-share-profile = Izinkan orang lain melihat profilmu dengan `/profil`
-profile-cooldown = Tunggu { $seconds } detik sebelum melihat profil lain.
+profile-cooldown = Anda bisa melihat profil lain dalam { $seconds } detik.
 
 command-loadout-name = perlengkapan
 command-loadout-description = Menampilkan skin VALORANT yang kamu pakai

@@ -343,7 +343,10 @@ crosshair-title = Celownik — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Wybierz profil celownika
 crosshair-current-profile = Bieżący profil
-crosshair-more-profiles = Nie pokazano { $count } kolejnych profili
+crosshair-more-profiles = { $count ->
+    [one] Nie widać jeszcze { $count } profilu
+    *[other] Nie widać jeszcze { $count } profili
+}
 crosshair-unavailable = Nie udało się wczytać ustawień celownika. Spróbuj ponownie później.
 crosshair-share-button = Udostępnij
 crosshair-refresh-button = Odśwież
@@ -354,7 +357,11 @@ crosshair-share-success = Celownik udostępniony.
 crosshair-share-cancelled = Anulowano udostępnianie.
 crosshair-share-guild-only = Celowniki można udostępniać tylko na kanale serwera.
 crosshair-share-no-permission = BotFragg nie może publikować obrazów na tym kanale.
-crosshair-share-cooldown = Odczekaj { $seconds } sekund przed kolejnym udostępnieniem.
+crosshair-share-cooldown = { $seconds ->
+    [one] Możesz ponownie udostępnić celownik za { $seconds } sekundę.
+    [few] Możesz ponownie udostępnić celownik za { $seconds } sekundy.
+    *[other] Możesz ponownie udostępnić celownik za { $seconds } sekund.
+}
 crosshair-share-failed = Nie udało się udostępnić celownika.
 
 command-profile-name = profil
@@ -377,7 +384,11 @@ profile-user-not-sharing = Ten użytkownik nie udostępnia swojego profilu.
 profile-user-login-expired = Ten użytkownik musi ponownie zalogować się do Riot.
 profile-user-not-registered = Ten użytkownik nie połączył konta Riot.
 setting-share-profile = Pozwól innym zobaczyć twój profil za pomocą `/profil`
-profile-cooldown = Odczekaj { $seconds } sekund przed wyświetleniem innego profilu.
+profile-cooldown = { $seconds ->
+    [one] Kolejny profil możesz zobaczyć za { $seconds } sekundę.
+    [few] Kolejny profil możesz zobaczyć za { $seconds } sekundy.
+    *[other] Kolejny profil możesz zobaczyć za { $seconds } sekund.
+}
 
 command-loadout-name = ekwipunek
 command-loadout-description = Pokazuje twoje założone skiny VALORANT

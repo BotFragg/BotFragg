@@ -343,7 +343,11 @@ crosshair-title = Zaměřovač — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Vyber profil zaměřovače
 crosshair-current-profile = Aktuální profil
-crosshair-more-profiles = Dalších { $count } profilů se nezobrazuje
+crosshair-more-profiles = { $count ->
+    [one] Další { $count } profil se nezobrazuje
+    [few] Další { $count } profily se nezobrazují
+    *[other] Dalších { $count } profilů se nezobrazuje
+}
 crosshair-unavailable = Nastavení zaměřovače se nepodařilo načíst. Zkus to později.
 crosshair-share-button = Sdílet
 crosshair-refresh-button = Obnovit
@@ -354,7 +358,11 @@ crosshair-share-success = Zaměřovač byl sdílen.
 crosshair-share-cancelled = Sdílení zrušeno.
 crosshair-share-guild-only = Zaměřovače lze sdílet pouze v kanálu serveru.
 crosshair-share-no-permission = BotFragg nemůže v tomto kanálu zveřejňovat obrázky.
-crosshair-share-cooldown = Před dalším sdílením počkej { $seconds } sekund.
+crosshair-share-cooldown = { $seconds ->
+    [one] Znovu můžeš sdílet za { $seconds } sekundu.
+    [few] Znovu můžeš sdílet za { $seconds } sekundy.
+    *[other] Znovu můžeš sdílet za { $seconds } sekund.
+}
 crosshair-share-failed = Zaměřovač se nepodařilo sdílet.
 
 command-profile-name = profil
@@ -377,7 +385,11 @@ profile-user-not-sharing = Tento uživatel nesdílí svůj profil.
 profile-user-login-expired = Tento uživatel se musí znovu přihlásit k Riotu.
 profile-user-not-registered = Tento uživatel nemá propojený účet Riot.
 setting-share-profile = Povolit ostatním zobrazit tvůj profil pomocí `/profil`
-profile-cooldown = Před zobrazením dalšího profilu počkej { $seconds } s.
+profile-cooldown = { $seconds ->
+    [one] Další profil si můžeš prohlédnout za { $seconds } sekundu.
+    [few] Další profil si můžeš prohlédnout za { $seconds } sekundy.
+    *[other] Další profil si můžeš prohlédnout za { $seconds } sekund.
+}
 
 command-loadout-name = výbava
 command-loadout-description = Zobrazí tvé vybavené skiny ve VALORANT

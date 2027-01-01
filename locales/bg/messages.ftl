@@ -335,7 +335,10 @@ crosshair-title = Мерник — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Избери профил на мерник
 crosshair-current-profile = Текущ профил
-crosshair-more-profiles = Още { $count } профила не се показват
+crosshair-more-profiles = { $count ->
+    [one] Още 1 профил не е показан
+    *[other] Още { $count } профила не са показани
+}
 crosshair-unavailable = Настройките на мерника не можаха да бъдат заредени. Опитай отново по-късно.
 crosshair-share-button = Сподели
 crosshair-refresh-button = Обнови
@@ -346,7 +349,10 @@ crosshair-share-success = Мерникът е споделен.
 crosshair-share-cancelled = Споделянето е отменено.
 crosshair-share-guild-only = Мерници могат да се споделят само в сървърен канал.
 crosshair-share-no-permission = BotFragg не може да публикува изображения в този канал.
-crosshair-share-cooldown = Изчакай { $seconds } секунди преди да споделиш отново.
+crosshair-share-cooldown = { $seconds ->
+    [one] Изчакайте { $seconds } секунда, преди да споделите отново.
+    *[other] Изчакайте { $seconds } секунди, преди да споделите отново.
+}
 crosshair-share-failed = Мерникът не можа да бъде споделен.
 
 command-profile-name = профил
@@ -369,7 +375,10 @@ profile-user-not-sharing = Този потребител не споделя п�
 profile-user-login-expired = Този потребител трябва отново да влезе в Riot.
 profile-user-not-registered = Този потребител не е свързал Riot акаунт.
 setting-share-profile = Позволи на други да виждат профила ви с `/профил`
-profile-cooldown = Изчакайте { $seconds } секунди преди да прегледате друг профил.
+profile-cooldown = { $seconds ->
+    [one] Изчакайте { $seconds } секунда, преди да видите друг профил.
+    *[other] Изчакайте { $seconds } секунди, преди да видите друг профил.
+}
 
 command-loadout-name = екипировка
 command-loadout-description = Показва екипировката ви във VALORANT

@@ -339,7 +339,11 @@ crosshair-title = Reticul — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Alege un profil de reticul
 crosshair-current-profile = Profilul actual
-crosshair-more-profiles = Alte { $count } profiluri nu sunt afișate
+crosshair-more-profiles = { $count ->
+    [one] Încă un profil nu este afișat
+    [few] Încă { $count } profiluri nu sunt afișate
+    *[other] Încă { $count } de profiluri nu sunt afișate
+}
 crosshair-unavailable = Setările reticulului nu au putut fi încărcate. Încearcă din nou mai târziu.
 crosshair-share-button = Distribuie
 crosshair-refresh-button = Reîmprospătează
@@ -350,7 +354,11 @@ crosshair-share-success = Reticul distribuit.
 crosshair-share-cancelled = Distribuire anulată.
 crosshair-share-guild-only = Reticulele pot fi distribuite doar pe un canal de server.
 crosshair-share-no-permission = BotFragg nu poate publica imagini pe acest canal.
-crosshair-share-cooldown = Așteaptă { $seconds } secunde înainte de a distribui din nou.
+crosshair-share-cooldown = { $seconds ->
+    [one] Poți distribui din nou peste { $seconds } secundă.
+    [few] Poți distribui din nou peste { $seconds } secunde.
+    *[other] Poți distribui din nou peste { $seconds } de secunde.
+}
 crosshair-share-failed = Reticulul nu a putut fi distribuit.
 
 command-profile-name = profil
@@ -373,7 +381,11 @@ profile-user-not-sharing = Acest utilizator nu își partajează profilul.
 profile-user-login-expired = Acest utilizator trebuie să se conecteze din nou la Riot.
 profile-user-not-registered = Acest utilizator nu a conectat un cont Riot.
 setting-share-profile = Permite altora să-ți vadă profilul cu `/profil`
-profile-cooldown = Așteaptă { $seconds } secunde înainte de a vedea alt profil.
+profile-cooldown = { $seconds ->
+    [one] Poți vedea alt profil peste { $seconds } secundă.
+    [few] Poți vedea alt profil peste { $seconds } secunde.
+    *[other] Poți vedea alt profil peste { $seconds } de secunde.
+}
 
 command-loadout-name = echipament
 command-loadout-description = Afișează skinurile VALORANT echipate

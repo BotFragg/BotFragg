@@ -335,7 +335,10 @@ crosshair-title = Crosshair — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Διάλεξε προφίλ crosshair
 crosshair-current-profile = Τρέχον προφίλ
-crosshair-more-profiles = { $count } ακόμη προφίλ δεν εμφανίζονται
+crosshair-more-profiles = { $count ->
+    [one] Δεν εμφανίζεται 1 ακόμη προφίλ
+    *[other] Δεν εμφανίζονται { $count } ακόμη προφίλ
+}
 crosshair-unavailable = Οι ρυθμίσεις crosshair δεν φορτώθηκαν. Δοκίμασε ξανά αργότερα.
 crosshair-share-button = Κοινοποίηση
 crosshair-refresh-button = Ανανέωση
@@ -346,7 +349,10 @@ crosshair-share-success = Το crosshair κοινοποιήθηκε.
 crosshair-share-cancelled = Η κοινοποίηση ακυρώθηκε.
 crosshair-share-guild-only = Τα crosshair κοινοποιούνται μόνο σε κανάλι διακομιστή.
 crosshair-share-no-permission = Το BotFragg δεν μπορεί να δημοσιεύσει εικόνες σε αυτό το κανάλι.
-crosshair-share-cooldown = Περίμενε { $seconds } δευτερόλεπτα πριν κοινοποιήσεις ξανά.
+crosshair-share-cooldown = { $seconds ->
+    [one] Περιμένετε { $seconds } δευτερόλεπτο πριν μοιραστείτε ξανά το στόχαστρό σας.
+    *[other] Περιμένετε { $seconds } δευτερόλεπτα πριν μοιραστείτε ξανά το στόχαστρό σας.
+}
 crosshair-share-failed = Το crosshair δεν μπορούσε να κοινοποιηθεί.
 
 command-profile-name = προφιλ
@@ -369,7 +375,10 @@ profile-user-not-sharing = Αυτός ο χρήστης δεν μοιράζετ�
 profile-user-login-expired = Αυτός ο χρήστης πρέπει να συνδεθεί ξανά στο Riot.
 profile-user-not-registered = Αυτός ο χρήστης δεν έχει συνδέσει λογαριασμό Riot.
 setting-share-profile = Να επιτρέπεται σε άλλους να βλέπουν το προφίλ σου με `/προφιλ`
-profile-cooldown = Περίμενε { $seconds } δευτερόλεπτα πριν δεις άλλο προφίλ.
+profile-cooldown = { $seconds ->
+    [one] Περιμένετε { $seconds } δευτερόλεπτο πριν δείτε άλλο προφίλ.
+    *[other] Περιμένετε { $seconds } δευτερόλεπτα πριν δείτε άλλο προφίλ.
+}
 
 command-loadout-name = εξοπλισμός
 command-loadout-description = Δείχνει τα εξοπλισμένα σου σκιν του VALORANT

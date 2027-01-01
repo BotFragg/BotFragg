@@ -343,7 +343,7 @@ crosshair-share-success = 조준선을 공유했습니다.
 crosshair-share-cancelled = 공유를 취소했습니다.
 crosshair-share-guild-only = 조준선은 서버 채널에서만 공유할 수 있습니다.
 crosshair-share-no-permission = BotFragg가 이 채널에 이미지를 게시할 수 없습니다.
-crosshair-share-cooldown = 다시 공유하려면 { $seconds }초를 기다리세요.
+crosshair-share-cooldown = { $seconds }초 후에 다시 공유할 수 있어요.
 crosshair-share-failed = 조준선을 공유할 수 없습니다.
 
 command-profile-name = 프로필
@@ -366,7 +366,7 @@ profile-user-not-sharing = 해당 사용자는 프로필을 공유하지 않습�
 profile-user-login-expired = 해당 사용자는 Riot에 다시 로그인해야 합니다.
 profile-user-not-registered = 해당 사용자는 Riot 계정을 연동하지 않았습니다.
 setting-share-profile = 다른 사람이 `/프로필`로 내 프로필을 보도록 허용
-profile-cooldown = 다른 프로필을 보려면 { $seconds }초를 기다리세요.
+profile-cooldown = { $seconds }초 후에 다른 프로필을 볼 수 있어요.
 
 command-loadout-name = 장비
 command-loadout-description = 장착한 VALORANT 스킨을 확인합니다

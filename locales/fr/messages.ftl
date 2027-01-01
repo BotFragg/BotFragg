@@ -335,7 +335,10 @@ crosshair-title = Réticule — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Choisissez un profil de réticule
 crosshair-current-profile = Profil actuel
-crosshair-more-profiles = { $count } autres profils ne sont pas affichés
+crosshair-more-profiles = { $count ->
+    [one] Un autre profil n’est pas affiché
+    *[other] { $count } autres profils ne sont pas affichés
+}
 crosshair-unavailable = Impossible de charger vos réglages de réticule. Réessayez plus tard.
 crosshair-share-button = Partager
 crosshair-refresh-button = Actualiser
@@ -346,7 +349,10 @@ crosshair-share-success = Réticule partagé.
 crosshair-share-cancelled = Partage annulé.
 crosshair-share-guild-only = Les réticules ne peuvent être partagés que dans un salon de serveur.
 crosshair-share-no-permission = BotFragg ne peut pas publier d'images dans ce salon.
-crosshair-share-cooldown = Attendez { $seconds } secondes avant de partager à nouveau.
+crosshair-share-cooldown = { $seconds ->
+    [one] Tu pourras partager à nouveau dans { $seconds } seconde.
+    *[other] Tu pourras partager à nouveau dans { $seconds } secondes.
+}
 crosshair-share-failed = Le réticule n'a pas pu être partagé.
 
 command-profile-name = profil
@@ -369,7 +375,10 @@ profile-user-not-sharing = Cet utilisateur ne partage pas son profil.
 profile-user-login-expired = Cet utilisateur doit se reconnecter à Riot.
 profile-user-not-registered = Cet utilisateur n a pas lié de compte Riot.
 setting-share-profile = Autoriser les autres à voir ton profil avec `/profil`
-profile-cooldown = Attends { $seconds } secondes avant de consulter un autre profil.
+profile-cooldown = { $seconds ->
+    [one] Tu pourras consulter un autre profil dans { $seconds } seconde.
+    *[other] Tu pourras consulter un autre profil dans { $seconds } secondes.
+}
 
 command-loadout-name = équipement
 command-loadout-description = Affiche tes skins VALORANT équipés

@@ -335,7 +335,10 @@ crosshair-title = Fadenkreuz — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Wähle ein Fadenkreuz-Profil
 crosshair-current-profile = Aktuelles Profil
-crosshair-more-profiles = { $count } weitere Profile werden nicht angezeigt
+crosshair-more-profiles = { $count ->
+    [one] Ein weiteres Profil wird nicht angezeigt
+    *[other] { $count } weitere Profile werden nicht angezeigt
+}
 crosshair-unavailable = Deine Fadenkreuz-Einstellungen konnten nicht geladen werden. Versuche es später erneut.
 crosshair-share-button = Teilen
 crosshair-refresh-button = Aktualisieren
@@ -346,7 +349,10 @@ crosshair-share-success = Fadenkreuz geteilt.
 crosshair-share-cancelled = Teilen abgebrochen.
 crosshair-share-guild-only = Fadenkreuze können nur in einem Serverkanal geteilt werden.
 crosshair-share-no-permission = BotFragg kann in diesem Kanal keine Bilder veröffentlichen.
-crosshair-share-cooldown = Warte { $seconds } Sekunden, bevor du erneut teilst.
+crosshair-share-cooldown = { $seconds ->
+    [one] Du kannst in { $seconds } Sekunde wieder teilen.
+    *[other] Du kannst in { $seconds } Sekunden wieder teilen.
+}
 crosshair-share-failed = Das Fadenkreuz konnte nicht geteilt werden.
 
 command-profile-name = profil
@@ -369,7 +375,10 @@ profile-user-not-sharing = Dieser Nutzer teilt sein Profil nicht.
 profile-user-login-expired = Dieser Nutzer muss sich erneut bei Riot anmelden.
 profile-user-not-registered = Dieser Nutzer hat kein Riot-Konto verknüpft.
 setting-share-profile = Anderen erlauben, dein Profil mit `/profil` anzusehen
-profile-cooldown = Warte { $seconds } Sekunden, bevor du ein weiteres Profil ansiehst.
+profile-cooldown = { $seconds ->
+    [one] Du kannst in { $seconds } Sekunde ein weiteres Profil ansehen.
+    *[other] Du kannst in { $seconds } Sekunden ein weiteres Profil ansehen.
+}
 
 command-loadout-name = ausrüstung
 command-loadout-description = Zeigt deine ausgerüsteten VALORANT-Skins

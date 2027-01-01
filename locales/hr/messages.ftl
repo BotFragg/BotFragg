@@ -339,7 +339,11 @@ crosshair-title = Nišan — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Odaberi profil nišana
 crosshair-current-profile = Trenutačni profil
-crosshair-more-profiles = Još { $count } profila nije prikazano
+crosshair-more-profiles = { $count ->
+    [one] Još { $count } profil nije prikazan
+    [few] Još { $count } profila nisu prikazana
+    *[other] Još { $count } profila nije prikazano
+}
 crosshair-unavailable = Postavke nišana nije moguće učitati. Pokušaj ponovno kasnije.
 crosshair-share-button = Podijeli
 crosshair-refresh-button = Osvježi
@@ -350,7 +354,11 @@ crosshair-share-success = Nišan je podijeljen.
 crosshair-share-cancelled = Dijeljenje je otkazano.
 crosshair-share-guild-only = Nišani se mogu dijeliti samo na kanalu poslužitelja.
 crosshair-share-no-permission = BotFragg ne može objavljivati slike na ovom kanalu.
-crosshair-share-cooldown = Pričekaj { $seconds } sekundi prije ponovnog dijeljenja.
+crosshair-share-cooldown = { $seconds ->
+    [one] Pričekaj { $seconds } sekundu prije ponovnog dijeljenja.
+    [few] Pričekaj { $seconds } sekunde prije ponovnog dijeljenja.
+    *[other] Pričekaj { $seconds } sekundi prije ponovnog dijeljenja.
+}
 crosshair-share-failed = Nišan nije bilo moguće podijeliti.
 
 command-profile-name = profil
@@ -373,7 +381,11 @@ profile-user-not-sharing = Taj korisnik ne dijeli svoj profil.
 profile-user-login-expired = Taj se korisnik mora ponovno prijaviti na Riot.
 profile-user-not-registered = Taj korisnik nije povezao Riot račun.
 setting-share-profile = Dopusti drugima da vide tvoj profil s `/profil`
-profile-cooldown = Pričekaj { $seconds } sekundi prije pregleda drugog profila.
+profile-cooldown = { $seconds ->
+    [one] Pričekaj { $seconds } sekundu prije pregleda drugog profila.
+    [few] Pričekaj { $seconds } sekunde prije pregleda drugog profila.
+    *[other] Pričekaj { $seconds } sekundi prije pregleda drugog profila.
+}
 
 command-loadout-name = oprema
 command-loadout-description = Prikazuje tvoje opremljene VALORANT skinove

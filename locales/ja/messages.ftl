@@ -343,7 +343,7 @@ crosshair-share-success = クロスヘアを共有しました。
 crosshair-share-cancelled = 共有をキャンセルしました。
 crosshair-share-guild-only = クロスヘアはサーバーのチャンネルでのみ共有できます。
 crosshair-share-no-permission = BotFraggはこのチャンネルに画像を投稿できません。
-crosshair-share-cooldown = 再度共有するまで { $seconds } 秒お待ちください。
+crosshair-share-cooldown = あと{ $seconds }秒でまた共有できます。
 crosshair-share-failed = クロスヘアを共有できませんでした。
 
 command-profile-name = プロフィール
@@ -366,7 +366,7 @@ profile-user-not-sharing = そのユーザーはプロフィールを共有し�
 profile-user-login-expired = そのユーザーはRiotへの再ログインが必要です。
 profile-user-not-registered = そのユーザーはRiotアカウントを連携していません。
 setting-share-profile = 他のユーザーが `/プロフィール` で自分のプロフィールを表示できるようにする
-profile-cooldown = 別のプロフィールを表示するまで { $seconds } 秒お待ちください。
+profile-cooldown = 別のプロフィールはあと{ $seconds }秒で表示できます。
 
 command-loadout-name = ロードアウト
 command-loadout-description = 装備中のVALORANTスキンを表示する

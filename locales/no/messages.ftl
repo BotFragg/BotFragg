@@ -335,7 +335,10 @@ crosshair-title = Crosshair — { $name }
 crosshair-code-block = ```{ $code }```
 crosshair-select-placeholder = Velg en crosshair-profil
 crosshair-current-profile = Gjeldende profil
-crosshair-more-profiles = { $count } flere profiler vises ikke
+crosshair-more-profiles = { $count ->
+    [one] 1 profil til vises ikke
+    *[other] { $count } flere profiler vises ikke
+}
 crosshair-unavailable = Crosshair-innstillingene kunne ikke lastes. Prøv igjen senere.
 crosshair-share-button = Del
 crosshair-refresh-button = Oppdater
@@ -346,7 +349,10 @@ crosshair-share-success = Crosshair delt.
 crosshair-share-cancelled = Deling avbrutt.
 crosshair-share-guild-only = Crosshairs kan bare deles i en serverkanal.
 crosshair-share-no-permission = BotFragg kan ikke publisere bilder i denne kanalen.
-crosshair-share-cooldown = Vent { $seconds } sekunder før du deler igjen.
+crosshair-share-cooldown = { $seconds ->
+    [one] Vent { $seconds } sekund før du deler igjen.
+    *[other] Vent { $seconds } sekunder før du deler igjen.
+}
 crosshair-share-failed = Crosshairet kunne ikke deles.
 
 command-profile-name = profil
@@ -369,7 +375,10 @@ profile-user-not-sharing = Denne brukeren deler ikke profilen sin.
 profile-user-login-expired = Denne brukeren må logge på Riot igjen.
 profile-user-not-registered = Denne brukeren har ikke koblet til en Riot-konto.
 setting-share-profile = La andre se profilen din med `/profil`
-profile-cooldown = Vent { $seconds } sekunder før du ser en annen profil.
+profile-cooldown = { $seconds ->
+    [one] Vent { $seconds } sekund før du ser på en annen profil.
+    *[other] Vent { $seconds } sekunder før du ser på en annen profil.
+}
 
 command-loadout-name = utstyr
 command-loadout-description = Viser dine utstyrte VALORANT-skins

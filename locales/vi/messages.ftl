@@ -342,7 +342,7 @@ crosshair-share-success = Đã chia sẻ tâm ngắm.
 crosshair-share-cancelled = Đã hủy chia sẻ.
 crosshair-share-guild-only = Chỉ có thể chia sẻ tâm ngắm trong kênh máy chủ.
 crosshair-share-no-permission = BotFragg không thể đăng hình ảnh trong kênh này.
-crosshair-share-cooldown = Đợi { $seconds } giây trước khi chia sẻ lại.
+crosshair-share-cooldown = Bạn có thể chia sẻ lại sau { $seconds } giây.
 crosshair-share-failed = Không thể chia sẻ tâm ngắm.
 
 command-profile-name = hồ-sơ
@@ -365,7 +365,7 @@ profile-user-not-sharing = Người dùng này không chia sẻ hồ sơ của h
 profile-user-login-expired = Người dùng đó cần đăng nhập lại vào Riot.
 profile-user-not-registered = Người dùng này chưa liên kết tài khoản Riot.
 setting-share-profile = Cho phép người khác xem hồ sơ của bạn bằng `/hồ-sơ`
-profile-cooldown = Đợi { $seconds } giây trước khi xem hồ sơ khác.
+profile-cooldown = Bạn có thể xem hồ sơ khác sau { $seconds } giây.
 
 command-loadout-name = trangbị
 command-loadout-description = Hiển thị các skin VALORANT bạn đang trang bị

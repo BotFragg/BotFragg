@@ -343,7 +343,7 @@ crosshair-share-success = 已分享準星。
 crosshair-share-cancelled = 已取消分享。
 crosshair-share-guild-only = 準星只能在伺服器頻道中分享。
 crosshair-share-no-permission = BotFragg 無法在此頻道發布圖片。
-crosshair-share-cooldown = 請等待 { $seconds } 秒後再分享。
+crosshair-share-cooldown = { $seconds } 秒後就可以再次分享了。
 crosshair-share-failed = 無法分享準星。
 
 command-profile-name = 個人檔案
@@ -366,7 +366,7 @@ profile-user-not-sharing = 該使用者未分享其個人檔案。
 profile-user-login-expired = 該使用者需要重新登入 Riot。
 profile-user-not-registered = 該使用者尚未連結 Riot 帳號。
 setting-share-profile = 允許他人使用 `/個人檔案` 查看你的個人檔案
-profile-cooldown = 請等待 { $seconds } 秒後再查看其他個人檔案。
+profile-cooldown = { $seconds } 秒後就可以查看其他人的個人檔案了。
 
 command-loadout-name = 裝備
 command-loadout-description = 查看你裝備中的 VALORANT 造型
