@@ -1,9 +1,9 @@
 error-command-failed = Đã xảy ra lỗi khi xử lý yêu cầu của bạn. Vui lòng thử lại.
 error-bot-starting = BotFragg đang khởi động. Vui lòng thử lại sau ít phút.
-error-not-registered = Bạn chưa đăng nhập. Dùng `/đăng-nhập` để liên kết tài khoản Riot.
+error-not-registered = Trước tiên, hãy dùng `/đăng-nhập` để liên kết tài khoản Riot của bạn.
 error-account-unavailable = Tài khoản này không còn khả dụng.
 error-riot-auth-temporarily-unavailable = Dịch vụ xác thực Riot hiện không khả dụng. Vui lòng thử lại sau.
-error-riot-login-expired = Phiên Riot của bạn đã hết hạn. Dùng `/đăng-nhập` để đăng nhập lại.
+error-riot-login-expired = Phiên đăng nhập Riot của bạn đã hết hạn. Dùng `/đăng-nhập` để đăng nhập lại nhé.
 error-riot-services-unavailable = Các dịch vụ Riot hiện không khả dụng. Vui lòng thử lại sau.
 
 common-direct-message = Tin nhắn trực tiếp
@@ -21,8 +21,8 @@ common-yes = Có
 
 account-already-selected = **{ $username }** đã là tài khoản đang hoạt động của bạn.
 account-no-username = [Không có tên người dùng]
-account-not-found = Không tìm thấy tài khoản này trong các tài khoản đã liên kết.
-account-switched = Đã chuyển tài khoản đang hoạt động sang **{ $number }. { $username }**.
+account-not-found = Mình không tìm thấy tài khoản này trong danh sách bạn đã liên kết.
+account-switched = Bạn đang dùng tài khoản **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Bạn không còn tài khoản nào được liên kết.
 accounts-page = Trang { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Dán URL
 login-open-shop-button = Mở cửa hàng của tôi
 login-account-limit = Bạn chỉ được liên kết tối đa { $max_accounts } tài khoản.
 login-account-already-linked = Tài khoản Riot này đã được liên kết với một người dùng Discord khác.
-login-code-missing = Không tìm thấy mã ủy quyền trong URL.
+login-code-missing = Mình không tìm thấy mã đăng nhập. Bạn sao chép toàn bộ URL trên thanh địa chỉ của trình duyệt rồi thử lại nhé.
 login-attempt-expired = Lần đăng nhập này đã hết hạn. Dùng `/đăng-nhập` để thử lại.
 login-code-rejected = Riot đã từ chối mã đăng nhập. Mã có thể đã hết hạn hoặc đã được sử dụng.
 login-nonce-mismatch = Phản hồi đăng nhập không khớp với lần đăng nhập này.
 login-token-no-account = Riot không trả về mã định danh tài khoản.
 login-account-details-unavailable = Thông tin tài khoản Riot hiện không khả dụng.
 login-account-details-missing = Không thể tải thông tin tài khoản Riot.
-login-failed = Đăng nhập thất bại.
-login-success = Đã đăng nhập với tên **{ $username }**.
+login-failed = Đăng nhập chưa thành công. Bạn thử lại bằng `/đăng-nhập` nhé.
+login-success = Bạn đã đăng nhập bằng tài khoản **{ $username }**.
 
-logout-account-not-found = Không tìm thấy tài khoản này trong các tài khoản đã liên kết.
+logout-account-not-found = Mình không tìm thấy tài khoản này trong danh sách bạn đã liên kết.
 logout-success = Đã đăng xuất khỏi **{ $username }**. Cảnh báo và cài đặt của bạn vẫn được giữ lại.
 deletedata-confirm-required = Để xóa vĩnh viễn dữ liệu, hãy đặt **xác-nhận** thành **True**.
 deletedata-no-data = Không có dữ liệu BotFragg nào để xóa. Nhật ký vận hành lệnh được lưu tối đa { $days } ngày. Hồ sơ kiểm duyệt, nếu có, được lưu giữ cho đến khi người vận hành xóa chúng.

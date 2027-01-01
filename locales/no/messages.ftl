@@ -1,9 +1,9 @@
 error-command-failed = Det oppstod en feil under behandlingen av forespørselen din. Prøv igjen.
 error-bot-starting = BotFragg starter opp. Prøv igjen om litt.
-error-not-registered = Du er ikke logget inn. Bruk `/logg-inn` for å koble til Riot-kontoen din.
+error-not-registered = Koble til Riot-kontoen din med `/logg-inn` først.
 error-account-unavailable = Denne kontoen er ikke lenger tilgjengelig.
 error-riot-auth-temporarily-unavailable = Riot-pålogging er midlertidig utilgjengelig. Prøv igjen senere.
-error-riot-login-expired = Riot-økten din har utløpt. Bruk `/logg-inn` for å logge inn på nytt.
+error-riot-login-expired = Riot-økten din har utløpt. Logg inn igjen med `/logg-inn`.
 error-riot-services-unavailable = Riot-tjenestene er utilgjengelige akkurat nå. Prøv igjen senere.
 
 common-direct-message = Privat melding
@@ -21,8 +21,8 @@ common-yes = Ja
 
 account-already-selected = **{ $username }** er allerede den aktive kontoen din.
 account-no-username = [Mangler brukernavn]
-account-not-found = Denne kontoen ble ikke funnet blant de tilkoblede kontoene dine.
-account-switched = Den aktive kontoen din er nå **{ $number }. { $username }**.
+account-not-found = Jeg finner ikke denne kontoen blant de tilknyttede kontoene dine.
+account-switched = Du bruker nå **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Du har ingen tilkoblede kontoer.
 accounts-page = Side { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Lim inn URL
 login-open-shop-button = Åpne butikken min
 login-account-limit = Du kan koble til maksimalt { $max_accounts } kontoer.
 login-account-already-linked = Denne Riot-kontoen er allerede koblet til en annen Discord-bruker.
-login-code-missing = Fant ingen autorisasjonskode i URL-en.
+login-code-missing = Jeg finner ikke påloggingskoden. Kopier hele nettadressen fra adressefeltet i nettleseren og prøv igjen.
 login-attempt-expired = Dette påloggingsforsøket har utløpt. Kjør `/logg-inn` for å prøve igjen.
 login-code-rejected = Riot avviste påloggingskoden. Den kan ha utløpt eller allerede blitt brukt.
 login-nonce-mismatch = Påloggingssvaret stemmer ikke med dette forsøket.
 login-token-no-account = Riot returnerte ingen kontoidentifikator.
 login-account-details-unavailable = Riot-kontoinformasjonen er ikke tilgjengelig akkurat nå.
 login-account-details-missing = Kunne ikke laste inn Riot-kontoinformasjonen.
-login-failed = Pålogging mislyktes.
-login-success = Du er logget inn som **{ $username }**.
+login-failed = Jeg kunne ikke logge deg inn. Prøv igjen med `/logg-inn`.
+login-success = Du er nå logget inn som **{ $username }**.
 
-logout-account-not-found = Denne kontoen ble ikke funnet blant de tilkoblede kontoene dine.
+logout-account-not-found = Jeg finner ikke denne kontoen blant de tilknyttede kontoene dine.
 logout-success = Du er logget ut av **{ $username }**. Varslene og innstillingene dine er beholdt.
 deletedata-confirm-required = Sett **bekreft** til **Ja** for å slette dataene dine permanent.
 deletedata-no-data = Det finnes ingen BotFragg-data å slette. Driftslogger for kommandoer oppbevares i opptil { $days } dager. Moderasjonsregistreringer, hvis slike finnes, oppbevares til en operatør fjerner dem.

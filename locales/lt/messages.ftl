@@ -1,9 +1,9 @@
 error-command-failed = Apdorojant tavo užklausą įvyko klaida. Bandyk dar kartą.
 error-bot-starting = „BotFragg“ paleidžiamas. Pabandyk dar kartą netrukus.
-error-not-registered = Esi neprisijungęs. Naudok `/prisijungti`, kad susietum „Riot“ paskyrą.
+error-not-registered = Pirmiausia susiek savo „Riot“ paskyrą komanda `/prisijungti`.
 error-account-unavailable = Ši paskyra nebepasiekiama.
 error-riot-auth-temporarily-unavailable = „Riot“ autentifikavimas laikinai nepasiekiamas. Bandyk dar kartą vėliau.
-error-riot-login-expired = Tavo „Riot“ sesija baigėsi. Naudok `/prisijungti`, kad prisijungtum iš naujo.
+error-riot-login-expired = Tavo „Riot“ seansas baigėsi. Prisijunk iš naujo su `/prisijungti`.
 error-riot-services-unavailable = „Riot“ paslaugos šiuo metu nepasiekiamos. Bandyk dar kartą vėliau.
 
 common-direct-message = Privati žinutė
@@ -21,8 +21,8 @@ common-yes = Taip
 
 account-already-selected = **{ $username }** jau yra tavo aktyvi paskyra.
 account-no-username = [Nėra naudotojo vardo]
-account-not-found = Ši paskyra nerasta tarp susietų paskyrų.
-account-switched = Tavo aktyvi paskyra dabar yra **{ $number }. { $username }**.
+account-not-found = Nerandu šios paskyros tarp tavo susietų paskyrų.
+account-switched = Dabar naudoji paskyrą **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Neturi susietų paskyrų.
 accounts-page = { $page }/{ $pages } puslapis
@@ -181,17 +181,17 @@ login-paste-button = Įklijuoti URL
 login-open-shop-button = Atidaryti mano parduotuvę
 login-account-limit = Gali susieti daugiausia { $max_accounts } paskyras.
 login-account-already-linked = Ši „Riot“ paskyra jau susieta su kitu „Discord“ naudotoju.
-login-code-missing = URL nerastas autorizavimo kodas.
+login-code-missing = Nerandu prisijungimo kodo. Nukopijuok visą URL iš naršyklės adreso juostos ir bandyk dar kartą.
 login-attempt-expired = Šis prisijungimo bandymas baigėsi. Paleisk `/prisijungti`, kad bandytum dar kartą.
 login-code-rejected = „Riot“ atmetė prisijungimo kodą. Jis galėjo baigti galioti arba jau būti panaudotas.
 login-nonce-mismatch = Prisijungimo atsakymas neatitinka šio bandymo.
 login-token-no-account = „Riot“ negrąžino paskyros identifikatoriaus.
 login-account-details-unavailable = „Riot“ paskyros informacija šiuo metu nepasiekiama.
 login-account-details-missing = Nepavyko įkelti „Riot“ paskyros informacijos.
-login-failed = Prisijungti nepavyko.
-login-success = Prisijungta kaip **{ $username }**.
+login-failed = Nepavyko prisijungti. Bandyk dar kartą su `/prisijungti`.
+login-success = Prisijungei prie paskyros **{ $username }**.
 
-logout-account-not-found = Ši paskyra nerasta tarp susietų paskyrų.
+logout-account-not-found = Nerandu šios paskyros tarp tavo susietų paskyrų.
 logout-success = Atsijungta nuo paskyros **{ $username }**. Tavo pranešimai ir nustatymai išsaugoti.
 deletedata-confirm-required = Nustatyk **patvirtinti** į **Taip**, kad visam laikui ištrintum duomenis.
 deletedata-no-data = Nėra „BotFragg“ duomenų, kuriuos būtų galima ištrinti. Komandų operacijų žurnalai saugomi iki { $days } dienų. Moderavimo įrašai, jei jų yra, saugomi tol, kol operatorius juos pašalina.

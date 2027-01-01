@@ -1,9 +1,9 @@
 error-command-failed = Hiba történt a kérésed feldolgozása közben. Próbáld újra.
 error-bot-starting = A BotFragg indítása folyamatban van. Próbáld újra rövidesen.
-error-not-registered = Nincs bejelentkezve. A Riot-fiókod összekapcsolásához használd a `/bejelentkezes` parancsot.
+error-not-registered = Először kapcsold össze a Riot-fiókodat a `/bejelentkezes` paranccsal.
 error-account-unavailable = Ez a fiók már nem érhető el.
 error-riot-auth-temporarily-unavailable = A Riot-hitelesítés átmenetileg nem érhető el. Próbáld újra később.
-error-riot-login-expired = Lejárt a Riot-munkameneted. A bejelentkezéshez használd újra a `/bejelentkezes` parancsot.
+error-riot-login-expired = Lejárt a Riot-munkameneted. Jelentkezz be újra a `/bejelentkezes` paranccsal.
 error-riot-services-unavailable = A Riot szolgáltatásai jelenleg nem érhetők el. Próbáld újra később.
 
 common-direct-message = Privát üzenet
@@ -21,8 +21,8 @@ common-yes = Igen
 
 account-already-selected = **{ $username }** már az aktív fiókod.
 account-no-username = [Nincs felhasználónév]
-account-not-found = Ez a fiók nem található a kapcsolt fiókjaid között.
-account-switched = Mostantól a **{ $number }. { $username }** az aktív fiókod.
+account-not-found = Nem találom ezt a fiókot a kapcsolt fiókjaid között.
+account-switched = Mostantól **{ $number }. { $username }** az aktív fiókod.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Nincs kapcsolt fiókod.
 accounts-page = { $page}/{ $pages }. oldal
@@ -181,17 +181,17 @@ login-paste-button = URL beillesztése
 login-open-shop-button = Boltom megnyitása
 login-account-limit = Legfeljebb { $max_accounts } fiókot kapcsolhatsz össze.
 login-account-already-linked = Ez a Riot-fiók már egy másik Discord-felhasználóhoz van kapcsolva.
-login-code-missing = Nem található hitelesítési kód az URL-ben.
+login-code-missing = Nem találom a bejelentkezési kódot. Másold ki a teljes URL-t a böngésző címsorából, és próbáld újra.
 login-attempt-expired = Ez a bejelentkezési kísérlet lejárt. Újrapróbálkozáshoz futtasd a `/bejelentkezes` parancsot.
 login-code-rejected = A Riot elutasította a bejelentkezési kódot. Lehet, hogy lejárt vagy már felhasználták.
 login-nonce-mismatch = A bejelentkezési válasz nem ehhez a kísérlethez tartozik.
 login-token-no-account = A Riot nem adott vissza fiókazonosítót.
 login-account-details-unavailable = A Riot-fiók adatai jelenleg nem érhetők el.
 login-account-details-missing = Nem sikerült betölteni a Riot-fiók adatait.
-login-failed = Sikertelen bejelentkezés.
-login-success = Sikeres bejelentkezés: **{ $username }**.
+login-failed = Nem sikerült bejelentkezni. Próbáld újra a `/bejelentkezes` paranccsal.
+login-success = Sikeresen bejelentkeztél **{ $username }** néven.
 
-logout-account-not-found = Ez a fiók nem található a kapcsolt fiókjaid között.
+logout-account-not-found = Nem találom ezt a fiókot a kapcsolt fiókjaid között.
 logout-success = Kijelentkeztél ebből a fiókból: **{ $username }**. Az értesítéseid és beállításaid megmaradtak.
 deletedata-confirm-required = Az adataid végleges törléséhez állítsd a **megerosites** értékét **Igen** értékre.
 deletedata-no-data = Nincs törölhető BotFragg-adatod. A parancsok üzemeltetési naplói legfeljebb { $days } napig maradnak meg. A moderációs bejegyzések, ha vannak, addig maradnak meg, amíg egy üzemeltető el nem távolítja őket.

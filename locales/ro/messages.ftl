@@ -1,9 +1,9 @@
 error-command-failed = A apărut o eroare la procesarea solicitării. Încearcă din nou.
 error-bot-starting = BotFragg pornește. Încearcă din nou peste puțin timp.
-error-not-registered = Nu ești autentificat. Folosește `/conectare` pentru a-ți conecta contul Riot.
+error-not-registered = Mai întâi, conectează-ți contul Riot cu `/conectare`.
 error-account-unavailable = Acest cont nu mai este disponibil.
 error-riot-auth-temporarily-unavailable = Autentificarea Riot nu este disponibilă momentan. Încearcă din nou mai târziu.
-error-riot-login-expired = Sesiunea Riot a expirat. Folosește `/conectare` pentru a te autentifica din nou.
+error-riot-login-expired = Sesiunea Riot a expirat. Autentifică-te din nou cu `/conectare`.
 error-riot-services-unavailable = Serviciile Riot nu sunt disponibile momentan. Încearcă din nou mai târziu.
 
 common-direct-message = Mesaj direct
@@ -21,8 +21,8 @@ common-yes = Da
 
 account-already-selected = **{ $username }** este deja contul tău activ.
 account-no-username = [Fără nume de utilizator]
-account-not-found = Acest cont nu a fost găsit printre conturile tale conectate.
-account-switched = Contul activ este acum **{ $number }. { $username }**.
+account-not-found = Nu găsesc acest cont printre conturile tale conectate.
+account-switched = Acum folosești contul **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Nu ai niciun cont conectat.
 accounts-page = Pagina { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Lipește URL-ul
 login-open-shop-button = Deschide magazinul meu
 login-account-limit = Poți conecta maximum { $max_accounts } conturi.
 login-account-already-linked = Acest cont Riot este deja conectat la un alt utilizator Discord.
-login-code-missing = URL-ul nu conține niciun cod de autorizare.
+login-code-missing = Nu am găsit codul de conectare. Copiază adresa URL completă din bara de adrese a browserului și încearcă din nou.
 login-attempt-expired = Această încercare de conectare a expirat. Rulează `/conectare` pentru a încerca din nou.
 login-code-rejected = Riot a respins codul de conectare. Este posibil să fi expirat sau să fi fost deja folosit.
 login-nonce-mismatch = Răspunsul de conectare nu corespunde acestei încercări.
 login-token-no-account = Riot nu a returnat un identificator de cont.
 login-account-details-unavailable = Detaliile contului Riot nu sunt disponibile momentan.
 login-account-details-missing = Detaliile contului Riot nu au putut fi încărcate.
-login-failed = Conectarea a eșuat.
-login-success = Te-ai conectat ca **{ $username }**.
+login-failed = Autentificarea nu a reușit. Încearcă din nou cu `/conectare`.
+login-success = Acum folosești contul **{ $username }**.
 
-logout-account-not-found = Acest cont nu a fost găsit printre conturile tale conectate.
+logout-account-not-found = Nu găsesc acest cont printre conturile tale conectate.
 logout-success = Te-ai deconectat din contul **{ $username }**. Alertele și setările tale au fost păstrate.
 deletedata-confirm-required = Setează opțiunea **confirmă** la **True** pentru a șterge definitiv datele.
 deletedata-no-data = Nu există date BotFragg de șters. Jurnalele operaționale ale comenzilor sunt păstrate până la { $days } zile. Înregistrările de moderare, dacă există, sunt păstrate până când un operator le elimină.

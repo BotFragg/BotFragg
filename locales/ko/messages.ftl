@@ -1,9 +1,9 @@
 error-command-failed = 요청을 처리하는 중 오류가 발생했습니다. 다시 시도해 주세요.
 error-bot-starting = BotFragg가 시작 중입니다. 잠시 후 다시 시도해 주세요.
-error-not-registered = 로그인되어 있지 않습니다. `/로그인`으로 Riot 계정을 연동하세요.
+error-not-registered = 먼저 `/로그인` 명령어로 Riot 계정을 연결해 주세요.
 error-account-unavailable = 이 계정은 더 이상 사용할 수 없습니다.
 error-riot-auth-temporarily-unavailable = 현재 Riot 인증을 사용할 수 없습니다. 나중에 다시 시도해 주세요.
-error-riot-login-expired = Riot 세션이 만료되었습니다. `/로그인`으로 다시 로그인하세요.
+error-riot-login-expired = Riot 로그인 세션이 만료됐어요. `/로그인` 명령어로 다시 로그인해 주세요.
 error-riot-services-unavailable = 현재 Riot 서비스를 사용할 수 없습니다. 나중에 다시 시도해 주세요.
 
 common-direct-message = 다이렉트 메시지
@@ -21,8 +21,8 @@ common-yes = 예
 
 account-already-selected = **{ $username }** 계정이 이미 활성화되어 있습니다.
 account-no-username = [사용자 이름 없음]
-account-not-found = 연동된 계정에서 이 계정을 찾을 수 없습니다.
-account-switched = 활성 계정을 **{ $number }. { $username }** 계정으로 변경했습니다.
+account-not-found = 연결된 계정 목록에서 해당 계정을 찾지 못했어요.
+account-switched = **{ $number }. { $username }** 계정으로 전환했어요.
 accounts-entry = { $number }. { $username }
 accounts-none-left = 연동된 계정이 없습니다.
 accounts-page = { $page }/{ $pages } 페이지
@@ -181,17 +181,17 @@ login-paste-button = URL 붙여넣기
 login-open-shop-button = 내 상점 열기
 login-account-limit = 계정은 최대 { $max_accounts }개까지 허용됩니다.
 login-account-already-linked = 이 Riot 계정은 이미 다른 Discord 사용자와 연동되어 있습니다.
-login-code-missing = URL에서 인증 코드를 찾을 수 없습니다.
+login-code-missing = 로그인 코드를 찾지 못했어요. 브라우저 주소창에서 URL 전체를 복사한 후 다시 시도해 주세요.
 login-attempt-expired = 이 로그인 시도가 만료되었습니다. `/로그인`을 다시 실행하세요.
 login-code-rejected = Riot에서 로그인 코드를 거부했습니다. 코드가 만료되었거나 이미 사용되었을 수 있습니다.
 login-nonce-mismatch = 로그인 응답이 이 로그인 시도와 일치하지 않습니다.
 login-token-no-account = Riot에서 계정 식별자를 반환하지 않았습니다.
 login-account-details-unavailable = 현재 Riot 계정 정보를 사용할 수 없습니다.
 login-account-details-missing = Riot 계정 정보를 불러올 수 없습니다.
-login-failed = 로그인에 실패했습니다.
-login-success = **{ $username }** 계정으로 로그인했습니다.
+login-failed = 로그인하지 못했어요. `/로그인` 명령어로 다시 시도해 주세요.
+login-success = **{ $username }** 계정으로 로그인했어요.
 
-logout-account-not-found = 연동된 계정에서 이 계정을 찾을 수 없습니다.
+logout-account-not-found = 연결된 계정 목록에서 해당 계정을 찾지 못했어요.
 logout-success = **{ $username }** 계정에서 로그아웃했습니다. 알림과 설정은 유지됩니다.
 deletedata-confirm-required = 데이터를 영구적으로 삭제하려면 **확인**을 **True**로 설정하세요.
 deletedata-no-data = 삭제할 BotFragg 데이터가 없습니다. 명령어 운영 로그는 최대 { $days }일 동안 보관됩니다. 모더레이션 기록이 있는 경우 운영자가 삭제할 때까지 보관됩니다.

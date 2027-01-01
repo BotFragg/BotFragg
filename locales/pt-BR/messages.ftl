@@ -1,9 +1,9 @@
 error-command-failed = Ocorreu um erro ao processar sua solicitação. Tente novamente.
 error-bot-starting = O BotFragg está iniciando. Tente novamente em instantes.
-error-not-registered = Você ainda não vinculou uma conta Riot. Use `/entrar` para conectar sua conta.
+error-not-registered = Primeiro, use `/entrar` para vincular sua conta da Riot.
 error-account-unavailable = Esta conta não está mais disponível.
 error-riot-auth-temporarily-unavailable = A autenticação da Riot está temporariamente indisponível. Tente novamente mais tarde.
-error-riot-login-expired = Sua sessão da Riot expirou. Use `/entrar` para fazer login novamente.
+error-riot-login-expired = Sua sessão da Riot expirou. Use `/entrar` para entrar de novo.
 error-riot-services-unavailable = Os serviços da Riot estão indisponíveis no momento. Tente novamente mais tarde.
 
 common-direct-message = Mensagem direta
@@ -21,8 +21,8 @@ common-yes = Sim
 
 account-already-selected = **{ $username }** já é sua conta ativa.
 account-no-username = [Sem nome de usuário]
-account-not-found = Esta conta não foi encontrada entre suas contas vinculadas.
-account-switched = A conta ativa agora é **{ $number }. { $username }**.
+account-not-found = Não encontrei essa conta entre suas contas vinculadas.
+account-switched = Agora você está usando **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Você não tem contas vinculadas.
 accounts-page = Página { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Colar URL
 login-open-shop-button = Abrir minha loja
 login-account-limit = Você pode vincular no máximo { $max_accounts } contas.
 login-account-already-linked = Esta conta Riot já está vinculada a outro usuário do Discord.
-login-code-missing = Nenhum código de autorização foi encontrado na URL.
+login-code-missing = Não encontrei o código de login. Copie a URL completa da barra de endereços e tente de novo.
 login-attempt-expired = Esta tentativa de login expirou. Execute `/entrar` para tentar novamente.
 login-code-rejected = A Riot rejeitou o código de login. Ele pode ter expirado ou já ter sido usado.
 login-nonce-mismatch = A resposta do login não corresponde a esta tentativa.
 login-token-no-account = A Riot não retornou um identificador de conta.
 login-account-details-unavailable = Os dados da conta Riot estão indisponíveis no momento.
 login-account-details-missing = Não foi possível carregar os dados da conta Riot.
-login-failed = Falha no login.
+login-failed = Não consegui fazer o login. Tente de novo com `/entrar`.
 login-success = Você entrou como **{ $username }**.
 
-logout-account-not-found = Esta conta não foi encontrada entre suas contas vinculadas.
+logout-account-not-found = Não encontrei essa conta entre suas contas vinculadas.
 logout-success = A conta **{ $username }** foi desconectada. Seus alertas e configurações foram mantidos.
 deletedata-confirm-required = Defina **confirmar** como **Verdadeiro** para excluir permanentemente seus dados.
 deletedata-no-data = Não há dados do BotFragg para excluir. Os registros operacionais de comandos são mantidos por até { $days } dias. Os registros de moderação, se houver, são mantidos até que um operador os remova.

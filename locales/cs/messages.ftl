@@ -1,9 +1,9 @@
 error-command-failed = Při zpracování požadavku došlo k chybě. Zkuste to prosím znovu.
 error-bot-starting = BotFragg se spouští. Zkuste to prosím za chvíli znovu.
-error-not-registered = Nejste přihlášeni. Pro propojení účtu Riot použijte příkaz `/přihlásit`.
+error-not-registered = Nejdřív propoj svůj účet Riot pomocí `/přihlásit`.
 error-account-unavailable = Tento účet již není dostupný.
 error-riot-auth-temporarily-unavailable = Ověření u Riot je momentálně nedostupné. Zkuste to prosím později.
-error-riot-login-expired = Platnost vaší relace Riot vypršela. Přihlaste se znovu pomocí příkazu `/přihlásit`.
+error-riot-login-expired = Přihlášení k účtu Riot vypršelo. Přihlas se znovu pomocí `/přihlásit`.
 error-riot-services-unavailable = Služby Riot jsou momentálně nedostupné. Zkuste to prosím později.
 
 common-direct-message = Soukromá zpráva
@@ -21,8 +21,8 @@ common-yes = Ano
 
 account-already-selected = **{ $username }** je již váš aktivní účet.
 account-no-username = [Bez uživatelského jména]
-account-not-found = Tento účet nebyl mezi vašimi propojenými účty nalezen.
-account-switched = Aktivní účet byl změněn na **{ $number }. { $username }**.
+account-not-found = Tenhle účet mezi propojenými účty nevidím.
+account-switched = Teď používáš účet **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Nemáte žádné propojené účty.
 accounts-page = Strana { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Vložit URL
 login-open-shop-button = Otevřít můj obchod
 login-account-limit = Můžete propojit nejvýše { $max_accounts } účtů.
 login-account-already-linked = Tento účet Riot je již propojen s jiným uživatelem Discordu.
-login-code-missing = V URL nebyl nalezen autorizační kód.
+login-code-missing = Nenašel jsem přihlašovací kód. Zkopíruj celou adresu URL z adresního řádku prohlížeče a zkus to znovu.
 login-attempt-expired = Platnost tohoto pokusu o přihlášení vypršela. Zkuste to znovu pomocí příkazu `/přihlásit`.
 login-code-rejected = Riot odmítl autorizační kód. Jeho platnost mohla vypršet nebo již byl použit.
 login-nonce-mismatch = Odpověď z přihlášení neodpovídá tomuto pokusu.
 login-token-no-account = Riot nevrátil identifikátor účtu.
 login-account-details-unavailable = Podrobnosti o účtu Riot jsou momentálně nedostupné.
 login-account-details-missing = Podrobnosti o účtu Riot se nepodařilo načíst.
-login-failed = Přihlášení se nezdařilo.
-login-success = Jste přihlášeni jako **{ $username }**.
+login-failed = Přihlášení se nezdařilo. Zkus to znovu pomocí `/přihlásit`.
+login-success = Teď používáš účet **{ $username }**.
 
-logout-account-not-found = Tento účet nebyl mezi vašimi propojenými účty nalezen.
+logout-account-not-found = Tenhle účet mezi propojenými účty nevidím.
 logout-success = Odhlásili jste se z účtu **{ $username }**. Vaše upozornění a nastavení zůstala zachována.
 deletedata-confirm-required = Pro trvalé smazání dat nastavte **potvrdit** na **True**.
 deletedata-no-data = Nemáte žádná data BotFragg, která by bylo možné smazat. Provozní záznamy příkazů se uchovávají až { $days } dní. Záznamy o moderaci, pokud existují, se uchovávají, dokud je operátor neodstraní.

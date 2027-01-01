@@ -1,9 +1,9 @@
 error-command-failed = При обработке запроса произошла ошибка. Попробуйте ещё раз.
 error-bot-starting = BotFragg запускается. Попробуйте ещё раз через некоторое время.
-error-not-registered = Вы не вошли в аккаунт. Используйте команду `/вход`, чтобы подключить аккаунт Riot.
+error-not-registered = Сначала привяжите аккаунт Riot с помощью `/вход`.
 error-account-unavailable = Этот аккаунт больше недоступен.
 error-riot-auth-temporarily-unavailable = Аутентификация Riot временно недоступна. Попробуйте позже.
-error-riot-login-expired = Срок действия сессии Riot истёк. Войдите снова с помощью команды `/вход`.
+error-riot-login-expired = Сеанс Riot истёк. Войдите снова с помощью `/вход`.
 error-riot-services-unavailable = Сервисы Riot временно недоступны. Попробуйте позже.
 
 common-direct-message = Личное сообщение
@@ -21,8 +21,8 @@ common-yes = Да
 
 account-already-selected = **{ $username }** уже выбран как активный аккаунт.
 account-no-username = [Без имени пользователя]
-account-not-found = Этот аккаунт не найден среди подключённых аккаунтов.
-account-switched = Активным стал аккаунт **{ $number }. { $username }**.
+account-not-found = Я не нашёл этот аккаунт среди привязанных.
+account-switched = Теперь вы используете аккаунт **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = У вас нет подключённых аккаунтов.
 accounts-page = Страница { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Вставить URL
 login-open-shop-button = Открыть мой магазин
 login-account-limit = Можно подключить не более { $max_accounts } аккаунтов.
 login-account-already-linked = Этот аккаунт Riot уже подключён к другому пользователю Discord.
-login-code-missing = В URL не найден код авторизации.
+login-code-missing = Не нашёл код входа. Скопируйте всю ссылку из адресной строки браузера и попробуйте ещё раз.
 login-attempt-expired = Срок действия этой попытки входа истёк. Запустите команду `/вход` ещё раз.
 login-code-rejected = Riot отклонила код входа. Возможно, срок его действия истёк или он уже использован.
 login-nonce-mismatch = Ответ входа не соответствует этой попытке.
 login-token-no-account = Riot не вернула идентификатор аккаунта.
 login-account-details-unavailable = Данные аккаунта Riot сейчас недоступны.
 login-account-details-missing = Не удалось загрузить данные аккаунта Riot.
-login-failed = Не удалось войти.
-login-success = Выполнен вход в аккаунт **{ $username }**.
+login-failed = Не удалось войти. Попробуйте снова с помощью `/вход`.
+login-success = Вы вошли в аккаунт **{ $username }**.
 
-logout-account-not-found = Этот аккаунт не найден среди подключённых аккаунтов.
+logout-account-not-found = Я не нашёл этот аккаунт среди привязанных.
 logout-success = Выполнен выход из аккаунта **{ $username }**. Оповещения и настройки сохранены.
 deletedata-confirm-required = Установите для параметра **подтверждение** значение **True**, чтобы безвозвратно удалить данные.
 deletedata-no-data = Нет данных BotFragg для удаления. Операционные журналы команд хранятся до { $days } дней. Записи модерации, если они есть, хранятся до тех пор, пока оператор их не удалит.

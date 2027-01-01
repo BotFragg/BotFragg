@@ -1,9 +1,9 @@
 error-command-failed = Se ha producido un error al procesar tu solicitud. Inténtalo de nuevo.
 error-bot-starting = BotFragg se está iniciando. Inténtalo de nuevo dentro de un momento.
-error-not-registered = No has iniciado sesión. Usa `/iniciar-sesion` para vincular tu cuenta de Riot.
+error-not-registered = Primero vincula tu cuenta de Riot con `/iniciar-sesion`.
 error-account-unavailable = Esta cuenta ya no está disponible.
 error-riot-auth-temporarily-unavailable = La autenticación de Riot no está disponible temporalmente. Inténtalo de nuevo más tarde.
-error-riot-login-expired = Tu sesión de Riot ha caducado. Usa `/iniciar-sesion` para volver a iniciar sesión.
+error-riot-login-expired = Tu sesión de Riot caducó. Vuelve a iniciar sesión con `/iniciar-sesion`.
 error-riot-services-unavailable = Los servicios de Riot no están disponibles en este momento. Inténtalo de nuevo más tarde.
 
 common-direct-message = Mensaje directo
@@ -21,8 +21,8 @@ common-yes = Sí
 
 account-already-selected = **{ $username }** ya es tu cuenta activa.
 account-no-username = [Sin nombre de usuario]
-account-not-found = No se ha encontrado esta cuenta entre las cuentas que tienes vinculadas.
-account-switched = Tu cuenta activa ahora es **{ $number }. { $username }**.
+account-not-found = No encontré esa cuenta entre tus cuentas vinculadas.
+account-switched = Ahora estás usando **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = No tienes ninguna cuenta vinculada.
 accounts-page = Página { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Pegar URL
 login-open-shop-button = Abrir mi tienda
 login-account-limit = Puedes vincular un máximo de { $max_accounts } cuentas.
 login-account-already-linked = Esta cuenta de Riot ya está vinculada a otro usuario de Discord.
-login-code-missing = No se ha encontrado ningún código de autorización en la URL.
+login-code-missing = No encontré el código de inicio de sesión. Copia la URL completa de la barra de direcciones y vuelve a intentarlo.
 login-attempt-expired = Este intento de inicio de sesión ha caducado. Ejecuta `/iniciar-sesion` para volver a intentarlo.
 login-code-rejected = Riot ha rechazado el código de inicio de sesión. Puede haber caducado o haberse usado ya.
 login-nonce-mismatch = La respuesta de inicio de sesión no coincide con este intento.
 login-token-no-account = Riot no ha devuelto un identificador de cuenta.
 login-account-details-unavailable = Los datos de la cuenta de Riot no están disponibles en este momento.
 login-account-details-missing = No se han podido cargar los datos de la cuenta de Riot.
-login-failed = No se ha podido iniciar sesión.
+login-failed = No pude iniciar tu sesión. Vuelve a intentarlo con `/iniciar-sesion`.
 login-success = Has iniciado sesión como **{ $username }**.
 
-logout-account-not-found = No se ha encontrado esta cuenta entre las cuentas que tienes vinculadas.
+logout-account-not-found = No encontré esa cuenta entre tus cuentas vinculadas.
 logout-success = Has cerrado la sesión de **{ $username }**. Se han conservado tus alertas y ajustes.
 deletedata-confirm-required = Establece **confirmar** en **Sí** para borrar tus datos permanentemente.
 deletedata-no-data = No hay datos de BotFragg que borrar. Los registros operativos de comandos se conservan hasta { $days } días. Los registros de moderación, si los hay, se conservan hasta que un operador los elimine.

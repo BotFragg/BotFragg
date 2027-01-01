@@ -1,9 +1,9 @@
 error-command-failed = Došlo je do pogreške pri obradi tvog zahtjeva. Pokušaj ponovno.
 error-bot-starting = BotFragg se pokreće. Pokušaj ponovno za koji trenutak.
-error-not-registered = Nemaš povezan Riot račun. Upotrijebi `/prijava` za povezivanje računa.
+error-not-registered = Najprije poveži svoj Riot račun naredbom `/prijava`.
 error-account-unavailable = Ovaj račun više nije dostupan.
 error-riot-auth-temporarily-unavailable = Riotova autentifikacija trenutačno nije dostupna. Pokušaj ponovno poslije.
-error-riot-login-expired = Tvoja Riot sesija je istekla. Upotrijebi `/prijava` za ponovnu prijavu.
+error-riot-login-expired = Tvoja Riot sesija je istekla. Ponovno se prijavi naredbom `/prijava`.
 error-riot-services-unavailable = Riotove usluge trenutačno nisu dostupne. Pokušaj ponovno poslije.
 
 common-direct-message = Privatna poruka
@@ -21,8 +21,8 @@ common-yes = Da
 
 account-already-selected = **{ $username }** već je tvoj aktivni račun.
 account-no-username = [Nema korisničkog imena]
-account-not-found = Ovaj račun nije pronađen među povezanim računima.
-account-switched = Aktivni račun sada je **{ $number }. { $username }**.
+account-not-found = Ne vidim taj račun među tvojim povezanim računima.
+account-switched = Sad koristiš račun **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Nemaš povezanih računa.
 accounts-page = Stranica { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Zalijepi URL
 login-open-shop-button = Otvori moju trgovinu
 login-account-limit = Možeš povezati najviše { $max_accounts } računa.
 login-account-already-linked = Ovaj Riot račun već je povezan s drugim Discord korisnikom.
-login-code-missing = URL ne sadrži autorizacijski kod.
+login-code-missing = Ne mogu pronaći kod za prijavu. Kopiraj cijeli URL iz adresne trake preglednika i pokušaj ponovno.
 login-attempt-expired = Ova je prijava istekla. Pokreni `/prijava` za novi pokušaj.
 login-code-rejected = Riot je odbio kod za prijavu. Možda je istekao ili je već upotrijebljen.
 login-nonce-mismatch = Odgovor za prijavu ne odgovara ovom pokušaju.
 login-token-no-account = Riot nije vratio identifikator računa.
 login-account-details-unavailable = Podaci o Riot računu trenutačno nisu dostupni.
 login-account-details-missing = Nije moguće učitati podatke o Riot računu.
-login-failed = Prijava nije uspjela.
-login-success = Prijava je uspjela za račun **{ $username }**.
+login-failed = Prijava nije uspjela. Pokušaj ponovno naredbom `/prijava`.
+login-success = Sad koristiš račun **{ $username }**.
 
-logout-account-not-found = Ovaj račun nije pronađen među povezanim računima.
+logout-account-not-found = Ne vidim taj račun među tvojim povezanim računima.
 logout-success = Odjavljen je račun **{ $username }**. Tvoje obavijesti i postavke su sačuvane.
 deletedata-confirm-required = Postavi **potvrdi** na **Da** za trajno brisanje podataka.
 deletedata-no-data = Nema BotFragg podataka za brisanje. Operativni zapisi naredbi čuvaju se do { $days } dana. Zapisi moderiranja, ako postoje, čuvaju se dok ih operater ne ukloni.

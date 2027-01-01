@@ -1,9 +1,9 @@
 error-command-failed = Bei der Verarbeitung deiner Anfrage ist ein Fehler aufgetreten. Bitte versuche es erneut.
 error-bot-starting = BotFragg startet gerade. Bitte versuche es in Kürze erneut.
-error-not-registered = Du bist nicht angemeldet. Verwende `/anmelden`, um dein Riot-Konto zu verknüpfen.
+error-not-registered = Verknüpfe zuerst dein Riot-Konto mit `/anmelden`.
 error-account-unavailable = Dieses Konto ist nicht mehr verfügbar.
 error-riot-auth-temporarily-unavailable = Die Riot-Authentifizierung ist momentan nicht verfügbar. Bitte versuche es später erneut.
-error-riot-login-expired = Deine Riot-Sitzung ist abgelaufen. Verwende `/anmelden`, um dich erneut anzumelden.
+error-riot-login-expired = Deine Riot-Sitzung ist abgelaufen. Melde dich mit `/anmelden` wieder an.
 error-riot-services-unavailable = Die Riot-Dienste sind momentan nicht verfügbar. Bitte versuche es später erneut.
 
 common-direct-message = Direktnachricht
@@ -21,8 +21,8 @@ common-yes = Ja
 
 account-already-selected = **{ $username }** ist bereits dein aktives Konto.
 account-no-username = [Kein Benutzername]
-account-not-found = Dieses Konto wurde unter deinen verknüpften Konten nicht gefunden.
-account-switched = Dein aktives Konto ist jetzt **{ $number }. { $username }**.
+account-not-found = Ich finde dieses Konto nicht unter deinen verknüpften Konten.
+account-switched = Du verwendest jetzt **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Du hast keine verknüpften Konten.
 accounts-page = Seite { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = URL einfügen
 login-open-shop-button = Meinen Shop öffnen
 login-account-limit = Du kannst höchstens { $max_accounts } Konten verknüpfen.
 login-account-already-linked = Dieses Riot-Konto ist bereits mit einem anderen Discord-Nutzer verknüpft.
-login-code-missing = In der URL wurde kein Autorisierungscode gefunden.
+login-code-missing = Ich finde keinen Anmeldecode. Kopiere die vollständige URL aus der Adressleiste und versuch es noch mal.
 login-attempt-expired = Dieser Anmeldeversuch ist abgelaufen. Führe `/anmelden` aus, um es erneut zu versuchen.
 login-code-rejected = Riot hat den Anmeldecode abgelehnt. Er ist möglicherweise abgelaufen oder wurde bereits verwendet.
 login-nonce-mismatch = Die Anmeldeantwort passt nicht zu diesem Anmeldeversuch.
 login-token-no-account = Riot hat keine Konto-ID zurückgegeben.
 login-account-details-unavailable = Riot-Kontodetails sind momentan nicht verfügbar.
 login-account-details-missing = Riot-Kontodetails konnten nicht geladen werden.
-login-failed = Anmeldung fehlgeschlagen.
-login-success = Angemeldet als **{ $username }**.
+login-failed = Ich konnte dich nicht anmelden. Versuch es mit `/anmelden` noch mal.
+login-success = Du bist jetzt als **{ $username }** angemeldet.
 
-logout-account-not-found = Dieses Konto wurde unter deinen verknüpften Konten nicht gefunden.
+logout-account-not-found = Ich finde dieses Konto nicht unter deinen verknüpften Konten.
 logout-success = Du wurdest von **{ $username }** abgemeldet. Deine Benachrichtigungen und Einstellungen bleiben erhalten.
 deletedata-confirm-required = Setze **bestätigen** auf **Ja**, um deine Daten dauerhaft zu löschen.
 deletedata-no-data = Es gibt keine BotFragg-Daten zu löschen. Betriebliche Befehlsprotokolle werden bis zu { $days } Tage aufbewahrt. Moderationsdatensätze, falls vorhanden, werden aufbewahrt, bis ein Betreiber sie entfernt.

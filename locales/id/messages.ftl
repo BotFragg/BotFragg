@@ -1,9 +1,9 @@
 error-command-failed = Terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi.
 error-bot-starting = BotFragg sedang dimulai. Silakan coba lagi beberapa saat lagi.
-error-not-registered = Akun Riot Anda belum terhubung. Gunakan `/masuk` untuk menghubungkannya.
+error-not-registered = Hubungkan akun Riot Anda terlebih dahulu dengan `/masuk`.
 error-account-unavailable = Akun ini sudah tidak tersedia.
 error-riot-auth-temporarily-unavailable = Autentikasi Riot sedang tidak tersedia. Silakan coba lagi nanti.
-error-riot-login-expired = Sesi Riot Anda telah kedaluwarsa. Gunakan `/masuk` untuk masuk kembali.
+error-riot-login-expired = Sesi Riot Anda sudah berakhir. Masuk lagi dengan `/masuk`.
 error-riot-services-unavailable = Layanan Riot sedang tidak tersedia. Silakan coba lagi nanti.
 
 common-direct-message = Pesan langsung
@@ -21,8 +21,8 @@ common-yes = Ya
 
 account-already-selected = **{ $username }** sudah menjadi akun aktif Anda.
 account-no-username = [Tanpa nama pengguna]
-account-not-found = Akun ini tidak ditemukan di antara akun yang Anda tautkan.
-account-switched = Akun aktif Anda sekarang **{ $number }. { $username }**.
+account-not-found = Saya tidak menemukan akun itu di daftar akun yang terhubung.
+account-switched = Sekarang Anda menggunakan akun **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Anda tidak memiliki akun tertaut.
 accounts-page = Halaman { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = Tempel URL
 login-open-shop-button = Buka toko saya
 login-account-limit = Anda hanya dapat menautkan maksimal { $max_accounts } akun.
 login-account-already-linked = Akun Riot ini sudah ditautkan ke pengguna Discord lain.
-login-code-missing = Kode otorisasi tidak ditemukan di URL.
+login-code-missing = Saya tidak menemukan kode masuk. Salin URL lengkap dari bilah alamat browser dan coba lagi.
 login-attempt-expired = Upaya login ini sudah kedaluwarsa. Jalankan `/masuk` untuk mencoba lagi.
 login-code-rejected = Riot menolak kode login. Kode tersebut mungkin sudah kedaluwarsa atau pernah digunakan.
 login-nonce-mismatch = Respons login tidak cocok dengan upaya login ini.
 login-token-no-account = Riot tidak mengirimkan ID akun.
 login-account-details-unavailable = Detail akun Riot sedang tidak tersedia.
 login-account-details-missing = Detail akun Riot tidak dapat dimuat.
-login-failed = Login gagal.
-login-success = Berhasil masuk sebagai **{ $username }**.
+login-failed = Proses masuk gagal. Coba lagi dengan `/masuk`.
+login-success = Anda sudah masuk sebagai **{ $username }**.
 
-logout-account-not-found = Akun ini tidak ditemukan di antara akun yang Anda tautkan.
+logout-account-not-found = Saya tidak menemukan akun itu di daftar akun yang terhubung.
 logout-success = Anda keluar dari akun **{ $username }**. Notifikasi dan pengaturan Anda tetap tersimpan.
 deletedata-confirm-required = Atur **konfirmasi** ke **Ya** untuk menghapus data Anda secara permanen.
 deletedata-no-data = Tidak ada data BotFragg yang perlu dihapus. Log operasional perintah disimpan hingga { $days } hari. Catatan moderasi, jika ada, disimpan hingga operator menghapusnya.

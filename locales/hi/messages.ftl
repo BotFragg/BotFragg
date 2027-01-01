@@ -1,9 +1,9 @@
 error-command-failed = आपके अनुरोध को संसाधित करते समय एक त्रुटि हुई। कृपया पुनः प्रयास करें।
 error-bot-starting = BotFragg अभी शुरू हो रहा है। कृपया थोड़ी देर बाद पुनः प्रयास करें।
-error-not-registered = आप लॉग इन नहीं हैं। अपना Riot खाता जोड़ने के लिए `/लॉगिन` का उपयोग करें।
+error-not-registered = पहले `/लॉगिन` से अपना Riot खाता जोड़ें।
 error-account-unavailable = यह खाता अब उपलब्ध नहीं है।
 error-riot-auth-temporarily-unavailable = Riot प्रमाणीकरण अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।
-error-riot-login-expired = आपका Riot सत्र समाप्त हो गया है। दोबारा साइन इन करने के लिए `/लॉगिन` का उपयोग करें।
+error-riot-login-expired = आपका Riot सेशन खत्म हो गया है। `/लॉगिन` से दोबारा लॉग इन करें।
 error-riot-services-unavailable = Riot सेवाएँ अभी उपलब्ध नहीं हैं। कृपया बाद में पुनः प्रयास करें।
 
 common-direct-message = डायरेक्ट मैसेज
@@ -21,8 +21,8 @@ common-yes = हाँ
 
 account-already-selected = **{ $username }** पहले से ही आपका सक्रिय खाता है।
 account-no-username = [कोई यूज़रनेम नहीं]
-account-not-found = यह खाता आपके जुड़े खातों में नहीं मिला।
-account-switched = सक्रिय खाता बदलकर **{ $number }. { $username }** कर दिया गया।
+account-not-found = मुझे आपके जुड़े खातों में यह खाता नहीं मिला।
+account-switched = अब आप **{ $number }. { $username }** का इस्तेमाल कर रहे हैं।
 accounts-entry = { $number }. { $username }
 accounts-none-left = आपका कोई जुड़ा खाता नहीं है।
 accounts-page = पृष्ठ { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = URL पेस्ट करें
 login-open-shop-button = मेरी शॉप खोलें
 login-account-limit = अधिकतम { $max_accounts } खातों की अनुमति है।
 login-account-already-linked = यह Riot खाता पहले से ही किसी दूसरे Discord यूज़र से जुड़ा है।
-login-code-missing = URL में कोई प्राधिकरण कोड नहीं मिला।
+login-code-missing = मुझे लॉगिन कोड नहीं मिला। ब्राउज़र के एड्रेस बार से पूरा URL कॉपी करके फिर कोशिश करें।
 login-attempt-expired = यह लॉगिन प्रयास समाप्त हो गया है। दोबारा प्रयास करने के लिए `/लॉगिन` चलाएँ।
 login-code-rejected = Riot ने लॉगिन कोड अस्वीकार कर दिया। यह समाप्त हो चुका हो सकता है या पहले ही उपयोग किया जा चुका हो।
 login-nonce-mismatch = लॉगिन प्रतिक्रिया इस लॉगिन प्रयास से मेल नहीं खाती।
 login-token-no-account = Riot ने कोई खाता पहचानकर्ता नहीं लौटाया।
 login-account-details-unavailable = Riot खाते का विवरण अभी उपलब्ध नहीं है।
 login-account-details-missing = Riot खाते का विवरण लोड नहीं किया जा सका।
-login-failed = लॉगिन विफल रहा।
-login-success = **{ $username }** के रूप में लॉग इन किया गया।
+login-failed = लॉग इन नहीं हो पाया। `/लॉगिन` से फिर कोशिश करें।
+login-success = आपने **{ $username }** के तौर पर लॉग इन किया है।
 
-logout-account-not-found = यह खाता आपके जुड़े खातों में नहीं मिला।
+logout-account-not-found = मुझे आपके जुड़े खातों में यह खाता नहीं मिला।
 logout-success = **{ $username }** से लॉग आउट कर दिया गया। आपके अलर्ट और सेटिंग्स रखे गए हैं।
 deletedata-confirm-required = अपना डेटा स्थायी रूप से हटाने के लिए **पुष्टि** को **True** पर सेट करें।
 deletedata-no-data = हटाने के लिए कोई BotFragg डेटा नहीं है। परिचालन कमांड लॉग अधिकतम { $days } दिनों तक रखे जाते हैं। मॉडरेशन रिकॉर्ड, यदि कोई हों, तब तक रखे जाते हैं जब तक कोई ऑपरेटर उन्हें हटा न दे।

@@ -1,9 +1,9 @@
 error-command-failed = Er is een fout opgetreden bij het verwerken van je verzoek. Probeer het opnieuw.
 error-bot-starting = BotFragg wordt gestart. Probeer het zo weer.
-error-not-registered = Je bent niet ingelogd. Gebruik `/inloggen` om je Riot-account te koppelen.
+error-not-registered = Koppel eerst je Riot-account met `/inloggen`.
 error-account-unavailable = Dit account is niet meer beschikbaar.
 error-riot-auth-temporarily-unavailable = Riot-authenticatie is tijdelijk niet beschikbaar. Probeer het later opnieuw.
-error-riot-login-expired = Je Riot-sessie is verlopen. Gebruik `/inloggen` om opnieuw aan te melden.
+error-riot-login-expired = Je Riot-sessie is verlopen. Log opnieuw in met `/inloggen`.
 error-riot-services-unavailable = Riot-services zijn momenteel niet beschikbaar. Probeer het later opnieuw.
 
 common-direct-message = Privébericht
@@ -21,8 +21,8 @@ common-yes = Ja
 
 account-already-selected = **{ $username }** is al je actieve account.
 account-no-username = [Geen gebruikersnaam]
-account-not-found = Dit account staat niet bij je gekoppelde accounts.
-account-switched = Je actieve account is nu **{ $number }. { $username }**.
+account-not-found = Ik zie dat account niet tussen je gekoppelde accounts.
+account-switched = Je gebruikt nu **{ $number }. { $username }**.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Je hebt geen gekoppelde accounts.
 accounts-page = Pagina { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = URL plakken
 login-open-shop-button = Mijn winkel openen
 login-account-limit = Je kunt maximaal { $max_accounts } accounts koppelen.
 login-account-already-linked = Dit Riot-account is al gekoppeld aan een andere Discord-gebruiker.
-login-code-missing = Er is geen autorisatiecode gevonden in de URL.
+login-code-missing = Ik kan de inlogcode niet vinden. Kopieer de hele URL uit de adresbalk van je browser en probeer het opnieuw.
 login-attempt-expired = Deze aanmeldingspoging is verlopen. Voer `/inloggen` uit om het opnieuw te proberen.
 login-code-rejected = Riot heeft de aanmeldingscode afgewezen. Deze is mogelijk verlopen of al gebruikt.
 login-nonce-mismatch = Het aanmeldingsantwoord hoort niet bij deze poging.
 login-token-no-account = Riot heeft geen account-ID teruggegeven.
 login-account-details-unavailable = De gegevens van je Riot-account zijn momenteel niet beschikbaar.
 login-account-details-missing = De gegevens van je Riot-account konden niet worden geladen.
-login-failed = Inloggen is mislukt.
-login-success = Je bent ingelogd als **{ $username }**.
+login-failed = Inloggen is niet gelukt. Probeer het opnieuw met `/inloggen`.
+login-success = Je bent nu ingelogd als **{ $username }**.
 
-logout-account-not-found = Dit account staat niet bij je gekoppelde accounts.
+logout-account-not-found = Ik zie dat account niet tussen je gekoppelde accounts.
 logout-success = Je bent uitgelogd bij **{ $username }**. Je meldingen en instellingen zijn behouden.
 deletedata-confirm-required = Stel **bevestigen** in op **Ja** om je gegevens permanent te verwijderen.
 deletedata-no-data = Er zijn geen BotFragg-gegevens om te verwijderen. Operationele opdrachtlogboeken worden tot { $days } dagen bewaard. Moderatiegegevens, indien aanwezig, worden bewaard tot een operator ze verwijdert.

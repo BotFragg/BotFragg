@@ -1,9 +1,9 @@
 error-command-failed = เกิดข้อผิดพลาดขณะประมวลผลคำขอของคุณ กรุณาลองอีกครั้ง
 error-bot-starting = BotFragg กำลังเริ่มต้น กรุณาลองอีกครั้งในอีกสักครู่
-error-not-registered = คุณยังไม่ได้เข้าสู่ระบบ ใช้ `/เข้าสู่ระบบ` เพื่อเชื่อมต่อบัญชี Riot ของคุณ
+error-not-registered = ใช้ `/เข้าสู่ระบบ` เพื่อเชื่อมบัญชี Riot ก่อนนะ
 error-account-unavailable = บัญชีนี้ไม่พร้อมใช้งานแล้ว
 error-riot-auth-temporarily-unavailable = การยืนยันตัวตนกับ Riot ไม่พร้อมใช้งานในขณะนี้ กรุณาลองอีกครั้งภายหลัง
-error-riot-login-expired = เซสชัน Riot ของคุณหมดอายุแล้ว ใช้ `/เข้าสู่ระบบ` เพื่อลงชื่อเข้าใช้อีกครั้ง
+error-riot-login-expired = เซสชัน Riot ของคุณหมดอายุแล้ว ใช้ `/เข้าสู่ระบบ` เพื่อเข้าสู่ระบบอีกครั้ง
 error-riot-services-unavailable = บริการของ Riot ไม่พร้อมใช้งานในขณะนี้ กรุณาลองอีกครั้งภายหลัง
 
 common-direct-message = ข้อความส่วนตัว
@@ -21,8 +21,8 @@ common-yes = ใช่
 
 account-already-selected = **{ $username }** เป็นบัญชีที่ใช้งานอยู่แล้ว
 account-no-username = [ไม่มีชื่อผู้ใช้]
-account-not-found = ไม่พบบัญชีนี้ในบัญชีที่เชื่อมโยงของคุณ
-account-switched = เปลี่ยนบัญชีที่ใช้งานเป็น **{ $number }. { $username }** แล้ว
+account-not-found = ฉันไม่พบบัญชีนี้ในรายการบัญชีที่คุณเชื่อมไว้
+account-switched = ตอนนี้คุณใช้บัญชี **{ $number }. { $username }**
 accounts-entry = { $number }. { $username }
 accounts-none-left = คุณไม่มีบัญชีที่เชื่อมโยง
 accounts-page = หน้า { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = วาง URL
 login-open-shop-button = เปิดร้านค้าของฉัน
 login-account-limit = อนุญาตให้มีบัญชีได้สูงสุด { $max_accounts } บัญชี
 login-account-already-linked = บัญชี Riot นี้เชื่อมโยงกับผู้ใช้ Discord รายอื่นแล้ว
-login-code-missing = ไม่พบรหัสอนุญาตใน URL
+login-code-missing = ฉันไม่พบรหัสเข้าสู่ระบบ ลองคัดลอก URL ทั้งหมดจากแถบที่อยู่ของเบราว์เซอร์แล้วลองอีกครั้งนะ
 login-attempt-expired = การเข้าสู่ระบบครั้งนี้หมดอายุแล้ว รัน `/เข้าสู่ระบบ` เพื่อลองอีกครั้ง
 login-code-rejected = Riot ปฏิเสธรหัสเข้าสู่ระบบ รหัสอาจหมดอายุหรือถูกใช้ไปแล้ว
 login-nonce-mismatch = การตอบกลับการเข้าสู่ระบบไม่ตรงกับการเข้าสู่ระบบครั้งนี้
 login-token-no-account = Riot ไม่ได้ส่งตัวระบุบัญชีกลับมา
 login-account-details-unavailable = ข้อมูลบัญชี Riot ไม่พร้อมใช้งานในขณะนี้
 login-account-details-missing = ไม่สามารถโหลดข้อมูลบัญชี Riot ได้
-login-failed = การเข้าสู่ระบบล้มเหลว
-login-success = เข้าสู่ระบบในชื่อ **{ $username }** แล้ว
+login-failed = เข้าสู่ระบบไม่สำเร็จ ลองอีกครั้งด้วย `/เข้าสู่ระบบ`
+login-success = คุณเข้าสู่ระบบด้วยบัญชี **{ $username }** แล้ว
 
-logout-account-not-found = ไม่พบบัญชีนี้ในบัญชีที่เชื่อมโยงของคุณ
+logout-account-not-found = ฉันไม่พบบัญชีนี้ในรายการบัญชีที่คุณเชื่อมไว้
 logout-success = ออกจากระบบ **{ $username }** แล้ว การแจ้งเตือนและการตั้งค่าของคุณยังคงอยู่
 deletedata-confirm-required = ตั้งค่า **ยืนยัน** เป็น **True** เพื่อลบข้อมูลของคุณอย่างถาวร
 deletedata-no-data = ไม่มีข้อมูล BotFragg ให้ลบ บันทึกการใช้งานคำสั่งเชิงปฏิบัติการจะถูกเก็บไว้ไม่เกิน { $days } วัน บันทึกการดูแลจัดการ หากมี จะถูกเก็บไว้จนกว่าผู้ดูแลระบบจะลบออก

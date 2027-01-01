@@ -1,9 +1,9 @@
 error-command-failed = リクエストの処理中にエラーが発生しました。もう一度お試しください。
 error-bot-starting = BotFraggは起動中です。しばらくしてからもう一度お試しください。
-error-not-registered = ログインしていません。`/ログイン` でRiotアカウントに接続してください。
+error-not-registered = まずは `/ログイン` でRiotアカウントを連携してください。
 error-account-unavailable = このアカウントは利用できなくなりました。
 error-riot-auth-temporarily-unavailable = 現在Riotの認証を利用できません。しばらくしてからもう一度お試しください。
-error-riot-login-expired = Riotのセッションが切れました。`/ログイン` で再度ログインしてください。
+error-riot-login-expired = Riotのセッションが切れました。`/ログイン` でもう一度ログインしてください。
 error-riot-services-unavailable = 現在Riotのサービスを利用できません。しばらくしてからもう一度お試しください。
 
 common-direct-message = ダイレクトメッセージ
@@ -21,8 +21,8 @@ common-yes = はい
 
 account-already-selected = **{ $username }** はすでにアクティブなアカウントです。
 account-no-username = [ユーザー名なし]
-account-not-found = このアカウントは連携済みアカウントに見つかりませんでした。
-account-switched = アクティブなアカウントを **{ $number }. { $username }** に変更しました。
+account-not-found = 連携済みのアカウントにそのアカウントが見つかりませんでした。
+account-switched = **{ $number }. { $username }** に切り替えました。
 accounts-entry = { $number }. { $username }
 accounts-none-left = 連携済みのアカウントはありません。
 accounts-page = { $page }/{ $pages } ページ
@@ -181,17 +181,17 @@ login-paste-button = URLを貼り付け
 login-open-shop-button = ショップを開く
 login-account-limit = アカウントは最大 { $max_accounts } 件まで連携できます。
 login-account-already-linked = このRiotアカウントはすでに別のDiscordユーザーに連携されています。
-login-code-missing = URLに認証コードが見つかりませんでした。
+login-code-missing = ログインコードが見つかりません。ブラウザのアドレスバーからURLをすべてコピーして、もう一度お試しください。
 login-attempt-expired = このログイン試行は期限切れです。`/ログイン` を実行して再度お試しください。
 login-code-rejected = Riotがログインコードを拒否しました。期限切れか、すでに使用済みの可能性があります。
 login-nonce-mismatch = ログイン応答がこのログイン試行と一致しません。
 login-token-no-account = Riotからアカウント識別子が返されませんでした。
 login-account-details-unavailable = 現在Riotアカウントの詳細を取得できません。
 login-account-details-missing = Riotアカウントの詳細を読み込めませんでした。
-login-failed = ログインに失敗しました。
+login-failed = ログインできませんでした。`/ログイン` でもう一度お試しください。
 login-success = **{ $username }** としてログインしました。
 
-logout-account-not-found = このアカウントは連携済みアカウントに見つかりませんでした。
+logout-account-not-found = 連携済みのアカウントにそのアカウントが見つかりませんでした。
 logout-success = **{ $username }** からログアウトしました。アラートと設定は保持されています。
 deletedata-confirm-required = データを完全に削除するには、**確認** を **True** に設定してください。
 deletedata-no-data = 削除するBotFraggのデータはありません。コマンドの運用ログは最大 { $days } 日間保持されます。モデレーション記録がある場合は、運営者が削除するまで保持されます。

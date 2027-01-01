@@ -1,9 +1,9 @@
 error-command-failed = İsteğiniz işlenirken bir hata oluştu. Lütfen tekrar deneyin.
 error-bot-starting = BotFragg başlatılıyor. Lütfen kısa süre sonra tekrar deneyin.
-error-not-registered = Giriş yapmadınız. Riot hesabınızı bağlamak için `/giriş-yap` komutunu kullanın.
+error-not-registered = Önce `/giriş-yap` komutuyla Riot hesabınızı bağlayın.
 error-account-unavailable = Bu hesap artık kullanılamıyor.
 error-riot-auth-temporarily-unavailable = Riot kimlik doğrulaması şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.
-error-riot-login-expired = Riot oturumunuzun süresi doldu. Tekrar giriş yapmak için `/giriş-yap` komutunu kullanın.
+error-riot-login-expired = Riot oturumunuz sona erdi. `/giriş-yap` komutuyla tekrar giriş yapın.
 error-riot-services-unavailable = Riot hizmetleri şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.
 
 common-direct-message = Özel mesaj
@@ -21,8 +21,8 @@ common-yes = Evet
 
 account-already-selected = **{ $username }** zaten etkin hesabınız.
 account-no-username = [Kullanıcı adı yok]
-account-not-found = Bu hesap, bağlı hesaplarınız arasında bulunamadı.
-account-switched = Etkin hesabınız **{ $number }. { $username }** olarak değiştirildi.
+account-not-found = Bağlı hesaplarınız arasında bu hesabı bulamadım.
+account-switched = Artık **{ $number }. { $username }** hesabını kullanıyorsunuz.
 accounts-entry = { $number }. { $username }
 accounts-none-left = Bağlı hesabınız yok.
 accounts-page = Sayfa { $page }/{ $pages }
@@ -181,17 +181,17 @@ login-paste-button = URL'yi yapıştır
 login-open-shop-button = Mağazamı aç
 login-account-limit = En fazla { $max_accounts } hesap bağlanabilir.
 login-account-already-linked = Bu Riot hesabı başka bir Discord kullanıcısına zaten bağlı.
-login-code-missing = URL'de yetkilendirme kodu bulunamadı.
+login-code-missing = Giriş kodunu bulamadım. Tarayıcınızın adres çubuğundaki URL’nin tamamını kopyalayıp tekrar deneyin.
 login-attempt-expired = Bu giriş denemesinin süresi doldu. Tekrar denemek için `/giriş-yap` komutunu çalıştırın.
 login-code-rejected = Riot giriş kodunu reddetti. Kodun süresi dolmuş veya kod daha önce kullanılmış olabilir.
 login-nonce-mismatch = Giriş yanıtı bu giriş denemesiyle eşleşmiyor.
 login-token-no-account = Riot bir hesap tanımlayıcısı döndürmedi.
 login-account-details-unavailable = Riot hesap bilgileri şu anda kullanılamıyor.
 login-account-details-missing = Riot hesap bilgileri yüklenemedi.
-login-failed = Giriş başarısız oldu.
+login-failed = Giriş yapılamadı. `/giriş-yap` komutuyla tekrar deneyin.
 login-success = **{ $username }** olarak giriş yaptınız.
 
-logout-account-not-found = Bu hesap, bağlı hesaplarınız arasında bulunamadı.
+logout-account-not-found = Bağlı hesaplarınız arasında bu hesabı bulamadım.
 logout-success = **{ $username }** hesabından çıkış yaptınız. Uyarılarınız ve ayarlarınız korundu.
 deletedata-confirm-required = Verilerinizi kalıcı olarak silmek için **onayla** seçeneğini **True** olarak ayarlayın.
 deletedata-no-data = Silinecek BotFragg veriniz yok. Operasyonel komut günlükleri en fazla { $days } gün saklanır. Moderasyon kayıtları varsa bir operatör kaldırana kadar saklanır.

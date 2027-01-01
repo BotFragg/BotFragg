@@ -1,9 +1,9 @@
 error-command-failed = 處理你的請求時發生錯誤，請再試一次。
 error-bot-starting = BotFragg 正在啟動，請稍後再試。
-error-not-registered = 你尚未登入。使用 `/登入` 連結你的 Riot 帳號。
+error-not-registered = 請先用 `/登入` 連結你的 Riot 帳號。
 error-account-unavailable = 此帳號已無法使用。
 error-riot-auth-temporarily-unavailable = Riot 驗證目前無法使用，請稍後再試。
-error-riot-login-expired = 你的 Riot 工作階段已過期。使用 `/登入` 重新登入。
+error-riot-login-expired = 你的 Riot 登入已過期，請用 `/登入` 重新登入。
 error-riot-services-unavailable = Riot 服務目前無法使用，請稍後再試。
 
 common-direct-message = 私訊
@@ -21,8 +21,8 @@ common-yes = 是
 
 account-already-selected = **{ $username }** 已是你的使用中帳號。
 account-no-username = [無使用者名稱]
-account-not-found = 在你的已連結帳號中找不到此帳號。
-account-switched = 使用中帳號已變更為 **{ $number }. { $username }**。
+account-not-found = 我在你連結的帳號中找不到這個帳號。
+account-switched = 已切換至 **{ $number }. { $username }**。
 accounts-entry = { $number }. { $username }
 accounts-none-left = 你沒有已連結的帳號。
 accounts-page = 第 { $page }/{ $pages } 頁
@@ -181,17 +181,17 @@ login-paste-button = 貼上網址
 login-open-shop-button = 開啟我的商店
 login-account-limit = 最多允許 { $max_accounts } 個帳號。
 login-account-already-linked = 此 Riot 帳號已連結至其他 Discord 使用者。
-login-code-missing = 網址中找不到授權碼。
+login-code-missing = 我找不到登入碼。請從瀏覽器的網址列複製完整網址後再試一次。
 login-attempt-expired = 此登入嘗試已過期。執行 `/登入` 再試一次。
 login-code-rejected = Riot 拒絕了登入碼，可能已過期或已使用過。
 login-nonce-mismatch = 登入回應與本次登入嘗試不符。
 login-token-no-account = Riot 未回傳帳號識別碼。
 login-account-details-unavailable = Riot 帳號詳細資料目前無法取得。
 login-account-details-missing = 無法載入 Riot 帳號詳細資料。
-login-failed = 登入失敗。
-login-success = 已登入為 **{ $username }**。
+login-failed = 登入失敗，請用 `/登入` 再試一次。
+login-success = 你已登入 **{ $username }**。
 
-logout-account-not-found = 在你的已連結帳號中找不到此帳號。
+logout-account-not-found = 我在你連結的帳號中找不到這個帳號。
 logout-success = 已登出 **{ $username }**，你的通知與設定已保留。
 deletedata-confirm-required = 將 **確認** 設為 **True** 以永久刪除你的資料。
 deletedata-no-data = 沒有可刪除的 BotFragg 資料。操作指令日誌最多保留 { $days } 天。審核記錄（如有）將保留至營運者將其移除。
