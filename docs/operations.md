@@ -64,6 +64,11 @@ succeeds; a later lookup retries that save before exchanging the refresh token
 again. Shard-status updates similarly retain a posted message ID until it is saved.
 Restarting loses pending state; unloading a notification cog also loses its
 pending IDs. This can require a new login or leave a duplicate status message.
+Scheduled checks fetch fresh storefronts even if someone already used `/shop`.
+Complete results refresh the command cache when caching is enabled. Shop
+statistics group observations with up to a minute of countdown drift without
+changing the expiry displayed in Discord.
+
 Incomplete Night Market catalogs leave the daily shop usable, report Night Market
 as unavailable, and are not cached. Skin alerts match both the daily shop and
 the Night Market; when the same skin is in both, the cheaper offer is reported.

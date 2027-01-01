@@ -2,10 +2,9 @@
 
 from __future__ import annotations
 
-import contextlib
 import hashlib
 import hmac
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 from typing import TYPE_CHECKING
 
 from tortoise import timezone
@@ -20,6 +19,7 @@ if TYPE_CHECKING:
 
 DAILY_OFFER = "daily"
 NIGHT_MARKET_OFFER = "night_market"
+_WINDOW_DRIFT = timedelta(minutes=1)
 
 
 class ShopStatsService:
@@ -42,74 +42,59 @@ class ShopStatsService:
     ) -> None:
         """Persist observed daily and Night Market offers and price changes."""
         account_key = self.account_key(account.puuid)
-        rows: list[tuple[str, str, datetime, dict[str, object]]] = []
+        rows: list[ShopOfferObservation] = []
         prices: dict[str, tuple[str, int]] = {}
-
-        for offer in data.offers:
-            rows.append(
-                (
-                    DAILY_OFFER,
-                    offer.skin.uuid,
-                    _window_expires(offer.expires),
-                    {
-                        "skin_name_en": _english_name(
-                            offer.skin.name_for("en-US"),
-                            offer.skin.name,
-                            offer.skin.uuid,
-                        ),
-                        "offer_uuid": offer.skin.offer_uuid or offer.skin.uuid,
-                        "region": account.region,
-                        "base_price": offer.price,
-                        "final_price": offer.price,
-                        "discount_percent": None,
-                    },
-                )
+        for kind, offers, expiry in (
+            (DAILY_OFFER, data.offers, data.expires),
+            (NIGHT_MARKET_OFFER, data.night_market, data.night_market_expires),
+        ):
+            if not offers or expiry is None:
+                continue
+            if kind == NIGHT_MARKET_OFFER and data.night_market_incomplete:
+                continue
+            expires = _window_expires(expiry)
+            # Older observations used the exact Riot countdown, which drifts slightly.
+            seen = set(
+                await ShopOfferObservation.filter(
+                    account_key=account_key,
+                    offer_type=kind,
+                    skin_uuid__in=[offer.skin.uuid for offer in offers],
+                    window_expires__range=(
+                        expires - _WINDOW_DRIFT,
+                        expires + _WINDOW_DRIFT,
+                    ),
+                ).values_list("skin_uuid", flat=True)
             )
-            if offer.price > 0:
-                prices.setdefault(offer.skin.uuid, ("skin", offer.price))
-
-        if not data.night_market_incomplete:
-            for offer in data.night_market:
-                final_price = (
-                    offer.discount_price
-                    if offer.discount_price is not None
-                    else offer.price
-                )
+            for offer in offers:
+                skin = offer.skin
+                if offer.price > 0:
+                    prices.setdefault(skin.uuid, ("skin", offer.price))
+                if skin.uuid in seen:
+                    continue
                 rows.append(
-                    (
-                        NIGHT_MARKET_OFFER,
-                        offer.skin.uuid,
-                        _window_expires(offer.expires),
-                        {
-                            "skin_name_en": _english_name(
-                                offer.skin.name_for("en-US"),
-                                offer.skin.name,
-                                offer.skin.uuid,
-                            ),
-                            "offer_uuid": offer.skin.offer_uuid or offer.skin.uuid,
-                            "region": account.region,
-                            "base_price": offer.price,
-                            "final_price": final_price,
-                            "discount_percent": offer.discount_percent,
-                        },
+                    ShopOfferObservation(
+                        account_key=account_key,
+                        offer_type=kind,
+                        window_expires=expires,
+                        skin_uuid=skin.uuid,
+                        skin_name_en=_english_name(
+                            skin.name_for("en-US"), skin.name, skin.uuid
+                        ),
+                        offer_uuid=skin.offer_uuid or skin.uuid,
+                        region=account.region,
+                        base_price=offer.price,
+                        final_price=offer.discount_price
+                        if offer.discount_price is not None
+                        else offer.price,
+                        discount_percent=offer.discount_percent,
                     )
                 )
-                if offer.price > 0:
-                    prices.setdefault(offer.skin.uuid, ("skin", offer.price))
 
+        if rows:
+            await ShopOfferObservation.bulk_create(rows, ignore_conflicts=True)
         for item_uuid, (item_type, price) in (bundle_prices or {}).items():
             if price > 0:
                 prices.setdefault(item_uuid, (item_type, price))
-
-        for offer_type, skin_uuid, expires, fields in rows:
-            with contextlib.suppress(IntegrityError):
-                await ShopOfferObservation.get_or_create(
-                    account_key=account_key,
-                    offer_type=offer_type,
-                    skin_uuid=skin_uuid,
-                    window_expires=expires,
-                    defaults=fields,
-                )
         await self._record_prices(prices)
 
     async def _record_prices(self, prices: dict[str, tuple[str, int]]) -> None:
@@ -165,8 +150,10 @@ async def prune_shop_stats(cutoff: datetime, *, batch_size: int = 5000) -> int:
 
 
 def _window_expires(expires: int) -> datetime:
-    """Convert a storefront expiry timestamp to an aware UTC datetime."""
-    return datetime.fromtimestamp(expires, UTC)
+    """Give countdowns near a UTC midnight reset the same observation key."""
+    expiry = datetime.fromtimestamp(expires, UTC)
+    midnight = (expiry + timedelta(hours=12)).replace(hour=0, minute=0, second=0)
+    return midnight if abs(expiry - midnight) <= _WINDOW_DRIFT else expiry
 
 
 def _english_name(english: str, fallback: str, identifier: str) -> str:

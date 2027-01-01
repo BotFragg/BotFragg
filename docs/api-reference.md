@@ -5320,7 +5320,7 @@ Persist observed daily and Night Market offers and price changes.
 
 **Scope:** `src/services/shop_stats.py` · `ShopStatsService`
 
-[Source](../src/services/shop_stats.py#L115)
+[Source](../src/services/shop_stats.py#L100)
 
 Persist only changed standard prices for observed items.
 
@@ -5328,7 +5328,7 @@ Persist only changed standard prices for observed items.
 
 **Scope:** `src/services/shop_stats.py` · `ShopStatsService`
 
-[Source](../src/services/shop_stats.py#L145)
+[Source](../src/services/shop_stats.py#L130)
 
 Return all persisted standard item prices keyed by item UUID.
 
@@ -5336,7 +5336,7 @@ Return all persisted standard item prices keyed by item UUID.
 
 **Scope:** `src/services/shop_stats.py` · `module`
 
-[Source](../src/services/shop_stats.py#L150)
+[Source](../src/services/shop_stats.py#L135)
 
 Delete storefront observations older than the cutoff and return the count.
 
@@ -5344,15 +5344,15 @@ Delete storefront observations older than the cutoff and return the count.
 
 **Scope:** `src/services/shop_stats.py` · `module`
 
-[Source](../src/services/shop_stats.py#L167)
+[Source](../src/services/shop_stats.py#L152)
 
-Convert a storefront expiry timestamp to an aware UTC datetime.
+Give countdowns near a UTC midnight reset the same observation key.
 
 ### `def _english_name(english: str, fallback: str, identifier: str) -> str`
 
 **Scope:** `src/services/shop_stats.py` · `module`
 
-[Source](../src/services/shop_stats.py#L172)
+[Source](../src/services/shop_stats.py#L159)
 
 Return a bounded English skin label for public aggregate reports.
 

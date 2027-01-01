@@ -573,6 +573,17 @@ async def test_featured_bundle_cache_expiry_does_not_change_daily_expiry() -> No
     assert result.cache_expires < result.expires
 
 
+async def test_fresh_daily_lookup_replaces_the_command_cache():
+    raw = {"SkinsPanelLayout": {"SingleItemOffersRemainingDurationInSeconds": 3600}}
+    shop = make_shop(raw)
+    account = NS(puuid="daily", region="na")
+    before = await shop.storefront(account)
+    fresh = await shop.storefront(account, use_cache=False)
+    assert fresh is not before
+    assert await shop.storefront(account) is fresh
+    assert shop.http.request.await_count == 2
+
+
 async def test_cache_logs_distinguish_bypass_from_miss(caplog) -> None:
     """An intentional cache bypass must not be logged as a cache miss."""
     raw = {"SkinsPanelLayout": {"SingleItemOffersRemainingDurationInSeconds": 3600}}

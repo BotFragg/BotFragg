@@ -2,9 +2,10 @@
 
 from __future__ import annotations
 
+import asyncio
 from datetime import UTC, datetime, timedelta
 from types import SimpleNamespace as NS
-from unittest.mock import AsyncMock
+from unittest.mock import AsyncMock, Mock
 
 import pytest
 
@@ -18,7 +19,7 @@ from src.services.catalog import (
     CatalogService,
     Skin,
 )
-from src.services.shop import VP_UUID, ShopService
+from src.services.shop import VP_UUID, Offer, ShopData, ShopService
 from src.services.shop_stats import (
     DAILY_OFFER,
     NIGHT_MARKET_OFFER,
@@ -151,6 +152,131 @@ async def test_shop_stats_record_english_names_and_deduplicate_windows(monkeypat
     }
     assert day.price == 2000
     assert night.price == 2175
+
+
+@pytest.mark.usefixtures("backend_database")
+async def test_full_shop_checks_each_window_once_and_keeps_new_skins(monkeypatch):
+    stats = ShopStatsService("synthetic-secret")
+    account = NS(puuid="one", region="na")
+    expiry = 4_000_000_000
+    offers = [
+        Offer(Skin(str(i), str(i), f"Skin {i}", None, None), 1775, expiry)
+        for i in range(10)
+    ]
+    await stats.record(account, ShopData(offers[:1], [], [], expiry, None))
+    lookup = Mock(wraps=ShopOfferObservation.filter)
+    monkeypatch.setattr(ShopOfferObservation, "filter", lookup)
+    await stats.record(account, ShopData(offers[:4], [], offers[4:], expiry, expiry))
+    assert lookup.call_count == 2
+    assert await ShopOfferObservation.all().count() == 10
+
+
+@pytest.mark.usefixtures("backend_database")
+async def test_shop_stats_deduplicate_countdown_drift_across_midnight(monkeypatch):
+    """Repeated fetches keep one row per rotation without changing live expiries."""
+    day = Skin("day-skin", "day-offer", "Day Skin", None, None)
+    night = Skin("night-skin", "night-offer", "Night Skin", None, None)
+    raw = _raw_shop(day, night)
+    shop = _storefront_shop(
+        raw, skins=[day, night], stats=ShopStatsService("synthetic-secret")
+    )
+    account = NS(puuid="synthetic-puuid", region="na")
+    daily_reset = datetime(2026, 12, 18, tzinfo=UTC)
+    market_end = datetime(2026, 12, 29, tzinfo=UTC)
+    now = int(daily_reset.timestamp()) - 3600
+    monkeypatch.setattr("src.services.shop.time.time", lambda: now)
+
+    for drift in (-1, 0, 8):
+        daily_expiry = int(daily_reset.timestamp()) + drift
+        night_expiry = int(market_end.timestamp()) + drift
+        raw["SkinsPanelLayout"]["SingleItemOffersRemainingDurationInSeconds"] = (
+            daily_expiry - now
+        )
+        raw["BonusStore"]["BonusStoreRemainingDurationInSeconds"] = night_expiry - now
+        data = await shop.storefront(account, use_cache=False)
+        assert data.expires == daily_expiry
+        assert data.night_market_expires == night_expiry
+        now += 600
+
+    assert await ShopOfferObservation.all().order_by("offer_type").values_list(
+        "offer_type", "window_expires"
+    ) == [(DAILY_OFFER, daily_reset), (NIGHT_MARKET_OFFER, market_end)]
+
+
+@pytest.mark.usefixtures("backend_database")
+async def test_shop_stats_recognize_existing_unrounded_expiries(monkeypatch):
+    """A refresh after an upgrade must respect previously recorded offers."""
+    reset = datetime(2026, 12, 29, tzinfo=UTC)
+    monkeypatch.setattr("src.services.shop.time.time", lambda: reset.timestamp() - 3600)
+    skin = Skin("skin", "offer", "Skin", None, None)
+    raw = _raw_shop(skin, skin)
+    raw["BonusStore"]["BonusStoreRemainingDurationInSeconds"] = 3600
+    stats = ShopStatsService("synthetic-secret")
+    shop = _storefront_shop(raw, skins=[skin], stats=stats)
+    account = NS(puuid="synthetic-puuid", region="na")
+
+    # Simulate the exact countdowns stored by the previous release.
+    await shop.storefront(account)
+    await ShopOfferObservation.filter(offer_type=DAILY_OFFER).update(
+        window_expires=reset - timedelta(seconds=1)
+    )
+    await ShopOfferObservation.filter(offer_type=NIGHT_MARKET_OFFER).update(
+        window_expires=reset + timedelta(seconds=8)
+    )
+    original_ids = (
+        await ShopOfferObservation.all().order_by("id").values_list("id", flat=True)
+    )
+    assert len(original_ids) == 2
+
+    await shop.storefront(account, use_cache=False)
+
+    assert (
+        await ShopOfferObservation.all().order_by("id").values_list("id", flat=True)
+        == original_ids
+    )
+
+
+@pytest.mark.usefixtures("backend_database")
+async def test_shop_stats_keep_accounts_and_rotations_separate_under_retries():
+    """Concurrent requests share one offer, but later rotations count again."""
+    stats = ShopStatsService("synthetic-secret")
+    first = NS(puuid="first", region="na")
+    second = NS(puuid="second", region="na")
+    skin = Skin("skin", "offer", "Skin", None, None)
+    reset = datetime(2026, 12, 18, tzinfo=UTC)
+    tomorrow = reset + timedelta(days=1)
+    market_end = datetime(2026, 12, 29, tzinfo=UTC)
+    next_market = market_end + timedelta(days=60)
+
+    def storefront(day, market, drift=0):
+        daily_expiry = int(day.timestamp()) + drift
+        night_expiry = int(market.timestamp()) + drift
+        return ShopData(
+            offers=[Offer(skin, 1775, daily_expiry)],
+            accessory=[],
+            night_market=[Offer(skin, 1775, night_expiry, 1065, 40)],
+            expires=daily_expiry,
+            night_market_expires=night_expiry,
+        )
+
+    await asyncio.gather(
+        stats.record(first, storefront(reset, market_end, -1)),
+        stats.record(first, storefront(reset, market_end, 8)),
+    )
+    await stats.record(second, storefront(reset, market_end))
+    await stats.record(first, storefront(tomorrow, market_end, 1))
+    await stats.record(first, storefront(next_market, next_market))
+
+    for account, daily, markets in (
+        (first, [reset, tomorrow, next_market], [market_end, next_market]),
+        (second, [reset], [market_end]),
+    ):
+        rows = ShopOfferObservation.filter(account_key=stats.account_key(account.puuid))
+        assert await rows.order_by("offer_type", "window_expires").values_list(
+            "offer_type", "window_expires"
+        ) == [(DAILY_OFFER, day) for day in daily] + [
+            (NIGHT_MARKET_OFFER, end) for end in markets
+        ]
 
 
 @pytest.mark.usefixtures("database")
