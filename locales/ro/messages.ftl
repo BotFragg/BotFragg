@@ -150,17 +150,18 @@ dev-announcement-title = Noutăți de la BotFragg
 dev-announcement-read-button = Marchează ca citit
 dev-announcement-read = Am marcat mesajul ca citit.
 
-alert-already-exists = **{ $skin }** se află deja în lista ta de alerte.
-alert-created = Alertă creată pentru **{ $skin }**.
+alert-already-exists = Ai deja o alertă pentru **{ $skin }**.
+alert-created = Te anunț când apare **{ $skin }**.
 alert-control-invalid = Acest control pentru alertă nu este valid.
 alert-no-longer-exists = Această alertă nu mai există.
 alert-page-invalid = Această pagină de alerte nu este validă.
-alert-removed = **{ $skin }** a fost eliminat din lista ta de alerte.
+alert-removed = Am șters alerta pentru **{ $skin }** din contul de mai jos.
 alert-that-skin = acest skin
 alert-unknown-skin = Skin necunoscut
-alert-skin-not-found = Skinul specificat nu a fost găsit.
+alert-skin-not-found = Nu găsesc acest skin. Încearcă să-l alegi din sugestii.
 alert-skin-no-longer-in-catalog = Acest skin nu mai este disponibil.
-alert-test-message = **{ $skin }** se află în magazinul zilnic al contului **{ $username }** și va fi disponibil până la { $timestamp }.
+alert-test-message = Alertă de test · **{ $username }** · **{ $skin }**
+    Oferta se schimbă { $timestamp }
 alerts-empty = Nu ai alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Toate conturile
@@ -170,12 +171,14 @@ daily-shop-disable-button = Dezactivează mesajele zilnice despre magazin
 daily-shop-disabled = Nu îți voi mai trimite oferta zilnică a magazinului. Alertele pentru skinuri rămân neschimbate.
 alerts-title = Alertele tale
 alerts-remove-button = Elimină alerta
-alerts-credentials-expired = Sesiunea ta Riot a expirat. Conectează-te din nou pentru ca alertele și magazinul zilnic să funcționeze în continuare.
-test-alerts-dm-failed = Alerta de test nu a putut fi trimisă. Asigură-te că mesajele directe sunt activate.
-test-alerts-sent = Alerta de test a fost trimisă.
+alerts-credentials-expired = Sesiunea Riot a expirat pentru conturile de mai jos. Autentifică-te din nou în fiecare ca să pot verifica magazinul și să-ți trimit alerte.
+test-alerts-dm-failed = Nu îți pot trimite un mesaj privat. Verifică setările de confidențialitate din Discord și încearcă din nou.
+test-alerts-sent = Ți-am trimis un mesaj de test. Verifică mesajele private!
 test-alerts-generic-message = Aceasta este o alertă de test de la BotFragg. Dacă poți citi acest mesaj, mesajele directe funcționează.
 
-alert-notification = **{ $skin }** se află în magazinul zilnic al contului **{ $username }** și va fi disponibil până la { $timestamp }.
+alert-notification = **{ $skin }** a apărut în magazinul zilnic al contului **{ $username }**! Oferta se schimbă { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** a apărut în Piața nocturnă a contului **{ $username }**! Oferta expiră { $timestamp }.
 
 login-modal-title = Finalizează conectarea la Riot
 login-modal-label = URL de conectare
@@ -285,7 +288,7 @@ shop-accessory-button = Magazinul de accesorii
 shop-skin-button = Magazinul de skinuri
 shop-account-select-placeholder = Schimbă contul
 shop-skin-select-placeholder = Selectează un skin pentru a-i vedea videoclipurile
-shop-available-until = Disponibil până la { $timestamp }
+shop-available-until = Oferta expiră { $timestamp }
 shop-price-unavailable = Preț indisponibil
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

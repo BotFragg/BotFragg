@@ -83,7 +83,7 @@ command-testalerts-description = Vérifie que les messages privés d’alerte pe
 
 option-account-account-name = compte
 option-alert-account-name = compte
-option-alert-account-description = Choisis un compte ou tous les comptes. Laisse vide pour utiliser tes paramètres.
+option-alert-account-description = Choisis un compte ou tous tes comptes. Laisse ce champ vide pour utiliser tes réglages.
 option-account-account-description = Compte VALORANT associé vers lequel basculer
 option-alert-skin-name = skin
 option-alert-skin-description = Skin pour lequel tu souhaites recevoir une alerte
@@ -150,17 +150,18 @@ dev-announcement-title = Des nouvelles de BotFragg
 dev-announcement-read-button = Marquer comme lu
 dev-announcement-read = C’est fait, j’ai marqué ce message comme lu.
 
-alert-already-exists = **{ $skin }** figure déjà dans tes alertes.
-alert-created = Une alerte a été créée pour **{ $skin }**.
+alert-already-exists = Tu as déjà une alerte pour **{ $skin }**.
+alert-created = Je te préviendrai dès que **{ $skin }** sera disponible.
 alert-control-invalid = Ce contrôle d’alerte n’est pas valide.
 alert-no-longer-exists = Cette alerte n’existe plus.
 alert-page-invalid = Cette page d’alertes n’est pas valide.
-alert-removed = **{ $skin }** a été retiré de tes alertes.
+alert-removed = J’ai supprimé l’alerte pour **{ $skin }** sur le compte ci-dessous.
 alert-that-skin = ce skin
 alert-unknown-skin = Skin inconnu
-alert-skin-not-found = Le skin indiqué est introuvable.
+alert-skin-not-found = Je n’ai pas trouvé ce skin. Essaie de le choisir dans les suggestions.
 alert-skin-no-longer-in-catalog = Ce skin n’est plus disponible.
-alert-test-message = **{ $skin }** est dans la boutique quotidienne de **{ $username }** et sera disponible jusqu’au { $timestamp }.
+alert-test-message = Alerte de test · **{ $username }** · **{ $skin }**
+    La boutique se renouvelle { $timestamp }
 alerts-empty = Tu n’as aucune alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tous les comptes
@@ -170,12 +171,14 @@ daily-shop-disable-button = Désactiver les MP quotidiens de la boutique
 daily-shop-disabled = Je ne t’enverrai plus ta boutique chaque jour. Tes alertes de skins restent inchangées.
 alerts-title = Tes alertes
 alerts-remove-button = Supprimer l’alerte
-alerts-credentials-expired = Ta session Riot a expiré. Reconnecte-toi pour que tes alertes et ta boutique quotidienne continuent de fonctionner.
-test-alerts-dm-failed = Le message privé de test n’a pas pu être envoyé. Vérifie que tu autorises les messages privés.
-test-alerts-sent = Alerte de test envoyée.
+alerts-credentials-expired = La connexion à Riot a expiré pour les comptes ci-dessous. Reconnecte-toi à chacun pour que je puisse consulter sa boutique et t’envoyer tes alertes.
+test-alerts-dm-failed = Je n’ai pas pu t’envoyer de MP. Vérifie tes paramètres de confidentialité Discord et réessaie.
+test-alerts-sent = Je t’ai envoyé un message privé de test. Regarde tes MP !
 test-alerts-generic-message = Ceci est une alerte de test de BotFragg. Si tu peux lire ce message, les messages privés fonctionnent.
 
-alert-notification = **{ $skin }** est dans la boutique quotidienne de **{ $username }** et sera disponible jusqu’au { $timestamp }.
+alert-notification = **{ $skin }** est dans la boutique quotidienne de **{ $username }** ! La boutique se renouvelle { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** est au Marché nocturne de **{ $username }** ! L’offre se termine { $timestamp }.
 
 login-modal-title = Terminer la connexion à Riot
 login-modal-label = URL de connexion
@@ -275,17 +278,17 @@ setting-night-market-alerts = Me prévenir quand un skin de ma liste apparaît a
 setting-share-shop = Autoriser les autres à voir ma boutique avec /boutique
 
 shop-user-not-sharing = Cet utilisateur n’est pas inscrit ou n’a pas partagé sa boutique.
-shop-daily-header = Boutique quotidienne de **{ $username }** (actualisation le { $timestamp })
-shop-night-market-header = Marché nocturne de **{ $username }** (se termine le { $timestamp })
+shop-daily-header = Boutique du jour de **{ $username }** · Renouvellement { $timestamp }
+shop-night-market-header = Marché nocturne de **{ $username }** · Fin { $timestamp }
 shop-night-market-summary = Économies totales : { $currency } **{ $total }** · Meilleure réduction : **{ $percent }%**
-shop-accessory-header = Boutique d’accessoires de **{ $username }** (actualisation le { $timestamp })
+shop-accessory-header = Boutique d’accessoires de **{ $username }** · Renouvellement { $timestamp }
 shop-night-market-button = Marché nocturne
 shop-featured-bundles-button = Packs à la une
 shop-accessory-button = Boutique d’accessoires
 shop-skin-button = Boutique de skins
 shop-account-select-placeholder = Changer de compte
 shop-skin-select-placeholder = Sélectionne un skin pour voir ses vidéos
-shop-available-until = Disponible jusqu’au { $timestamp }
+shop-available-until = L’offre se termine { $timestamp }
 shop-price-unavailable = Prix indisponible
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

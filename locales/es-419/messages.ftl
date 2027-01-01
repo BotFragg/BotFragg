@@ -150,17 +150,18 @@ dev-announcement-title = Novedades de BotFragg
 dev-announcement-read-button = Marcar como leído
 dev-announcement-read = ¡Listo! Marqué el mensaje como leído.
 
-alert-already-exists = **{ $skin }** ya está en tus alertas.
-alert-created = Se ha creado una alerta para **{ $skin }**.
+alert-already-exists = Ya tienes una alerta para **{ $skin }**.
+alert-created = Te avisaré cuando aparezca **{ $skin }**.
 alert-control-invalid = Este control de alerta no es válido.
 alert-no-longer-exists = Esta alerta ya no existe.
 alert-page-invalid = Esta página de alertas no es válida.
-alert-removed = **{ $skin }** se eliminó de tus alertas.
+alert-removed = Quité la alerta de **{ $skin }** de la cuenta que aparece abajo.
 alert-that-skin = esta skin
 alert-unknown-skin = Skin desconocida
-alert-skin-not-found = No se encontró la skin indicada.
+alert-skin-not-found = No encontré esa skin. Prueba a elegir una de las sugerencias.
 alert-skin-no-longer-in-catalog = Esta skin ya no está disponible.
-alert-test-message = **{ $skin }** está en la tienda diaria de **{ $username }** y estará disponible hasta { $timestamp }.
+alert-test-message = Alerta de prueba · **{ $username }** · **{ $skin }**
+    La tienda se renueva { $timestamp }
 alerts-empty = No tienes alertas activas.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Todas las cuentas
@@ -170,12 +171,14 @@ daily-shop-disable-button = Desactivar mensajes diarios de la tienda
 daily-shop-disabled = Ya no te enviaré la tienda diaria por mensaje privado. Tus alertas de skins siguen igual.
 alerts-title = Tus alertas
 alerts-remove-button = Eliminar alerta
-alerts-credentials-expired = Tu sesión de Riot ha caducado. Inicia sesión de nuevo para mantener tus alertas y tu tienda diaria.
-test-alerts-dm-failed = No se pudo enviar la alerta de prueba. Comprueba que tienes habilitados los mensajes directos.
-test-alerts-sent = Alerta de prueba enviada.
+alerts-credentials-expired = La sesión de Riot caducó en las cuentas de abajo. Vuelve a iniciar sesión en cada una para que pueda revisar la tienda y enviarte alertas.
+test-alerts-dm-failed = No pude enviarte un mensaje privado. Revisa los ajustes de privacidad de Discord y vuelve a intentarlo.
+test-alerts-sent = Te envié un mensaje de prueba. ¡Revisa tus mensajes privados!
 test-alerts-generic-message = Esta es una alerta de prueba de BotFragg. Si puedes leer esto, los mensajes directos funcionan.
 
-alert-notification = **{ $skin }** está en la tienda diaria de **{ $username }** y estará disponible hasta { $timestamp }.
+alert-notification = ¡**{ $skin }** está en la tienda diaria de **{ $username }**! La tienda se renueva { $timestamp }.
+
+alert-notification-night-market = ¡**{ $skin }** está en el Mercado nocturno de **{ $username }**! La oferta termina { $timestamp }.
 
 login-modal-title = Completa el inicio de sesión de Riot
 login-modal-label = URL de inicio de sesión
@@ -285,7 +288,7 @@ shop-accessory-button = Tienda de accesorios
 shop-skin-button = Tienda de skins
 shop-account-select-placeholder = Cambiar de cuenta
 shop-skin-select-placeholder = Selecciona una skin para ver sus videos
-shop-available-until = Disponible hasta { $timestamp }
+shop-available-until = La oferta termina { $timestamp }
 shop-price-unavailable = Precio no disponible
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

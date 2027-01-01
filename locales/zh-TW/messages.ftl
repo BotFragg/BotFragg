@@ -150,17 +150,18 @@ dev-announcement-title = 來自 BotFragg 的消息
 dev-announcement-read-button = 標示為已讀
 dev-announcement-read = 已將這則訊息標示為已讀。
 
-alert-already-exists = **{ $skin }** 已在你的通知清單中。
-alert-created = 已建立 **{ $skin }** 的造型通知。
+alert-already-exists = 你已經為 **{ $skin }** 設定通知了。
+alert-created = **{ $skin }** 上架時，我會通知你。
 alert-control-invalid = 此通知控制項無效。
 alert-no-longer-exists = 此通知已不存在。
 alert-page-invalid = 此通知頁面無效。
-alert-removed = **{ $skin }** 已從你的通知清單移除。
+alert-removed = 我已取消以下帳號的 **{ $skin }** 通知。
 alert-that-skin = 此造型
 alert-unknown-skin = 未知造型
-alert-skin-not-found = 找不到指定的造型。
+alert-skin-not-found = 我找不到這款造型，試試從建議清單選一款吧。
 alert-skin-no-longer-in-catalog = 此造型已無法取得。
-alert-test-message = **{ $skin }** 出現在 **{ $username }** 的每日商店，將販售至 { $timestamp }。
+alert-test-message = 測試通知 · **{ $username }** · **{ $skin }**
+    商店將在 { $timestamp } 更新
 alerts-empty = 你沒有使用中的通知。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 所有帳號
@@ -170,12 +171,14 @@ daily-shop-disable-button = 關閉每日商店私訊
 daily-shop-disabled = 我不會再傳送每日商店私訊給你。造型通知設定維持不變。
 alerts-title = 你的通知
 alerts-remove-button = 移除通知
-alerts-credentials-expired = 你的 Riot 工作階段已過期。請重新登入，以便繼續接收通知並使用每日商店。
-test-alerts-dm-failed = 測試通知無法送達，請確認你已開啟私訊功能。
-test-alerts-sent = 測試通知已送出。
+alerts-credentials-expired = 以下帳號的 Riot 登入已過期。請逐一重新登入，我就能繼續查看商店並傳送通知給你。
+test-alerts-dm-failed = 我無法傳送私訊給你。請檢查 Discord 的隱私設定後再試。
+test-alerts-sent = 我傳了一則測試訊息，快去看看你的私訊吧！
 test-alerts-generic-message = 這是來自 BotFragg 的測試通知。如果你能看到這則訊息，代表私訊功能正常。
 
-alert-notification = **{ $skin }** 出現在 **{ $username }** 的每日商店，將販售至 { $timestamp }。
+alert-notification = **{ $username }** 的每日商店出現了 **{ $skin }**！商店將在 { $timestamp } 更新。
+
+alert-notification-night-market = **{ $username }** 的夜市出現了 **{ $skin }**！優惠將在 { $timestamp } 結束。
 
 login-modal-title = 完成 Riot 登入
 login-modal-label = 登入網址
@@ -285,7 +288,7 @@ shop-accessory-button = 配件商店
 shop-skin-button = 造型商店
 shop-account-select-placeholder = 切換帳號
 shop-skin-select-placeholder = 選擇造型以查看其影片
-shop-available-until = 販售至 { $timestamp }
+shop-available-until = { $timestamp }結束販售
 shop-price-unavailable = 價格無法取得
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

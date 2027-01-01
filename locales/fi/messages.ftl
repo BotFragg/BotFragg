@@ -150,17 +150,18 @@ dev-announcement-title = BotFraggin uutiset
 dev-announcement-read-button = Merkitse luetuksi
 dev-announcement-read = Merkitsin viestin luetuksi.
 
-alert-already-exists = **{ $skin }** on jo hälytyksissäsi.
-alert-created = Hälytys luotu skinille **{ $skin }**.
+alert-already-exists = Olet jo ottanut ilmoituksen käyttöön skinille **{ $skin }**.
+alert-created = Ilmoitan, kun **{ $skin }** tulee saataville.
 alert-control-invalid = Tämä hälytyksen hallintatoiminto ei kelpaa.
 alert-no-longer-exists = Tätä hälytystä ei ole enää olemassa.
 alert-page-invalid = Hälytyssivu ei kelpaa.
-alert-removed = **{ $skin }** on poistettu hälytyksistäsi.
+alert-removed = Poistin alla olevan tilin ilmoituksen skinistä **{ $skin }**.
 alert-that-skin = tämä skini
 alert-unknown-skin = Tuntematon skini
-alert-skin-not-found = Pyydettyä skiniä ei löytynyt.
+alert-skin-not-found = En löydä kyseistä skiniä. Kokeile valita se ehdotuksista.
 alert-skin-no-longer-in-catalog = Tämä skini ei ole enää saatavilla.
-alert-test-message = **{ $skin }** on käyttäjän **{ $username }** päivän kaupassa ja saatavilla { $timestamp } asti.
+alert-test-message = Testi-ilmoitus · **{ $username }** · **{ $skin }**
+    Valikoima vaihtuu { $timestamp }
 alerts-empty = Sinulla ei ole aktiivisia hälytyksiä.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Kaikki tilit
@@ -170,12 +171,14 @@ daily-shop-disable-button = Poista päivittäiset kauppaviestit käytöstä
 daily-shop-disabled = En enää lähetä päivän kauppaa yksityisviestillä. Skini-ilmoituksesi säilyvät ennallaan.
 alerts-title = Hälytyksesi
 alerts-remove-button = Poista hälytys
-alerts-credentials-expired = Riot-istuntosi on vanhentunut. Kirjaudu uudelleen, jotta hälytyksesi ja päivittäinen kauppasi jatkavat toimintaansa.
-test-alerts-dm-failed = Testihälytystä ei voitu lähettää. Varmista, että yksityisviestit ovat käytössä.
-test-alerts-sent = Testihälytys lähetetty.
+alerts-credentials-expired = Alla olevien tilien Riot-istunto on vanhentunut. Kirjaudu uudelleen jokaiselle tilille, jotta voin taas tarkistaa kaupan ja lähettää sinulle ilmoituksia.
+test-alerts-dm-failed = En voinut lähettää sinulle yksityisviestiä. Tarkista Discordin yksityisyysasetukset ja yritä uudelleen.
+test-alerts-sent = Lähetin sinulle testiviestin. Tarkista yksityisviestisi!
 test-alerts-generic-message = Tämä on BotFraggin testihälytys. Jos voit lukea tämän, yksityisviestit toimivat.
 
-alert-notification = **{ $skin }** on käyttäjän **{ $username }** päivän kaupassa ja saatavilla { $timestamp } asti.
+alert-notification = **{ $skin }** on tilin **{ $username }** päivän kaupassa! Valikoima vaihtuu { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** on tilin **{ $username }** yömarkkinoilla! Tarjous päättyy { $timestamp }.
 
 login-modal-title = Viimeistele Riot-kirjautuminen
 login-modal-label = Kirjautumisen URL
@@ -285,7 +288,7 @@ shop-accessory-button = Lisävarustekauppa
 shop-skin-button = Skinikauppa
 shop-account-select-placeholder = Vaihda tiliä
 shop-skin-select-placeholder = Valitse skini nähdäksesi sen videot
-shop-available-until = Saatavilla { $timestamp } asti
+shop-available-until = Tarjous päättyy { $timestamp }
 shop-price-unavailable = Hinta ei ole saatavilla
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

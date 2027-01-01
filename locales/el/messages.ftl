@@ -83,7 +83,7 @@ command-testalerts-description = Ελέγξτε αν μπορούν να παρ�
 
 option-account-account-name = λογαριασμός
 option-alert-account-name = λογαριασμός
-option-alert-account-description = Επίλεξε έναν ή όλους τους λογαριασμούς. Άφησέ το κενό για να ισχύσουν οι ρυθμίσεις σου.
+option-alert-account-description = Επιλέξτε έναν ή όλους τους λογαριασμούς. Αφήστε το κενό για να ισχύσουν οι ρυθμίσεις σας.
 option-account-account-description = Ο συνδεδεμένος λογαριασμός VALORANT στον οποίο θέλετε να αλλάξετε
 option-alert-skin-name = skin
 option-alert-skin-description = Το skin για το οποίο θέλετε να λαμβάνετε ειδοποίηση
@@ -150,17 +150,18 @@ dev-announcement-title = Νέα από το BotFragg
 dev-announcement-read-button = Σήμανση ως αναγνωσμένο
 dev-announcement-read = Σημείωσα το μήνυμα ως αναγνωσμένο.
 
-alert-already-exists = Το **{ $skin }** βρίσκεται ήδη στις ειδοποιήσεις σας.
-alert-created = Δημιουργήθηκε ειδοποίηση για το **{ $skin }**.
+alert-already-exists = Έχετε ήδη ειδοποίηση για το **{ $skin }**.
+alert-created = Θα σας ειδοποιήσω μόλις εμφανιστεί το **{ $skin }**.
 alert-control-invalid = Αυτός ο χειρισμός ειδοποίησης δεν είναι έγκυρος.
 alert-no-longer-exists = Αυτή η ειδοποίηση δεν υπάρχει πλέον.
 alert-page-invalid = Αυτή η σελίδα ειδοποιήσεων δεν είναι έγκυρη.
-alert-removed = Το skin **{ $skin }** αφαιρέθηκε από τις ειδοποιήσεις σας.
+alert-removed = Αφαίρεσα την ειδοποίηση για το **{ $skin }** από τον παρακάτω λογαριασμό.
 alert-that-skin = αυτό το skin
 alert-unknown-skin = Άγνωστο skin
-alert-skin-not-found = Δεν ήταν δυνατή η εύρεση του συγκεκριμένου skin.
+alert-skin-not-found = Δεν βρήκα αυτό το skin. Δοκιμάστε να το επιλέξετε από τις προτάσεις.
 alert-skin-no-longer-in-catalog = Αυτό το skin δεν είναι πλέον διαθέσιμο.
-alert-test-message = Το skin **{ $skin }** είναι διαθέσιμο στο ημερήσιο κατάστημα του λογαριασμού **{ $username }** έως { $timestamp }.
+alert-test-message = Δοκιμαστική ειδοποίηση · **{ $username }** · **{ $skin }**
+    Οι προσφορές αλλάζουν { $timestamp }
 alerts-empty = Δεν έχετε ενεργές ειδοποιήσεις.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Όλοι οι λογαριασμοί
@@ -170,12 +171,14 @@ daily-shop-disable-button = Διακοπή καθημερινών μηνυμάτ
 daily-shop-disabled = Δεν θα σας στέλνω πια το καθημερινό κατάστημα με προσωπικό μήνυμα. Οι ειδοποιήσεις για skin παραμένουν ίδιες.
 alerts-title = Οι ειδοποιήσεις σας
 alerts-remove-button = Αφαίρεση ειδοποίησης
-alerts-credentials-expired = Η συνεδρία σας στο Riot έληξε. Συνδεθείτε ξανά για να συνεχίσουν να λειτουργούν οι ειδοποιήσεις και το καθημερινό κατάστημα.
-test-alerts-dm-failed = Δεν ήταν δυνατή η παράδοση της δοκιμαστικής ειδοποίησης. Βεβαιωθείτε ότι έχετε ενεργοποιήσει τα προσωπικά μηνύματα.
-test-alerts-sent = Η δοκιμαστική ειδοποίηση στάλθηκε.
+alerts-credentials-expired = Η σύνδεση στη Riot έληξε για τους παρακάτω λογαριασμούς. Συνδεθείτε ξανά σε καθέναν για να ελέγχω το κατάστημα και να σας στέλνω ειδοποιήσεις.
+test-alerts-dm-failed = Δεν μπόρεσα να σας στείλω προσωπικό μήνυμα. Ελέγξτε τις ρυθμίσεις απορρήτου στο Discord και δοκιμάστε ξανά.
+test-alerts-sent = Σας έστειλα ένα δοκιμαστικό μήνυμα. Δείτε τα προσωπικά σας μηνύματα!
 test-alerts-generic-message = Αυτή είναι μια δοκιμαστική ειδοποίηση από το BotFragg. Αν μπορείτε να τη διαβάσετε, τα προσωπικά μηνύματα λειτουργούν.
 
-alert-notification = Το skin **{ $skin }** είναι διαθέσιμο στο ημερήσιο κατάστημα του λογαριασμού **{ $username }** έως { $timestamp }.
+alert-notification = Το **{ $skin }** είναι στο καθημερινό κατάστημα του λογαριασμού **{ $username }**! Οι προσφορές αλλάζουν { $timestamp }.
+
+alert-notification-night-market = Το **{ $skin }** είναι στη Νυχτερινή Αγορά του λογαριασμού **{ $username }**! Η προσφορά λήγει { $timestamp }.
 
 login-modal-title = Ολοκλήρωση σύνδεσης Riot
 login-modal-label = URL σύνδεσης
@@ -285,7 +288,7 @@ shop-accessory-button = Κατάστημα αξεσουάρ
 shop-skin-button = Κατάστημα skin
 shop-account-select-placeholder = Αλλαγή λογαριασμού
 shop-skin-select-placeholder = Επιλέξτε skin για να δείτε τα βίντεό του
-shop-available-until = Διαθέσιμο έως { $timestamp }
+shop-available-until = Η προσφορά λήγει { $timestamp }
 shop-price-unavailable = Η τιμή δεν είναι διαθέσιμη
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

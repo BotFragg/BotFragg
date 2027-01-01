@@ -150,17 +150,18 @@ dev-announcement-title = „BotFragg“ naujienos
 dev-announcement-read-button = Pažymėti kaip perskaitytą
 dev-announcement-read = Pažymėjau žinutę kaip perskaitytą.
 
-alert-already-exists = **{ $skin }** jau yra tavo pranešimų sąraše.
-alert-created = Sukurtas pranešimas apie **{ $skin }**.
+alert-already-exists = Jau gausi pranešimą apie **{ $skin }**.
+alert-created = Pranešiu, kai pasirodys **{ $skin }**.
 alert-control-invalid = Šis pranešimo valdiklis neteisingas.
 alert-no-longer-exists = Šis pranešimas nebeegzistuoja.
 alert-page-invalid = Šis pranešimų puslapis neteisingas.
-alert-removed = **{ $skin }** pašalinta iš tavo pranešimų.
+alert-removed = Išjungiau pranešimą apie **{ $skin }** toliau nurodytoje paskyroje.
 alert-that-skin = ši ginklo išvaizda
 alert-unknown-skin = Nežinoma ginklo išvaizda
-alert-skin-not-found = Nurodyta ginklo išvaizda nerasta.
+alert-skin-not-found = Nerandu šios išvaizdos. Pabandyk pasirinkti iš siūlomų variantų.
 alert-skin-no-longer-in-catalog = Ši ginklo išvaizda nebepasiekiama.
-alert-test-message = **{ $skin }** yra naudotojo **{ $username }** dienos parduotuvėje ir bus pasiekiama iki { $timestamp }.
+alert-test-message = Bandomasis pranešimas · **{ $username }** · **{ $skin }**
+    Pasiūlymai pasikeis { $timestamp }
 alerts-empty = Neturi aktyvių pranešimų.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Visos paskyros
@@ -170,12 +171,14 @@ daily-shop-disable-button = Išjungti kasdienes parduotuvės žinutes
 daily-shop-disabled = Kasdienės parduotuvės pasiūlymų nebesiųsiu. Pranešimai apie išvaizdas nepasikeitė.
 alerts-title = Tavo pranešimai
 alerts-remove-button = Pašalinti pranešimą
-alerts-credentials-expired = Tavo Riot sesija baigėsi. Prisijunk iš naujo, kad pranešimai ir kasdienė parduotuvė veiktų toliau.
-test-alerts-dm-failed = Nepavyko išsiųsti bandomojo pranešimo. Įsitikink, kad leidžiamos privačios žinutės.
-test-alerts-sent = Bandomasis pranešimas išsiųstas.
+alerts-credentials-expired = Baigėsi toliau nurodytų „Riot“ paskyrų seansai. Prisijunk prie kiekvienos iš naujo, kad vėl galėčiau tikrinti parduotuvę ir siųsti tau pranešimus.
+test-alerts-dm-failed = Negaliu išsiųsti tau asmeninės žinutės. Patikrink „Discord“ privatumo nuostatas ir bandyk dar kartą.
+test-alerts-sent = Išsiunčiau bandomąją žinutę. Patikrink asmenines žinutes!
 test-alerts-generic-message = Tai bandomasis BotFragg pranešimas. Jei matai šį pranešimą, privačios žinutės veikia.
 
-alert-notification = **{ $skin }** yra naudotojo **{ $username }** dienos parduotuvėje ir bus pasiekiama iki { $timestamp }.
+alert-notification = **{ $skin }** jau yra paskyros **{ $username }** dienos parduotuvėje! Pasiūlymai pasikeis { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** jau yra paskyros **{ $username }** naktiniame turguje! Pasiūlymas baigsis { $timestamp }.
 
 login-modal-title = Užbaik „Riot“ prisijungimą
 login-modal-label = Prisijungimo URL
@@ -285,7 +288,7 @@ shop-accessory-button = Priedų parduotuvė
 shop-skin-button = Išvaizdų parduotuvė
 shop-account-select-placeholder = Keisti paskyrą
 shop-skin-select-placeholder = Pasirink ginklo išvaizdą ir peržiūrėk jos vaizdo įrašus
-shop-available-until = Pasiekiama iki { $timestamp }
+shop-available-until = Pasiūlymas baigsis { $timestamp }
 shop-price-unavailable = Kaina nepasiekiama
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

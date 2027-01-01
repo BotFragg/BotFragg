@@ -150,17 +150,18 @@ dev-announcement-title = News from BotFragg
 dev-announcement-read-button = Mark as read
 dev-announcement-read = Got it! I’ve marked this as read.
 
-alert-already-exists = **{ $skin }** is already in your alerts.
-alert-created = Alert created for **{ $skin }**.
+alert-already-exists = You already have an alert for **{ $skin }**.
+alert-created = I’ll let you know when **{ $skin }** shows up.
 alert-control-invalid = This alert control is invalid.
 alert-no-longer-exists = This alert no longer exists.
 alert-page-invalid = This alert page is invalid.
-alert-removed = **{ $skin }** has been removed from your alerts.
+alert-removed = I removed the alert for **{ $skin }** from the account below.
 alert-that-skin = this skin
 alert-unknown-skin = Unknown skin
-alert-skin-not-found = The specified skin could not be found.
+alert-skin-not-found = I couldn’t find that skin. Try picking one from the suggestions.
 alert-skin-no-longer-in-catalog = This skin is no longer available.
-alert-test-message = **{ $skin }** is in **{ $username }**'s daily shop and will be available until { $timestamp }.
+alert-test-message = Test alert · **{ $username }** · **{ $skin }**
+    Daily shop refreshes { $timestamp }
 alerts-empty = You have no active alerts.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = All accounts
@@ -170,12 +171,14 @@ daily-shop-disable-button = Disable daily shop DMs
 daily-shop-disabled = I’ll stop sending daily shop DMs. Your skin alerts haven’t changed.
 alerts-title = Your Alerts
 alerts-remove-button = Remove alert
-alerts-credentials-expired = Your Riot session has expired. Log in again to keep your alerts and daily shop running.
-test-alerts-dm-failed = The test alert could not be delivered. Ensure your direct messages are enabled.
-test-alerts-sent = Test alert sent.
+alerts-credentials-expired = Your Riot session expired. Sign back in to each account below so I can check your shop and send alerts again.
+test-alerts-dm-failed = I couldn’t send you a DM. Check your Discord privacy settings and try again.
+test-alerts-sent = I sent you a test DM. Check your inbox!
 test-alerts-generic-message = This is a test alert from BotFragg. If you can read this, alert DMs are working.
 
-alert-notification = **{ $skin }** is in **{ $username }**'s daily shop and will be available until { $timestamp }.
+alert-notification = **{ $skin }** is in **{ $username }**’s daily shop! The shop refreshes { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** is in **{ $username }**’s Night Market! The offer ends { $timestamp }.
 
 login-modal-title = Complete Riot login
 login-modal-label = Login URL
@@ -285,7 +288,7 @@ shop-accessory-button = Accessory shop
 shop-skin-button = Skin shop
 shop-account-select-placeholder = Switch account
 shop-skin-select-placeholder = Select a skin to view its videos
-shop-available-until = Available until { $timestamp }
+shop-available-until = Offer ends { $timestamp }
 shop-price-unavailable = Price unavailable
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

@@ -83,7 +83,7 @@ command-testalerts-description = Проверить, доставляются л
 
 option-account-account-name = аккаунт
 option-alert-account-name = аккаунт
-option-alert-account-description = Выбери один или все аккаунты. Оставь поле пустым, чтобы применить свои настройки.
+option-alert-account-description = Выберите один или все аккаунты. Оставьте поле пустым, чтобы применить свои настройки.
 option-account-account-description = Подключённый аккаунт VALORANT, на который нужно переключиться
 option-alert-skin-name = скин
 option-alert-skin-description = Скин, о появлении которого нужно сообщать
@@ -150,17 +150,18 @@ dev-announcement-title = Новости BotFragg
 dev-announcement-read-button = Отметить как прочитанное
 dev-announcement-read = Я отметил сообщение как прочитанное.
 
-alert-already-exists = **{ $skin }** уже есть в списке ваших оповещений.
-alert-created = Создано оповещение для **{ $skin }**.
+alert-already-exists = У вас уже есть оповещение для **{ $skin }**.
+alert-created = Я сообщу, когда появится **{ $skin }**.
 alert-control-invalid = Это управление оповещением недействительно.
 alert-no-longer-exists = Это оповещение больше не существует.
 alert-page-invalid = Эта страница оповещений недействительна.
-alert-removed = Скин **{ $skin }** удалён из списка ваших оповещений.
+alert-removed = Я отключил оповещение для **{ $skin }** на аккаунте ниже.
 alert-that-skin = этот скин
 alert-unknown-skin = Неизвестный скин
-alert-skin-not-found = Указанный скин не найден.
+alert-skin-not-found = Не могу найти этот скин. Попробуйте выбрать его из списка подсказок.
 alert-skin-no-longer-in-catalog = Этот скин больше недоступен.
-alert-test-message = Скин **{ $skin }** доступен в ежедневном магазине игрока **{ $username }** до { $timestamp }.
+alert-test-message = Тестовое оповещение · **{ $username }** · **{ $skin }**
+    Магазин обновится { $timestamp }
 alerts-empty = У вас нет активных оповещений.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Все аккаунты
@@ -170,12 +171,14 @@ daily-shop-disable-button = Отключить ежедневные сообще
 daily-shop-disabled = Больше не буду присылать магазин каждый день. Оповещения о скинах не изменились.
 alerts-title = Ваши оповещения
 alerts-remove-button = Удалить оповещение
-alerts-credentials-expired = Сессия Riot истекла. Войдите снова, чтобы оповещения и ежедневный магазин продолжали работать.
-test-alerts-dm-failed = Не удалось доставить тестовое оповещение. Проверьте, разрешены ли личные сообщения.
-test-alerts-sent = Тестовое оповещение отправлено.
+alerts-credentials-expired = Сеанс Riot для указанных ниже аккаунтов истёк. Войдите в каждый аккаунт заново, чтобы я снова мог проверять магазин и отправлять оповещения.
+test-alerts-dm-failed = Не могу отправить вам личное сообщение. Проверьте настройки конфиденциальности Discord и попробуйте ещё раз.
+test-alerts-sent = Я отправил тестовое сообщение. Проверьте личные сообщения!
 test-alerts-generic-message = Это тестовое оповещение от BotFragg. Если вы видите это сообщение, личные сообщения работают.
 
-alert-notification = Скин **{ $skin }** доступен в ежедневном магазине игрока **{ $username }** до { $timestamp }.
+alert-notification = В ежедневном магазине **{ $username }** появился **{ $skin }**! Магазин обновится { $timestamp }.
+
+alert-notification-night-market = На Ночном рынке **{ $username }** появился **{ $skin }**! Скидка закончится { $timestamp }.
 
 login-modal-title = Вход в Riot
 login-modal-label = URL для входа
@@ -285,7 +288,7 @@ shop-accessory-button = Магазин аксессуаров
 shop-skin-button = Магазин скинов
 shop-account-select-placeholder = Сменить аккаунт
 shop-skin-select-placeholder = Выберите скин, чтобы посмотреть видео
-shop-available-until = Доступен до { $timestamp }
+shop-available-until = Предложение закончится { $timestamp }
 shop-price-unavailable = Цена недоступна
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

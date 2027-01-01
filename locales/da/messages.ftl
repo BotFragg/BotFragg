@@ -150,17 +150,18 @@ dev-announcement-title = Nyt fra BotFragg
 dev-announcement-read-button = Markér som læst
 dev-announcement-read = Jeg har markeret beskeden som læst.
 
-alert-already-exists = **{ $skin }** er allerede på din liste over notifikationer.
-alert-created = Der er oprettet en notifikation for **{ $skin }**.
+alert-already-exists = Du har allerede slået beskeder til for **{ $skin }**.
+alert-created = Jeg giver dig besked, når **{ $skin }** dukker op.
 alert-control-invalid = Denne notifikationskontrol er ugyldig.
 alert-no-longer-exists = Denne notifikation findes ikke længere.
 alert-page-invalid = Denne notifikationsside er ugyldig.
-alert-removed = **{ $skin }** er blevet fjernet fra dine notifikationer.
+alert-removed = Jeg har fjernet beskeden om **{ $skin }** for kontoen nedenfor.
 alert-that-skin = dette skin
 alert-unknown-skin = Ukendt skin
-alert-skin-not-found = Det angivne skin blev ikke fundet.
+alert-skin-not-found = Jeg kan ikke finde det skin. Prøv at vælge et fra forslagene.
 alert-skin-no-longer-in-catalog = Dette skin er ikke længere tilgængeligt.
-alert-test-message = **{ $skin }** er i **{ $username }**s daglige butik og kan købes indtil { $timestamp }.
+alert-test-message = Testbesked · **{ $username }** · **{ $skin }**
+    Udvalget skifter { $timestamp }
 alerts-empty = Du har ingen aktive notifikationer.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle konti
@@ -170,12 +171,14 @@ daily-shop-disable-button = Slå daglige butiksbeskeder fra
 daily-shop-disabled = Jeg sender dig ikke længere dagens butik i en privat besked. Dine skinnotifikationer er uændrede.
 alerts-title = Dine notifikationer
 alerts-remove-button = Fjern notifikation
-alerts-credentials-expired = Din Riot-session er udløbet. Log ind igen for at holde dine notifikationer og din daglige butik kørende.
-test-alerts-dm-failed = Testnotifikationen kunne ikke sendes. Sørg for, at du kan modtage private beskeder.
-test-alerts-sent = Testnotifikation sendt.
+alerts-credentials-expired = Din Riot-session er udløbet for kontiene nedenfor. Log ind på hver konto igen, så jeg kan tjekke butikken og sende dig beskeder.
+test-alerts-dm-failed = Jeg kunne ikke sende dig en privat besked. Tjek dine privatlivsindstillinger på Discord, og prøv igen.
+test-alerts-sent = Jeg har sendt dig en testbesked. Tjek dine private beskeder!
 test-alerts-generic-message = Dette er en testnotifikation fra BotFragg. Hvis du kan læse dette, virker private beskeder.
 
-alert-notification = **{ $skin }** er i **{ $username }**s daglige butik og kan købes indtil { $timestamp }.
+alert-notification = **{ $skin }** er i dagens butik for **{ $username }**! Udvalget skifter { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** er på natmarkedet for **{ $username }**! Tilbuddet udløber { $timestamp }.
 
 login-modal-title = Fuldfør Riot-login
 login-modal-label = Login-URL
@@ -285,7 +288,7 @@ shop-accessory-button = Tilbehørsbutik
 shop-skin-button = Skinbutik
 shop-account-select-placeholder = Skift konto
 shop-skin-select-placeholder = Vælg et skin for at se dets videoer
-shop-available-until = Tilgængelig indtil { $timestamp }
+shop-available-until = Tilbuddet udløber { $timestamp }
 shop-price-unavailable = Pris ikke tilgængelig
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

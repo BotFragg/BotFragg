@@ -150,17 +150,18 @@ dev-announcement-title = Новини BotFragg
 dev-announcement-read-button = Позначити як прочитане
 dev-announcement-read = Я позначив повідомлення як прочитане.
 
-alert-already-exists = **{ $skin }** уже є серед ваших сповіщень.
-alert-created = Створено сповіщення для **{ $skin }**.
+alert-already-exists = Ви вже налаштували сповіщення для **{ $skin }**.
+alert-created = Я повідомлю, коли з’явиться **{ $skin }**.
 alert-control-invalid = Цей елемент керування сповіщенням недійсний.
 alert-no-longer-exists = Це сповіщення більше не існує.
 alert-page-invalid = Ця сторінка сповіщень недійсна.
-alert-removed = **{ $skin }** видалено з ваших сповіщень.
+alert-removed = Я вимкнув сповіщення про **{ $skin }** для облікового запису нижче.
 alert-that-skin = цей скін
 alert-unknown-skin = Невідомий скін
-alert-skin-not-found = Вказаний скін не знайдено.
+alert-skin-not-found = Не можу знайти цей скін. Спробуйте вибрати його з підказок.
 alert-skin-no-longer-in-catalog = Цей скін більше недоступний.
-alert-test-message = **{ $skin }** є в щоденній крамниці **{ $username }** і буде доступний до { $timestamp }.
+alert-test-message = Тестове сповіщення · **{ $username }** · **{ $skin }**
+    Крамниця оновиться { $timestamp }
 alerts-empty = У вас немає активних сповіщень.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Усі облікові записи
@@ -170,12 +171,14 @@ daily-shop-disable-button = Вимкнути щоденні повідомлен
 daily-shop-disabled = Більше не надсилатиму щоденну крамницю в особисті повідомлення. Сповіщення про скіни не змінилися.
 alerts-title = Ваші сповіщення
 alerts-remove-button = Видалити сповіщення
-alerts-credentials-expired = Сесія Riot закінчилася. Увійдіть знову, щоб сповіщення та щоденний магазин продовжували працювати.
-test-alerts-dm-failed = Тестове сповіщення не вдалося доставити. Переконайтеся, що особисті повідомлення ввімкнено.
-test-alerts-sent = Тестове сповіщення надіслано.
+alerts-credentials-expired = Сеанс Riot для вказаних нижче облікових записів завершився. Увійдіть у кожен із них знову, щоб я міг перевіряти крамницю й надсилати сповіщення.
+test-alerts-dm-failed = Не можу надіслати вам особисте повідомлення. Перевірте налаштування приватності Discord і спробуйте ще раз.
+test-alerts-sent = Я надіслав тестове повідомлення. Перевірте особисті повідомлення!
 test-alerts-generic-message = Це тестове сповіщення від BotFragg. Якщо ви це читаєте, особисті повідомлення працюють.
 
-alert-notification = **{ $skin }** є в щоденній крамниці **{ $username }** і буде доступний до { $timestamp }.
+alert-notification = У щоденній крамниці **{ $username }** з’явився **{ $skin }**! Крамниця оновиться { $timestamp }.
+
+alert-notification-night-market = На Нічному ринку **{ $username }** з’явився **{ $skin }**! Знижка закінчиться { $timestamp }.
 
 login-modal-title = Завершіть вхід у Riot
 login-modal-label = URL для входу
@@ -285,7 +288,7 @@ shop-accessory-button = Крамниця аксесуарів
 shop-skin-button = Крамниця скінів
 shop-account-select-placeholder = Перемкнути акаунт
 shop-skin-select-placeholder = Виберіть скін, щоб переглянути його відео
-shop-available-until = Доступно до { $timestamp }
+shop-available-until = Пропозиція закінчиться { $timestamp }
 shop-price-unavailable = Ціна недоступна
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

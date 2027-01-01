@@ -150,17 +150,18 @@ dev-announcement-title = Nytt från BotFragg
 dev-announcement-read-button = Markera som läst
 dev-announcement-read = Jag har markerat meddelandet som läst.
 
-alert-already-exists = **{ $skin }** finns redan bland dina aviseringar.
-alert-created = En avisering har skapats för **{ $skin }**.
+alert-already-exists = Du har redan en avisering för **{ $skin }**.
+alert-created = Jag säger till när **{ $skin }** dyker upp.
 alert-control-invalid = Den här aviseringskontrollen är ogiltig.
 alert-no-longer-exists = Den här aviseringen finns inte längre.
 alert-page-invalid = Den här aviseringssidan är ogiltig.
-alert-removed = **{ $skin }** har tagits bort från dina aviseringar.
+alert-removed = Jag har tagit bort aviseringen om **{ $skin }** för kontot nedan.
 alert-that-skin = det här skinnet
 alert-unknown-skin = Okänt skin
-alert-skin-not-found = Det angivna skinnet kunde inte hittas.
+alert-skin-not-found = Jag hittar inte det skinnet. Prova att välja ett av förslagen.
 alert-skin-no-longer-in-catalog = Det här skinnet är inte längre tillgängligt.
-alert-test-message = **{ $skin }** finns i den dagliga butiken för **{ $username }** till { $timestamp }.
+alert-test-message = Testavisering · **{ $username }** · **{ $skin }**
+    Utbudet byts ut { $timestamp }
 alerts-empty = Du har inga aktiva aviseringar.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alla konton
@@ -170,12 +171,14 @@ daily-shop-disable-button = Stäng av dagliga butiksmeddelanden
 daily-shop-disabled = Jag skickar inte längre dagens butik via DM. Dina skinaviseringar är oförändrade.
 alerts-title = Dina aviseringar
 alerts-remove-button = Ta bort avisering
-alerts-credentials-expired = Din Riot-session har gått ut. Logga in igen för att dina aviseringar och din dagliga butik ska fortsätta fungera.
-test-alerts-dm-failed = Testaviseringen kunde inte skickas. Kontrollera att dina direktmeddelanden är aktiverade.
-test-alerts-sent = Testavisering skickad.
+alerts-credentials-expired = Riot-sessionen har gått ut för kontona nedan. Logga in på varje konto igen så kan jag kolla butiken och skicka aviseringar till dig.
+test-alerts-dm-failed = Jag kunde inte skicka ett DM till dig. Kolla dina sekretessinställningar i Discord och försök igen.
+test-alerts-sent = Jag har skickat ett testmeddelande. Kolla dina DM!
 test-alerts-generic-message = Detta är en testavisering från BotFragg. Om du kan läsa detta fungerar direktmeddelanden.
 
-alert-notification = **{ $skin }** finns i den dagliga butiken för **{ $username }** till { $timestamp }.
+alert-notification = **{ $skin }** finns i dagens butik för **{ $username }**! Utbudet byts ut { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** finns på nattmarknaden för **{ $username }**! Erbjudandet går ut { $timestamp }.
 
 login-modal-title = Slutför Riot-inloggningen
 login-modal-label = Inloggnings-URL
@@ -285,7 +288,7 @@ shop-accessory-button = Tillbehörsbutik
 shop-skin-button = Skinbutik
 shop-account-select-placeholder = Byt konto
 shop-skin-select-placeholder = Välj ett skin för att visa dess videor
-shop-available-until = Tillgängligt till { $timestamp }
+shop-available-until = Erbjudandet går ut { $timestamp }
 shop-price-unavailable = Priset är inte tillgängligt
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

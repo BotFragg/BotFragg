@@ -150,17 +150,18 @@ dev-announcement-title = BotFragg की ओर से अपडेट
 dev-announcement-read-button = पढ़ा हुआ मानें
 dev-announcement-read = मैंने इस मैसेज को पढ़ा हुआ मार्क कर दिया है।
 
-alert-already-exists = **{ $skin }** पहले से ही आपके अलर्ट में है।
-alert-created = **{ $skin }** के लिए अलर्ट बनाया गया।
+alert-already-exists = आपने **{ $skin }** के लिए पहले से अलर्ट लगा रखा है।
+alert-created = **{ $skin }** आते ही मैं आपको बता दूँगा।
 alert-control-invalid = यह अलर्ट कंट्रोल अमान्य है।
 alert-no-longer-exists = यह अलर्ट अब मौजूद नहीं है।
 alert-page-invalid = यह अलर्ट पृष्ठ अमान्य है।
-alert-removed = **{ $skin }** को आपके अलर्ट से हटा दिया गया है।
+alert-removed = मैंने नीचे दिए गए खाते से **{ $skin }** का अलर्ट हटा दिया है।
 alert-that-skin = यह स्किन
 alert-unknown-skin = अज्ञात स्किन
-alert-skin-not-found = निर्दिष्ट स्किन नहीं मिली।
+alert-skin-not-found = मुझे यह स्किन नहीं मिली। सुझावों में से कोई स्किन चुनकर देखें।
 alert-skin-no-longer-in-catalog = यह स्किन अब उपलब्ध नहीं है।
-alert-test-message = **{ $skin }** **{ $username }** की रोज़ाना शॉप में है और { $timestamp } तक उपलब्ध रहेगी।
+alert-test-message = टेस्ट अलर्ट · **{ $username }** · **{ $skin }**
+    शॉप { $timestamp } रीफ़्रेश होगी
 alerts-empty = आपका कोई सक्रिय अलर्ट नहीं है।
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = सभी खाते
@@ -170,12 +171,14 @@ daily-shop-disable-button = रोज़ाना शॉप के DM बंद 
 daily-shop-disabled = अब मैं आपको रोज़ शॉप का DM नहीं भेजूँगा। आपके स्किन अलर्ट वैसे ही रहेंगे।
 alerts-title = आपके अलर्ट
 alerts-remove-button = अलर्ट हटाएँ
-alerts-credentials-expired = आपका Riot सत्र समाप्त हो गया है। अपने अलर्ट और रोज़ाना की शॉप को चालू रखने के लिए फिर से साइन इन करें।
-test-alerts-dm-failed = टेस्ट अलर्ट नहीं भेजा जा सका। सुनिश्चित करें कि आपके डायरेक्ट मैसेज चालू हैं।
-test-alerts-sent = टेस्ट अलर्ट भेज दिया गया।
+alerts-credentials-expired = नीचे दिए गए खातों का Riot सेशन खत्म हो गया है। हर खाते में दोबारा लॉग इन करें ताकि मैं उसकी शॉप चेक करके आपको फिर से अलर्ट भेज सकूँ।
+test-alerts-dm-failed = मैं आपको DM नहीं भेज पाया। Discord की प्राइवेसी सेटिंग्स जाँचकर फिर कोशिश करें।
+test-alerts-sent = मैंने आपको एक टेस्ट मैसेज भेजा है। अपने DM देखें!
 test-alerts-generic-message = यह BotFragg की ओर से एक टेस्ट अलर्ट है। अगर आप इसे पढ़ सकते हैं, तो डायरेक्ट मैसेज काम कर रहे हैं।
 
-alert-notification = **{ $skin }** **{ $username }** की रोज़ाना शॉप में है और { $timestamp } तक उपलब्ध रहेगी।
+alert-notification = **{ $username }** की डेली शॉप में **{ $skin }** आ गई है! शॉप { $timestamp } रीफ़्रेश होगी।
+
+alert-notification-night-market = **{ $username }** के नाइट मार्केट में **{ $skin }** आ गई है! ऑफ़र { $timestamp } खत्म होगा।
 
 login-modal-title = Riot लॉगिन पूरा करें
 login-modal-label = लॉगिन URL
@@ -275,17 +278,17 @@ setting-night-market-alerts = मेरी लिस्ट की कोई स�
 setting-share-shop = दूसरों को /शॉप से मेरी शॉप देखने दें
 
 shop-user-not-sharing = यह यूज़र पंजीकृत नहीं है या उसने अपनी शॉप साझा नहीं की है।
-shop-daily-header = **{ $username }** के लिए रोज़ाना की शॉप ({ $timestamp } पर रीफ़्रेश होगी)
-shop-night-market-header = **{ $username }** के लिए नाइट मार्केट ({ $timestamp } को समाप्त होगा)
+shop-daily-header = **{ $username }** की डेली शॉप · { $timestamp } रीफ़्रेश होगी
+shop-night-market-header = **{ $username }** का नाइट मार्केट · { $timestamp } खत्म होगा
 shop-night-market-summary = कुल बचत: { $currency } **{ $total }** · सबसे अच्छी छूट: **{ $percent }%**
-shop-accessory-header = **{ $username }** के लिए एक्सेसरी शॉप ({ $timestamp } पर रीफ़्रेश होगी)
+shop-accessory-header = **{ $username }** की एक्सेसरी शॉप · { $timestamp } रीफ़्रेश होगी
 shop-night-market-button = नाइट मार्केट
 shop-featured-bundles-button = फ़ीचर्ड बंडल
 shop-accessory-button = एक्सेसरी शॉप
 shop-skin-button = स्किन शॉप
 shop-account-select-placeholder = खाता बदलें
 shop-skin-select-placeholder = वीडियो देखने के लिए स्किन चुनें
-shop-available-until = { $timestamp } तक उपलब्ध
+shop-available-until = ऑफ़र { $timestamp } खत्म होगा
 shop-price-unavailable = कीमत उपलब्ध नहीं
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

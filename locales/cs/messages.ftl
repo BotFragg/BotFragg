@@ -150,17 +150,18 @@ dev-announcement-title = Novinky od BotFragg
 dev-announcement-read-button = Označit jako přečtené
 dev-announcement-read = Zprávu jsem označil jako přečtenou.
 
-alert-already-exists = **{ $skin }** již máte v upozorněních.
-alert-created = Upozornění pro **{ $skin }** bylo vytvořeno.
+alert-already-exists = Upozornění na **{ $skin }** už máš nastavené.
+alert-created = Dám ti vědět, až se objeví **{ $skin }**.
 alert-control-invalid = Toto ovládání upozornění není platné.
 alert-no-longer-exists = Toto upozornění již neexistuje.
 alert-page-invalid = Tato strana upozornění není platná.
-alert-removed = Skin **{ $skin }** byl odebrán z vašich upozornění.
+alert-removed = Zrušil jsem upozornění na **{ $skin }** u účtu níže.
 alert-that-skin = tento skin
 alert-unknown-skin = Neznámý skin
-alert-skin-not-found = Zadaný skin se nepodařilo najít.
+alert-skin-not-found = Tenhle skin nemůžu najít. Zkus ho vybrat z nabídky.
 alert-skin-no-longer-in-catalog = Tento skin již není dostupný.
-alert-test-message = Skin **{ $skin }** se nachází v denním obchodě hráče **{ $username }** a bude dostupný do { $timestamp }.
+alert-test-message = Zkušební upozornění · **{ $username }** · **{ $skin }**
+    Nabídka se změní { $timestamp }
 alerts-empty = Nemáte žádná aktivní upozornění.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Všechny účty
@@ -170,12 +171,14 @@ daily-shop-disable-button = Vypnout denní zprávy o obchodě
 daily-shop-disabled = Denní nabídku obchodu už ti posílat nebudu. Upozornění na skiny zůstávají beze změny.
 alerts-title = Vaše upozornění
 alerts-remove-button = Odebrat upozornění
-alerts-credentials-expired = Relace Riot vypršela. Přihlaste se znovu, aby vám dál fungovala upozornění a denní obchod.
-test-alerts-dm-failed = Testovací upozornění se nepodařilo doručit. Zkontrolujte, zda máte povolené soukromé zprávy.
-test-alerts-sent = Testovací upozornění bylo odesláno.
+alerts-credentials-expired = Přihlášení k účtům Riot níže vypršelo. Přihlas se znovu ke každému z nich, ať můžu kontrolovat obchod a posílat ti upozornění.
+test-alerts-dm-failed = Nemůžu ti poslat soukromou zprávu. Zkontroluj nastavení soukromí na Discordu a zkus to znovu.
+test-alerts-sent = Poslal jsem ti zkušební zprávu. Mrkni do soukromých zpráv!
 test-alerts-generic-message = Toto je testovací upozornění od BotFragg. Pokud ho čtete, soukromé zprávy fungují.
 
-alert-notification = Skin **{ $skin }** se nachází v denním obchodě hráče **{ $username }** a bude dostupný do { $timestamp }.
+alert-notification = V denní nabídce obchodu na účtu **{ $username }** je **{ $skin }**! Nabídka se změní { $timestamp }.
+
+alert-notification-night-market = Na Nočním trhu na účtu **{ $username }** je **{ $skin }**! Nabídka končí { $timestamp }.
 
 login-modal-title = Dokončit přihlášení k Riot účtu
 login-modal-label = Přihlašovací URL
@@ -285,7 +288,7 @@ shop-accessory-button = Obchod s doplňky
 shop-skin-button = Obchod se skiny
 shop-account-select-placeholder = Přepnout účet
 shop-skin-select-placeholder = Vyberte skin a zobrazte si jeho videa
-shop-available-until = Dostupné do { $timestamp }
+shop-available-until = Nabídka končí { $timestamp }
 shop-price-unavailable = Cena není dostupná
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

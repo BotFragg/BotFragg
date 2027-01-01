@@ -150,17 +150,18 @@ dev-announcement-title = Nieuws van BotFragg
 dev-announcement-read-button = Markeren als gelezen
 dev-announcement-read = Ik heb dit bericht als gelezen gemarkeerd.
 
-alert-already-exists = **{ $skin }** staat al bij je meldingen.
-alert-created = Melding aangemaakt voor **{ $skin }**.
+alert-already-exists = Je hebt al een melding ingesteld voor **{ $skin }**.
+alert-created = Ik laat het je weten zodra **{ $skin }** verschijnt.
 alert-control-invalid = Deze meldingsbediening is ongeldig.
 alert-no-longer-exists = Deze melding bestaat niet meer.
 alert-page-invalid = Deze meldingenpagina is ongeldig.
-alert-removed = **{ $skin }** is uit je meldingen verwijderd.
+alert-removed = Ik heb de melding voor **{ $skin }** uitgezet voor het account hieronder.
 alert-that-skin = deze skin
 alert-unknown-skin = Onbekende skin
-alert-skin-not-found = De opgegeven skin is niet gevonden.
+alert-skin-not-found = Ik kan die skin niet vinden. Kies er een uit de suggesties.
 alert-skin-no-longer-in-catalog = Deze skin is niet meer beschikbaar.
-alert-test-message = **{ $skin }** ligt in de dagelijkse winkel van **{ $username }** en is beschikbaar tot { $timestamp }.
+alert-test-message = Testmelding · **{ $username }** · **{ $skin }**
+    Het aanbod verandert { $timestamp }
 alerts-empty = Je hebt geen actieve meldingen.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle accounts
@@ -170,12 +171,14 @@ daily-shop-disable-button = Dagelijkse winkelberichten uitzetten
 daily-shop-disabled = Ik stuur je geen dagelijkse winkelupdates meer. Je skinmeldingen blijven hetzelfde.
 alerts-title = Je meldingen
 alerts-remove-button = Melding verwijderen
-alerts-credentials-expired = Je Riot-sessie is verlopen. Log opnieuw in om je meldingen en dagelijkse winkel te laten blijven werken.
-test-alerts-dm-failed = De testmelding kon niet worden bezorgd. Controleer of privéberichten zijn ingeschakeld.
-test-alerts-sent = Testmelding verzonden.
+alerts-credentials-expired = Je Riot-sessie is verlopen voor de accounts hieronder. Log bij elk account opnieuw in, dan kan ik de winkel weer bekijken en je meldingen sturen.
+test-alerts-dm-failed = Ik kon je geen DM sturen. Controleer je privacyinstellingen in Discord en probeer het opnieuw.
+test-alerts-sent = Ik heb je een testbericht gestuurd. Kijk even in je DM’s!
 test-alerts-generic-message = Dit is een testmelding van BotFragg. Als je dit kunt lezen, werken privéberichten.
 
-alert-notification = **{ $skin }** ligt in de dagelijkse winkel van **{ $username }** en is beschikbaar tot { $timestamp }.
+alert-notification = **{ $skin }** staat in de dagelijkse winkel van **{ $username }**! Het aanbod verandert { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** staat in de Nachtmarkt van **{ $username }**! De aanbieding verloopt { $timestamp }.
 
 login-modal-title = Riot-aanmelding voltooien
 login-modal-label = Aanmeldings-URL
@@ -285,7 +288,7 @@ shop-accessory-button = Accessoirewinkel
 shop-skin-button = Skinwinkel
 shop-account-select-placeholder = Account wisselen
 shop-skin-select-placeholder = Selecteer een skin om de video's ervan te bekijken
-shop-available-until = Beschikbaar tot { $timestamp }
+shop-available-until = De aanbieding verloopt { $timestamp }
 shop-price-unavailable = Prijs niet beschikbaar
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

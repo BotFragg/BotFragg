@@ -150,17 +150,18 @@ dev-announcement-title = Nytt fra BotFragg
 dev-announcement-read-button = Merk som lest
 dev-announcement-read = Jeg har merket meldingen som lest.
 
-alert-already-exists = **{ $skin }** finnes allerede i varslene dine.
-alert-created = Varsel opprettet for **{ $skin }**.
+alert-already-exists = Du har allerede et varsel for **{ $skin }**.
+alert-created = Jeg sier fra når **{ $skin }** dukker opp.
 alert-control-invalid = Denne varselhandlingen er ugyldig.
 alert-no-longer-exists = Dette varselet finnes ikke lenger.
 alert-page-invalid = Denne varselssiden er ugyldig.
-alert-removed = **{ $skin }** er fjernet fra varslene dine.
+alert-removed = Jeg har fjernet varselet for **{ $skin }** på kontoen nedenfor.
 alert-that-skin = dette skinet
 alert-unknown-skin = Ukjent skin
-alert-skin-not-found = Fant ikke skinet du oppga.
+alert-skin-not-found = Jeg finner ikke det skinnet. Prøv å velge et av forslagene.
 alert-skin-no-longer-in-catalog = Dette skinet er ikke lenger tilgjengelig.
-alert-test-message = **{ $skin }** er i den daglige butikken til **{ $username }** og er tilgjengelig til { $timestamp }.
+alert-test-message = Testvarsel · **{ $username }** · **{ $skin }**
+    Utvalget endres { $timestamp }
 alerts-empty = Du har ingen aktive varsler.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle kontoer
@@ -170,12 +171,14 @@ daily-shop-disable-button = Slå av daglige butikkmeldinger
 daily-shop-disabled = Jeg sender deg ikke lenger dagens butikk på DM. Skinvarslene dine er uendret.
 alerts-title = Varslene dine
 alerts-remove-button = Fjern varsel
-alerts-credentials-expired = Riot-økten din er utløpt. Logg inn på nytt for å holde varslene og den daglige butikken i gang.
-test-alerts-dm-failed = Testvarselet kunne ikke sendes. Kontroller at private meldinger er aktivert.
-test-alerts-sent = Testvarsel sendt.
+alerts-credentials-expired = Riot-økten er utløpt for kontoene nedenfor. Logg inn på hver konto igjen, så kan jeg sjekke butikken og sende deg varsler.
+test-alerts-dm-failed = Jeg kunne ikke sende deg en privat melding. Sjekk personverninnstillingene dine i Discord og prøv igjen.
+test-alerts-sent = Jeg har sendt deg en testmelding. Sjekk de private meldingene dine!
 test-alerts-generic-message = Dette er et testvarsel fra BotFragg. Hvis du kan lese dette, fungerer private meldinger.
 
-alert-notification = **{ $skin }** er i den daglige butikken til **{ $username }** og er tilgjengelig til { $timestamp }.
+alert-notification = **{ $skin }** er i dagens butikk for **{ $username }**! Utvalget endres { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** er på nattmarkedet for **{ $username }**! Tilbudet utløper { $timestamp }.
 
 login-modal-title = Fullfør Riot-påloggingen
 login-modal-label = Påloggings-URL
@@ -285,7 +288,7 @@ shop-accessory-button = Tilbehørsbutikk
 shop-skin-button = Skinbutikk
 shop-account-select-placeholder = Bytt konto
 shop-skin-select-placeholder = Velg et skin for å se videoene til det
-shop-available-until = Tilgjengelig til { $timestamp }
+shop-available-until = Tilbudet utløper { $timestamp }
 shop-price-unavailable = Pris utilgjengelig
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

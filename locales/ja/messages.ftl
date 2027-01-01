@@ -150,32 +150,37 @@ dev-announcement-title = BotFraggからのお知らせ
 dev-announcement-read-button = 既読にする
 dev-announcement-read = お知らせを既読にしました。
 
-alert-already-exists = **{ $skin }** はすでにアラートに登録されています。
-alert-created = **{ $skin }** のアラートを作成しました。
+alert-already-exists = **{ $skin }** はすでに通知リストに入っています。
+alert-created = **{ $skin }** が登場したらお知らせします。
 alert-control-invalid = このアラートの操作は無効です。
-alert-no-longer-exists = このアラートはもう存在しません。
+alert-no-longer-exists = このスキン通知はすでに解除されています。
 alert-page-invalid = このアラートページは無効です。
-alert-removed = **{ $skin }** をアラートから削除しました。
+alert-removed = 下のアカウントで **{ $skin }** の通知を解除しました。
 alert-that-skin = このスキン
 alert-unknown-skin = 不明なスキン
-alert-skin-not-found = 指定されたスキンが見つかりませんでした。
+alert-skin-not-found = そのスキンが見つかりませんでした。候補から選んでみてください。
 alert-skin-no-longer-in-catalog = このスキンはもう入手できません。
-alert-test-message = **{ $skin }** が **{ $username }** のデイリーストアに登場しています。{ $timestamp } まで購入できます。
-alerts-empty = 有効なアラートはありません。
+alert-test-message = テスト通知 · **{ $username }** · **{ $skin }**
+    ストア更新　{ $timestamp }
+alerts-empty = 設定済みのスキン通知はありません。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = すべてのアカウント
 setting-alert-all-accounts = 新規のスキン通知では、すべての連携アカウントを既定の対象にする
 settings-toggle-placeholder = どの設定を変更しますか？
 daily-shop-disable-button = 毎日のストア情報のDMを停止
 daily-shop-disabled = 毎日のストア情報のDMを停止しました。スキン通知の設定はそのままです。
-alerts-title = アラート一覧
-alerts-remove-button = アラートを削除
-alerts-credentials-expired = Riotのセッションが切れました。アラートとデイリーストアを続けるには、もう一度ログインしてください。
-test-alerts-dm-failed = テストアラートを送信できませんでした。ダイレクトメッセージが有効になっていることを確認してください。
-test-alerts-sent = テストアラートを送信しました。
+alerts-title = スキン通知一覧
+alerts-remove-button = 通知を解除
+alerts-credentials-expired = 下記のアカウントでRiotのセッションが切れました。ストアの確認と通知を再開するには、各アカウントでもう一度ログインしてください。
+test-alerts-dm-failed = DMを送れませんでした。Discordのプライバシー設定を確認して、もう一度お試しください。
+test-alerts-sent = テストメッセージを送りました。DMを確認してください。
 test-alerts-generic-message = これは BotFragg からのテストアラートです。このメッセージが読めれば、ダイレクトメッセージは正常に届いています。
 
-alert-notification = **{ $skin }** が **{ $username }** のデイリーストアに登場しています。{ $timestamp } まで購入できます。
+alert-notification = **{ $username }** のデイリーストアに **{ $skin }** が登場しました！
+    次の更新　{ $timestamp }
+
+alert-notification-night-market = **{ $username }** のナイトマーケットに **{ $skin }** が登場しました！
+    販売終了　{ $timestamp }
 
 login-modal-title = Riotログインを完了
 login-modal-label = ログインURL
@@ -275,17 +280,17 @@ setting-night-market-alerts = 通知リストのスキンがナイトマーケ�
 setting-share-shop = 他の人が /ストア で自分のストアを見られるようにする
 
 shop-user-not-sharing = このユーザーは未登録か、ストアを共有していません。
-shop-daily-header = **{ $username }** のデイリーストア（{ $timestamp } に更新）
-shop-night-market-header = **{ $username }** のナイトマーケット（{ $timestamp } に終了）
+shop-daily-header = **{ $username }** のデイリーストア · 更新 { $timestamp }
+shop-night-market-header = **{ $username }** のナイトマーケット · 終了 { $timestamp }
 shop-night-market-summary = 合計節約額: { $currency } **{ $total }** · 最大割引: **{ $percent }%**
-shop-accessory-header = **{ $username }** のアクセサリーストア（{ $timestamp } に更新）
+shop-accessory-header = **{ $username }** のアクセサリーストア · 更新 { $timestamp }
 shop-night-market-button = ナイトマーケット
 shop-featured-bundles-button = 注目のバンドル
 shop-accessory-button = アクセサリーストア
 shop-skin-button = スキンストア
 shop-account-select-placeholder = アカウントを切り替え
 shop-skin-select-placeholder = 動画を見るスキンを選択
-shop-available-until = { $timestamp } まで購入可能
+shop-available-until = 販売終了 { $timestamp }
 shop-price-unavailable = 価格を取得できません
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

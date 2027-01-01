@@ -150,17 +150,18 @@ dev-announcement-title = Novosti iz BotFragga
 dev-announcement-read-button = Označi kao pročitano
 dev-announcement-read = Označio sam poruku kao pročitanu.
 
-alert-already-exists = **{ $skin }** već je na popisu tvojih obavijesti.
-alert-created = Obavijest za **{ $skin }** je postavljena.
+alert-already-exists = Već imaš obavijest za **{ $skin }**.
+alert-created = Javit ću ti kad se pojavi **{ $skin }**.
 alert-control-invalid = Ova kontrola obavijesti nije valjana.
 alert-no-longer-exists = Ova obavijest više ne postoji.
 alert-page-invalid = Ova stranica obavijesti nije valjana.
-alert-removed = **{ $skin }** uklonjen je iz tvojih obavijesti.
+alert-removed = Uklonio sam obavijest za **{ $skin }** s računa u nastavku.
 alert-that-skin = ovaj skin
 alert-unknown-skin = Nepoznat skin
-alert-skin-not-found = Navedeni skin nije pronađen.
+alert-skin-not-found = Ne mogu pronaći taj skin. Pokušaj ga odabrati među prijedlozima.
 alert-skin-no-longer-in-catalog = Ovaj skin više nije dostupan.
-alert-test-message = **{ $skin }** nalazi se u dnevnoj trgovini korisnika **{ $username }** i bit će dostupan do { $timestamp }.
+alert-test-message = Probna obavijest · **{ $username }** · **{ $skin }**
+    Ponuda se mijenja { $timestamp }
 alerts-empty = Nemaš aktivnih obavijesti.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Svi računi
@@ -170,12 +171,14 @@ daily-shop-disable-button = Isključi dnevne poruke o trgovini
 daily-shop-disabled = Više ti neću slati dnevnu ponudu trgovine. Obavijesti za skinove ostaju iste.
 alerts-title = Tvoje obavijesti
 alerts-remove-button = Ukloni obavijest
-alerts-credentials-expired = Tvoja Riot sesija je istekla. Prijavi se ponovno za nastavak obavijesti i dnevne trgovine.
-test-alerts-dm-failed = Testnu obavijest nije bilo moguće poslati. Provjeri jesu li ti omogućene privatne poruke.
-test-alerts-sent = Testna obavijest je poslana.
+alerts-credentials-expired = Riot sesija je istekla za račune u nastavku. Ponovno se prijavi na svaki račun kako bih mogao provjeravati trgovinu i slati ti obavijesti.
+test-alerts-dm-failed = Ne mogu ti poslati privatnu poruku. Provjeri postavke privatnosti na Discordu i pokušaj ponovno.
+test-alerts-sent = Poslao sam ti probnu poruku. Provjeri privatne poruke!
 test-alerts-generic-message = Ovo je testna obavijest od BotFragga. Ako ovo možeš pročitati, privatne poruke rade.
 
-alert-notification = **{ $skin }** nalazi se u dnevnoj trgovini korisnika **{ $username }** i bit će dostupan do { $timestamp }.
+alert-notification = **{ $skin }** je u dnevnoj ponudi trgovine na računu **{ $username }**! Ponuda se mijenja { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** je na Noćnoj tržnici na računu **{ $username }**! Ponuda završava { $timestamp }.
 
 login-modal-title = Dovrši Riot prijavu
 login-modal-label = URL za prijavu
@@ -285,7 +288,7 @@ shop-accessory-button = Trgovina dodacima
 shop-skin-button = Trgovina skinovima
 shop-account-select-placeholder = Promijeni račun
 shop-skin-select-placeholder = Odaberi skin za pregled njegovih videozapisa
-shop-available-until = Dostupno do { $timestamp }
+shop-available-until = Ponuda završava { $timestamp }
 shop-price-unavailable = Cijena nije dostupna
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

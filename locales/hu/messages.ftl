@@ -150,17 +150,18 @@ dev-announcement-title = BotFragg-hírek
 dev-announcement-read-button = Megjelölés olvasottként
 dev-announcement-read = Olvasottnak jelöltem az üzenetet.
 
-alert-already-exists = **{ $skin }** már szerepel az értesítéseid között.
-alert-created = Értesítést állítottunk be ehhez: **{ $skin }**.
+alert-already-exists = **{ $skin }** már szerepel a figyelőlistádon.
+alert-created = Szólok, amint **{ $skin }** megjelenik.
 alert-control-invalid = Ez az értesítésvezérlő érvénytelen.
 alert-no-longer-exists = Ez az értesítés már nem létezik.
 alert-page-invalid = Ez az értesítési oldal érvénytelen.
-alert-removed = **{ $skin }** eltávolítva az értesítéseid közül.
+alert-removed = Az alábbi fióknál kikapcsoltam az értesítést erről a skinről (**{ $skin }**).
 alert-that-skin = ez a skin
 alert-unknown-skin = Ismeretlen skin
-alert-skin-not-found = A megadott skin nem található.
+alert-skin-not-found = Nem találom ezt a skint. Próbáld meg kiválasztani a javaslatok közül.
 alert-skin-no-longer-in-catalog = Ez a skin már nem érhető el.
-alert-test-message = **{ $skin }** **{ $username }** napi boltjában van, és { $timestamp } időpontig érhető el.
+alert-test-message = Tesztértesítés · **{ $username }** · **{ $skin }**
+    A bolt { $timestamp } frissül
 alerts-empty = Nincsenek aktív értesítéseid.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Összes fiók
@@ -170,12 +171,14 @@ daily-shop-disable-button = Napi bolti üzenetek kikapcsolása
 daily-shop-disabled = Többé nem küldöm el a napi bolti ajánlatot. A skinértesítéseid nem változtak.
 alerts-title = Értesítéseid
 alerts-remove-button = Értesítés eltávolítása
-alerts-credentials-expired = Lejárt a Riot-munkameneted. Jelentkezz be újra, hogy az értesítéseid és a napi boltod tovább működjenek.
-test-alerts-dm-failed = Nem sikerült elküldeni a tesztértesítést. Ellenőrizd, hogy engedélyezve vannak-e a privát üzenetek.
-test-alerts-sent = Tesztértesítés elküldve.
+alerts-credentials-expired = Az alábbi fiókok Riot-munkamenete lejárt. Jelentkezz be újra mindegyikbe, hogy ellenőrizhessem a boltot és értesíthesselek.
+test-alerts-dm-failed = Nem tudtam privát üzenetet küldeni. Ellenőrizd a Discord adatvédelmi beállításait, és próbáld újra.
+test-alerts-sent = Küldtem egy tesztüzenetet. Nézd meg a privát üzeneteidet!
 test-alerts-generic-message = Ez egy tesztértesítés a BotFraggtól. Ha ezt látod, a privát üzenetek működnek.
 
-alert-notification = **{ $skin }** **{ $username }** napi boltjában van, és { $timestamp } időpontig érhető el.
+alert-notification = **{ $skin }** megjelent **{ $username }** napi boltjában! A kínálat { $timestamp } frissül.
+
+alert-notification-night-market = **{ $skin }** megjelent **{ $username }** Éjszakai Piacán! Az ajánlat { $timestamp } lejár.
 
 login-modal-title = Riot-bejelentkezés befejezése
 login-modal-label = Bejelentkezési URL
@@ -285,7 +288,7 @@ shop-accessory-button = Kiegészítőbolt
 shop-skin-button = Skinbolt
 shop-account-select-placeholder = Fiókváltás
 shop-skin-select-placeholder = Válassz egy skint a videóinak megtekintéséhez
-shop-available-until = { $timestamp } időpontig érhető el
+shop-available-until = Az ajánlat lejár { $timestamp }
 shop-price-unavailable = Az ár nem érhető el
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

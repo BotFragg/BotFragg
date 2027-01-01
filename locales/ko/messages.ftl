@@ -150,17 +150,18 @@ dev-announcement-title = BotFragg 소식
 dev-announcement-read-button = 읽음으로 표시
 dev-announcement-read = 읽음으로 표시했어요.
 
-alert-already-exists = **{ $skin }** 스킨은 이미 알림 목록에 있습니다.
-alert-created = **{ $skin }** 스킨 알림을 생성했습니다.
+alert-already-exists = **{ $skin }** 스킨은 이미 알림을 설정했어요.
+alert-created = **{ $skin }** 스킨이 나오면 알려 드릴게요.
 alert-control-invalid = 이 알림 컨트롤이 잘못되었습니다.
 alert-no-longer-exists = 이 알림은 더 이상 존재하지 않습니다.
 alert-page-invalid = 이 알림 페이지가 잘못되었습니다.
-alert-removed = 알림 목록에서 **{ $skin }** 알림을 삭제했습니다.
+alert-removed = 아래 계정에서 **{ $skin }** 알림을 해제했어요.
 alert-that-skin = 이 스킨
 alert-unknown-skin = 알 수 없는 스킨
-alert-skin-not-found = 지정한 스킨을 찾을 수 없습니다.
+alert-skin-not-found = 해당 스킨을 찾지 못했어요. 추천 목록에서 골라 보세요.
 alert-skin-no-longer-in-catalog = 이 스킨은 더 이상 사용할 수 없습니다.
-alert-test-message = **{ $username }** 님의 일일 상점에 **{ $skin }** 스킨이 등장했습니다. { $timestamp }까지 구매할 수 있습니다.
+alert-test-message = 테스트 알림 · **{ $username }** · **{ $skin }**
+    상점은 { $timestamp } 갱신돼요
 alerts-empty = 활성 알림이 없습니다.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 모든 계정
@@ -170,12 +171,14 @@ daily-shop-disable-button = 일일 상점 DM 끄기
 daily-shop-disabled = 이제 일일 상점 DM을 보내지 않을게요. 스킨 알림 설정은 그대로예요.
 alerts-title = 내 알림
 alerts-remove-button = 알림 삭제
-alerts-credentials-expired = Riot 세션이 만료되었습니다. 알림과 일일 상점을 계속 이용하려면 다시 로그인하세요.
-test-alerts-dm-failed = 테스트 알림을 전달할 수 없습니다. 다이렉트 메시지가 허용되어 있는지 확인하세요.
-test-alerts-sent = 테스트 알림을 보냈습니다.
+alerts-credentials-expired = 아래 계정의 Riot 로그인 세션이 만료됐어요. 각 계정에 다시 로그인하면 상점을 확인하고 알림을 보내 드릴게요.
+test-alerts-dm-failed = DM을 보낼 수 없어요. Discord 개인정보 보호 설정을 확인하고 다시 시도해 주세요.
+test-alerts-sent = 테스트 메시지를 보냈어요. DM을 확인해 주세요!
 test-alerts-generic-message = BotFragg의 테스트 알림입니다. 이 메시지가 보인다면 다이렉트 메시지가 정상적으로 작동합니다.
 
-alert-notification = **{ $username }** 님의 일일 상점에 **{ $skin }** 스킨이 등장했습니다. { $timestamp }까지 구매할 수 있습니다.
+alert-notification = **{ $username }** 계정의 일일 상점에 **{ $skin }** 스킨이 나왔어요! 상점은 { $timestamp } 갱신돼요.
+
+alert-notification-night-market = **{ $username }** 계정의 야시장에 **{ $skin }** 스킨이 나왔어요! 할인은 { $timestamp } 끝나요.
 
 login-modal-title = Riot 로그인 완료
 login-modal-label = 로그인 URL
@@ -285,7 +288,7 @@ shop-accessory-button = 액세서리 상점
 shop-skin-button = 스킨 상점
 shop-account-select-placeholder = 계정 전환
 shop-skin-select-placeholder = 영상을 볼 스킨을 선택하세요
-shop-available-until = { $timestamp }까지 구매 가능
+shop-available-until = { $timestamp } 판매 종료
 shop-price-unavailable = 가격을 확인할 수 없음
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

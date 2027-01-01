@@ -150,17 +150,18 @@ dev-announcement-title = ข่าวจาก BotFragg
 dev-announcement-read-button = ทำเครื่องหมายว่าอ่านแล้ว
 dev-announcement-read = ฉันทำเครื่องหมายว่าอ่านแล้วให้เรียบร้อย
 
-alert-already-exists = **{ $skin }** อยู่ในการแจ้งเตือนของคุณแล้ว
-alert-created = สร้างการแจ้งเตือนสำหรับ **{ $skin }** แล้ว
+alert-already-exists = คุณตั้งการแจ้งเตือนสำหรับ **{ $skin }** ไว้แล้ว
+alert-created = ฉันจะแจ้งให้คุณทราบเมื่อ **{ $skin }** วางขาย
 alert-control-invalid = ตัวควบคุมการแจ้งเตือนนี้ไม่ถูกต้อง
 alert-no-longer-exists = การแจ้งเตือนนี้ไม่มีอยู่แล้ว
 alert-page-invalid = หน้าการแจ้งเตือนนี้ไม่ถูกต้อง
-alert-removed = ลบ **{ $skin }** ออกจากการแจ้งเตือนของคุณแล้ว
+alert-removed = ฉันยกเลิกการแจ้งเตือน **{ $skin }** สำหรับบัญชีด้านล่างแล้ว
 alert-that-skin = สกินนี้
 alert-unknown-skin = ไม่รู้จักสกิน
-alert-skin-not-found = ไม่พบสกินที่ระบุ
+alert-skin-not-found = ฉันไม่พบสกินนี้ ลองเลือกจากรายการแนะนำดูนะ
 alert-skin-no-longer-in-catalog = สกินนี้ไม่พร้อมใช้งานแล้ว
-alert-test-message = **{ $skin }** อยู่ในร้านค้าประจำวันของ **{ $username }** และจะวางจำหน่ายถึง { $timestamp }
+alert-test-message = ทดสอบการแจ้งเตือน · **{ $username }** · **{ $skin }**
+    ร้านค้าจะรีเฟรช{ $timestamp }
 alerts-empty = คุณไม่มีการแจ้งเตือนที่ใช้งานอยู่
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = ทุกบัญชี
@@ -170,12 +171,14 @@ daily-shop-disable-button = ปิด DM ร้านค้ารายวัน
 daily-shop-disabled = ฉันจะไม่ส่งร้านค้ารายวันทาง DM อีก การแจ้งเตือนสกินยังเหมือนเดิม
 alerts-title = การแจ้งเตือนของคุณ
 alerts-remove-button = ลบการแจ้งเตือน
-alerts-credentials-expired = เซสชัน Riot ของคุณหมดอายุแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อให้การแจ้งเตือนและร้านค้าประจำวันทำงานต่อ
-test-alerts-dm-failed = ไม่สามารถส่งการแจ้งเตือนทดสอบได้ ตรวจสอบว่าเปิดข้อความส่วนตัวไว้แล้ว
-test-alerts-sent = ส่งการแจ้งเตือนทดสอบแล้ว
+alerts-credentials-expired = เซสชัน Riot ของบัญชีด้านล่างหมดอายุแล้ว เข้าสู่ระบบแต่ละบัญชีอีกครั้งนะ ฉันจะได้ตรวจสอบร้านค้าและส่งการแจ้งเตือนให้คุณต่อ
+test-alerts-dm-failed = ฉันส่ง DM ให้คุณไม่ได้ ตรวจสอบการตั้งค่าความเป็นส่วนตัวใน Discord แล้วลองอีกครั้งนะ
+test-alerts-sent = ฉันส่งข้อความทดสอบแล้ว ลองดูใน DM นะ!
 test-alerts-generic-message = นี่คือการแจ้งเตือนทดสอบจาก BotFragg หากคุณอ่านข้อความนี้ได้ แสดงว่าข้อความส่วนตัวทำงานอยู่
 
-alert-notification = **{ $skin }** อยู่ในร้านค้าประจำวันของ **{ $username }** และจะวางจำหน่ายถึง { $timestamp }
+alert-notification = **{ $skin }** มาแล้วในร้านค้ารายวันของ **{ $username }**! ร้านค้าจะรีเฟรช{ $timestamp }
+
+alert-notification-night-market = **{ $skin }** มาแล้วในตลาดกลางคืนของ **{ $username }**! ข้อเสนอจะหมดเวลา{ $timestamp }
 
 login-modal-title = ทำการเข้าสู่ระบบ Riot ให้เสร็จสิ้น
 login-modal-label = URL เข้าสู่ระบบ
@@ -285,7 +288,7 @@ shop-accessory-button = ร้านค้าอุปกรณ์เสริ�
 shop-skin-button = ร้านค้าสกิน
 shop-account-select-placeholder = สลับบัญชี
 shop-skin-select-placeholder = เลือกสกินเพื่อดูวิดีโอ
-shop-available-until = วางจำหน่ายถึง { $timestamp }
+shop-available-until = ข้อเสนอจะหมดเวลา{ $timestamp }
 shop-price-unavailable = ราคาไม่พร้อมใช้งาน
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

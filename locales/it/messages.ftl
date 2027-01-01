@@ -150,17 +150,18 @@ dev-announcement-title = Novità da BotFragg
 dev-announcement-read-button = Segna come letto
 dev-announcement-read = Fatto! Ho segnato il messaggio come letto.
 
-alert-already-exists = La skin **{ $skin }** è già presente nei tuoi avvisi.
-alert-created = Avviso creato per **{ $skin }**.
+alert-already-exists = Hai già un avviso per **{ $skin }**.
+alert-created = Ti avviserò quando sarà disponibile **{ $skin }**.
 alert-control-invalid = Questo controllo dell’avviso non è valido.
 alert-no-longer-exists = Questo avviso non esiste più.
 alert-page-invalid = Questa pagina degli avvisi non è valida.
-alert-removed = La skin **{ $skin }** è stata rimossa dai tuoi avvisi.
+alert-removed = Ho rimosso l’avviso per **{ $skin }** dall’account qui sotto.
 alert-that-skin = questa skin
 alert-unknown-skin = Skin sconosciuta
-alert-skin-not-found = La skin indicata non è stata trovata.
+alert-skin-not-found = Non ho trovato questa skin. Prova a sceglierne una tra i suggerimenti.
 alert-skin-no-longer-in-catalog = Questa skin non è più disponibile.
-alert-test-message = **{ $skin }** è nel negozio giornaliero di **{ $username }** e sarà disponibile fino al { $timestamp }.
+alert-test-message = Avviso di prova · **{ $username }** · **{ $skin }**
+    Il negozio si aggiorna { $timestamp }
 alerts-empty = Non hai avvisi attivi.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tutti gli account
@@ -170,12 +171,14 @@ daily-shop-disable-button = Disattiva i messaggi giornalieri del negozio
 daily-shop-disabled = Non ti invierò più il negozio giornaliero in privato. Gli avvisi per le skin restano invariati.
 alerts-title = I tuoi avvisi
 alerts-remove-button = Rimuovi avviso
-alerts-credentials-expired = La tua sessione Riot è scaduta. Accedi di nuovo per mantenere attivi i tuoi avvisi e il tuo negozio giornaliero.
-test-alerts-dm-failed = Non è stato possibile inviare il messaggio privato di prova. Verifica che i tuoi messaggi privati siano abilitati.
-test-alerts-sent = Avviso di prova inviato.
+alerts-credentials-expired = La sessione Riot è scaduta per gli account qui sotto. Accedi di nuovo a ciascuno per permettermi di controllare il negozio e inviarti gli avvisi.
+test-alerts-dm-failed = Non sono riuscito a inviarti un messaggio privato. Controlla le impostazioni della privacy di Discord e riprova.
+test-alerts-sent = Ti ho inviato un messaggio di prova. Controlla i tuoi messaggi privati!
 test-alerts-generic-message = Questo è un avviso di prova di BotFragg. Se riesci a leggere questo messaggio, i messaggi privati funzionano.
 
-alert-notification = **{ $skin }** è nel negozio giornaliero di **{ $username }** e sarà disponibile fino al { $timestamp }.
+alert-notification = Trovi **{ $skin }** nel negozio giornaliero di **{ $username }**! Il negozio si aggiorna { $timestamp }.
+
+alert-notification-night-market = Trovi **{ $skin }** nel Mercato Notturno di **{ $username }**! L’offerta termina { $timestamp }.
 
 login-modal-title = Completa l’accesso a Riot
 login-modal-label = URL di accesso
@@ -285,7 +288,7 @@ shop-accessory-button = Negozio accessori
 shop-skin-button = Negozio skin
 shop-account-select-placeholder = Cambia account
 shop-skin-select-placeholder = Seleziona una skin per visualizzarne i video
-shop-available-until = Disponibile fino al { $timestamp }
+shop-available-until = L’offerta termina { $timestamp }
 shop-price-unavailable = Prezzo non disponibile
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

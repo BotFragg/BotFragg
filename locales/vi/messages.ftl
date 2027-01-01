@@ -150,17 +150,18 @@ dev-announcement-title = Tin từ BotFragg
 dev-announcement-read-button = Đánh dấu đã đọc
 dev-announcement-read = Mình đã đánh dấu tin nhắn này là đã đọc.
 
-alert-already-exists = **{ $skin }** đã có trong danh sách cảnh báo của bạn.
-alert-created = Đã tạo cảnh báo cho **{ $skin }**.
+alert-already-exists = Bạn đã bật thông báo cho **{ $skin }** rồi.
+alert-created = Mình sẽ báo cho bạn khi **{ $skin }** xuất hiện.
 alert-control-invalid = Tùy chọn cảnh báo này không hợp lệ.
 alert-no-longer-exists = Cảnh báo này không còn tồn tại.
 alert-page-invalid = Trang cảnh báo này không hợp lệ.
-alert-removed = Đã xóa **{ $skin }** khỏi danh sách cảnh báo của bạn.
+alert-removed = Mình đã tắt thông báo về **{ $skin }** cho tài khoản bên dưới.
 alert-that-skin = skin này
 alert-unknown-skin = Skin không xác định
-alert-skin-not-found = Không tìm thấy skin được chỉ định.
+alert-skin-not-found = Mình không tìm thấy skin này. Bạn thử chọn trong danh sách gợi ý nhé.
 alert-skin-no-longer-in-catalog = Skin này không còn trong danh mục.
-alert-test-message = **{ $skin }** có trong cửa hàng hằng ngày của **{ $username }** đến { $timestamp }.
+alert-test-message = Thông báo thử · **{ $username }** · **{ $skin }**
+    Cửa hàng sẽ làm mới { $timestamp }
 alerts-empty = Bạn không có cảnh báo nào đang hoạt động.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tất cả tài khoản
@@ -170,12 +171,14 @@ daily-shop-disable-button = Tắt tin nhắn cửa hàng hằng ngày
 daily-shop-disabled = Mình sẽ không gửi cửa hàng hằng ngày qua tin nhắn riêng nữa. Thông báo skin vẫn giữ nguyên.
 alerts-title = Cảnh báo của bạn
 alerts-remove-button = Xóa cảnh báo
-alerts-credentials-expired = Phiên Riot của bạn đã hết hạn. Đăng nhập lại để thông báo và cửa hàng hàng ngày tiếp tục hoạt động.
-test-alerts-dm-failed = Không thể gửi cảnh báo thử nghiệm. Hãy đảm bảo bạn đã bật tin nhắn trực tiếp.
-test-alerts-sent = Đã gửi cảnh báo thử nghiệm.
+alerts-credentials-expired = Phiên đăng nhập Riot của các tài khoản bên dưới đã hết hạn. Bạn đăng nhập lại từng tài khoản để mình tiếp tục kiểm tra cửa hàng và gửi thông báo nhé.
+test-alerts-dm-failed = Mình không gửi được tin nhắn riêng cho bạn. Hãy kiểm tra cài đặt quyền riêng tư trên Discord rồi thử lại nhé.
+test-alerts-sent = Mình đã gửi tin nhắn thử. Bạn kiểm tra tin nhắn riêng nhé!
 test-alerts-generic-message = Đây là cảnh báo thử nghiệm từ BotFragg. Nếu bạn đọc được tin nhắn này, tin nhắn trực tiếp đang hoạt động.
 
-alert-notification = **{ $skin }** có trong cửa hàng hằng ngày của **{ $username }** đến { $timestamp }.
+alert-notification = **{ $skin }** đã xuất hiện trong cửa hàng hằng ngày của **{ $username }**! Cửa hàng sẽ làm mới { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** đã xuất hiện trong Chợ Đêm của **{ $username }**! Ưu đãi kết thúc { $timestamp }.
 
 login-modal-title = Hoàn tất đăng nhập Riot
 login-modal-label = URL đăng nhập
@@ -285,7 +288,7 @@ shop-accessory-button = Cửa hàng phụ kiện
 shop-skin-button = Cửa hàng skin
 shop-account-select-placeholder = Chuyển tài khoản
 shop-skin-select-placeholder = Chọn skin để xem video
-shop-available-until = Khả dụng đến { $timestamp }
+shop-available-until = Ưu đãi kết thúc { $timestamp }
 shop-price-unavailable = Giá không khả dụng
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

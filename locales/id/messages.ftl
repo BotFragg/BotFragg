@@ -83,7 +83,7 @@ command-testalerts-description = Periksa apakah pesan langsung notifikasi dapat 
 
 option-account-account-name = akun
 option-alert-account-name = akun
-option-alert-account-description = Pilih satu atau semua akun. Kosongkan untuk menggunakan pengaturanmu.
+option-alert-account-description = Pilih satu atau semua akun. Kosongkan untuk memakai pengaturan Anda.
 option-account-account-description = Akun VALORANT tertaut yang ingin Anda jadikan akun aktif
 option-alert-skin-name = skin
 option-alert-skin-description = Skin yang ingin Anda dapatkan notifikasinya
@@ -150,17 +150,18 @@ dev-announcement-title = Kabar dari BotFragg
 dev-announcement-read-button = Tandai sudah dibaca
 dev-announcement-read = Pesan ini sudah kutandai sebagai dibaca.
 
-alert-already-exists = **{ $skin }** sudah ada di daftar notifikasi Anda.
-alert-created = Notifikasi dibuat untuk **{ $skin }**.
+alert-already-exists = Anda sudah memasang notifikasi untuk **{ $skin }**.
+alert-created = Saya akan memberi tahu Anda saat **{ $skin }** muncul.
 alert-control-invalid = Kontrol notifikasi ini tidak valid.
 alert-no-longer-exists = Notifikasi ini sudah tidak ada.
 alert-page-invalid = Halaman notifikasi ini tidak valid.
-alert-removed = **{ $skin }** telah dihapus dari notifikasi Anda.
+alert-removed = Saya sudah menghapus notifikasi **{ $skin }** untuk akun di bawah ini.
 alert-that-skin = skin ini
 alert-unknown-skin = Skin tidak diketahui
-alert-skin-not-found = Skin yang dimaksud tidak ditemukan.
+alert-skin-not-found = Saya tidak menemukan skin itu. Coba pilih dari daftar saran.
 alert-skin-no-longer-in-catalog = Skin ini sudah tidak tersedia.
-alert-test-message = **{ $skin }** ada di toko harian **{ $username }** dan tersedia sampai { $timestamp }.
+alert-test-message = Notifikasi percobaan · **{ $username }** · **{ $skin }**
+    Isi toko berubah { $timestamp }
 alerts-empty = Anda tidak memiliki notifikasi aktif.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Semua akun
@@ -170,12 +171,14 @@ daily-shop-disable-button = Nonaktifkan DM toko harian
 daily-shop-disabled = Saya tidak akan mengirim penawaran harian lewat DM lagi. Notifikasi skin Anda tetap sama.
 alerts-title = Notifikasi Anda
 alerts-remove-button = Hapus notifikasi
-alerts-credentials-expired = Sesi Riot Anda telah berakhir. Masuk kembali agar notifikasi dan toko harian Anda tetap berjalan.
-test-alerts-dm-failed = Notifikasi tes tidak dapat dikirim. Pastikan pesan langsung Anda diaktifkan.
-test-alerts-sent = Notifikasi tes berhasil dikirim.
+alerts-credentials-expired = Sesi Riot untuk akun di bawah ini sudah berakhir. Masuk lagi ke setiap akun agar saya bisa memeriksa toko dan mengirim notifikasi lagi.
+test-alerts-dm-failed = Saya tidak bisa mengirim DM. Periksa pengaturan privasi Discord Anda dan coba lagi.
+test-alerts-sent = Saya sudah mengirim pesan percobaan. Periksa DM Anda!
 test-alerts-generic-message = Ini adalah notifikasi tes dari BotFragg. Jika Anda dapat membaca ini, pesan langsung berfungsi.
 
-alert-notification = **{ $skin }** ada di toko harian **{ $username }** dan tersedia sampai { $timestamp }.
+alert-notification = **{ $skin }** muncul di toko harian **{ $username }**! Isi toko berubah { $timestamp }.
+
+alert-notification-night-market = **{ $skin }** muncul di Pasar Malam **{ $username }**! Penawaran berakhir { $timestamp }.
 
 login-modal-title = Selesaikan login Riot
 login-modal-label = URL login
@@ -285,7 +288,7 @@ shop-accessory-button = Toko aksesori
 shop-skin-button = Toko skin
 shop-account-select-placeholder = Ganti akun
 shop-skin-select-placeholder = Pilih skin untuk melihat videonya
-shop-available-until = Tersedia sampai { $timestamp }
+shop-available-until = Penawaran berakhir { $timestamp }
 shop-price-unavailable = Harga tidak tersedia
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~ (-{ $percent }%)

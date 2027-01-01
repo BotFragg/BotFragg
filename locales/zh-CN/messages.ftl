@@ -150,17 +150,18 @@ dev-announcement-title = 来自 BotFragg 的消息
 dev-announcement-read-button = 标为已读
 dev-announcement-read = 这条消息已标为已读。
 
-alert-already-exists = **{ $skin }** 已在你的提醒中。
-alert-created = 已为 **{ $skin }** 创建提醒。
+alert-already-exists = 你已经为 **{ $skin }** 设置了提醒。
+alert-created = **{ $skin }** 上架时，我会提醒你。
 alert-control-invalid = 此提醒控件无效。
 alert-no-longer-exists = 此提醒已不存在。
 alert-page-invalid = 此提醒页码无效。
-alert-removed = 已从你的提醒中移除 **{ $skin }**。
+alert-removed = 我已取消以下账号的 **{ $skin }** 提醒。
 alert-that-skin = 此皮肤
 alert-unknown-skin = 未知皮肤
-alert-skin-not-found = 未找到指定的皮肤。
+alert-skin-not-found = 我没找到这款皮肤，试试从推荐列表里选一款吧。
 alert-skin-no-longer-in-catalog = 此皮肤已不再可用。
-alert-test-message = **{ $skin }** 已出现在 **{ $username }** 的每日商店中，将售卖至 { $timestamp }。
+alert-test-message = 测试提醒 · **{ $username }** · **{ $skin }**
+    商店将在 { $timestamp } 刷新
 alerts-empty = 你当前没有生效中的提醒。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 所有账号
@@ -170,12 +171,14 @@ daily-shop-disable-button = 关闭每日商店私信
 daily-shop-disabled = 我不会再给你发每日商店私信了。皮肤提醒设置保持不变。
 alerts-title = 你的提醒
 alerts-remove-button = 移除提醒
-alerts-credentials-expired = 你的 Riot 会话已过期。请重新登录，以便继续接收提醒并使用每日商店。
-test-alerts-dm-failed = 测试提醒未能送达。请确保已开启私信。
-test-alerts-sent = 测试提醒已发送。
+alerts-credentials-expired = 以下账号的 Riot 登录已过期。请分别重新登录，我就能继续查看商店并给你发提醒了。
+test-alerts-dm-failed = 我没法给你发私信。请检查 Discord 的隐私设置后再试。
+test-alerts-sent = 我发了一条测试消息，去看看你的私信吧！
 test-alerts-generic-message = 这是来自 BotFragg 的测试提醒。如果你能看到这条消息，说明私信功能正常。
 
-alert-notification = **{ $skin }** 已出现在 **{ $username }** 的每日商店中，将售卖至 { $timestamp }。
+alert-notification = **{ $username }** 的每日商店刷出了 **{ $skin }**！商店将在 { $timestamp } 刷新。
+
+alert-notification-night-market = **{ $username }** 的夜市刷出了 **{ $skin }**！优惠将在 { $timestamp } 结束。
 
 login-modal-title = 完成 Riot 登录
 login-modal-label = 登录链接
@@ -285,7 +288,7 @@ shop-accessory-button = 配件商店
 shop-skin-button = 皮肤商店
 shop-account-select-placeholder = 切换账号
 shop-skin-select-placeholder = 选择皮肤以查看其视频
-shop-available-until = 可购买至 { $timestamp }
+shop-available-until = { $timestamp }结束售卖
 shop-price-unavailable = 价格不可用
 shop-price = { $currency } **{ $price }**
 shop-price-discount = { $currency } **{ $price }** ~~{ $original }~~（-{ $percent }%）
