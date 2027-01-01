@@ -174,7 +174,7 @@ alerts-remove-button = Értesítés eltávolítása
 alerts-credentials-expired = Az alábbi fiókok Riot-munkamenete lejárt. Jelentkezz be újra mindegyikbe, hogy ellenőrizhessem a boltot és értesíthesselek.
 test-alerts-dm-failed = Nem tudtam privát üzenetet küldeni. Ellenőrizd a Discord adatvédelmi beállításait, és próbáld újra.
 test-alerts-sent = Küldtem egy tesztüzenetet. Nézd meg a privát üzeneteidet!
-test-alerts-generic-message = Ez egy tesztértesítés a BotFraggtól. Ha ezt látod, a privát üzenetek működnek.
+test-alerts-generic-message = Megérkezett a tesztértesítés! Privátban valahogy jobban célzok.
 
 alert-notification = **{ $skin }** megjelent **{ $username }** napi boltjában! A kínálat { $timestamp } frissül.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** vége: { $timestamp }
 battlepass-current-act = Aktuális felvonás
 battlepass-current-tier = Aktuális szint
 battlepass-next-reward = Következő jutalom
-battlepass-completed = Gratulálunk, befejezted a Battle Passt!
+battlepass-completed = Teljesítetted a Battle Passt! A következő jutalmad egy jól megérdemelt szünet.
 battlepass-unknown-reward = Ismeretlen jutalom
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Fegyverskin

@@ -174,7 +174,7 @@ alerts-remove-button = Xóa cảnh báo
 alerts-credentials-expired = Phiên đăng nhập Riot của các tài khoản bên dưới đã hết hạn. Bạn đăng nhập lại từng tài khoản để mình tiếp tục kiểm tra cửa hàng và gửi thông báo nhé.
 test-alerts-dm-failed = Mình không gửi được tin nhắn riêng cho bạn. Hãy kiểm tra cài đặt quyền riêng tư trên Discord rồi thử lại nhé.
 test-alerts-sent = Mình đã gửi tin nhắn thử. Bạn kiểm tra tin nhắn riêng nhé!
-test-alerts-generic-message = Đây là cảnh báo thử nghiệm từ BotFragg. Nếu bạn đọc được tin nhắn này, tin nhắn trực tiếp đang hoạt động.
+test-alerts-generic-message = Tin nhắn thử đã đến nơi! Hóa ra mình ngắm chuẩn hơn trong DM.
 
 alert-notification = **{ $skin }** đã xuất hiện trong cửa hàng hằng ngày của **{ $username }**! Cửa hàng sẽ làm mới { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** kết thúc vào { $timestamp }
 battlepass-current-act = Act hiện tại
 battlepass-current-tier = Bậc hiện tại
 battlepass-next-reward = Phần thưởng tiếp theo
-battlepass-completed = Chúc mừng, bạn đã hoàn thành Thẻ Chiến Đấu!
+battlepass-completed = Bạn đã hoàn thành Thẻ Chiến Đấu! Giờ bạn đã mở khóa phần thưởng “Nghỉ tay một chút”.
 battlepass-unknown-reward = Phần thưởng không xác định
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Skin súng

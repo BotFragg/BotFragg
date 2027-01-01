@@ -174,7 +174,7 @@ alerts-remove-button = Αφαίρεση ειδοποίησης
 alerts-credentials-expired = Η σύνδεση στη Riot έληξε για τους παρακάτω λογαριασμούς. Συνδεθείτε ξανά σε καθέναν για να ελέγχω το κατάστημα και να σας στέλνω ειδοποιήσεις.
 test-alerts-dm-failed = Δεν μπόρεσα να σας στείλω προσωπικό μήνυμα. Ελέγξτε τις ρυθμίσεις απορρήτου στο Discord και δοκιμάστε ξανά.
 test-alerts-sent = Σας έστειλα ένα δοκιμαστικό μήνυμα. Δείτε τα προσωπικά σας μηνύματα!
-test-alerts-generic-message = Αυτή είναι μια δοκιμαστική ειδοποίηση από το BotFragg. Αν μπορείτε να τη διαβάσετε, τα προσωπικά μηνύματα λειτουργούν.
+test-alerts-generic-message = Η δοκιμαστική ειδοποίηση έφτασε! Τουλάχιστον στα προσωπικά μηνύματα πετυχαίνω τον στόχο.
 
 alert-notification = Το **{ $skin }** είναι στο καθημερινό κατάστημα του λογαριασμού **{ $username }**! Οι προσφορές αλλάζουν { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = Η πράξη **{ $act }** ολοκληρώνεται { $ti
 battlepass-current-act = Τρέχουσα πράξη
 battlepass-current-tier = Τρέχον επίπεδο
 battlepass-next-reward = Επόμενη ανταμοιβή
-battlepass-completed = Συγχαρητήρια, ολοκληρώσατε το πάσο μάχης!
+battlepass-completed = Ολοκληρώσατε το πάσο μάχης! Μόλις ξεκλειδώσατε ένα διάλειμμα που σας αξίζει.
 battlepass-unknown-reward = Άγνωστη ανταμοιβή
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Skin όπλου

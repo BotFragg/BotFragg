@@ -174,7 +174,7 @@ alerts-remove-button = ลบการแจ้งเตือน
 alerts-credentials-expired = เซสชัน Riot ของบัญชีด้านล่างหมดอายุแล้ว เข้าสู่ระบบแต่ละบัญชีอีกครั้งนะ ฉันจะได้ตรวจสอบร้านค้าและส่งการแจ้งเตือนให้คุณต่อ
 test-alerts-dm-failed = ฉันส่ง DM ให้คุณไม่ได้ ตรวจสอบการตั้งค่าความเป็นส่วนตัวใน Discord แล้วลองอีกครั้งนะ
 test-alerts-sent = ฉันส่งข้อความทดสอบแล้ว ลองดูใน DM นะ!
-test-alerts-generic-message = นี่คือการแจ้งเตือนทดสอบจาก BotFragg หากคุณอ่านข้อความนี้ได้ แสดงว่าข้อความส่วนตัวทำงานอยู่
+test-alerts-generic-message = ข้อความทดสอบมาถึงแล้ว! ดูเหมือนฉันจะเล็งแม่นกว่าใน DM นะ
 
 alert-notification = **{ $skin }** มาแล้วในร้านค้ารายวันของ **{ $username }**! ร้านค้าจะรีเฟรช{ $timestamp }
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** สิ้นสุด { $timestamp }
 battlepass-current-act = แอคต์ปัจจุบัน
 battlepass-current-tier = เทียร์ปัจจุบัน
 battlepass-next-reward = รางวัลถัดไป
-battlepass-completed = ยินดีด้วย คุณทำแบทเทิลพาสเสร็จแล้ว!
+battlepass-completed = คุณเล่นแบทเทิลพาสครบแล้ว! รางวัลถัดไปคือเวลาพักที่คุณสมควรได้รับ
 battlepass-unknown-reward = ไม่ทราบรางวัล
 battlepass-radianite = เรดิไนต์
 battlepass-reward-type-skin = สกินอาวุธ

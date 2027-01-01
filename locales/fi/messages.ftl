@@ -174,7 +174,7 @@ alerts-remove-button = Poista hälytys
 alerts-credentials-expired = Alla olevien tilien Riot-istunto on vanhentunut. Kirjaudu uudelleen jokaiselle tilille, jotta voin taas tarkistaa kaupan ja lähettää sinulle ilmoituksia.
 test-alerts-dm-failed = En voinut lähettää sinulle yksityisviestiä. Tarkista Discordin yksityisyysasetukset ja yritä uudelleen.
 test-alerts-sent = Lähetin sinulle testiviestin. Tarkista yksityisviestisi!
-test-alerts-generic-message = Tämä on BotFraggin testihälytys. Jos voit lukea tämän, yksityisviestit toimivat.
+test-alerts-generic-message = Testiviesti tuli perille! Ainakin yksityisviesteissä osun maaliin.
 
 alert-notification = **{ $skin }** on tilin **{ $username }** päivän kaupassa! Valikoima vaihtuu { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** päättyy { $timestamp }
 battlepass-current-act = Nykyinen näytös
 battlepass-current-tier = Nykyinen taso
 battlepass-next-reward = Seuraava palkinto
-battlepass-completed = Onnittelut, olet suorittanut taistelupassin!
+battlepass-completed = Taistelupassi suoritettu! Seuraava palkintosi on ansaittu tauko.
 battlepass-unknown-reward = Tuntematon palkinto
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Aseen skini

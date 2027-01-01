@@ -174,7 +174,7 @@ alerts-remove-button = Ukloni obavijest
 alerts-credentials-expired = Riot sesija je istekla za račune u nastavku. Ponovno se prijavi na svaki račun kako bih mogao provjeravati trgovinu i slati ti obavijesti.
 test-alerts-dm-failed = Ne mogu ti poslati privatnu poruku. Provjeri postavke privatnosti na Discordu i pokušaj ponovno.
 test-alerts-sent = Poslao sam ti probnu poruku. Provjeri privatne poruke!
-test-alerts-generic-message = Ovo je testna obavijest od BotFragga. Ako ovo možeš pročitati, privatne poruke rade.
+test-alerts-generic-message = Probna poruka je stigla! Barem u privatnim porukama ne promašujem.
 
 alert-notification = **{ $skin }** je u dnevnoj ponudi trgovine na računu **{ $username }**! Ponuda se mijenja { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** završava { $timestamp }
 battlepass-current-act = Trenutačni čin
 battlepass-current-tier = Trenutačna razina
 battlepass-next-reward = Sljedeća nagrada
-battlepass-completed = Čestitamo, završio/la si borbenu propusnicu!
+battlepass-completed = Borbena propusnica je dovršena! Sljedeća nagrada je zaslužena pauza.
 battlepass-unknown-reward = Nepoznata nagrada
 battlepass-radianite = Radianit
 battlepass-reward-type-skin = Skin oružja

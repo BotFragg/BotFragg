@@ -174,7 +174,7 @@ alerts-remove-button = 通知を解除
 alerts-credentials-expired = 下記のアカウントでRiotのセッションが切れました。ストアの確認と通知を再開するには、各アカウントでもう一度ログインしてください。
 test-alerts-dm-failed = DMを送れませんでした。Discordのプライバシー設定を確認して、もう一度お試しください。
 test-alerts-sent = テストメッセージを送りました。DMを確認してください。
-test-alerts-generic-message = これは BotFragg からのテストアラートです。このメッセージが読めれば、ダイレクトメッセージは正常に届いています。
+test-alerts-generic-message = テスト通知が届きました！ DMならエイムはばっちりです。
 
 alert-notification = **{ $username }** のデイリーストアに **{ $skin }** が登場しました！
     次の更新　{ $timestamp }
@@ -218,7 +218,7 @@ battlepass-summary = **{ $act }** は { $timestamp } に終了します
 battlepass-current-act = 現在のアクト
 battlepass-current-tier = 現在のティア
 battlepass-next-reward = 次の報酬
-battlepass-completed = おめでとうございます、バトルパスを完了しました！
+battlepass-completed = バトルパス達成！ ごほうびに「ひと休み」をアンロックしました。
 battlepass-unknown-reward = 不明な報酬
 battlepass-radianite = レディアナイト
 battlepass-reward-type-skin = ウェポンスキン

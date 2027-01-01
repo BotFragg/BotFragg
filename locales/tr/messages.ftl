@@ -174,7 +174,7 @@ alerts-remove-button = Bildirimi kaldır
 alerts-credentials-expired = Aşağıdaki hesapların Riot oturumu sona erdi. Mağazalarınızı kontrol edip size tekrar bildirim gönderebilmem için her hesaba yeniden giriş yapın.
 test-alerts-dm-failed = Size özel mesaj gönderemedim. Discord gizlilik ayarlarınızı kontrol edip tekrar deneyin.
 test-alerts-sent = Size bir deneme mesajı gönderdim. Özel mesajlarınıza bakın!
-test-alerts-generic-message = Bu, BotFragg'den bir test uyarısıdır. Bunu okuyabiliyorsanız özel mesajlar çalışıyor demektir.
+test-alerts-generic-message = Deneme mesajı ulaştı! Galiba özel mesajlarda nişanım daha iyi.
 
 alert-notification = **{ $username }** hesabının günlük mağazasına **{ $skin }** geldi! Mağaza { $timestamp } yenilenecek.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** { $timestamp } tarihinde sona eriyor
 battlepass-current-act = Mevcut Aşama
 battlepass-current-tier = Mevcut kademe
 battlepass-next-reward = Sonraki ödül
-battlepass-completed = Tebrikler, Savaş Bileti'ni tamamladınız!
+battlepass-completed = Savaş Bileti’ni tamamladınız! Hak ettiğiniz molanın kilidini açtınız.
 battlepass-unknown-reward = Bilinmeyen ödül
 battlepass-radianite = Radyanit
 battlepass-reward-type-skin = Silah kaplaması

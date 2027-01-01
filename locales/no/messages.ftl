@@ -174,7 +174,7 @@ alerts-remove-button = Fjern varsel
 alerts-credentials-expired = Riot-økten er utløpt for kontoene nedenfor. Logg inn på hver konto igjen, så kan jeg sjekke butikken og sende deg varsler.
 test-alerts-dm-failed = Jeg kunne ikke sende deg en privat melding. Sjekk personverninnstillingene dine i Discord og prøv igjen.
 test-alerts-sent = Jeg har sendt deg en testmelding. Sjekk de private meldingene dine!
-test-alerts-generic-message = Dette er et testvarsel fra BotFragg. Hvis du kan lese dette, fungerer private meldinger.
+test-alerts-generic-message = Testmeldingen kom fram! Jeg sikter visst bedre på DM.
 
 alert-notification = **{ $skin }** er i dagens butikk for **{ $username }**! Utvalget endres { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** avsluttes { $timestamp }
 battlepass-current-act = Gjeldende akt
 battlepass-current-tier = Gjeldende nivå
 battlepass-next-reward = Neste belønning
-battlepass-completed = Gratulerer, du har fullført kamppasset!
+battlepass-completed = Kamppasset er fullført! Du har låst opp en velfortjent pause.
 battlepass-unknown-reward = Ukjent belønning
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Våpenskin

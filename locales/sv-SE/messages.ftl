@@ -174,7 +174,7 @@ alerts-remove-button = Ta bort avisering
 alerts-credentials-expired = Riot-sessionen har gått ut för kontona nedan. Logga in på varje konto igen så kan jag kolla butiken och skicka aviseringar till dig.
 test-alerts-dm-failed = Jag kunde inte skicka ett DM till dig. Kolla dina sekretessinställningar i Discord och försök igen.
 test-alerts-sent = Jag har skickat ett testmeddelande. Kolla dina DM!
-test-alerts-generic-message = Detta är en testavisering från BotFragg. Om du kan läsa detta fungerar direktmeddelanden.
+test-alerts-generic-message = Testmeddelandet kom fram! Jag siktar visst bättre i DM.
 
 alert-notification = **{ $skin }** finns i dagens butik för **{ $username }**! Utbudet byts ut { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** avslutas { $timestamp }
 battlepass-current-act = Aktuell akt
 battlepass-current-tier = Aktuell nivå
 battlepass-next-reward = Nästa belöning
-battlepass-completed = Grattis, du har slutfört stridspasset!
+battlepass-completed = Stridspasset är klart! Du har låst upp en välförtjänt paus.
 battlepass-unknown-reward = Okänd belöning
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Vapenskin

@@ -174,7 +174,7 @@ alerts-remove-button = Usuń alert
 alerts-credentials-expired = Sesja Riot wygasła na poniższych kontach. Zaloguj się ponownie na każde z nich, żebym mógł sprawdzać sklep i wysyłać Ci alerty.
 test-alerts-dm-failed = Nie mogę wysłać Ci prywatnej wiadomości. Sprawdź ustawienia prywatności na Discordzie i spróbuj ponownie.
 test-alerts-sent = Wysłałem wiadomość testową. Sprawdź prywatne wiadomości!
-test-alerts-generic-message = To jest alert testowy od BotFragg. Jeśli to czytasz, wiadomości prywatne działają.
+test-alerts-generic-message = Alert testowy dotarł! W prywatnych wiadomościach celuję jak zawodowiec.
 
 alert-notification = W codziennej ofercie sklepu na koncie **{ $username }** jest **{ $skin }**! Sklep odświeży się { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** kończy się { $timestamp }
 battlepass-current-act = Aktualny akt
 battlepass-current-tier = Aktualny poziom
 battlepass-next-reward = Następna nagroda
-battlepass-completed = Gratulacje, ukończono przepustkę bojową!
+battlepass-completed = Przepustka bojowa ukończona! Kolejna nagroda to zasłużona przerwa.
 battlepass-unknown-reward = Nieznana nagroda
 battlepass-radianite = Radianit
 battlepass-reward-type-skin = Skin broni

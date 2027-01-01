@@ -174,7 +174,7 @@ alerts-remove-button = 移除通知
 alerts-credentials-expired = 以下帳號的 Riot 登入已過期。請逐一重新登入，我就能繼續查看商店並傳送通知給你。
 test-alerts-dm-failed = 我無法傳送私訊給你。請檢查 Discord 的隱私設定後再試。
 test-alerts-sent = 我傳了一則測試訊息，快去看看你的私訊吧！
-test-alerts-generic-message = 這是來自 BotFragg 的測試通知。如果你能看到這則訊息，代表私訊功能正常。
+test-alerts-generic-message = 測試通知送達！看來我在私訊裡還滿準的。
 
 alert-notification = **{ $username }** 的每日商店出現了 **{ $skin }**！商店將在 { $timestamp } 更新。
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** 將於 { $timestamp } 結束
 battlepass-current-act = 目前幕次
 battlepass-current-tier = 目前等級
 battlepass-next-reward = 下一個獎勵
-battlepass-completed = 恭喜，你已完成戰鬥通行證！
+battlepass-completed = 戰鬥通行證完成！恭喜解鎖「休息一下」。
 battlepass-unknown-reward = 未知獎勵
 battlepass-radianite = 輻能
 battlepass-reward-type-skin = 武器造型

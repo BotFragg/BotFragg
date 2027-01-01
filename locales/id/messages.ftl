@@ -174,7 +174,7 @@ alerts-remove-button = Hapus notifikasi
 alerts-credentials-expired = Sesi Riot untuk akun di bawah ini sudah berakhir. Masuk lagi ke setiap akun agar saya bisa memeriksa toko dan mengirim notifikasi lagi.
 test-alerts-dm-failed = Saya tidak bisa mengirim DM. Periksa pengaturan privasi Discord Anda dan coba lagi.
 test-alerts-sent = Saya sudah mengirim pesan percobaan. Periksa DM Anda!
-test-alerts-generic-message = Ini adalah notifikasi tes dari BotFragg. Jika Anda dapat membaca ini, pesan langsung berfungsi.
+test-alerts-generic-message = Pesan percobaan sampai! Ternyata bidikan saya lebih akurat lewat DM.
 
 alert-notification = **{ $skin }** muncul di toko harian **{ $username }**! Isi toko berubah { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** berakhir pada { $timestamp }
 battlepass-current-act = Act saat ini
 battlepass-current-tier = Tier saat ini
 battlepass-next-reward = Hadiah berikutnya
-battlepass-completed = Selamat, Anda telah menyelesaikan Battlepass!
+battlepass-completed = Battlepass selesai! Hadiah berikutnya? Istirahat sejenak. Anda pantas mendapatkannya.
 battlepass-unknown-reward = Hadiah tidak diketahui
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Skin senjata

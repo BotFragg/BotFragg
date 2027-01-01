@@ -174,7 +174,7 @@ alerts-remove-button = Eliminar alerta
 alerts-credentials-expired = La sesión de Riot caducó en las cuentas de abajo. Vuelve a iniciar sesión en cada una para que pueda revisar la tienda y enviarte alertas.
 test-alerts-dm-failed = No pude enviarte un mensaje privado. Revisa los ajustes de privacidad de Discord y vuelve a intentarlo.
 test-alerts-sent = Te envié un mensaje de prueba. ¡Revisa tus mensajes privados!
-test-alerts-generic-message = Esta es una alerta de prueba de BotFragg. Si puedes leer esto, los mensajes directos funcionan.
+test-alerts-generic-message = ¡Llegó la alerta de prueba! Parece que tengo mejor puntería por DM.
 
 alert-notification = ¡**{ $skin }** está en la tienda diaria de **{ $username }**! La tienda se renueva { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** termina { $timestamp }
 battlepass-current-act = Acto actual
 battlepass-current-tier = Nivel actual
 battlepass-next-reward = Siguiente recompensa
-battlepass-completed = ¡Felicidades! Completaste el pase de batalla.
+battlepass-completed = ¡Completaste el pase de batalla! Desbloqueaste un descanso bien merecido.
 battlepass-unknown-reward = Recompensa desconocida
 battlepass-radianite = Radianita
 battlepass-reward-type-skin = Skin de arma

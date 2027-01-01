@@ -174,7 +174,7 @@ alerts-remove-button = Elimină alerta
 alerts-credentials-expired = Sesiunea Riot a expirat pentru conturile de mai jos. Autentifică-te din nou în fiecare ca să pot verifica magazinul și să-ți trimit alerte.
 test-alerts-dm-failed = Nu îți pot trimite un mesaj privat. Verifică setările de confidențialitate din Discord și încearcă din nou.
 test-alerts-sent = Ți-am trimis un mesaj de test. Verifică mesajele private!
-test-alerts-generic-message = Aceasta este o alertă de test de la BotFragg. Dacă poți citi acest mesaj, mesajele directe funcționează.
+test-alerts-generic-message = Mesajul de test a ajuns! Se pare că țintesc mai bine în privat.
 
 alert-notification = **{ $skin }** a apărut în magazinul zilnic al contului **{ $username }**! Oferta se schimbă { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** se încheie { $timestamp }
 battlepass-current-act = Actul curent
 battlepass-current-tier = Nivelul curent
 battlepass-next-reward = Următoarea recompensă
-battlepass-completed = Felicitări, ai terminat permisul de luptă!
+battlepass-completed = Ai terminat permisul de luptă! Ai deblocat o pauză binemeritată.
 battlepass-unknown-reward = Recompensă necunoscută
 battlepass-radianite = Radianită
 battlepass-reward-type-skin = Skin de armă

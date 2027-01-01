@@ -174,7 +174,7 @@ alerts-remove-button = Remove alert
 alerts-credentials-expired = Your Riot session expired. Sign back in to each account below so I can check your shop and send alerts again.
 test-alerts-dm-failed = I couldn’t send you a DM. Check your Discord privacy settings and try again.
 test-alerts-sent = I sent you a test DM. Check your inbox!
-test-alerts-generic-message = This is a test alert from BotFragg. If you can read this, alert DMs are working.
+test-alerts-generic-message = Test alert delivered! My aim’s better in DMs.
 
 alert-notification = **{ $skin }** is in **{ $username }**’s daily shop! The shop refreshes { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** ends { $timestamp }
 battlepass-current-act = Current act
 battlepass-current-tier = Current Tier
 battlepass-next-reward = Next Reward
-battlepass-completed = Congratulations, you've finished the battlepass!
+battlepass-completed = Battle pass complete! You’ve unlocked a well-earned break.
 battlepass-unknown-reward = Unknown reward
 battlepass-radianite = Radianite
 battlepass-reward-type-skin = Weapon skin

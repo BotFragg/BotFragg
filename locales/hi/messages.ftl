@@ -174,7 +174,7 @@ alerts-remove-button = अलर्ट हटाएँ
 alerts-credentials-expired = नीचे दिए गए खातों का Riot सेशन खत्म हो गया है। हर खाते में दोबारा लॉग इन करें ताकि मैं उसकी शॉप चेक करके आपको फिर से अलर्ट भेज सकूँ।
 test-alerts-dm-failed = मैं आपको DM नहीं भेज पाया। Discord की प्राइवेसी सेटिंग्स जाँचकर फिर कोशिश करें।
 test-alerts-sent = मैंने आपको एक टेस्ट मैसेज भेजा है। अपने DM देखें!
-test-alerts-generic-message = यह BotFragg की ओर से एक टेस्ट अलर्ट है। अगर आप इसे पढ़ सकते हैं, तो डायरेक्ट मैसेज काम कर रहे हैं।
+test-alerts-generic-message = टेस्ट अलर्ट पहुँच गया! लगता है DM में मेरा निशाना ज़्यादा अच्छा है।
 
 alert-notification = **{ $username }** की डेली शॉप में **{ $skin }** आ गई है! शॉप { $timestamp } रीफ़्रेश होगी।
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** { $timestamp } को समाप्त ह�
 battlepass-current-act = वर्तमान एक्ट
 battlepass-current-tier = वर्तमान टियर
 battlepass-next-reward = अगला इनाम
-battlepass-completed = बधाई हो, आपने बैटलपास पूरा कर लिया है!
+battlepass-completed = बैटलपास पूरा हो गया! अब आपने एक छोटा सा ब्रेक भी अनलॉक कर लिया है।
 battlepass-unknown-reward = अज्ञात इनाम
 battlepass-radianite = रेडियनाइट
 battlepass-reward-type-skin = हथियार स्किन

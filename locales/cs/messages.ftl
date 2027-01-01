@@ -174,7 +174,7 @@ alerts-remove-button = Odebrat upozornění
 alerts-credentials-expired = Přihlášení k účtům Riot níže vypršelo. Přihlas se znovu ke každému z nich, ať můžu kontrolovat obchod a posílat ti upozornění.
 test-alerts-dm-failed = Nemůžu ti poslat soukromou zprávu. Zkontroluj nastavení soukromí na Discordu a zkus to znovu.
 test-alerts-sent = Poslal jsem ti zkušební zprávu. Mrkni do soukromých zpráv!
-test-alerts-generic-message = Toto je testovací upozornění od BotFragg. Pokud ho čtete, soukromé zprávy fungují.
+test-alerts-generic-message = Testovací upozornění dorazilo! Aspoň v soukromých zprávách se trefím.
 
 alert-notification = V denní nabídce obchodu na účtu **{ $username }** je **{ $skin }**! Nabídka se změní { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** končí { $timestamp }
 battlepass-current-act = Aktuální akt
 battlepass-current-tier = Aktuální úroveň
 battlepass-next-reward = Další odměna
-battlepass-completed = Gratulujeme, battlepass jste dokončili!
+battlepass-completed = Battlepass je hotový! Další odměnou je zasloužená pauza.
 battlepass-unknown-reward = Neznámá odměna
 battlepass-radianite = Radianit
 battlepass-reward-type-skin = Skin zbraně

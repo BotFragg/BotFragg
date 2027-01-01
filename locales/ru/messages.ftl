@@ -174,7 +174,7 @@ alerts-remove-button = Удалить оповещение
 alerts-credentials-expired = Сеанс Riot для указанных ниже аккаунтов истёк. Войдите в каждый аккаунт заново, чтобы я снова мог проверять магазин и отправлять оповещения.
 test-alerts-dm-failed = Не могу отправить вам личное сообщение. Проверьте настройки конфиденциальности Discord и попробуйте ещё раз.
 test-alerts-sent = Я отправил тестовое сообщение. Проверьте личные сообщения!
-test-alerts-generic-message = Это тестовое оповещение от BotFragg. Если вы видите это сообщение, личные сообщения работают.
+test-alerts-generic-message = Тестовое сообщение дошло! В личке я, похоже, стреляю точнее.
 
 alert-notification = В ежедневном магазине **{ $username }** появился **{ $skin }**! Магазин обновится { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** закончится { $timestamp }
 battlepass-current-act = Текущий акт
 battlepass-current-tier = Текущий уровень
 battlepass-next-reward = Следующая награда
-battlepass-completed = Поздравляем, вы завершили боевой пропуск!
+battlepass-completed = Боевой пропуск пройден! Ваша следующая награда — заслуженный отдых.
 battlepass-unknown-reward = Неизвестная награда
 battlepass-radianite = Радионит
 battlepass-reward-type-skin = Скин оружия

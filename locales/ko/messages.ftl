@@ -174,7 +174,7 @@ alerts-remove-button = 알림 삭제
 alerts-credentials-expired = 아래 계정의 Riot 로그인 세션이 만료됐어요. 각 계정에 다시 로그인하면 상점을 확인하고 알림을 보내 드릴게요.
 test-alerts-dm-failed = DM을 보낼 수 없어요. Discord 개인정보 보호 설정을 확인하고 다시 시도해 주세요.
 test-alerts-sent = 테스트 메시지를 보냈어요. DM을 확인해 주세요!
-test-alerts-generic-message = BotFragg의 테스트 알림입니다. 이 메시지가 보인다면 다이렉트 메시지가 정상적으로 작동합니다.
+test-alerts-generic-message = 테스트 알림이 도착했어요! DM에선 제 에임이 꽤 좋죠?
 
 alert-notification = **{ $username }** 계정의 일일 상점에 **{ $skin }** 스킨이 나왔어요! 상점은 { $timestamp } 갱신돼요.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** 종료일: { $timestamp }
 battlepass-current-act = 현재 액트
 battlepass-current-tier = 현재 티어
 battlepass-next-reward = 다음 보상
-battlepass-completed = 축하합니다, 배틀패스를 완료했습니다!
+battlepass-completed = 배틀패스 완료! 다음 보상은 꿀맛 같은 휴식이에요.
 battlepass-unknown-reward = 알 수 없는 보상
 battlepass-radianite = 라디언타이트
 battlepass-reward-type-skin = 무기 스킨

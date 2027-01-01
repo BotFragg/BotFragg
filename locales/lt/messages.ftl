@@ -174,7 +174,7 @@ alerts-remove-button = Pašalinti pranešimą
 alerts-credentials-expired = Baigėsi toliau nurodytų „Riot“ paskyrų seansai. Prisijunk prie kiekvienos iš naujo, kad vėl galėčiau tikrinti parduotuvę ir siųsti tau pranešimus.
 test-alerts-dm-failed = Negaliu išsiųsti tau asmeninės žinutės. Patikrink „Discord“ privatumo nuostatas ir bandyk dar kartą.
 test-alerts-sent = Išsiunčiau bandomąją žinutę. Patikrink asmenines žinutes!
-test-alerts-generic-message = Tai bandomasis BotFragg pranešimas. Jei matai šį pranešimą, privačios žinutės veikia.
+test-alerts-generic-message = Bandomoji žinutė pasiekė tikslą! Bent jau asmeninėse žinutėse neprašoviau.
 
 alert-notification = **{ $skin }** jau yra paskyros **{ $username }** dienos parduotuvėje! Pasiūlymai pasikeis { $timestamp }.
 
@@ -216,7 +216,7 @@ battlepass-summary = **{ $act }** baigiasi { $timestamp }
 battlepass-current-act = Dabartinis aktas
 battlepass-current-tier = Dabartinis lygis
 battlepass-next-reward = Kitas apdovanojimas
-battlepass-completed = Sveikiname, užbaigei kovos leidimą!
+battlepass-completed = Kovos leidimas užbaigtas! Kitas tavo atlygis – pelnyta pertrauka.
 battlepass-unknown-reward = Nežinomas apdovanojimas
 battlepass-radianite = Radianitas
 battlepass-reward-type-skin = Ginklo išvaizda
