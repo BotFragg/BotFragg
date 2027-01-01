@@ -9,8 +9,7 @@ from discord import app_commands
 from discord.ext import commands
 
 from ...bot import BotFraggBot
-from ...localization import BotFraggTranslator
-from ...models import Account
+from ...models import Account, User
 from ...monitoring import account_label, location_label, user_label
 from ...services.accounts import (
     get_user,
@@ -18,10 +17,11 @@ from ...services.accounts import (
     resolve_account,
     select_account,
 )
-from ...views import OwnedActionButton
+from ...views import OwnedActionButton, OwnedSelect, select_custom_id, selected_values
 from ...views.ui import (
     EmbedMessage,
     _account_display_name,
+    _mask_ign,
     account_autocomplete_choices,
     embed,
     error,
@@ -39,9 +39,10 @@ class AccountsCog(commands.Cog):
     """Present a user's linked Riot accounts and handle account selection."""
 
     def __init__(self, bot: BotFraggBot) -> None:
-        """Bind the bot and register the persistent account-page action."""
+        """Register persistent pagination and account selection controls."""
         self.bot = bot
         bot.register_component("accounts_page", self.accounts_page)
+        bot.register_component("accounts_select", self.accounts_page)
 
     async def account_autocomplete(
         self, interaction: discord.Interaction, current: str
@@ -51,30 +52,39 @@ class AccountsCog(commands.Cog):
             await list_accounts(interaction.user.id), current
         )
 
-    @staticmethod
-    def _accounts_embed(
+    def _accounts_view(
+        self,
+        user: User,
         accounts: list[Account],
-        current_account_id: str | None,
-        translator: BotFraggTranslator,
         locale: discord.Locale,
         page: int = 0,
         *,
         hide_ign: bool = False,
-    ) -> discord.Embed:
-        """Render one bounded account page and mark the currently selected entry."""
+    ) -> tuple[discord.Embed, discord.ui.View | None]:
+        """Use the same page, name visibility and selection for the list and menu."""
+        translator = self.bot.translator
         pages = max(1, (len(accounts) + ACCOUNTS_PER_PAGE - 1) // ACCOUNTS_PER_PAGE)
         page %= pages
         title = translator.text(locale, "accounts-title")
         start = page * ACCOUNTS_PER_PAGE
         entries = []
+        options = []
         for index, account in enumerate(
             accounts[start : start + ACCOUNTS_PER_PAGE], start + 1
         ):
-            username = _account_display_name(
-                account.username or translator.text(locale, "account-no-username"),
-                hide_ign=hide_ign,
+            name = account.username or translator.text(locale, "account-no-username")
+            if hide_ign:
+                name = _mask_ign(name)
+            selected = account.puuid == user.current_account_id
+            options.append(
+                discord.SelectOption(
+                    label=f"{index}. {name}"[:100],
+                    value=account.puuid,
+                    default=selected,
+                )
             )
-            if account.puuid == current_account_id:
+            username = discord.utils.escape_markdown(name)
+            if selected:
                 username = f"**{username}**"
             entries.append(
                 translator.text(
@@ -82,27 +92,30 @@ class AccountsCog(commands.Cog):
                 )
             )
         result = embed("\n".join(entries), title=title)
+        if len(accounts) < 2:
+            return result, None
+        controls = view(
+            OwnedSelect(
+                "accounts_select",
+                user.id,
+                str(page),
+                placeholder=translator.text(locale, "shop-account-select-placeholder"),
+                options=options,
+            )
+        )
         if pages > 1:
             result.set_footer(
                 text=translator.text(
                     locale, "accounts-page", page=page + 1, pages=pages
                 )
             )
-        return result
-
-    @staticmethod
-    def _accounts_view(
-        user_id: int, account_count: int, page: int
-    ) -> discord.ui.View | None:
-        """Build owner-scoped previous and next controls when multiple pages exist."""
-        pages = (account_count + ACCOUNTS_PER_PAGE - 1) // ACCOUNTS_PER_PAGE
-        if pages < 2:
-            return None
-        page %= pages
-        return view(
-            OwnedActionButton("accounts_page", user_id, str(page - 1), emoji="◀"),
-            OwnedActionButton("accounts_page", user_id, str(page + 1), emoji="▶"),
-        )
+            controls.add_item(
+                OwnedActionButton("accounts_page", user.id, str(page - 1), emoji="◀")
+            )
+            controls.add_item(
+                OwnedActionButton("accounts_page", user.id, str(page + 1), emoji="▶")
+            )
+        return result, controls
 
     @app_commands.command(
         name=app_commands.locale_str("account", key="command-account-name"),
@@ -198,18 +211,12 @@ class AccountsCog(commands.Cog):
         ):
             await error(interaction, "error-not-registered")
             return
-        controls = self._accounts_view(interaction.user.id, len(accounts), 0)
-        kwargs: EmbedMessage = {
-            "embed": self._accounts_embed(
-                accounts,
-                user.current_account_id,
-                self.bot.translator,
-                interaction.locale,
-                # The first followup inherits the visibility accepted by defer.
-                hide_ign=user.hide_ign and not ephemeral,
-            ),
-            "ephemeral": ephemeral,
-        }
+        # The first followup inherits the visibility accepted by defer.
+        hide_ign = user.hide_ign and not ephemeral
+        card, controls = self._accounts_view(
+            user, accounts, interaction.locale, hide_ign=hide_ign
+        )
+        kwargs: EmbedMessage = {"embed": card, "ephemeral": ephemeral}
         if controls is not None:
             kwargs["view"] = controls
         await interaction.followup.send(**kwargs)
@@ -217,13 +224,14 @@ class AccountsCog(commands.Cog):
     async def accounts_page(
         self, interaction: discord.Interaction, payload: str
     ) -> None:
-        """Refresh an account page privately when an old public list now hides names."""
+        """Switch or page through owned accounts, respecting current name privacy."""
         # Read before acknowledging: this row is the baseline the privacy recheck
         # below compares against, so it must predate the deferred work.
         original_user = await get_user(interaction.user.id)
         await interaction.response.defer()
+        raw_page, selecting, puuid = payload.partition("|")
         try:
-            page = int(payload)
+            page = int(raw_page)
         except ValueError:
             await error(interaction, "accounts-page-invalid")
             return
@@ -237,14 +245,22 @@ class AccountsCog(commands.Cog):
         ):
             await error(interaction, "accounts-none-left")
             return
-        card = self._accounts_embed(
-            accounts,
-            user.current_account_id,
-            self.bot.translator,
-            interaction.locale,
-            page,
-        )
-        controls = self._accounts_view(interaction.user.id, len(accounts), page)
+        if selecting:
+            menu = select_custom_id("accounts_select", user.id, raw_page)
+            target = next((a for a in accounts if a.puuid == puuid), None)
+            if target is None or puuid not in selected_values(interaction, menu):
+                await error(interaction, "account-not-found")
+                return
+            try:
+                await select_account(user.id, target)
+            except ValueError:
+                await error(interaction, "account-not-found")
+                return
+            user = await get_user(interaction.user.id)
+            if not user or user.created_at != original_user.created_at:
+                await error(interaction, "accounts-none-left")
+                return
+        card, controls = self._accounts_view(user, accounts, interaction.locale, page)
         if user.hide_ign and (
             interaction.message is None or not interaction.message.flags.ephemeral
         ):

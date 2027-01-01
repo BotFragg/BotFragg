@@ -776,37 +776,29 @@ Present a user's linked Riot accounts and handle account selection.
 
 [Source](../src/cogs/valorant/accounts.py#L41)
 
-Bind the bot and register the persistent account-page action.
+Register persistent pagination and account selection controls.
 
 ### `async def account_autocomplete(self, interaction: discord.Interaction, current: str) -> list[app_commands.Choice[str]]`
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L46)
+[Source](../src/cogs/valorant/accounts.py#L47)
 
 Return up to 25 of the caller's accounts matching the typed name.
 
-### `def _accounts_embed(accounts: list[Account], current_account_id: str | None, translator: BotFraggTranslator, locale: discord.Locale, page: int = 0, *, hide_ign: bool = False) -> discord.Embed`
+### `def _accounts_view(self, user: User, accounts: list[Account], locale: discord.Locale, page: int = 0, *, hide_ign: bool = False) -> tuple[discord.Embed, discord.ui.View | None]`
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
 [Source](../src/cogs/valorant/accounts.py#L55)
 
-Render one bounded account page and mark the currently selected entry.
-
-### `def _accounts_view(user_id: int, account_count: int, page: int) -> discord.ui.View | None`
-
-**Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
-
-[Source](../src/cogs/valorant/accounts.py#L94)
-
-Build owner-scoped previous and next controls when multiple pages exist.
+Use the same page, name visibility and selection for the list and menu.
 
 ### `async def account(self, interaction: discord.Interaction, account: str) -> None`
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L124)
+[Source](../src/cogs/valorant/accounts.py#L137)
 
 Switch the caller's active account using an autocomplete selection.
 
@@ -814,7 +806,7 @@ Switch the caller's active account using an autocomplete selection.
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L186)
+[Source](../src/cogs/valorant/accounts.py#L199)
 
 Show the caller's accounts privately when their name-hiding preference is on.
 
@@ -822,15 +814,15 @@ Show the caller's accounts privately when their name-hiding preference is on.
 
 **Scope:** `src/cogs/valorant/accounts.py` · `AccountsCog`
 
-[Source](../src/cogs/valorant/accounts.py#L217)
+[Source](../src/cogs/valorant/accounts.py#L224)
 
-Refresh an account page privately when an old public list now hides names.
+Switch or page through owned accounts, respecting current name privacy.
 
 ### `async def setup(bot: BotFraggBot) -> None`
 
 **Scope:** `src/cogs/valorant/accounts.py` · `module`
 
-[Source](../src/cogs/valorant/accounts.py#L259)
+[Source](../src/cogs/valorant/accounts.py#L275)
 
 Register the linked-account commands and component handlers.
 
@@ -5736,7 +5728,7 @@ Format account-name matches for Discord's bounded autocomplete menu.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L75)
+[Source](../src/views/ui.py#L77)
 
 Create a persistent view containing the supplied Discord components.
 
@@ -5744,7 +5736,7 @@ Create a persistent view containing the supplied Discord components.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L83)
+[Source](../src/views/ui.py#L85)
 
 Build a persistent view of localized link buttons.
 
@@ -5752,7 +5744,7 @@ Build a persistent view of localized link buttons.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L97)
+[Source](../src/views/ui.py#L99)
 
 Build a standard BotFragg embed with optional description, title, and colour.
 
@@ -5760,7 +5752,7 @@ Build a standard BotFragg embed with optional description, title, and colour.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L104)
+[Source](../src/views/ui.py#L106)
 
 Format one message using the caller's Discord locale.
 
@@ -5768,7 +5760,7 @@ Format one message using the caller's Discord locale.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L111)
+[Source](../src/views/ui.py#L113)
 
 Build an embed from catalog message IDs and the caller's locale.
 
@@ -5776,7 +5768,7 @@ Build an embed from catalog message IDs and the caller's locale.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L130)
+[Source](../src/views/ui.py#L132)
 
 Send a private embed through whichever interaction response path is open.
 
@@ -5784,7 +5776,7 @@ Send a private embed through whichever interaction response path is open.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L139)
+[Source](../src/views/ui.py#L141)
 
 Send a private error embed using the interaction's available response path.
 
@@ -5792,7 +5784,7 @@ Send a private error embed using the interaction's available response path.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L152)
+[Source](../src/views/ui.py#L154)
 
 Send the shared private quota error with its relative retry time.
 
@@ -5800,7 +5792,7 @@ Send the shared private quota error with its relative retry time.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L161)
+[Source](../src/views/ui.py#L163)
 
 Send a private informational embed for a benign, non-failure outcome.
 
@@ -5808,7 +5800,7 @@ Send a private informational embed for a benign, non-failure outcome.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L170)
+[Source](../src/views/ui.py#L172)
 
 Log an unexpected interaction failure and send a private generic response.
 
@@ -5816,7 +5808,7 @@ Log an unexpected interaction failure and send a private generic response.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L186)
+[Source](../src/views/ui.py#L188)
 
 Resolve one equipped cosmetic, ignoring metadata failures.
 
@@ -5824,7 +5816,7 @@ Resolve one equipped cosmetic, ignoring metadata failures.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L198)
+[Source](../src/views/ui.py#L200)
 
 List playable levels and chromas within Discord's select-menu limit.
 
@@ -5832,7 +5824,7 @@ List playable levels and chromas within Discord's select-menu limit.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L232)
+[Source](../src/views/ui.py#L234)
 
 Return the display name and inspect video for one level or chroma.
 
@@ -5840,7 +5832,7 @@ Return the display name and inspect video for one level or chroma.
 
 **Scope:** `src/views/ui.py` · `module`
 
-[Source](../src/views/ui.py#L266)
+[Source](../src/views/ui.py#L268)
 
 Format a timestamp as a Discord inline timestamp using the requested style.
 

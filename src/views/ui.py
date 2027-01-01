@@ -66,7 +66,9 @@ def account_autocomplete_choices(
 ) -> list[app_commands.Choice[str]]:
     """Format account-name matches for Discord's bounded autocomplete menu."""
     return [
-        app_commands.Choice(name=f"{index}. {account.username}", value=account.puuid)
+        app_commands.Choice(
+            name=f"{index}. {account.username}"[:100], value=account.puuid
+        )
         for index, account in enumerate(accounts, 1)
         if current.casefold() in account.username.casefold()
     ][:25]

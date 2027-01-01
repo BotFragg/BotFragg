@@ -19,7 +19,6 @@ from src.services.accounts import delete_user_data, select_account
 from src.views.ui import _account_display_name
 from tests.helpers import (
     TEST_LOCALE,
-    TEST_TRANSLATOR,
     RecordingFollowup,
     RecordingResponse,
     _localized_bot,
@@ -108,6 +107,8 @@ async def test_account_commands_recheck_privacy_after_preparation(
         assert "Secret" in sent["embed"].description
     else:
         assert "Secret" not in str(sent["embed"].to_dict())
+        if route == "list":
+            assert "Secret" not in str(sent["view"].to_components())
     if route == "page":
         interaction.edit_original_response.assert_not_awaited()
 
@@ -128,6 +129,45 @@ async def test_account_list_preserves_normal_visibility(command_accounts, hide):
     assert sent["ephemeral"] is hide
     assert "SecretOne#NA" in sent["embed"].description
     assert "SecretTwo#NA" in sent["embed"].description
+
+
+async def test_accounts_dropdown_switches_only_an_offered_owned_account(
+    command_accounts,
+):
+    owner, target = command_accounts
+    handlers = {}
+    cog = AccountsCog(_localized_bot(register_component=handlers.__setitem__))
+    interaction = _localized_interaction(
+        user=NS(id=owner.id),
+        response=NS(defer=AsyncMock(), is_done=lambda: True),
+        followup=NS(send=AsyncMock()),
+    )
+    await AccountsCog.accounts.callback(cog, interaction)
+    controls = interaction.followup.send.await_args.kwargs["view"]
+    menu = controls.children[0]
+    assert menu.owner_id == owner.id
+    assert [(o.value, o.default) for o in menu.item.options] == [
+        ("first", True),
+        ("target", False),
+    ]
+    interaction.message = NS(
+        flags=NS(ephemeral=False),
+        components=[discord.ActionRow(row) for row in controls.to_components()],
+    )
+    select = handlers[menu.action]
+    await select(interaction, "0|target")
+    assert (await User.get(id=owner.id)).current_account_id == target.puuid
+    updated = interaction.edit_original_response.await_args.kwargs
+    assert "**SecretTwo#NA**" in updated["embed"].description
+    assert updated["view"].children[0].item.options[1].default
+
+    await Account.create(puuid="new", user=owner, username="New#NA")
+    await select(interaction, "0|new")
+    assert (await User.get(id=owner.id)).current_account_id == target.puuid
+    await Account.filter(puuid="first").delete()
+    await select(interaction, "0|first")
+    assert (await User.get(id=owner.id)).current_account_id == target.puuid
+    assert interaction.edit_original_response.await_count == 1
 
 
 @pytest.mark.parametrize("route", ["list", "page"])
@@ -369,8 +409,9 @@ def test_accounts_layout_marks_selected_account() -> None:
     """Verify that accounts layout marks selected account."""
     first = type("Account", (), {"puuid": "one", "username": "One#NA"})()
     second = type("Account", (), {"puuid": "two", "username": "Two#EU"})()
-    card = AccountsCog._accounts_embed(
-        [first, second], "two", TEST_TRANSLATOR, TEST_LOCALE
+    cog = AccountsCog(_localized_bot(register_component=lambda *_: None))
+    card, _ = cog._accounts_view(
+        NS(id=1, current_account_id="two"), [first, second], TEST_LOCALE
     )
     assert (card.description, card.fields) == ("1. One#NA\n2. **Two#EU**", [])
 
@@ -381,8 +422,12 @@ def test_accounts_paginate_after_discord_embed_field_limit() -> None:
         type("Account", (), {"puuid": str(index), "username": f"Account {index}"})()
         for index in range(26)
     ]
-    card = AccountsCog._accounts_embed(accounts, "25", TEST_TRANSLATOR, TEST_LOCALE, 1)
-    controls = AccountsCog._accounts_view(1, len(accounts), 1)
+    cog = AccountsCog(_localized_bot(register_component=lambda *_: None))
+    card, controls = cog._accounts_view(
+        NS(id=1, current_account_id="25"), accounts, TEST_LOCALE, 1
+    )
+    assert [o.value for o in controls.children[0].item.options] == ["25"]
+    assert [c.payload for c in controls.children[1:]] == ["0", "2"]
     assert (card.title, card.description, card.footer.text, controls is not None) == (
         "Your linked accounts",
         "26. **Account 25**",
