@@ -114,16 +114,30 @@ Administrator permission is not required.
    uv run python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
    ```
 
-4. Set `APP_ENV=development` in `.env`, then start the bot:
+4. Set `APP_ENV=development` in `.env`, apply pending migrations, then start the bot.
 
    ```sh
+   uv run migrate
    uv run botfragg
    ```
 
 When `DATABASE_URL` is unset in development, BotFragg uses SQLite.
 
+After editing models, run `uv run makemigrations` (optionally with
+`--name add_my_field`). Review the generated file in `src/migrations/` before
+applying it with `uv run migrate`. The native Tortoise CLI also reads the
+project configuration, so `uv run tortoise history` lists applied migrations
+and `uv run tortoise heads` shows the latest migrations on disk.
+
 Before upgrading an existing deployment, back up the database as described in
-the [upgrade notes](docs/operations.md#upgrade-notes).
+the [upgrade notes](docs/operations.md#upgrade-notes). Run `uv run migrate --dry-run`
+to preview pending migrations without applying them.
+
+If the preview lists `0001_initial` for a database that already has BotFragg
+tables, check `uv run tortoise history`. Development startup can create tables
+without recording migrations. Only use `uv run migrate models <migration> --fake`
+after a backup and verification that the database already matches that migration.
+This records the history through the named migration without running its SQL.
 
 ### 3. Deploy with Docker Compose
 

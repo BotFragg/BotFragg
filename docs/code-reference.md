@@ -74,7 +74,7 @@ docstring. Regenerate it after application documentation changes with
 | [src/__init__.py](../src/__init__.py) | Defines the application package. |
 | [src/bot.py](../src/bot.py) | Constructs the sharded Discord client, wires services, loads extensions, and handles command errors. |
 | [src/config.py](../src/config.py) | Loads environment-backed settings and validates secrets, URLs, IDs, times, and numeric limits. |
-| [src/database.py](../src/database.py) | Configures Tortoise ORM and provides database health and shard-status persistence helpers. |
+| [src/database.py](../src/database.py) | Configures Tortoise ORM, exposes `makemigrations` and `migrate` through uv, and provides database health and shard-status persistence helpers. |
 | [src/health.py](../src/health.py) | Tracks job completion/failures and provides the local container health probe. |
 | [src/localization.py](../src/localization.py) | Loads Fluent catalogs and translates command metadata and response text with English fallback. |
 | [src/main.py](../src/main.py) | Configures process logging before starting the Discord client. |

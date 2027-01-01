@@ -2022,7 +2022,7 @@ Database URL normalization, Tortoise setup, and shard-status persistence.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L29)
+[Source](../src/database.py#L32)
 
 Resolve relative SQLite paths against the repository root.
 
@@ -2030,15 +2030,39 @@ Resolve relative SQLite paths against the repository root.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L41)
+[Source](../src/database.py#L44)
 
 Build the ORM configuration for the supplied application settings.
+
+### `def _run_tortoise(command: str) -> int`
+
+**Scope:** `src/database.py` · `module`
+
+[Source](../src/database.py#L63)
+
+Forward command options and exit status to the Tortoise CLI.
+
+### `def makemigrations() -> int`
+
+**Scope:** `src/database.py` · `module`
+
+[Source](../src/database.py#L71)
+
+Generate migrations from changes to the BotFragg models.
+
+### `def migrate() -> int`
+
+**Scope:** `src/database.py` · `module`
+
+[Source](../src/database.py#L76)
+
+Apply pending migrations to the configured BotFragg database.
 
 ### `async def connect_database(config: Settings, *, generate_schemas: bool = False) -> None`
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L60)
+[Source](../src/database.py#L81)
 
 Initialize Tortoise and optionally create missing development schemas.
 
@@ -2046,7 +2070,7 @@ Initialize Tortoise and optionally create missing development schemas.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L67)
+[Source](../src/database.py#L88)
 
 Run a minimal query against the default database connection.
 
@@ -2054,7 +2078,7 @@ Run a minimal query against the default database connection.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L72)
+[Source](../src/database.py#L93)
 
 Close all Tortoise database connections.
 
@@ -2062,7 +2086,7 @@ Close all Tortoise database connections.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L77)
+[Source](../src/database.py#L98)
 
 Return the saved status-message ID for a channel, if one exists.
 
@@ -2070,7 +2094,7 @@ Return the saved status-message ID for a channel, if one exists.
 
 **Scope:** `src/database.py` · `module`
 
-[Source](../src/database.py#L83)
+[Source](../src/database.py#L104)
 
 Create or update the status-message reference for a channel.
 

@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import asyncio
+import sys
+
 from asyncpg.exceptions import (
     AdminShutdownError,
     CannotConnectNowError,
@@ -55,6 +58,24 @@ def _tortoise_config(config: Settings) -> dict[str, object]:
 
 
 TORTOISE_CONFIG = _tortoise_config(settings)
+
+
+def _run_tortoise(command: str) -> int:
+    """Forward command options and exit status to the Tortoise CLI."""
+    from tortoise.cli.cli import run_cli_async
+
+    args = ["-c", "src.database.TORTOISE_CONFIG", command, *sys.argv[1:]]
+    return asyncio.run(run_cli_async(args))
+
+
+def makemigrations() -> int:
+    """Generate migrations from changes to the BotFragg models."""
+    return _run_tortoise("makemigrations")
+
+
+def migrate() -> int:
+    """Apply pending migrations to the configured BotFragg database."""
+    return _run_tortoise("migrate")
 
 
 async def connect_database(config: Settings, *, generate_schemas: bool = False) -> None:

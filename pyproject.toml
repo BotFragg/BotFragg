@@ -30,6 +30,11 @@ dev = [
 
 [project.scripts]
 botfragg = "src.main:main"
+makemigrations = "src.database:makemigrations"
+migrate = "src.database:migrate"
+
+[tool.tortoise]
+tortoise_orm = "src.database.TORTOISE_CONFIG"
 
 [build-system]
 requires = ["hatchling"]

@@ -34,6 +34,24 @@ from src.models import (
 from src.services.accounts import delete_user_data
 
 
+@pytest.mark.parametrize(
+    ("command", "options"),
+    [("migrate", ["--dry-run"]), ("makemigrations", ["--name", "add_field"])],
+)
+def test_migration_commands_forward_options_and_exit_status(
+    monkeypatch, command, options
+):
+    """Use the bot's configuration and preserve Tortoise's failure status."""
+    run = AsyncMock(return_value=1)
+    monkeypatch.setattr("tortoise.cli.cli.run_cli_async", run)
+    monkeypatch.setattr("sys.argv", [command, *options])
+
+    assert getattr(database, command)() == 1
+    run.assert_awaited_once_with(
+        ["-c", "src.database.TORTOISE_CONFIG", command, *options]
+    )
+
+
 async def test_migrations_apply_write_delete_and_rollback(migration_url):
     """Exercise the actual migration chain and model constraints on both backends."""
     url = migration_url
