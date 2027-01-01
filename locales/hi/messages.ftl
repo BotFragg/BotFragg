@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** **{ $username }** की रोज़ान�
 alerts-empty = आपका कोई सक्रिय अलर्ट नहीं है।
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = सभी खाते
-setting-alert-all-accounts = डिफ़ॉल्ट रूप से सभी लिंक किए गए खातों के लिए नए स्किन अलर्ट बनाएँ
-settings-toggle-placeholder = चालू या बंद करने के लिए एक सेटिंग चुनें
-daily-shop-disable-button = शॉप के रोज़ाना DM बंद करें
-daily-shop-disabled = शॉप के रोज़ाना DM बंद हैं। आपके स्किन अलर्ट में कोई बदलाव नहीं हुआ है।
+setting-alert-all-accounts = डिफ़ॉल्ट रूप से मेरे सभी जुड़े खातों के लिए नए स्किन अलर्ट लगाएँ
+settings-toggle-placeholder = कौन सी सेटिंग बदलनी है?
+daily-shop-disable-button = रोज़ाना शॉप के DM बंद करें
+daily-shop-disabled = अब मैं आपको रोज़ शॉप का DM नहीं भेजूँगा। आपके स्किन अलर्ट वैसे ही रहेंगे।
 alerts-title = आपके अलर्ट
 alerts-remove-button = अलर्ट हटाएँ
 alerts-credentials-expired = आपका Riot सत्र समाप्त हो गया है। अपने अलर्ट और रोज़ाना की शॉप को चालू रखने के लिए फिर से साइन इन करें।
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier प्रतिबंध
 penalties-effect-warning = चेतावनी
 
 settings-view-title = आपकी सेटिंग्स
-settings-view-description = आपकी वर्तमान सेटिंग्स:
-settings-set-placeholder = { $setting } सेट करें
-settings-set-prompt = **{ $setting }** के लिए एक मान चुनें।
-settings-updated = **{ $setting }** को **{ $value }** पर सेट कर दिया गया है।
+settings-view-description = किसी सेटिंग को चालू या बंद करने के लिए उसे नीचे से चुनें।
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    चालू करने के लिए हाँ और बंद करने के लिए नहीं चुनें।
+settings-updated = सेटिंग सेव हो गई! **{ $setting }** → **{ $value }**
 settings-unknown-setting = अज्ञात सेटिंग।
-setting-daily-shop = हर दिन मेरी शॉप DM से भेजें
-setting-hide-ign = मेरा इन-गेम नाम छिपाएँ
-setting-share-shop = दूसरों को मेरे खाते से /शॉप उपयोग करने दें
+setting-daily-shop = मुझे रोज़ शॉप की जानकारी DM में भेजें
+setting-hide-ign = गेम में मेरा नाम छिपाएँ
+setting-night-market-alerts = मेरी लिस्ट की कोई स्किन नाइट मार्केट में आए तो मुझे बताएँ
+setting-share-shop = दूसरों को /शॉप से मेरी शॉप देखने दें
 
 shop-user-not-sharing = यह यूज़र पंजीकृत नहीं है या उसने अपनी शॉप साझा नहीं की है।
 shop-daily-header = **{ $username }** के लिए रोज़ाना की शॉप ({ $timestamp } पर रीफ़्रेश होगी)
@@ -384,7 +386,7 @@ option-profile-user-description = जिस यूज़र की प्रो�
 profile-user-not-sharing = वह यूज़र अपनी प्रोफ़ाइल साझा नहीं करता।
 profile-user-login-expired = उस यूज़र को फिर से Riot में साइन इन करना होगा।
 profile-user-not-registered = उस यूज़र ने Riot खाता नहीं जोड़ा है।
-setting-share-profile = दूसरों को `/प्रोफ़ाइल` से आपकी प्रोफ़ाइल देखने दें
+setting-share-profile = दूसरों को /प्रोफ़ाइल से मेरी प्रोफ़ाइल देखने दें
 profile-cooldown = आप { $seconds } सेकंड बाद दूसरी प्रोफ़ाइल देख सकते हैं।
 
 command-loadout-name = लोडआउट

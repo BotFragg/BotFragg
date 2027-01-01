@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }**, **{ $username }** adlı kullanıcının gün
 alerts-empty = Etkin bir uyarınız yok.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tüm hesaplar
-setting-alert-all-accounts = Yeni kaplama bildirimlerini varsayılan olarak tüm bağlı hesaplar için oluştur
-settings-toggle-placeholder = Açmak veya kapatmak istediğin ayarı seç
+setting-alert-all-accounts = Yeni kaplama bildirimlerini varsayılan olarak tüm bağlı hesaplarım için ayarla
+settings-toggle-placeholder = Hangi ayarı değiştirmek istiyorsunuz?
 daily-shop-disable-button = Günlük mağaza mesajlarını kapat
-daily-shop-disabled = Günlük mağaza mesajları kapatıldı. Kaplama bildirimlerin değişmedi.
+daily-shop-disabled = Artık günlük mağazanızı özel mesajla göndermeyeceğim. Kaplama bildirimleriniz değişmedi.
 alerts-title = Uyarılarınız
 alerts-remove-button = Uyarıyı kaldır
 alerts-credentials-expired = Riot oturumunuz sona erdi. Uyarılarınız ve günlük mağazanız çalışmaya devam etsin diye tekrar giriş yapın.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier kısıtlaması
 penalties-effect-warning = Uyarı
 
 settings-view-title = Ayarlarınız
-settings-view-description = Mevcut ayarlarınız:
-settings-set-placeholder = { $setting } ayarla
-settings-set-prompt = **{ $setting }** için bir değer seçin.
-settings-updated = **{ $setting }**, **{ $value }** olarak ayarlandı.
+settings-view-description = Açmak veya kapatmak istediğiniz ayarı aşağıdan seçin.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Açmak için Evet, kapatmak için Hayır seçeneğini seçin.
+settings-updated = Kaydettim! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Bilinmeyen ayar.
-setting-daily-shop = Mağazamı her gün özel mesajla gönder
+setting-daily-shop = Günlük mağazamı özel mesajla gönder
 setting-hide-ign = Oyun içi adımı gizle
-setting-share-shop = Diğer kullanıcıların hesabımla `/mağaza` komutunu kullanmasına izin ver
+setting-night-market-alerts = Listemdeki bir kaplama Gece Pazarı’na geldiğinde bana haber ver
+setting-share-shop = Başkaları /mağaza komutuyla mağazamı görebilsin
 
 shop-user-not-sharing = Kullanıcı kayıtlı değil veya mağazasını paylaşmamış.
 shop-daily-header = **{ $username }** için günlük mağaza (yenilenme: { $timestamp })
@@ -376,7 +378,7 @@ option-profile-user-description = Profilini görüntülemek istediğin kullanıc
 profile-user-not-sharing = Bu kullanıcı profilini paylaşmıyor.
 profile-user-login-expired = Bu kullanıcının Riot'a yeniden giriş yapması gerekiyor.
 profile-user-not-registered = Bu kullanıcı bir Riot hesabı bağlamamış.
-setting-share-profile = Başkalarının `/profil` ile profilini görmesine izin ver
+setting-share-profile = Başkaları /profil komutuyla profilimi görebilsin
 profile-cooldown = { $seconds } saniye sonra başka bir profile bakabilirsiniz.
 
 command-loadout-name = ekipman

@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** є в щоденній крамниці **{ $
 alerts-empty = У вас немає активних сповіщень.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Усі облікові записи
-setting-alert-all-accounts = Типово створювати нові сповіщення про скіни для всіх прив’язаних облікових записів
-settings-toggle-placeholder = Вибери налаштування, щоб увімкнути або вимкнути його
+setting-alert-all-accounts = Типово створювати сповіщення для всіх прив’язаних облікових записів
+settings-toggle-placeholder = Що хочете змінити?
 daily-shop-disable-button = Вимкнути щоденні повідомлення про магазин
-daily-shop-disabled = Щоденні повідомлення про магазин вимкнено. Сповіщення про скіни залишилися без змін.
+daily-shop-disabled = Більше не надсилатиму щоденну крамницю в особисті повідомлення. Сповіщення про скіни не змінилися.
 alerts-title = Ваші сповіщення
 alerts-remove-button = Видалити сповіщення
 alerts-credentials-expired = Сесія Riot закінчилася. Увійдіть знову, щоб сповіщення та щоденний магазин продовжували працювати.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Обмеження Premier
 penalties-effect-warning = Попередження
 
 settings-view-title = Ваші налаштування
-settings-view-description = Ваші поточні налаштування:
-settings-set-placeholder = Змінити: { $setting }
-settings-set-prompt = Виберіть значення для **{ $setting }**.
-settings-updated = Для **{ $setting }** установлено значення **{ $value }**.
+settings-view-description = Виберіть налаштування в меню, щоб увімкнути або вимкнути його.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Виберіть «Так», щоб увімкнути, або «Ні», щоб вимкнути.
+settings-updated = Готово! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Невідоме налаштування.
-setting-daily-shop = Щодня надсилати мою крамницю в особисті повідомлення
+setting-daily-shop = Надсилати пропозиції дня в особисті повідомлення
 setting-hide-ign = Приховати моє ігрове ім'я
-setting-share-shop = Дозволити іншим використовувати /крамниця з моїм акаунтом
+setting-night-market-alerts = Сповіщати, коли скін із мого списку з’являється на Нічному ринку
+setting-share-shop = Дозволити іншим переглядати мою крамницю через /крамниця
 
 shop-user-not-sharing = Цей користувач не зареєстрований або не поділився своєю крамницею.
 shop-daily-header = Щоденна крамниця **{ $username }** (оновлюється { $timestamp })
@@ -397,7 +399,7 @@ option-profile-user-description = Користувач, чий профіль п
 profile-user-not-sharing = Цей користувач не ділиться своїм профілем.
 profile-user-login-expired = Цьому користувачеві потрібно знову ввійти в Riot.
 profile-user-not-registered = Цей користувач не пов'язав акаунт Riot.
-setting-share-profile = Дозволити іншим переглядати ваш профіль через `/профіль`
+setting-share-profile = Дозволити іншим переглядати мій профіль через /профіль
 profile-cooldown = { $seconds ->
     [one] Інший профіль можна переглянути через { $seconds } секунду.
     [few] Інший профіль можна переглянути через { $seconds } секунди.

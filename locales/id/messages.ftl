@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** ada di toko harian **{ $username }** dan ters
 alerts-empty = Anda tidak memiliki notifikasi aktif.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Semua akun
-setting-alert-all-accounts = Buat notifikasi skin baru untuk semua akun tertaut secara default
-settings-toggle-placeholder = Pilih pengaturan yang ingin diaktifkan atau dinonaktifkan
+setting-alert-all-accounts = Pasang notifikasi baru untuk semua akun tertaut secara default
+settings-toggle-placeholder = Apa yang ingin Anda ubah?
 daily-shop-disable-button = Nonaktifkan DM toko harian
-daily-shop-disabled = DM toko harian dinonaktifkan. Notifikasi skin kamu tidak berubah.
+daily-shop-disabled = Saya tidak akan mengirim penawaran harian lewat DM lagi. Notifikasi skin Anda tetap sama.
 alerts-title = Notifikasi Anda
 alerts-remove-button = Hapus notifikasi
 alerts-credentials-expired = Sesi Riot Anda telah berakhir. Masuk kembali agar notifikasi dan toko harian Anda tetap berjalan.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Pembatasan Premier
 penalties-effect-warning = Peringatan
 
 settings-view-title = Pengaturan Anda
-settings-view-description = Pengaturan Anda saat ini:
-settings-set-placeholder = Atur { $setting }
-settings-set-prompt = Pilih nilai untuk **{ $setting }**.
-settings-updated = **{ $setting }** telah diatur ke **{ $value }**.
+settings-view-description = Pilih pengaturan di bawah untuk mengaktifkan atau menonaktifkannya.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Pilih Ya untuk mengaktifkan atau Tidak untuk menonaktifkan.
+settings-updated = Tersimpan! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Pengaturan tidak dikenal.
-setting-daily-shop = Kirim toko saya melalui pesan langsung setiap hari
-setting-hide-ign = Sembunyikan nama dalam game saya
-setting-share-shop = Izinkan orang lain menggunakan `/toko` dengan akun saya
+setting-daily-shop = Kirim penawaran toko harian lewat DM
+setting-hide-ign = Sembunyikan nama saya di dalam game
+setting-night-market-alerts = Beri tahu saya saat skin dalam daftar saya muncul di Pasar Malam
+setting-share-shop = Izinkan orang lain melihat toko saya lewat /toko
 
 shop-user-not-sharing = Pengguna ini belum terdaftar atau belum membagikan tokonya.
 shop-daily-header = Toko harian **{ $username }** (diperbarui pada { $timestamp })
@@ -379,7 +381,7 @@ option-profile-user-description = Pengguna yang profilnya ingin Anda lihat
 profile-user-not-sharing = Pengguna tersebut tidak membagikan profilnya.
 profile-user-login-expired = Pengguna tersebut harus masuk ke Riot lagi.
 profile-user-not-registered = Pengguna tersebut belum menautkan akun Riot.
-setting-share-profile = Izinkan orang lain melihat profilmu dengan `/profil`
+setting-share-profile = Izinkan orang lain melihat profil saya lewat /profil
 profile-cooldown = Anda bisa melihat profil lain dalam { $seconds } detik.
 
 command-loadout-name = perlengkapan

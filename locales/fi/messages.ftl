@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** on käyttäjän **{ $username }** päivän ka
 alerts-empty = Sinulla ei ole aktiivisia hälytyksiä.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Kaikki tilit
-setting-alert-all-accounts = Luo uudet skini-ilmoitukset oletuksena kaikille liitetyille tileille
-settings-toggle-placeholder = Valitse muutettava asetus
+setting-alert-all-accounts = Luo uudet skini-ilmoitukset oletuksena kaikille yhdistetyille tileille
+settings-toggle-placeholder = Mitä haluat muuttaa?
 daily-shop-disable-button = Poista päivittäiset kauppaviestit käytöstä
-daily-shop-disabled = Päivittäiset kauppaviestit on poistettu käytöstä. Skini-ilmoituksesi eivät muuttuneet.
+daily-shop-disabled = En enää lähetä päivän kauppaa yksityisviestillä. Skini-ilmoituksesi säilyvät ennallaan.
 alerts-title = Hälytyksesi
 alerts-remove-button = Poista hälytys
 alerts-credentials-expired = Riot-istuntosi on vanhentunut. Kirjaudu uudelleen, jotta hälytyksesi ja päivittäinen kauppasi jatkavat toimintaansa.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier-rajoitus
 penalties-effect-warning = Varoitus
 
 settings-view-title = Asetuksesi
-settings-view-description = Nykyiset asetuksesi:
-settings-set-placeholder = Aseta { $setting }
-settings-set-prompt = Valitse arvo asetukselle **{ $setting }**.
-settings-updated = Asetuksen **{ $setting }** arvoksi asetettiin **{ $value }**.
+settings-view-description = Valitse alta asetus, jonka haluat ottaa käyttöön tai poistaa käytöstä.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Valitse Kyllä ottaaksesi asetuksen käyttöön tai Ei poistaaksesi sen käytöstä.
+settings-updated = Tallennettu! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Tuntematon asetus.
-setting-daily-shop = Lähetä kauppani joka päivä yksityisviestillä
+setting-daily-shop = Lähetä päivän tarjoukset yksityisviestillä
 setting-hide-ign = Piilota pelinimeni
-setting-share-shop = Salli muiden käyttää `/kauppa`-komentoa tililläni
+setting-night-market-alerts = Ilmoita, jos listallani oleva skini ilmestyy yömarkkinoille
+setting-share-shop = Anna muiden katsoa kauppaani komennolla /kauppa
 
 shop-user-not-sharing = Käyttäjää ei ole rekisteröity tai hän ei ole jakanut kauppaansa.
 shop-daily-header = Käyttäjän **{ $username }** päivän kauppa (päivittyy { $timestamp })
@@ -383,7 +385,7 @@ option-profile-user-description = Käyttäjä, jonka profiilia haluat tarkastell
 profile-user-not-sharing = Tämä käyttäjä ei jaa profiiliaan.
 profile-user-login-expired = Kyseisen käyttäjän täytyy kirjautua Riotiin uudelleen.
 profile-user-not-registered = Tämä käyttäjä ei ole yhdistänyt Riot-tiliä.
-setting-share-profile = Salli muiden nähdä profiilisi komennolla `/profiili`
+setting-share-profile = Anna muiden katsoa profiiliani komennolla /profiili
 profile-cooldown = Voit katsoa toista profiilia { $seconds } sekunnin kuluttua.
 
 command-loadout-name = varustus

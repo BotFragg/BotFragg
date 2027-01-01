@@ -164,10 +164,10 @@ alert-test-message = Скинът **{ $skin }** е в дневния магаз�
 alerts-empty = Нямате активни известия.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Всички акаунти
-setting-alert-all-accounts = По подразбиране създавай известия за скинове за всички свързани акаунти
-settings-toggle-placeholder = Избери настройка за промяна
+setting-alert-all-accounts = По подразбиране създавай известия за всички свързани акаунти
+settings-toggle-placeholder = Какво искате да промените?
 daily-shop-disable-button = Спри дневните съобщения за магазина
-daily-shop-disabled = Дневните съобщения за магазина са спрени. Известията ти за скинове остават без промяна.
+daily-shop-disabled = Вече няма да ви изпращам дневните оферти на магазина. Известията за скинове остават без промяна.
 alerts-title = Известията ви
 alerts-remove-button = Премахни известие
 alerts-credentials-expired = Сесията ви в Riot изтече. Влезте отново, за да продължат да работят известията и дневният магазин.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Ограничение за Premier
 penalties-effect-warning = Предупреждение
 
 settings-view-title = Настройките ви
-settings-view-description = Текущите ви настройки:
-settings-set-placeholder = Задайте { $setting }
-settings-set-prompt = Изберете стойност за **{ $setting }**.
-settings-updated = **{ $setting }** беше зададено на **{ $value }**.
+settings-view-description = Изберете настройка по-долу, за да я включите или изключите.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Изберете „Да“ за включване или „Не“ за изключване.
+settings-updated = Готово! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Непозната настройка.
-setting-daily-shop = Изпращай ми магазина с лично съобщение всеки ден
+setting-daily-shop = Изпращай ми дневните оферти на лично съобщение
 setting-hide-ign = Скривай името ми в играта
-setting-share-shop = Позволи на други да използват `/магазин` с моя акаунт
+setting-night-market-alerts = Извести ме, когато скин от списъка ми се появи на Нощния пазар
+setting-share-shop = Позволи на другите да виждат магазина ми с /магазин
 
 shop-user-not-sharing = Този потребител не е регистриран или не е споделил магазина си.
 shop-daily-header = Дневен магазин за **{ $username }** (обновява се { $timestamp })
@@ -386,7 +388,7 @@ option-profile-user-description = Потребителят, чийто проф�
 profile-user-not-sharing = Този потребител не споделя профила си.
 profile-user-login-expired = Този потребител трябва отново да влезе в Riot.
 profile-user-not-registered = Този потребител не е свързал Riot акаунт.
-setting-share-profile = Позволи на други да виждат профила ви с `/профил`
+setting-share-profile = Позволи на другите да виждат профила ми с /профил
 profile-cooldown = { $seconds ->
     [one] Изчакайте { $seconds } секунда, преди да видите друг профил.
     *[other] Изчакайте { $seconds } секунди, преди да видите друг профил.

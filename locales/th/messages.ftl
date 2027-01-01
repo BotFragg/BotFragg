@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** อยู่ในร้านค้าปร
 alerts-empty = คุณไม่มีการแจ้งเตือนที่ใช้งานอยู่
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = ทุกบัญชี
-setting-alert-all-accounts = สร้างการแจ้งเตือนสกินใหม่สำหรับทุกบัญชีที่เชื่อมโยงเป็นค่าเริ่มต้น
-settings-toggle-placeholder = เลือกการตั้งค่าที่ต้องการเปิดหรือปิด
+setting-alert-all-accounts = ตั้งการแจ้งเตือนสกินใหม่ให้ทุกบัญชีที่เชื่อมไว้เป็นค่าเริ่มต้น
+settings-toggle-placeholder = อยากเปลี่ยนการตั้งค่าไหน?
 daily-shop-disable-button = ปิด DM ร้านค้ารายวัน
-daily-shop-disabled = ปิด DM ร้านค้ารายวันแล้ว การแจ้งเตือนสกินของคุณยังเหมือนเดิม
+daily-shop-disabled = ฉันจะไม่ส่งร้านค้ารายวันทาง DM อีก การแจ้งเตือนสกินยังเหมือนเดิม
 alerts-title = การแจ้งเตือนของคุณ
 alerts-remove-button = ลบการแจ้งเตือน
 alerts-credentials-expired = เซสชัน Riot ของคุณหมดอายุแล้ว ลงชื่อเข้าใช้อีกครั้งเพื่อให้การแจ้งเตือนและร้านค้าประจำวันทำงานต่อ
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = ข้อจำกัด Premier
 penalties-effect-warning = คำเตือน
 
 settings-view-title = การตั้งค่าของคุณ
-settings-view-description = การตั้งค่าปัจจุบันของคุณ:
-settings-set-placeholder = ตั้งค่า { $setting }
-settings-set-prompt = เลือกค่าสำหรับ **{ $setting }**
-settings-updated = ตั้งค่า **{ $setting }** เป็น **{ $value }** แล้ว
+settings-view-description = เลือกการตั้งค่าด้านล่างเพื่อเปิดหรือปิด
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    เลือก “ใช่” เพื่อเปิด หรือ “ไม่” เพื่อปิด
+settings-updated = บันทึกแล้ว! **{ $setting }** → **{ $value }**
 settings-unknown-setting = ไม่รู้จักการตั้งค่านี้
-setting-daily-shop = ส่งร้านค้าของฉันทางข้อความส่วนตัวทุกวัน
+setting-daily-shop = ส่งรายการสินค้าในร้านค้ารายวันให้ฉันทาง DM
 setting-hide-ign = ซ่อนชื่อในเกมของฉัน
-setting-share-shop = อนุญาตให้ผู้อื่นใช้ /ร้านค้า กับบัญชีของฉัน
+setting-night-market-alerts = แจ้งเตือนเมื่อสกินในรายการของฉันปรากฏในตลาดกลางคืน
+setting-share-shop = อนุญาตให้คนอื่นใช้ /ร้านค้า ดูร้านค้าของฉัน
 
 shop-user-not-sharing = ผู้ใช้รายนี้ยังไม่ได้ลงทะเบียนหรือไม่ได้แชร์ร้านค้าของตน
 shop-daily-header = ร้านค้าประจำวันของ **{ $username }** (รีเฟรช { $timestamp })
@@ -377,7 +379,7 @@ option-profile-user-description = ผู้ใช้ที่ต้องกา�
 profile-user-not-sharing = ผู้ใช้รายนั้นไม่ได้แชร์โปรไฟล์ของตน
 profile-user-login-expired = ผู้ใช้รายนั้นต้องลงชื่อเข้าใช้ Riot อีกครั้ง
 profile-user-not-registered = ผู้ใช้รายนั้นยังไม่ได้เชื่อมโยงบัญชี Riot
-setting-share-profile = อนุญาตให้ผู้อื่นดูโปรไฟล์ของคุณด้วย `/โปรไฟล์`
+setting-share-profile = อนุญาตให้คนอื่นใช้ /โปรไฟล์ ดูโปรไฟล์ของฉัน
 profile-cooldown = คุณดูโปรไฟล์อื่นได้ในอีก { $seconds } วินาที
 
 command-loadout-name = ชุดอุปกรณ์

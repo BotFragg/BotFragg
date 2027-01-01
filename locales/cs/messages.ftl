@@ -164,10 +164,10 @@ alert-test-message = Skin **{ $skin }** se nachází v denním obchodě hráče 
 alerts-empty = Nemáte žádná aktivní upozornění.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Všechny účty
-setting-alert-all-accounts = Ve výchozím nastavení vytvářet upozornění na skiny pro všechny propojené účty
-settings-toggle-placeholder = Vyber nastavení, které chceš přepnout
+setting-alert-all-accounts = Ve výchozím nastavení vytvářet upozornění pro všechny propojené účty
+settings-toggle-placeholder = Co chceš změnit?
 daily-shop-disable-button = Vypnout denní zprávy o obchodě
-daily-shop-disabled = Denní zprávy o obchodě jsou vypnuté. Upozornění na skiny zůstávají beze změny.
+daily-shop-disabled = Denní nabídku obchodu už ti posílat nebudu. Upozornění na skiny zůstávají beze změny.
 alerts-title = Vaše upozornění
 alerts-remove-button = Odebrat upozornění
 alerts-credentials-expired = Relace Riot vypršela. Přihlaste se znovu, aby vám dál fungovala upozornění a denní obchod.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Omezení režimu Premier
 penalties-effect-warning = Varování
 
 settings-view-title = Vaše nastavení
-settings-view-description = Vaše aktuální nastavení:
-settings-set-placeholder = Nastavit: { $setting }
-settings-set-prompt = Vyberte hodnotu pro **{ $setting }**.
-settings-updated = **{ $setting }** bylo nastaveno na **{ $value }**.
+settings-view-description = Vyber níže nastavení, které chceš zapnout nebo vypnout.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Vyber Ano pro zapnutí nebo Ne pro vypnutí.
+settings-updated = Hotovo! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Neznámé nastavení.
-setting-daily-shop = Každý den mi posílat obchod soukromou zprávou
+setting-daily-shop = Posílat mi denní nabídku obchodu soukromou zprávou
 setting-hide-ign = Skrýt mé herní jméno
-setting-share-shop = Povolit ostatním používat příkaz `/obchod` s mým účtem
+setting-night-market-alerts = Upozornit mě, když se skin z mého seznamu objeví na Nočním trhu
+setting-share-shop = Povolit ostatním zobrazit můj obchod pomocí /obchod
 
 shop-user-not-sharing = Tento uživatel není registrován nebo svůj obchod nesdílí.
 shop-daily-header = Denní obchod hráče **{ $username }** (obnoví se { $timestamp })
@@ -396,7 +398,7 @@ option-profile-user-description = Uživatel, jehož profil chcete zobrazit
 profile-user-not-sharing = Tento uživatel nesdílí svůj profil.
 profile-user-login-expired = Tento uživatel se musí znovu přihlásit k Riotu.
 profile-user-not-registered = Tento uživatel nemá propojený účet Riot.
-setting-share-profile = Povolit ostatním zobrazit tvůj profil pomocí `/profil`
+setting-share-profile = Povolit ostatním zobrazit můj profil pomocí /profil
 profile-cooldown = { $seconds ->
     [one] Další profil si můžeš prohlédnout za { $seconds } sekundu.
     [few] Další profil si můžeš prohlédnout za { $seconds } sekundy.

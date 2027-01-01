@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** 出現在 **{ $username }** 的每日商店�
 alerts-empty = 你沒有使用中的通知。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 所有帳號
-setting-alert-all-accounts = 預設為所有已連結的帳號建立新的造型提醒
-settings-toggle-placeholder = 選擇要開啟或關閉的設定
+setting-alert-all-accounts = 預設為所有已連結的帳號設定新造型通知
+settings-toggle-placeholder = 想變更哪項設定？
 daily-shop-disable-button = 關閉每日商店私訊
-daily-shop-disabled = 已關閉每日商店私訊。你的造型提醒設定未變更。
+daily-shop-disabled = 我不會再傳送每日商店私訊給你。造型通知設定維持不變。
 alerts-title = 你的通知
 alerts-remove-button = 移除通知
 alerts-credentials-expired = 你的 Riot 工作階段已過期。請重新登入，以便繼續接收通知並使用每日商店。
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier 限制
 penalties-effect-warning = 警告
 
 settings-view-title = 你的設定
-settings-view-description = 你目前的設定：
-settings-set-placeholder = 設定 { $setting }
-settings-set-prompt = 為 **{ $setting }** 選擇一個值。
-settings-updated = **{ $setting }** 已設為 **{ $value }**。
+settings-view-description = 在下方選擇要變更的設定，就能開啟或關閉它。
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    選「是」開啟，選「否」關閉。
+settings-updated = 已儲存！**{ $setting }** → **{ $value }**
 settings-unknown-setting = 未知的設定。
-setting-daily-shop = 每天以私訊傳送我的商店
+setting-daily-shop = 每天透過私訊收到商店資訊
 setting-hide-ign = 隱藏我的遊戲內名稱
-setting-share-shop = 允許他人使用我的帳號執行 /商店
+setting-night-market-alerts = 想要的造型出現在夜市時通知我
+setting-share-shop = 允許其他人用 /商店 查看我的商店
 
 shop-user-not-sharing = 此使用者未註冊或未分享其商店。
 shop-daily-header = **{ $username }** 的每日商店（{ $timestamp } 更新）
@@ -377,7 +379,7 @@ option-profile-user-description = 要查看其個人檔案的使用者
 profile-user-not-sharing = 該使用者未分享其個人檔案。
 profile-user-login-expired = 該使用者需要重新登入 Riot。
 profile-user-not-registered = 該使用者尚未連結 Riot 帳號。
-setting-share-profile = 允許他人使用 `/個人檔案` 查看你的個人檔案
+setting-share-profile = 允許其他人用 /個人檔案 查看我的個人檔案
 profile-cooldown = { $seconds } 秒後就可以查看其他人的個人檔案了。
 
 command-loadout-name = 裝備

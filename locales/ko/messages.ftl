@@ -164,10 +164,10 @@ alert-test-message = **{ $username }** 님의 일일 상점에 **{ $skin }** 스
 alerts-empty = 활성 알림이 없습니다.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = 모든 계정
-setting-alert-all-accounts = 기본적으로 연결된 모든 계정에 새 스킨 알림 만들기
-settings-toggle-placeholder = 켜거나 끌 설정을 선택하세요
+setting-alert-all-accounts = 새 스킨 알림을 기본적으로 연결된 모든 계정에 설정하기
+settings-toggle-placeholder = 어떤 설정을 바꿀까요?
 daily-shop-disable-button = 일일 상점 DM 끄기
-daily-shop-disabled = 일일 상점 DM을 껐습니다. 스킨 알림 설정은 그대로 유지됩니다.
+daily-shop-disabled = 이제 일일 상점 DM을 보내지 않을게요. 스킨 알림 설정은 그대로예요.
 alerts-title = 내 알림
 alerts-remove-button = 알림 삭제
 alerts-credentials-expired = Riot 세션이 만료되었습니다. 알림과 일일 상점을 계속 이용하려면 다시 로그인하세요.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier 제한
 penalties-effect-warning = 경고
 
 settings-view-title = 내 설정
-settings-view-description = 현재 설정:
-settings-set-placeholder = { $setting } 설정
-settings-set-prompt = **{ $setting }** 설정 값을 선택하세요.
-settings-updated = **{ $setting }** 설정을 **{ $value }** 값으로 변경했습니다.
+settings-view-description = 아래에서 설정을 선택하면 켜거나 끌 수 있어요.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    켜려면 ‘예’, 끄려면 ‘아니요’를 선택하세요.
+settings-updated = 저장했어요! **{ $setting }** → **{ $value }**
 settings-unknown-setting = 알 수 없는 설정입니다.
-setting-daily-shop = 매일 내 상점을 DM으로 받기
-setting-hide-ign = 인게임 이름 숨기기
-setting-share-shop = 다른 사람이 내 계정으로 /상점을 사용하도록 허용
+setting-daily-shop = 매일 상점 정보를 DM으로 받기
+setting-hide-ign = 게임 내 이름 숨기기
+setting-night-market-alerts = 알림을 설정한 스킨이 야시장에 나오면 알려 주기
+setting-share-shop = 다른 사람이 /상점 명령어로 내 상점을 볼 수 있도록 허용
 
 shop-user-not-sharing = 이 사용자는 등록되지 않았거나 상점을 공유하지 않았습니다.
 shop-daily-header = **{ $username }** 님의 일일 상점 ({ $timestamp } 갱신)
@@ -377,7 +379,7 @@ option-profile-user-description = 프로필을 확인할 사용자
 profile-user-not-sharing = 해당 사용자는 프로필을 공유하지 않습니다.
 profile-user-login-expired = 해당 사용자는 Riot에 다시 로그인해야 합니다.
 profile-user-not-registered = 해당 사용자는 Riot 계정을 연동하지 않았습니다.
-setting-share-profile = 다른 사람이 `/프로필`로 내 프로필을 보도록 허용
+setting-share-profile = 다른 사람이 /프로필 명령어로 내 프로필을 볼 수 있도록 허용
 profile-cooldown = { $seconds }초 후에 다른 프로필을 볼 수 있어요.
 
 command-loadout-name = 장비

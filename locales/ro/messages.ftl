@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** se află în magazinul zilnic al contului **{
 alerts-empty = Nu ai alerte active.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Toate conturile
-setting-alert-all-accounts = Creează implicit alerte noi de skinuri pentru toate conturile asociate
-settings-toggle-placeholder = Alege o setare pentru a o activa sau dezactiva
+setting-alert-all-accounts = Creează implicit alerte noi pentru toate conturile conectate
+settings-toggle-placeholder = Ce vrei să schimbi?
 daily-shop-disable-button = Dezactivează mesajele zilnice despre magazin
-daily-shop-disabled = Mesajele zilnice despre magazin sunt dezactivate. Alertele tale pentru skinuri rămân neschimbate.
+daily-shop-disabled = Nu îți voi mai trimite oferta zilnică a magazinului. Alertele pentru skinuri rămân neschimbate.
 alerts-title = Alertele tale
 alerts-remove-button = Elimină alerta
 alerts-credentials-expired = Sesiunea ta Riot a expirat. Conectează-te din nou pentru ca alertele și magazinul zilnic să funcționeze în continuare.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Restricție Premier
 penalties-effect-warning = Avertisment
 
 settings-view-title = Setările tale
-settings-view-description = Setările tale curente:
-settings-set-placeholder = Setează { $setting }
-settings-set-prompt = Alege o valoare pentru **{ $setting }**.
-settings-updated = **{ $setting }** a fost setată la **{ $value }**.
+settings-view-description = Alege o setare de mai jos ca să o activezi sau să o dezactivezi.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Alege Da pentru activare sau Nu pentru dezactivare.
+settings-updated = Am salvat modificarea! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Setare necunoscută.
-setting-daily-shop = Trimite-mi magazinul zilnic prin mesaj direct
+setting-daily-shop = Trimite-mi oferta zilnică în mesaj privat
 setting-hide-ign = Ascunde-mi numele din joc
-setting-share-shop = Permite altora să folosească `/magazin` cu contul meu
+setting-night-market-alerts = Anunță-mă când un skin din lista mea apare în Piața nocturnă
+setting-share-shop = Permite altora să-mi vadă magazinul cu /magazin
 
 shop-user-not-sharing = Acest utilizator nu este înregistrat sau nu și-a partajat magazinul.
 shop-daily-header = Magazinul zilnic al contului **{ $username }** (se reîmprospătează { $timestamp })
@@ -392,7 +394,7 @@ option-profile-user-description = Utilizatorul căruia vrei să-i vezi profilul
 profile-user-not-sharing = Acest utilizator nu își partajează profilul.
 profile-user-login-expired = Acest utilizator trebuie să se conecteze din nou la Riot.
 profile-user-not-registered = Acest utilizator nu a conectat un cont Riot.
-setting-share-profile = Permite altora să-ți vadă profilul cu `/profil`
+setting-share-profile = Permite altora să-mi vadă profilul cu /profil
 profile-cooldown = { $seconds ->
     [one] Poți vedea alt profil peste { $seconds } secundă.
     [few] Poți vedea alt profil peste { $seconds } secunde.

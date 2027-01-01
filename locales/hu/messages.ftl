@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** **{ $username }** napi boltjában van, és { 
 alerts-empty = Nincsenek aktív értesítéseid.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Összes fiók
-setting-alert-all-accounts = Alapból minden kapcsolt fiókra kérek új skinértesítéseket
-settings-toggle-placeholder = Válassz egy beállítást a be- vagy kikapcsoláshoz
+setting-alert-all-accounts = Alapból minden összekapcsolt fiókomra kérek új skinértesítéseket
+settings-toggle-placeholder = Min szeretnél változtatni?
 daily-shop-disable-button = Napi bolti üzenetek kikapcsolása
-daily-shop-disabled = A napi bolti üzenetek kikapcsolva. A skinekről szóló értesítéseid nem változtak.
+daily-shop-disabled = Többé nem küldöm el a napi bolti ajánlatot. A skinértesítéseid nem változtak.
 alerts-title = Értesítéseid
 alerts-remove-button = Értesítés eltávolítása
 alerts-credentials-expired = Lejárt a Riot-munkameneted. Jelentkezz be újra, hogy az értesítéseid és a napi boltod tovább működjenek.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier-korlátozás
 penalties-effect-warning = Figyelmeztetés
 
 settings-view-title = Beállításaid
-settings-view-description = Jelenlegi beállításaid:
-settings-set-placeholder = { $setting } beállítása
-settings-set-prompt = Válassz értéket ehhez: **{ $setting }**.
-settings-updated = **{ $setting }** értéke **{ $value }** lett.
+settings-view-description = Válassz ki egy beállítást a be- vagy kikapcsolásához.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Az Igen bekapcsolja, a Nem kikapcsolja ezt a beállítást.
+settings-updated = Mentve! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Ismeretlen beállítás.
-setting-daily-shop = Küldd el nekem minden nap a boltomat privát üzenetben
+setting-daily-shop = Küldd el a napi ajánlatokat privát üzenetben
 setting-hide-ign = Játékbeli név elrejtése
-setting-share-shop = Mások is használhassák a `/bolt` parancsot a fiókommal
+setting-night-market-alerts = Szólj, ha egy skin a listámról megjelenik az Éjszakai Piacon
+setting-share-shop = Mások is láthassák a boltomat a /bolt paranccsal
 
 shop-user-not-sharing = Ez a felhasználó nincs regisztrálva, vagy nem osztotta meg a boltját.
 shop-daily-header = **{ $username }** napi boltja (frissül: { $timestamp })
@@ -380,7 +382,7 @@ option-profile-user-description = A felhasználó, akinek a profilját meg szere
 profile-user-not-sharing = Ez a felhasználó nem osztja meg a profilját.
 profile-user-login-expired = Ennek a felhasználónak újra be kell jelentkeznie a Riotba.
 profile-user-not-registered = Ez a felhasználó nem kapcsolt Riot-fiókot.
-setting-share-profile = Mások is megtekinthessék a profilodat a `/profil` paranccsal
+setting-share-profile = Mások is láthassák a profilomat a /profil paranccsal
 profile-cooldown = { $seconds } másodperc múlva megnézhetsz egy másik profilt.
 
 command-loadout-name = felszerelés

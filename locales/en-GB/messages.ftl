@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** is in **{ $username }**'s daily shop and will
 alerts-empty = You have no active alerts.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = All accounts
-setting-alert-all-accounts = Create new skin alerts for all linked accounts by default
-settings-toggle-placeholder = Choose a setting to toggle
+setting-alert-all-accounts = Set new skin alerts for all linked accounts by default
+settings-toggle-placeholder = Choose a setting to change
 daily-shop-disable-button = Disable daily shop DMs
-daily-shop-disabled = Daily shop DMs are off. Your skin alerts are unchanged.
+daily-shop-disabled = I’ll stop sending daily shop DMs. Your skin alerts haven’t changed.
 alerts-title = Your Alerts
 alerts-remove-button = Remove alert
 alerts-credentials-expired = Your Riot session has expired. Log in again to keep your alerts and daily shop running.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier restriction
 penalties-effect-warning = Warning
 
 settings-view-title = Your settings
-settings-view-description = Your current settings:
-settings-set-placeholder = Set { $setting }
-settings-set-prompt = Choose a value for **{ $setting }**.
-settings-updated = **{ $setting }** has been set to **{ $value }**.
+settings-view-description = Pick a setting below to turn it on or off.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Choose Yes to turn this on or No to turn it off.
+settings-updated = Saved! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Unknown setting.
-setting-daily-shop = Send my shop by DM every day
+setting-daily-shop = Send my daily shop by DM
 setting-hide-ign = Hide my in-game name
-setting-share-shop = Allow others to use /shop with my account
+setting-night-market-alerts = Alert me when a skin on my list appears in my Night Market
+setting-share-shop = Let others view my shop with /shop
 
 shop-user-not-sharing = This user is not registered or has not shared their shop.
 shop-daily-header = Daily shop for **{ $username }** (refreshes { $timestamp })
@@ -386,7 +388,7 @@ option-profile-user-description = User whose profile to view
 profile-user-not-sharing = That user does not share their profile.
 profile-user-login-expired = That player needs to sign back in to Riot before I can show their profile.
 profile-user-not-registered = That user has not linked a Riot account.
-setting-share-profile = Allow others to view your profile with `/profile`
+setting-share-profile = Let others view my profile with /profile
 profile-cooldown = { $seconds ->
     [one] Wait { $seconds } second before checking another profile.
     *[other] Wait { $seconds } seconds before checking another profile.

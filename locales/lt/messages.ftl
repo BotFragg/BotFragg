@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** yra naudotojo **{ $username }** dienos parduo
 alerts-empty = Neturi aktyvių pranešimų.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Visos paskyros
-setting-alert-all-accounts = Pagal numatytuosius nustatymus kurti naujus išvaizdų įspėjimus visoms susietoms paskyroms
-settings-toggle-placeholder = Pasirink nustatymą, kurį nori perjungti
+setting-alert-all-accounts = Pagal numatytuosius nustatymus kurti pranešimus visoms susietoms paskyroms
+settings-toggle-placeholder = Ką nori pakeisti?
 daily-shop-disable-button = Išjungti kasdienes parduotuvės žinutes
-daily-shop-disabled = Kasdienės parduotuvės žinutės išjungtos. Pranešimai apie išvaizdas nepasikeitė.
+daily-shop-disabled = Kasdienės parduotuvės pasiūlymų nebesiųsiu. Pranešimai apie išvaizdas nepasikeitė.
 alerts-title = Tavo pranešimai
 alerts-remove-button = Pašalinti pranešimą
 alerts-credentials-expired = Tavo Riot sesija baigėsi. Prisijunk iš naujo, kad pranešimai ir kasdienė parduotuvė veiktų toliau.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = „Premier“ apribojimas
 penalties-effect-warning = Įspėjimas
 
 settings-view-title = Tavo nustatymai
-settings-view-description = Dabartiniai tavo nustatymai:
-settings-set-placeholder = Nustatyti: { $setting }
-settings-set-prompt = Pasirink **{ $setting }** reikšmę.
-settings-updated = **{ $setting }** nustatymas pakeistas į **{ $value }**.
+settings-view-description = Pasirink nuostatą, kurią nori įjungti arba išjungti.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Pasirink „Taip“, kad įjungtum, arba „Ne“, kad išjungtum.
+settings-updated = Išsaugota! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Nežinomas nustatymas.
-setting-daily-shop = Kasdien siųsti mano parduotuvę privačia žinute
+setting-daily-shop = Kasdien siųsti parduotuvės pasiūlymus asmenine žinute
 setting-hide-ign = Slėpti mano žaidimo vardą
-setting-share-shop = Leisti kitiems naudoti `/parduotuve` su mano paskyra
+setting-night-market-alerts = Pranešk, kai išvaizda iš mano sąrašo pasirodys naktiniame turguje
+setting-share-shop = Leisti kitiems matyti mano parduotuvę su /parduotuve
 
 shop-user-not-sharing = Šis naudotojas neužsiregistravęs arba nebendrino savo parduotuvės.
 shop-daily-header = Naudotojo **{ $username }** dienos parduotuvė (atnaujinama { $timestamp })
@@ -395,7 +397,7 @@ option-profile-user-description = Naudotojas, kurio profilį nori peržiūrėti
 profile-user-not-sharing = Šis naudotojas nesidalija savo profiliu.
 profile-user-login-expired = Tas naudotojas turi iš naujo prisijungti prie Riot.
 profile-user-not-registered = Šis naudotojas neprisijungė Riot paskyros.
-setting-share-profile = Leisti kitiems matyti tavo profilį su `/profilis`
+setting-share-profile = Leisti kitiems matyti mano profilį su /profilis
 profile-cooldown = { $seconds ->
     [one] Kitą profilį galėsi peržiūrėti po { $seconds } sekundės.
     *[other] Kitą profilį galėsi peržiūrėti po { $seconds } sekundžių.

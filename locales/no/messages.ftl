@@ -165,9 +165,9 @@ alerts-empty = Du har ingen aktive varsler.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle kontoer
 setting-alert-all-accounts = Opprett nye skinvarsler for alle tilknyttede kontoer som standard
-settings-toggle-placeholder = Velg en innstilling du vil slå av eller på
+settings-toggle-placeholder = Hva vil du endre?
 daily-shop-disable-button = Slå av daglige butikkmeldinger
-daily-shop-disabled = Daglige butikkmeldinger er slått av. Skinvarslene dine er uendret.
+daily-shop-disabled = Jeg sender deg ikke lenger dagens butikk på DM. Skinvarslene dine er uendret.
 alerts-title = Varslene dine
 alerts-remove-button = Fjern varsel
 alerts-credentials-expired = Riot-økten din er utløpt. Logg inn på nytt for å holde varslene og den daglige butikken i gang.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier-begrensning
 penalties-effect-warning = Advarsel
 
 settings-view-title = Innstillingene dine
-settings-view-description = De gjeldende innstillingene dine:
-settings-set-placeholder = Angi { $setting }
-settings-set-prompt = Velg en verdi for **{ $setting }**.
-settings-updated = **{ $setting }** er satt til **{ $value }**.
+settings-view-description = Velg en innstilling nedenfor for å slå den av eller på.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Velg Ja for å slå på eller Nei for å slå av.
+settings-updated = Lagret! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Ukjent innstilling.
-setting-daily-shop = Send meg butikken min hver dag som privat melding
+setting-daily-shop = Send meg dagens tilbud i en privat melding
 setting-hide-ign = Skjul navnet mitt i spillet
-setting-share-shop = La andre bruke `/butikk` med kontoen min
+setting-night-market-alerts = Si fra når et skin fra listen min dukker opp på nattmarkedet
+setting-share-shop = La andre se butikken min med /butikk
 
 shop-user-not-sharing = Denne brukeren er ikke registrert eller har ikke delt butikken sin.
 shop-daily-header = Daglig butikk for **{ $username }** (oppdateres { $timestamp })
@@ -386,7 +388,7 @@ option-profile-user-description = Brukeren du vil se profilen til
 profile-user-not-sharing = Denne brukeren deler ikke profilen sin.
 profile-user-login-expired = Denne brukeren må logge på Riot igjen.
 profile-user-not-registered = Denne brukeren har ikke koblet til en Riot-konto.
-setting-share-profile = La andre se profilen din med `/profil`
+setting-share-profile = La andre se profilen min med /profil
 profile-cooldown = { $seconds ->
     [one] Vent { $seconds } sekund før du ser på en annen profil.
     *[other] Vent { $seconds } sekunder før du ser på en annen profil.

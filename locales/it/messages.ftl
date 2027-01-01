@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** è nel negozio giornaliero di **{ $username }
 alerts-empty = Non hai avvisi attivi.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tutti gli account
-setting-alert-all-accounts = Crea i nuovi avvisi sulle skin per tutti gli account collegati per impostazione predefinita
-settings-toggle-placeholder = Scegli un'impostazione da attivare o disattivare
+setting-alert-all-accounts = Crea i nuovi avvisi per tutti i miei account collegati per impostazione predefinita
+settings-toggle-placeholder = Cosa vuoi cambiare?
 daily-shop-disable-button = Disattiva i messaggi giornalieri del negozio
-daily-shop-disabled = I messaggi giornalieri del negozio sono disattivati. I tuoi avvisi sulle skin restano invariati.
+daily-shop-disabled = Non ti invierò più il negozio giornaliero in privato. Gli avvisi per le skin restano invariati.
 alerts-title = I tuoi avvisi
 alerts-remove-button = Rimuovi avviso
 alerts-credentials-expired = La tua sessione Riot è scaduta. Accedi di nuovo per mantenere attivi i tuoi avvisi e il tuo negozio giornaliero.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Restrizione Premier
 penalties-effect-warning = Avviso
 
 settings-view-title = Le tue impostazioni
-settings-view-description = Le tue impostazioni attuali:
-settings-set-placeholder = Imposta { $setting }
-settings-set-prompt = Scegli un valore per **{ $setting }**.
-settings-updated = **{ $setting }** è stato impostato su **{ $value }**.
+settings-view-description = Scegli un’opzione qui sotto per attivarla o disattivarla.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Scegli Sì per attivare questa opzione o No per disattivarla.
+settings-updated = Fatto! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Impostazione sconosciuta.
-setting-daily-shop = Inviami il negozio ogni giorno tramite messaggio privato
+setting-daily-shop = Ricevere il negozio giornaliero in privato
 setting-hide-ign = Nascondi il mio nome di gioco
-setting-share-shop = Consenti agli altri di usare `/negozio` con il mio account
+setting-night-market-alerts = Avvisami se una skin che cerco appare nel Mercato Notturno
+setting-share-shop = Consentire agli altri di vedere il mio negozio con /negozio
 
 shop-user-not-sharing = Questo utente non è registrato o non ha condiviso il proprio negozio.
 shop-daily-header = Negozio giornaliero di **{ $username }** (si aggiorna il { $timestamp })
@@ -386,7 +388,7 @@ option-profile-user-description = Utente di cui vuoi visualizzare il profilo
 profile-user-not-sharing = Quell utente non condivide il suo profilo.
 profile-user-login-expired = Quell'utente deve accedere di nuovo a Riot.
 profile-user-not-registered = Quell utente non ha collegato un account Riot.
-setting-share-profile = Consenti agli altri di vedere il tuo profilo con `/profilo`
+setting-share-profile = Consentire agli altri di vedere il mio profilo con /profilo
 profile-cooldown = { $seconds ->
     [one] Potrai vedere un altro profilo tra { $seconds } secondo.
     *[other] Potrai vedere un altro profilo tra { $seconds } secondi.

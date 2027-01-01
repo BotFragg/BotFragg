@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** có trong cửa hàng hằng ngày của **{ 
 alerts-empty = Bạn không có cảnh báo nào đang hoạt động.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Tất cả tài khoản
-setting-alert-all-accounts = Mặc định tạo thông báo skin mới cho tất cả tài khoản đã liên kết
-settings-toggle-placeholder = Chọn cài đặt để bật hoặc tắt
+setting-alert-all-accounts = Mặc định tạo thông báo mới cho tất cả tài khoản đã liên kết
+settings-toggle-placeholder = Bạn muốn thay đổi mục nào?
 daily-shop-disable-button = Tắt tin nhắn cửa hàng hằng ngày
-daily-shop-disabled = Đã tắt tin nhắn cửa hàng hằng ngày. Thông báo về skin của bạn không thay đổi.
+daily-shop-disabled = Mình sẽ không gửi cửa hàng hằng ngày qua tin nhắn riêng nữa. Thông báo skin vẫn giữ nguyên.
 alerts-title = Cảnh báo của bạn
 alerts-remove-button = Xóa cảnh báo
 alerts-credentials-expired = Phiên Riot của bạn đã hết hạn. Đăng nhập lại để thông báo và cửa hàng hàng ngày tiếp tục hoạt động.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Hạn chế Premier
 penalties-effect-warning = Cảnh báo
 
 settings-view-title = Cài đặt của bạn
-settings-view-description = Cài đặt hiện tại:
-settings-set-placeholder = Đặt { $setting }
-settings-set-prompt = Chọn giá trị cho **{ $setting }**.
-settings-updated = Đã đặt **{ $setting }** thành **{ $value }**.
+settings-view-description = Chọn một mục bên dưới để bật hoặc tắt.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Chọn Có để bật hoặc Không để tắt.
+settings-updated = Đã lưu! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Cài đặt không xác định.
-setting-daily-shop = Gửi cửa hàng của tôi qua tin nhắn trực tiếp mỗi ngày
+setting-daily-shop = Gửi cửa hàng hằng ngày cho mình qua tin nhắn riêng
 setting-hide-ign = Ẩn tên trong trò chơi của tôi
-setting-share-shop = Cho phép người khác dùng `/cửa-hàng` với tài khoản của tôi
+setting-night-market-alerts = Báo cho mình khi skin trong danh sách xuất hiện ở Chợ Đêm
+setting-share-shop = Cho phép người khác xem cửa hàng của mình bằng /cửa-hàng
 
 shop-user-not-sharing = Người dùng chưa đăng ký hoặc chưa chia sẻ cửa hàng.
 shop-daily-header = Cửa hàng hằng ngày của **{ $username }** (làm mới lúc { $timestamp })
@@ -376,7 +378,7 @@ option-profile-user-description = Người dùng có hồ sơ bạn muốn xem
 profile-user-not-sharing = Người dùng này không chia sẻ hồ sơ của họ.
 profile-user-login-expired = Người dùng đó cần đăng nhập lại vào Riot.
 profile-user-not-registered = Người dùng này chưa liên kết tài khoản Riot.
-setting-share-profile = Cho phép người khác xem hồ sơ của bạn bằng `/hồ-sơ`
+setting-share-profile = Cho phép người khác xem hồ sơ của mình bằng /hồ-sơ
 profile-cooldown = Bạn có thể xem hồ sơ khác sau { $seconds } giây.
 
 command-loadout-name = trangbị

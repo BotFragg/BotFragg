@@ -164,10 +164,10 @@ alert-test-message = Το skin **{ $skin }** είναι διαθέσιμο στ�
 alerts-empty = Δεν έχετε ενεργές ειδοποιήσεις.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Όλοι οι λογαριασμοί
-setting-alert-all-accounts = Νέες ειδοποιήσεις για skin σε όλους τους συνδεδεμένους λογαριασμούς από προεπιλογή
-settings-toggle-placeholder = Επίλεξε ρύθμιση για αλλαγή
+setting-alert-all-accounts = Νέες ειδοποιήσεις για όλους τους συνδεδεμένους λογαριασμούς από προεπιλογή
+settings-toggle-placeholder = Τι θέλετε να αλλάξετε;
 daily-shop-disable-button = Διακοπή καθημερινών μηνυμάτων καταστήματος
-daily-shop-disabled = Τα καθημερινά μηνύματα για το κατάστημα απενεργοποιήθηκαν. Οι ειδοποιήσεις σου για skin παραμένουν ως έχουν.
+daily-shop-disabled = Δεν θα σας στέλνω πια το καθημερινό κατάστημα με προσωπικό μήνυμα. Οι ειδοποιήσεις για skin παραμένουν ίδιες.
 alerts-title = Οι ειδοποιήσεις σας
 alerts-remove-button = Αφαίρεση ειδοποίησης
 alerts-credentials-expired = Η συνεδρία σας στο Riot έληξε. Συνδεθείτε ξανά για να συνεχίσουν να λειτουργούν οι ειδοποιήσεις και το καθημερινό κατάστημα.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Περιορισμός Premier
 penalties-effect-warning = Προειδοποίηση
 
 settings-view-title = Οι ρυθμίσεις σας
-settings-view-description = Οι τρέχουσες ρυθμίσεις σας:
-settings-set-placeholder = Ορισμός { $setting }
-settings-set-prompt = Επιλέξτε μια τιμή για το **{ $setting }**.
-settings-updated = Η ρύθμιση **{ $setting }** ορίστηκε σε **{ $value }**.
+settings-view-description = Επιλέξτε μια ρύθμιση για να την ενεργοποιήσετε ή να την απενεργοποιήσετε.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Επιλέξτε «Ναι» για ενεργοποίηση ή «Όχι» για απενεργοποίηση.
+settings-updated = Αποθηκεύτηκε! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Άγνωστη ρύθμιση.
-setting-daily-shop = Να μου στέλνετε το κατάστημά μου με προσωπικό μήνυμα κάθε μέρα
+setting-daily-shop = Να λαμβάνω τις προσφορές της ημέρας σε προσωπικό μήνυμα
 setting-hide-ign = Απόκρυψη του ονόματός μου στο παιχνίδι
-setting-share-shop = Να επιτρέπεται σε άλλους να χρησιμοποιούν την εντολή `/κατάστημα` με τον λογαριασμό μου
+setting-night-market-alerts = Ειδοποίησέ με όταν ένα skin της λίστας μου εμφανιστεί στη Νυχτερινή Αγορά
+setting-share-shop = Να βλέπουν οι άλλοι το κατάστημά μου με την εντολή /κατάστημα
 
 shop-user-not-sharing = Αυτός ο χρήστης δεν είναι εγγεγραμμένος ή δεν έχει κοινοποιήσει το κατάστημά του.
 shop-daily-header = Ημερήσιο κατάστημα του λογαριασμού **{ $username }** (ανανεώνεται { $timestamp })
@@ -386,7 +388,7 @@ option-profile-user-description = Ο χρήστης του οποίου θέλε
 profile-user-not-sharing = Αυτός ο χρήστης δεν μοιράζεται το προφίλ του.
 profile-user-login-expired = Αυτός ο χρήστης πρέπει να συνδεθεί ξανά στο Riot.
 profile-user-not-registered = Αυτός ο χρήστης δεν έχει συνδέσει λογαριασμό Riot.
-setting-share-profile = Να επιτρέπεται σε άλλους να βλέπουν το προφίλ σου με `/προφιλ`
+setting-share-profile = Να βλέπουν οι άλλοι το προφίλ μου με την εντολή /προφιλ
 profile-cooldown = { $seconds ->
     [one] Περιμένετε { $seconds } δευτερόλεπτο πριν δείτε άλλο προφίλ.
     *[other] Περιμένετε { $seconds } δευτερόλεπτα πριν δείτε άλλο προφίλ.

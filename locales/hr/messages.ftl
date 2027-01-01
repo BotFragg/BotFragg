@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** nalazi se u dnevnoj trgovini korisnika **{ $u
 alerts-empty = Nemaš aktivnih obavijesti.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Svi računi
-setting-alert-all-accounts = Prema zadanim postavkama stvaraj nove obavijesti o skinovima za sve povezane račune
-settings-toggle-placeholder = Odaberi postavku koju želiš uključiti ili isključiti
+setting-alert-all-accounts = Prema zadanim postavkama stvaraj obavijesti za sve povezane račune
+settings-toggle-placeholder = Što želiš promijeniti?
 daily-shop-disable-button = Isključi dnevne poruke o trgovini
-daily-shop-disabled = Dnevne poruke o trgovini su isključene. Tvoje obavijesti o skinovima ostaju iste.
+daily-shop-disabled = Više ti neću slati dnevnu ponudu trgovine. Obavijesti za skinove ostaju iste.
 alerts-title = Tvoje obavijesti
 alerts-remove-button = Ukloni obavijest
 alerts-credentials-expired = Tvoja Riot sesija je istekla. Prijavi se ponovno za nastavak obavijesti i dnevne trgovine.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier ograničenje
 penalties-effect-warning = Upozorenje
 
 settings-view-title = Tvoje postavke
-settings-view-description = Trenutačne postavke:
-settings-set-placeholder = Postavi { $setting }
-settings-set-prompt = Odaberi vrijednost za **{ $setting }**.
-settings-updated = **{ $setting }** postavljeno je na **{ $value }**.
+settings-view-description = Odaberi postavku u izborniku da je uključiš ili isključiš.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Odaberi Da za uključivanje ili Ne za isključivanje.
+settings-updated = Spremljeno! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Nepoznata postavka.
-setting-daily-shop = Svakodnevno mi šalji trgovinu privatnom porukom
+setting-daily-shop = Šalji mi dnevnu ponudu trgovine privatnom porukom
 setting-hide-ign = Sakrij moje ime u igri
-setting-share-shop = Dopusti drugima da koriste `/trgovina` s mojim računom
+setting-night-market-alerts = Javi mi kad se skin s mojeg popisa pojavi na Noćnoj tržnici
+setting-share-shop = Dopusti drugima da vide moju trgovinu naredbom /trgovina
 
 shop-user-not-sharing = Ovaj korisnik nije registriran ili nije podijelio svoju trgovinu.
 shop-daily-header = Dnevna trgovina korisnika **{ $username }** (obnavlja se { $timestamp })
@@ -392,7 +394,7 @@ option-profile-user-description = Korisnik čiji profil želiš pregledati
 profile-user-not-sharing = Taj korisnik ne dijeli svoj profil.
 profile-user-login-expired = Taj se korisnik mora ponovno prijaviti na Riot.
 profile-user-not-registered = Taj korisnik nije povezao Riot račun.
-setting-share-profile = Dopusti drugima da vide tvoj profil s `/profil`
+setting-share-profile = Dopusti drugima da vide moj profil naredbom /profil
 profile-cooldown = { $seconds ->
     [one] Pričekaj { $seconds } sekundu prije pregleda drugog profila.
     [few] Pričekaj { $seconds } sekunde prije pregleda drugog profila.

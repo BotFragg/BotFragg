@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** が **{ $username }** のデイリースト�
 alerts-empty = 有効なアラートはありません。
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = すべてのアカウント
-setting-alert-all-accounts = スキン通知を新規作成するとき、既定ですべての連携アカウントを対象にする
-settings-toggle-placeholder = 切り替える設定を選択
-daily-shop-disable-button = デイリーショップのDMを停止
-daily-shop-disabled = デイリーショップのDMを停止しました。スキンの通知設定は変更されていません。
+setting-alert-all-accounts = 新規のスキン通知では、すべての連携アカウントを既定の対象にする
+settings-toggle-placeholder = どの設定を変更しますか？
+daily-shop-disable-button = 毎日のストア情報のDMを停止
+daily-shop-disabled = 毎日のストア情報のDMを停止しました。スキン通知の設定はそのままです。
 alerts-title = アラート一覧
 alerts-remove-button = アラートを削除
 alerts-credentials-expired = Riotのセッションが切れました。アラートとデイリーストアを続けるには、もう一度ログインしてください。
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier制限
 penalties-effect-warning = 警告
 
 settings-view-title = 設定
-settings-view-description = 現在の設定:
-settings-set-placeholder = { $setting } を設定
-settings-set-prompt = **{ $setting }** の値を選択してください。
-settings-updated = **{ $setting }** を **{ $value }** に設定しました。
+settings-view-description = 下のメニューで変更したい設定を選ぶと、オンとオフが切り替わります。
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    オンにするには「はい」、オフにするには「いいえ」を選んでください。
+settings-updated = 設定を保存しました。**{ $setting }** → **{ $value }**
 settings-unknown-setting = 不明な設定です。
-setting-daily-shop = 毎日ストアをDMで送信する
+setting-daily-shop = 毎日のストア情報をDMで受け取る
 setting-hide-ign = ゲーム内の名前を隠す
-setting-share-shop = 他のユーザーが自分のアカウントで `/ストア` を使えるようにする
+setting-night-market-alerts = 通知リストのスキンがナイトマーケットに登場したら知らせる
+setting-share-shop = 他の人が /ストア で自分のストアを見られるようにする
 
 shop-user-not-sharing = このユーザーは未登録か、ストアを共有していません。
 shop-daily-header = **{ $username }** のデイリーストア（{ $timestamp } に更新）
@@ -377,7 +379,7 @@ option-profile-user-description = プロフィールを表示するユーザー
 profile-user-not-sharing = そのユーザーはプロフィールを共有していません。
 profile-user-login-expired = そのユーザーはRiotへの再ログインが必要です。
 profile-user-not-registered = そのユーザーはRiotアカウントを連携していません。
-setting-share-profile = 他のユーザーが `/プロフィール` で自分のプロフィールを表示できるようにする
+setting-share-profile = 他の人が /プロフィール で自分のプロフィールを見られるようにする
 profile-cooldown = 別のプロフィールはあと{ $seconds }秒で表示できます。
 
 command-loadout-name = ロードアウト

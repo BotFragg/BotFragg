@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** jest w dziennym sklepie użytkownika **{ $use
 alerts-empty = Nie masz aktywnych alertów.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Wszystkie konta
-setting-alert-all-accounts = Domyślnie twórz nowe powiadomienia o skórkach dla wszystkich połączonych kont
-settings-toggle-placeholder = Wybierz ustawienie do przełączenia
+setting-alert-all-accounts = Domyślnie twórz nowe alerty dla wszystkich połączonych kont
+settings-toggle-placeholder = Co chcesz zmienić?
 daily-shop-disable-button = Wyłącz codzienne wiadomości o sklepie
-daily-shop-disabled = Codzienne wiadomości o sklepie są wyłączone. Twoje powiadomienia o skórkach pozostają bez zmian.
+daily-shop-disabled = Nie będę już wysyłać Ci codziennej oferty sklepu. Alerty o skórkach pozostają bez zmian.
 alerts-title = Twoje alerty
 alerts-remove-button = Usuń alert
 alerts-credentials-expired = Twoja sesja Riot wygasła. Zaloguj się ponownie, aby alerty i dzienny sklep działały dalej.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Ograniczenie Premier
 penalties-effect-warning = Ostrzeżenie
 
 settings-view-title = Twoje ustawienia
-settings-view-description = Twoje aktualne ustawienia:
-settings-set-placeholder = Ustaw { $setting }
-settings-set-prompt = Wybierz wartość dla **{ $setting }**.
-settings-updated = **{ $setting }** ustawiono na **{ $value }**.
+settings-view-description = Wybierz ustawienie poniżej, aby je włączyć lub wyłączyć.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Wybierz „Tak”, aby włączyć, lub „Nie”, aby wyłączyć.
+settings-updated = Gotowe! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Nieznane ustawienie.
-setting-daily-shop = Codziennie wysyłaj mi sklep w wiadomości prywatnej
+setting-daily-shop = Wysyłaj mi ofertę dnia w prywatnej wiadomości
 setting-hide-ign = Ukryj mój nick w grze
-setting-share-shop = Pozwól innym używać `/sklep` na moim koncie
+setting-night-market-alerts = Daj mi znać, gdy skórka z mojej listy trafi na Nocny Rynek
+setting-share-shop = Pozwól innym zobaczyć mój sklep przez /sklep
 
 shop-user-not-sharing = Ten użytkownik nie jest zarejestrowany lub nie udostępnił swojego sklepu.
 shop-daily-header = Sklep dzienny użytkownika **{ $username }** (odświeżenie: { $timestamp })
@@ -395,7 +397,7 @@ option-profile-user-description = Użytkownik, którego profil chcesz wyświetli
 profile-user-not-sharing = Ten użytkownik nie udostępnia swojego profilu.
 profile-user-login-expired = Ten użytkownik musi ponownie zalogować się do Riot.
 profile-user-not-registered = Ten użytkownik nie połączył konta Riot.
-setting-share-profile = Pozwól innym zobaczyć twój profil za pomocą `/profil`
+setting-share-profile = Pozwól innym zobaczyć mój profil przez /profil
 profile-cooldown = { $seconds ->
     [one] Kolejny profil możesz zobaczyć za { $seconds } sekundę.
     [few] Kolejny profil możesz zobaczyć za { $seconds } sekundy.

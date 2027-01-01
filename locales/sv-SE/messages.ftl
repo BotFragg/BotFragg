@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** finns i den dagliga butiken för **{ $usernam
 alerts-empty = Du har inga aktiva aviseringar.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alla konton
-setting-alert-all-accounts = Skapa som standard nya skinaviseringar för alla länkade konton
-settings-toggle-placeholder = Välj en inställning att slå på eller av
+setting-alert-all-accounts = Skapa nya aviseringar för alla länkade konton som standard
+settings-toggle-placeholder = Vad vill du ändra?
 daily-shop-disable-button = Stäng av dagliga butiksmeddelanden
-daily-shop-disabled = Dagliga butiksmeddelanden är avstängda. Dina skinaviseringar är oförändrade.
+daily-shop-disabled = Jag skickar inte längre dagens butik via DM. Dina skinaviseringar är oförändrade.
 alerts-title = Dina aviseringar
 alerts-remove-button = Ta bort avisering
 alerts-credentials-expired = Din Riot-session har gått ut. Logga in igen för att dina aviseringar och din dagliga butik ska fortsätta fungera.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier-begränsning
 penalties-effect-warning = Varning
 
 settings-view-title = Dina inställningar
-settings-view-description = Dina aktuella inställningar:
-settings-set-placeholder = Ange { $setting }
-settings-set-prompt = Välj ett värde för **{ $setting }**.
-settings-updated = **{ $setting }** har ställts in på **{ $value }**.
+settings-view-description = Välj en inställning nedan för att slå på eller av den.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Välj Ja för att slå på eller Nej för att slå av.
+settings-updated = Sparat! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Okänd inställning.
-setting-daily-shop = Skicka min butik till mig via direktmeddelande varje dag
+setting-daily-shop = Skicka dagens erbjudanden till mig via DM
 setting-hide-ign = Dölj mitt namn i spelet
-setting-share-shop = Tillåt andra att använda `/butik` med mitt konto
+setting-night-market-alerts = Säg till när ett skin från min lista dyker upp på nattmarknaden
+setting-share-shop = Låt andra se min butik med /butik
 
 shop-user-not-sharing = Användaren är inte registrerad eller har inte delat sin butik.
 shop-daily-header = Daglig butik för **{ $username }** (uppdateras { $timestamp })
@@ -386,7 +388,7 @@ option-profile-user-description = Användaren du vill se profilen för
 profile-user-not-sharing = Den användaren delar inte sin profil.
 profile-user-login-expired = Den användaren måste logga in på Riot igen.
 profile-user-not-registered = Den användaren har inte kopplat ett Riot-konto.
-setting-share-profile = Låt andra se din profil med `/profil`
+setting-share-profile = Låt andra se min profil med /profil
 profile-cooldown = { $seconds ->
     [one] Vänta { $seconds } sekund innan du tittar på en annan profil.
     *[other] Vänta { $seconds } sekunder innan du tittar på en annan profil.

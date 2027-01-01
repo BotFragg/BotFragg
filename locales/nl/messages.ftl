@@ -164,10 +164,10 @@ alert-test-message = **{ $skin }** ligt in de dagelijkse winkel van **{ $usernam
 alerts-empty = Je hebt geen actieve meldingen.
 alerts-list-entry = **{ $number }.** **{ $name }** · { $username }
 alert-all-accounts = Alle accounts
-setting-alert-all-accounts = Standaard nieuwe skinmeldingen maken voor alle gekoppelde accounts
-settings-toggle-placeholder = Kies een instelling om aan of uit te zetten
+setting-alert-all-accounts = Stel nieuwe skinmeldingen standaard in voor al mijn gekoppelde accounts
+settings-toggle-placeholder = Wat wil je aanpassen?
 daily-shop-disable-button = Dagelijkse winkelberichten uitzetten
-daily-shop-disabled = Dagelijkse winkelberichten zijn uitgeschakeld. Je skinmeldingen zijn niet gewijzigd.
+daily-shop-disabled = Ik stuur je geen dagelijkse winkelupdates meer. Je skinmeldingen blijven hetzelfde.
 alerts-title = Je meldingen
 alerts-remove-button = Melding verwijderen
 alerts-credentials-expired = Je Riot-sessie is verlopen. Log opnieuw in om je meldingen en dagelijkse winkel te laten blijven werken.
@@ -263,14 +263,16 @@ penalties-effect-premier-restriction = Premier-beperking
 penalties-effect-warning = Waarschuwing
 
 settings-view-title = Je instellingen
-settings-view-description = Je huidige instellingen:
-settings-set-placeholder = { $setting } instellen
-settings-set-prompt = Kies een waarde voor **{ $setting }**.
-settings-updated = **{ $setting }** is ingesteld op **{ $value }**.
+settings-view-description = Kies hieronder een instelling om die aan of uit te zetten.
+settings-set-placeholder = { $setting }
+settings-set-prompt = **{ $setting }**
+    Kies Ja om dit aan te zetten of Nee om dit uit te zetten.
+settings-updated = Opgeslagen! **{ $setting }** → **{ $value }**
 settings-unknown-setting = Onbekende instelling.
-setting-daily-shop = Stuur mijn winkel elke dag via een privébericht
+setting-daily-shop = Stuur me dagelijks het winkelaanbod in een DM
 setting-hide-ign = Verberg mijn in-game naam
-setting-share-shop = Sta anderen toe om `/winkel` met mijn account te gebruiken
+setting-night-market-alerts = Meld het als een skin van mijn lijst in de Nachtmarkt verschijnt
+setting-share-shop = Laat anderen mijn winkel bekijken met /winkel
 
 shop-user-not-sharing = Deze gebruiker is niet geregistreerd of heeft de winkel niet gedeeld.
 shop-daily-header = Dagelijkse winkel van **{ $username }** (wordt vernieuwd om { $timestamp })
@@ -386,7 +388,7 @@ option-profile-user-description = Gebruiker wiens profiel je wilt bekijken
 profile-user-not-sharing = Die gebruiker deelt het profiel niet.
 profile-user-login-expired = Die gebruiker moet zich opnieuw bij Riot aanmelden.
 profile-user-not-registered = Die gebruiker heeft geen Riot-account gekoppeld.
-setting-share-profile = Sta anderen toe je profiel te bekijken met `/profiel`
+setting-share-profile = Laat anderen mijn profiel bekijken met /profiel
 profile-cooldown = { $seconds ->
     [one] Je kunt over { $seconds } seconde een ander profiel bekijken.
     *[other] Je kunt over { $seconds } seconden een ander profiel bekijken.
