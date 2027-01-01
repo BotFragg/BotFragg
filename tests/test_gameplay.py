@@ -22,7 +22,7 @@ async def test_battlepass_uses_active_act_instead_of_future_act():
             "type": "EAresSeasonType::Act",
             "displayName": uuid,
             "startTime": f"{year}-01-01T00:00:00Z",
-            "endTime": f"{year}-12-31T00:00:00Z",
+            "endTime": f"{year + 1}-01-01T00:00:00Z",
         }
 
     def definition(uuid):
