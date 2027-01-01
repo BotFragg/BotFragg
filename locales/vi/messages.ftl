@@ -1,5 +1,6 @@
-error-command-failed = Đã xảy ra lỗi khi xử lý yêu cầu của bạn. Vui lòng thử lại.
-error-bot-starting = BotFragg đang khởi động. Vui lòng thử lại sau ít phút.
+error-command-quota = Bạn đã dùng quá nhiều lệnh liên tiếp. Thử lại { $timestamp } nhé.
+error-command-failed = Mình chưa xử lý được yêu cầu này. Bạn thử lại nhé.
+error-bot-starting = Mình đang khởi động. Bạn đợi một chút rồi thử lại nhé.
 error-not-registered = Trước tiên, hãy dùng `/đăng-nhập` để liên kết tài khoản Riot của bạn.
 error-account-unavailable = Tài khoản này không còn khả dụng.
 error-riot-auth-temporarily-unavailable = Dịch vụ xác thực Riot hiện không khả dụng. Vui lòng thử lại sau.

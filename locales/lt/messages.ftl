@@ -1,5 +1,6 @@
-error-command-failed = Apdorojant tavo užklausą įvyko klaida. Bandyk dar kartą.
-error-bot-starting = „BotFragg“ paleidžiamas. Pabandyk dar kartą netrukus.
+error-command-quota = Panaudojai per daug komandų iš eilės. Bandyk dar kartą { $timestamp }.
+error-command-failed = Nepavyko įvykdyti tavo užklausos. Bandyk dar kartą.
+error-bot-starting = Dar paleidžiamas „BotFragg“. Po akimirkos bandyk dar kartą.
 error-not-registered = Pirmiausia susiek savo „Riot“ paskyrą komanda `/prisijungti`.
 error-account-unavailable = Ši paskyra nebepasiekiama.
 error-riot-auth-temporarily-unavailable = „Riot“ autentifikavimas laikinai nepasiekiamas. Bandyk dar kartą vėliau.

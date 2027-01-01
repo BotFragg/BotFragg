@@ -1,5 +1,6 @@
-error-command-failed = आपके अनुरोध को संसाधित करते समय एक त्रुटि हुई। कृपया पुनः प्रयास करें।
-error-bot-starting = BotFragg अभी शुरू हो रहा है। कृपया थोड़ी देर बाद पुनः प्रयास करें।
+error-command-quota = आपने लगातार कई कमांड चलाए हैं। { $timestamp } फिर कोशिश करें।
+error-command-failed = मैं यह अनुरोध पूरा नहीं कर पाया। फिर से कोशिश करें।
+error-bot-starting = मैं अभी शुरू हो रहा हूँ। थोड़ी देर में फिर कोशिश करें।
 error-not-registered = पहले `/लॉगिन` से अपना Riot खाता जोड़ें।
 error-account-unavailable = यह खाता अब उपलब्ध नहीं है।
 error-riot-auth-temporarily-unavailable = Riot प्रमाणीकरण अभी उपलब्ध नहीं है। कृपया बाद में पुनः प्रयास करें।

@@ -1,5 +1,6 @@
-error-command-failed = İsteğiniz işlenirken bir hata oluştu. Lütfen tekrar deneyin.
-error-bot-starting = BotFragg başlatılıyor. Lütfen kısa süre sonra tekrar deneyin.
+error-command-quota = Art arda çok fazla komut kullandınız. { $timestamp } tekrar deneyin.
+error-command-failed = İsteğinizi yerine getiremedim. Lütfen tekrar deneyin.
+error-bot-starting = Henüz hazır değilim. Birazdan tekrar deneyin.
 error-not-registered = Önce `/giriş-yap` komutuyla Riot hesabınızı bağlayın.
 error-account-unavailable = Bu hesap artık kullanılamıyor.
 error-riot-auth-temporarily-unavailable = Riot kimlik doğrulaması şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.

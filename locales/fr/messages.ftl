@@ -1,5 +1,6 @@
-error-command-failed = Une erreur s’est produite lors du traitement de ta demande. Réessaie.
-error-bot-starting = BotFragg est en cours de démarrage. Réessaie dans un instant.
+error-command-quota = Un peu trop de commandes à la fois. Réessaie { $timestamp }.
+error-command-failed = Je n’ai pas pu terminer ta demande. Réessaie, s’il te plaît.
+error-bot-starting = Je suis en train de démarrer. Réessaie dans un instant.
 error-not-registered = Commence par lier ton compte Riot avec `/connexion`.
 error-account-unavailable = Ce compte n’est plus disponible.
 error-riot-auth-temporarily-unavailable = L’authentification Riot est temporairement indisponible. Réessaie plus tard.

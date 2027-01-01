@@ -1,5 +1,6 @@
-error-command-failed = เกิดข้อผิดพลาดขณะประมวลผลคำขอของคุณ กรุณาลองอีกครั้ง
-error-bot-starting = BotFragg กำลังเริ่มต้น กรุณาลองอีกครั้งในอีกสักครู่
+error-command-quota = คุณใช้คำสั่งติดต่อกันมากเกินไป ลองอีกครั้ง{ $timestamp }
+error-command-failed = ฉันทำตามคำขอนี้ไม่สำเร็จ ลองอีกครั้งนะ
+error-bot-starting = ฉันกำลังเริ่มทำงาน รอสักครู่แล้วลองอีกครั้งนะ
 error-not-registered = ใช้ `/เข้าสู่ระบบ` เพื่อเชื่อมบัญชี Riot ก่อนนะ
 error-account-unavailable = บัญชีนี้ไม่พร้อมใช้งานแล้ว
 error-riot-auth-temporarily-unavailable = การยืนยันตัวตนกับ Riot ไม่พร้อมใช้งานในขณะนี้ กรุณาลองอีกครั้งภายหลัง

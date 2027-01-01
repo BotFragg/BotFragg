@@ -1,5 +1,6 @@
-error-command-failed = Při zpracování požadavku došlo k chybě. Zkuste to prosím znovu.
-error-bot-starting = BotFragg se spouští. Zkuste to prosím za chvíli znovu.
+error-command-quota = Příliš mnoho příkazů za sebou. Zkus to znovu { $timestamp }.
+error-command-failed = Žádost se mi nepodařilo vyřídit. Zkus to znovu.
+error-bot-starting = Ještě se spouštím. Zkus to za chvíli.
 error-not-registered = Nejdřív propoj svůj účet Riot pomocí `/přihlásit`.
 error-account-unavailable = Tento účet již není dostupný.
 error-riot-auth-temporarily-unavailable = Ověření u Riot je momentálně nedostupné. Zkuste to prosím později.

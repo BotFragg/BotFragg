@@ -1,5 +1,6 @@
-error-command-failed = Pyyntösi käsittelyssä tapahtui virhe. Yritä uudelleen.
-error-bot-starting = BotFragg käynnistyy. Yritä uudelleen hetken kuluttua.
+error-command-quota = Käytit liian monta komentoa peräkkäin. Yritä uudelleen { $timestamp }.
+error-command-failed = En saanut pyyntöäsi käsiteltyä. Yritä uudelleen.
+error-bot-starting = Käynnistyn vielä. Kokeile hetken kuluttua uudelleen.
 error-not-registered = Yhdistä ensin Riot-tilisi komennolla `/kirjaudu`.
 error-account-unavailable = Tämä tili ei ole enää käytettävissä.
 error-riot-auth-temporarily-unavailable = Riotin kirjautumispalvelu ei ole tällä hetkellä käytettävissä. Yritä myöhemmin uudelleen.

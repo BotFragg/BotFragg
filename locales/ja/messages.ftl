@@ -1,5 +1,6 @@
-error-command-failed = リクエストの処理中にエラーが発生しました。もう一度お試しください。
-error-bot-starting = BotFraggは起動中です。しばらくしてからもう一度お試しください。
+error-command-quota = コマンドの実行回数が上限に達しました。{ $timestamp }にもう一度お試しください。
+error-command-failed = リクエストを処理できませんでした。もう一度お試しください。
+error-bot-starting = ただいま起動中です。少し待ってからもう一度お試しください。
 error-not-registered = まずは `/ログイン` でRiotアカウントを連携してください。
 error-account-unavailable = このアカウントは利用できなくなりました。
 error-riot-auth-temporarily-unavailable = 現在Riotの認証を利用できません。しばらくしてからもう一度お試しください。

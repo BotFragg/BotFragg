@@ -1,5 +1,6 @@
-error-command-failed = При обработке запроса произошла ошибка. Попробуйте ещё раз.
-error-bot-starting = BotFragg запускается. Попробуйте ещё раз через некоторое время.
+error-command-quota = Слишком много команд подряд. Попробуйте снова { $timestamp }.
+error-command-failed = Не удалось выполнить запрос. Попробуйте ещё раз.
+error-bot-starting = Я ещё запускаюсь. Попробуйте через пару секунд.
 error-not-registered = Сначала привяжите аккаунт Riot с помощью `/вход`.
 error-account-unavailable = Этот аккаунт больше недоступен.
 error-riot-auth-temporarily-unavailable = Аутентификация Riot временно недоступна. Попробуйте позже.

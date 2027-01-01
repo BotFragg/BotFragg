@@ -1,5 +1,6 @@
-error-command-failed = Hiba történt a kérésed feldolgozása közben. Próbáld újra.
-error-bot-starting = A BotFragg indítása folyamatban van. Próbáld újra rövidesen.
+error-command-quota = Túl sok parancsot adtál ki egymás után. Próbáld újra { $timestamp }.
+error-command-failed = Nem tudtam teljesíteni a kérésedet. Próbáld újra.
+error-bot-starting = Még indulok. Próbáld újra egy kicsit később.
 error-not-registered = Először kapcsold össze a Riot-fiókodat a `/bejelentkezes` paranccsal.
 error-account-unavailable = Ez a fiók már nem érhető el.
 error-riot-auth-temporarily-unavailable = A Riot-hitelesítés átmenetileg nem érhető el. Próbáld újra később.

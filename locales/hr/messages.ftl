@@ -1,5 +1,6 @@
-error-command-failed = Došlo je do pogreške pri obradi tvog zahtjeva. Pokušaj ponovno.
-error-bot-starting = BotFragg se pokreće. Pokušaj ponovno za koji trenutak.
+error-command-quota = Previše naredbi zaredom. Pokušaj ponovno { $timestamp }.
+error-command-failed = Nisam uspio obraditi tvoj zahtjev. Pokušaj ponovno.
+error-bot-starting = Još se pokrećem. Pokušaj ponovno za trenutak.
 error-not-registered = Najprije poveži svoj Riot račun naredbom `/prijava`.
 error-account-unavailable = Ovaj račun više nije dostupan.
 error-riot-auth-temporarily-unavailable = Riotova autentifikacija trenutačno nije dostupna. Pokušaj ponovno poslije.

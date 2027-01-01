@@ -1,5 +1,6 @@
-error-command-failed = Terjadi kesalahan saat memproses permintaan Anda. Silakan coba lagi.
-error-bot-starting = BotFragg sedang dimulai. Silakan coba lagi beberapa saat lagi.
+error-command-quota = Terlalu banyak perintah sekaligus. Coba lagi { $timestamp }.
+error-command-failed = Saya belum bisa memproses permintaan Anda. Silakan coba lagi.
+error-bot-starting = Saya masih bersiap. Coba lagi sebentar lagi.
 error-not-registered = Hubungkan akun Riot Anda terlebih dahulu dengan `/masuk`.
 error-account-unavailable = Akun ini sudah tidak tersedia.
 error-riot-auth-temporarily-unavailable = Autentikasi Riot sedang tidak tersedia. Silakan coba lagi nanti.

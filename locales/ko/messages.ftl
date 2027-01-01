@@ -1,5 +1,6 @@
-error-command-failed = 요청을 처리하는 중 오류가 발생했습니다. 다시 시도해 주세요.
-error-bot-starting = BotFragg가 시작 중입니다. 잠시 후 다시 시도해 주세요.
+error-command-quota = 명령어를 너무 빠르게 사용했어요. { $timestamp } 다시 시도해 주세요.
+error-command-failed = 요청을 처리하지 못했어요. 다시 시도해 주세요.
+error-bot-starting = 아직 시작하는 중이에요. 잠시 후 다시 시도해 주세요.
 error-not-registered = 먼저 `/로그인` 명령어로 Riot 계정을 연결해 주세요.
 error-account-unavailable = 이 계정은 더 이상 사용할 수 없습니다.
 error-riot-auth-temporarily-unavailable = 현재 Riot 인증을 사용할 수 없습니다. 나중에 다시 시도해 주세요.

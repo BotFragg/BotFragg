@@ -1,5 +1,6 @@
-error-command-failed = 處理你的請求時發生錯誤，請再試一次。
-error-bot-starting = BotFragg 正在啟動，請稍後再試。
+error-command-quota = 你連續使用了太多次指令，請{ $timestamp }再試。
+error-command-failed = 我沒能完成這次請求，請再試一次。
+error-bot-starting = 我還在啟動，稍等一下再試吧。
 error-not-registered = 請先用 `/登入` 連結你的 Riot 帳號。
 error-account-unavailable = 此帳號已無法使用。
 error-riot-auth-temporarily-unavailable = Riot 驗證目前無法使用，請稍後再試。

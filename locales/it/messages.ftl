@@ -1,5 +1,6 @@
-error-command-failed = Si è verificato un errore durante l’elaborazione della richiesta. Riprova.
-error-bot-starting = BotFragg si sta avviando. Riprova tra poco.
+error-command-quota = Hai usato troppi comandi di seguito. Riprova { $timestamp }.
+error-command-failed = Non sono riuscito a completare la richiesta. Riprova.
+error-bot-starting = Mi sto ancora avviando. Riprova tra un attimo.
 error-not-registered = Prima collega il tuo account Riot con `/accedi`.
 error-account-unavailable = Questo account non è più disponibile.
 error-riot-auth-temporarily-unavailable = L’autenticazione Riot non è al momento disponibile. Riprova più tardi.

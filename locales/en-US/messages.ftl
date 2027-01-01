@@ -1,6 +1,6 @@
 error-command-quota = You are using BotFragg too quickly. Try again { $timestamp }.
-error-command-failed = An error occurred while processing your request. Please try again.
-error-bot-starting = BotFragg is starting up. Please try again shortly.
+error-command-failed = I couldn’t finish that request. Please try again.
+error-bot-starting = I’m still starting up. Give me a moment and try again.
 error-not-registered = Use `/login` to connect your Riot account first.
 error-account-unavailable = This account is no longer available.
 error-riot-auth-temporarily-unavailable = Riot authentication is currently unavailable. Please try again later.
@@ -30,9 +30,9 @@ accounts-page = Page { $page }/{ $pages }
 accounts-page-invalid = Invalid page.
 accounts-title = Your linked accounts
 
-component-button-other-owner = This button belongs to another user. Please run the command yourself.
+component-button-other-owner = Only the person who ran the command can use this button. Run it yourself to get your own.
 component-button-unavailable = This button is no longer available.
-component-select-other-owner = This menu belongs to another user.
+component-select-other-owner = This menu belongs to someone else. Run the command to open your own.
 component-select-unavailable = This menu is no longer available.
 
 command-account-name = account

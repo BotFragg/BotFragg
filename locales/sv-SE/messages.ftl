@@ -1,5 +1,6 @@
-error-command-failed = Ett fel uppstod när din begäran behandlades. Försök igen.
-error-bot-starting = BotFragg startar. Försök igen om en liten stund.
+error-command-quota = Du har använt för många kommandon i rad. Försök igen { $timestamp }.
+error-command-failed = Jag kunde inte slutföra din begäran. Försök igen.
+error-bot-starting = Jag håller på att starta. Försök igen om en stund.
 error-not-registered = Anslut först ditt Riot-konto med `/logga-in`.
 error-account-unavailable = Det här kontot är inte längre tillgängligt.
 error-riot-auth-temporarily-unavailable = Riots autentiseringstjänst är inte tillgänglig just nu. Försök igen senare.
