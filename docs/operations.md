@@ -39,13 +39,16 @@ until a subsequent successful attempt. Temporary HTTP/database failures use the
 bounded retries described below.
 
 Daily runs report `expired_logins`, `shop_failures`, and `delivery_failures`
-separately; `failures` is their sum. A failed shop lookup or notification delivery
+separately. Their sum is `failures`. A failed shop lookup or notification delivery
 makes the daily job unhealthy even if other accounts succeed. Expired credentials
-alone do not: those users receive one re-login notice per daily run, even when
-several accounts have expired. An unsuccessful notice counts as one delivery
-failure. Recoverable per-account failures do not stop the loop or
-re-send the day's successful notifications; health recovers after a clean daily
-run. Check Discord DM permissions as well as upstream availability when investigating.
+alone do not. One DM lists the names of the user's expired accounts found
+in that run. After delivery, the bot skips daily shop lookups, token checks,
+and refreshes for those accounts until the user signs back into each one.
+A marked account also needs a new login to view a cached shop with `/shop`.
+A failed DM counts as one delivery failure and can be retried on the next run.
+Recoverable per-account failures do not stop the loop or repeat successful
+deliveries. Health recovers after a clean daily run. Check Discord DM
+permissions as well as upstream availability when investigating.
 
 Daily lookups get at most three attempts: rate limits wait for the HTTP client's
 bounded host cooldown, up to two minutes, and transient database errors wait five

@@ -45,6 +45,7 @@ class Account(Model):
     region = fields.CharField(max_length=16, null=True)
     auth_blob = fields.TextField(null=True)
     auth_version = fields.IntField(default=0)
+    expiry_notice_sent = fields.BooleanField(default=False, db_default=False)
     created_at = fields.DatetimeField(auto_now_add=True)
     updated_at = fields.DatetimeField(auto_now=True)
 

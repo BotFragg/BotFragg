@@ -299,6 +299,7 @@ class AuthService:
                     existing.region = region
                     existing.auth_blob = self.vault.encrypt(auth)
                     existing.auth_version += 1
+                    existing.expiry_notice_sent = False
                     await existing.save()
                     linked = existing
                 user.current_account_id = puuid
@@ -340,7 +341,7 @@ class AuthService:
         self, account: Account, *, cancelled: asyncio.Event, force: bool = False
     ) -> AuthResult:
         """Check token lifetime and repair or refresh credentials while holding its lock."""
-        if cancelled.is_set():
+        if cancelled.is_set() or account.expiry_notice_sent:
             return AuthResult(False)
         current = await self._save_pending_refresh(account)
         if current is None or cancelled.is_set():
@@ -386,7 +387,7 @@ class AuthService:
         self, account: Account, *, cancelled: asyncio.Event, force: bool = False
     ) -> AuthResult:
         """Refresh tokens with version-checked persistence to protect concurrent updates."""
-        if cancelled.is_set():
+        if cancelled.is_set() or account.expiry_notice_sent:
             return AuthResult(False)
         current = await self._save_pending_refresh(account)
         if current is None or cancelled.is_set():
@@ -580,7 +581,9 @@ class AuthService:
                 raise AuthenticationRequiredError("Riot login is required")
             result = await self._ensure_locked(current, cancelled=cancelled)
             if not result.success or not result.account:
-                raise AuthenticationRequiredError("Riot login is required")
+                raise AuthenticationRequiredError(
+                    "Riot login is required", account=result.account
+                )
             current = result.account
             auth = self._credentials(current)
             if any(
@@ -771,6 +774,11 @@ def pd_url(region: str | None, path: str) -> str:
 class AuthenticationRequiredError(RuntimeError):
     """Raised when a Riot request cannot proceed without a new user login."""
 
+    def __init__(self, message: str, *, account: Account | None = None) -> None:
+        """Identify the session Riot rejected, including a failed refresh."""
+        super().__init__(message)
+        self.account = account
+
 
 def bad_claims(response: HTTPResult) -> bool:
     """Return whether Riot rejected the stored entitlement token."""
@@ -822,9 +830,13 @@ async def request_with_claims_repair(
         return response
     repaired = await auth.ensure(account, force=True)
     if not repaired.success or not repaired.account:
-        raise AuthenticationRequiredError("Riot rejected the stored credentials")
+        raise AuthenticationRequiredError(
+            "Riot rejected the stored credentials", account=repaired.account
+        )
     headers = await auth.auth_headers(repaired.account)
     response = await request(headers)
     if bad_claims(response):
-        raise AuthenticationRequiredError("Riot rejected the stored credentials")
+        raise AuthenticationRequiredError(
+            "Riot rejected the stored credentials", account=repaired.account
+        )
     return response

@@ -18,8 +18,9 @@ BotFragg processes the following information to provide its features:
   the encrypted session credential payload needed to retrieve account data.
 - **Preferences and account state:** selected account, saved Discord locale
   for background direct messages, daily shop DM setting, Night Market alert
-  setting, in-game-name visibility setting, shop-sharing setting,
-  profile-sharing setting, and preference and account timestamps.
+  setting, whether an expiry reminder was sent for each account, in-game-name
+  visibility setting, shop-sharing setting, profile-sharing setting, and
+  preference and account timestamps.
 - **Alerts:** the skin identifier and creation time for each alert, plus the
   live offer-window expiry recorded per account and skin so the same offer is
   not notified twice.

@@ -209,9 +209,9 @@ async def user_ids_with_alerts() -> set[int]:
 
 
 async def accounts_for_users(user_ids: list[int]) -> list[Account]:
-    """Return the accounts of one bounded user batch in creation order."""
+    """Return accounts eligible for daily checks in creation order for one user batch."""
     return await (
-        Account.filter(user_id__in=user_ids)
+        Account.filter(user_id__in=user_ids, expiry_notice_sent=False)
         .select_related("user")
         .order_by("created_at")
     )
@@ -316,7 +316,7 @@ ShopOutcomeHandler = Callable[
     Awaitable[int],
 ]
 
-CredentialsExpiredHandler = Callable[[User], Awaitable[int]]
+CredentialsExpiredHandler = Callable[[User, list[str]], Awaitable[int]]
 
 
 async def retry_lookup[T](operation: Callable[[], Awaitable[T]]) -> T:
@@ -425,7 +425,7 @@ async def run_daily_alerts(
         current = await retry_lookup(
             lambda: selected_account(user_id, user=user, accounts=user_accounts)
         )
-        notified_expired = False
+        expired_accounts: list[Account] = []
         matches: list[tuple[Alert, Offer]] = []
         daily_shop: tuple[Account, ShopData] | None = None
         for index, account in enumerate(user_accounts):
@@ -441,7 +441,7 @@ async def run_daily_alerts(
                 return
             try:
                 result = await check_account(account, has_alerts)
-            except AuthenticationRequiredError:
+            except AuthenticationRequiredError as exc:
                 log.info(
                     "Daily alert credentials expired for Riot account %s of Discord user %s",
                     account_label(
@@ -451,17 +451,7 @@ async def run_daily_alerts(
                     user_id,
                 )
                 summary["expired_logins"] += 1
-                if (
-                    not dry_run
-                    and not notified_expired
-                    and await retry_lookup(account.persisted_row().exists)
-                ):
-                    if skip_user is not None and await skip_user(user_id):
-                        return
-                    # Await into a local: `+= await f()` races with other workers.
-                    expired = await on_credentials_expired(account.user)
-                    summary["delivery_failures"] += expired
-                    notified_expired = True
+                expired_accounts.append(exc.account or account)
                 continue
             except ShopUnavailableError as exc:
                 log.warning(
@@ -502,6 +492,35 @@ async def run_daily_alerts(
             # Await into a local: `+= await f()` races with other workers.
             failed = await on_shop(user, matches, daily_shop)
             summary["delivery_failures"] += failed
+        if expired_accounts:
+            failed = await notify_expired(user, expired_accounts)
+            summary["delivery_failures"] += failed
+
+    async def notify_expired(user: User, expired: list[Account]) -> int:
+        """Recheck expired sessions and mark only those named in a delivered DM."""
+        pending = []
+        for account in expired:
+            row = account.persisted_row().filter(expiry_notice_sent=False)
+            current = await retry_lookup(row.get_or_none)
+            if current is None:
+                continue
+            # Rejected tokens may be cleared during lookup. A fresh login has credentials.
+            if (
+                current.auth_version != account.auth_version
+                and current.auth_blob is not None
+            ):
+                continue
+            pending.append(current)
+        if not pending or (skip_user is not None and await skip_user(user.id)):
+            return 0
+        failures = await on_credentials_expired(
+            user, [item.username for item in pending]
+        )
+        if not failures:
+            for item in pending:
+                session = item.persisted_row().filter(auth_version=item.auth_version)
+                await retry_lookup(partial(session.update, expiry_notice_sent=True))
+        return failures
 
     def record_database_failure(user_id: int, exc: Exception) -> None:
         """Count an exhausted database operation without replaying deliveries."""

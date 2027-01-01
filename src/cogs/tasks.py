@@ -456,14 +456,19 @@ class TasksCog(commands.Cog):
         )
         return True
 
-    async def _credentials_expired(self, user: User) -> int:
-        """Notify a user that credentials expired and return the delivery failure count."""
+    async def _credentials_expired(self, user: User, names: list[str]) -> int:
+        """List the affected Riot accounts in one private login reminder."""
         try:
             target = self.bot.get_user(user.id) or await self.bot.fetch_user(user.id)
             locale = _dm_locale(user)
+            accounts = "\n".join(
+                f"• {discord.utils.escape_markdown(name)}" for name in names
+            )
             await target.send(
                 embed=embed(
                     self.bot.translator.text(locale, "alerts-credentials-expired")
+                    + "\n\n"
+                    + accounts
                 ),
                 view=view(
                     OwnedActionButton(

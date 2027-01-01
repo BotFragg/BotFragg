@@ -146,10 +146,9 @@ async def test_daily_delivery_transport_failure_does_not_stop_or_replay_runs(
     )
     await loop._loop(cog)
     assert slots == [today, tomorrow]
-    expected = [(0, 102), (0, 103), (1, 101), (1, 102), (1, 103)]
-    if mode == "skin":
-        # A delivered alert records its live offer, so the next run skips it.
-        expected = [(0, 102), (0, 103), (1, 101)]
+    expected = [(0, 102), (0, 103), (1, 101)]
+    if mode == "daily":
+        expected.extend([(1, 102), (1, 103)])
     assert sorted(delivered) == expected
     assert not loop.failed()
     assert [summary["delivery_failures"] for summary in summaries] == [1, 0]
@@ -973,7 +972,7 @@ async def test_task_notifications_handle_http_errors_while_fetching_user(
         None,
     )
     notice_failures = await TasksCog._credentials_expired(
-        cog, NS(id=user_id, locale="en-US")
+        cog, NS(id=user_id, locale="en-US"), ["Player#NA"]
     )
 
     assert fetched_ids == [user_id, user_id]
@@ -1001,11 +1000,15 @@ async def test_expired_credentials_dm_uses_the_saved_locale() -> None:
     bot = _localized_bot(get_user=lambda _: Target())
     cog = SimpleNamespace(bot=bot)
 
-    failures = await TasksCog._credentials_expired(cog, NS(id=101, locale="de"))
+    failures = await TasksCog._credentials_expired(
+        cog, NS(id=101, locale="de"), ["Main#NA", "Alt_One#EU"]
+    )
 
     assert failures == 0
-    assert sent["embed"].description == bot.translator.text(
-        discord.Locale.german, "alerts-credentials-expired"
+    assert (
+        sent["embed"].description
+        == bot.translator.text(discord.Locale.german, "alerts-credentials-expired")
+        + "\n\n• Main#NA\n• Alt\\_One#EU"
     )
     button = sent["view"].children[0].item
     assert button.custom_id == "botfragg:login_start:101:"

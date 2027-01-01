@@ -771,7 +771,7 @@ async def test_daily_summary_separates_credentials_and_delivery_failures(dry_run
 
 @pytest.mark.parametrize("dry_run", [False, True])
 @pytest.mark.parametrize("notice_failure", [0, 1])
-async def test_expired_login_notice_is_once_per_user_per_run(
+async def test_expired_login_notice_stops_after_successful_delivery(
     backend_database, dry_run, notice_failure
 ):
     skin = str(UUID(int=1))
@@ -782,7 +782,7 @@ async def test_expired_login_notice_is_once_per_user_per_run(
         user = await User.create(id=user_id, current_account_id=account_ids[0])
         for account_id in account_ids:
             account = await Account.create(
-                puuid=account_id, user=user, username="Synthetic#TEST"
+                puuid=account_id, user=user, username=f"{account_id}#TEST"
             )
             await Alert.create(account=account, skin_uuid=skin)
 
@@ -794,33 +794,139 @@ async def test_expired_login_notice_is_once_per_user_per_run(
 
     notice = AsyncMock(return_value=notice_failure)
     delivery = AsyncMock(return_value=0)
-    for _ in range(2):
+    for day in range(2):
+        lookup = AsyncMock(side_effect=storefront)
         summary = await run_daily_alerts(
-            NS(storefront=storefront),
+            NS(storefront=lookup),
             alert_concurrency=10,
             delay_between_alerts_seconds=0,
             dry_run=dry_run,
             on_shop=delivery,
             on_credentials_expired=notice,
         )
-        assert summary["expired_logins"] == 4
+        expired = 4 if day == 0 or dry_run or notice_failure else 0
+        assert lookup.await_count == expired + 1
+        assert summary["expired_logins"] == expired
         assert summary["shops"] == summary["alerts"] == 1
         assert summary["delivery_failures"] == (0 if dry_run else 2 * notice_failure)
-        assert summary["failures"] == 4 + summary["delivery_failures"]
+        assert summary["failures"] == expired + summary["delivery_failures"]
         if dry_run:
             notice.assert_not_awaited()
             delivery.assert_not_awaited()
         else:
-            assert sorted(call.args[0].id for call in notice.await_args_list) == [
-                101,
-                102,
-            ]
+            expected = [101, 102] if expired else []
+            notified = sorted(call.args[0].id for call in notice.await_args_list)
+            assert notified == expected
+            if expired:
+                assert {
+                    call.args[0].id: sorted(call.args[1])
+                    for call in notice.await_args_list
+                } == {
+                    101: ["expired-1#TEST", "expired-2#TEST", "expired-3#TEST"],
+                    102: ["expired-4#TEST"],
+                }
             delivery.assert_awaited_once()
             assert [a.account.puuid for a, _ in delivery.await_args.args[1]] == [
                 "valid"
             ]
         notice.reset_mock()
         delivery.reset_mock()
+
+    marked = await Account.filter(expiry_notice_sent=True).count()
+    assert marked == (0 if dry_run or notice_failure else 4)
+
+
+@pytest.mark.parametrize("rejected", ["entitlement", "storefront"])
+async def test_expiry_notice_includes_rejected_refresh(backend_database, rejected):
+    """A token rotation is not a new login when Riot still rejects the session."""
+    from tests.helpers import _fake_access_token
+
+    owner = await User.create(id=101, daily_shop_enabled=True)
+    vault = AuthVault(Fernet.generate_key().decode())
+    account = await Account.create(
+        puuid="expired",
+        user=owner,
+        username="Alt#EU",
+        auth_blob=vault.encrypt(
+            {"rso": _fake_access_token(), "ent": "old", "refresh_token": "refresh"}
+        ),
+    )
+    denied = HTTPResult(401, {"errorCode": "BAD_CLAIMS"})
+    responses = [denied, HTTPResult(200, {"access_token": _fake_access_token()})]
+    if rejected == "storefront":
+        responses.append(HTTPResult(200, {"entitlements_token": "fresh"}))
+    http = NS(request=AsyncMock(side_effect=[*responses, denied]))
+    config = NS(
+        use_shop_cache=True, token_refresh_buffer_minutes=5, auto_refresh_tokens=True
+    )
+    shop = ShopService(config, http, AuthService(config, http, vault), None)
+    notice = AsyncMock(return_value=0)
+    for _ in range(2):
+        await run_daily_alerts(
+            shop,
+            alert_concurrency=1,
+            delay_between_alerts_seconds=0,
+            dry_run=False,
+            on_shop=AsyncMock(),
+            on_credentials_expired=notice,
+        )
+        assert (await Account.get(puuid=account.puuid)).expiry_notice_sent
+    notice.assert_awaited_once_with(owner, [account.username])
+
+
+async def test_expiry_notice_excludes_an_account_reconnected_during_the_run(
+    backend_database,
+):
+    owner = await User.create(id=101)
+    for name in ("First#NA", "Second#NA"):
+        account = await Account.create(puuid=name, user=owner, username=name)
+        await Alert.create(account=account, skin_uuid=UUID(int=1))
+    checked = []
+
+    async def storefront(account, *, use_cache):
+        if checked:
+            await (
+                checked[0]
+                .persisted_row()
+                .update(auth_version=1, auth_blob="new-session")
+            )
+        checked.append(account)
+        raise AuthenticationRequiredError("expired")
+
+    notice = AsyncMock(return_value=0)
+    await run_daily_alerts(
+        NS(storefront=storefront),
+        alert_concurrency=1,
+        delay_between_alerts_seconds=0,
+        dry_run=False,
+        on_shop=AsyncMock(),
+        on_credentials_expired=notice,
+    )
+    notice.assert_awaited_once()
+    assert notice.await_args.args[1] == [checked[1].username]
+    assert not (await Account.get(puuid=checked[0].puuid)).expiry_notice_sent
+    assert (await Account.get(puuid=checked[1].puuid)).expiry_notice_sent
+
+
+async def test_login_during_expiry_dm_leaves_new_session_unmarked(backend_database):
+    user = await User.create(id=101, daily_shop_enabled=True, current_account_id="one")
+    account = await Account.create(puuid="one", user=user, username="One#NA")
+
+    async def notify(_user, _names):
+        await account.persisted_row().update(auth_version=1, auth_blob="new-session")
+        return 0
+
+    await run_daily_alerts(
+        NS(storefront=AsyncMock(side_effect=AuthenticationRequiredError("expired"))),
+        alert_concurrency=1,
+        delay_between_alerts_seconds=0,
+        dry_run=False,
+        on_shop=AsyncMock(),
+        on_credentials_expired=notify,
+    )
+    saved = await Account.get(puuid=account.puuid)
+    assert saved.auth_version == 1
+    assert not saved.expiry_notice_sent
 
 
 @pytest.mark.usefixtures("database")
@@ -898,7 +1004,7 @@ async def test_daily_alert_run_preserves_selection_summary_and_batches_alert_pre
         )
         return 0
 
-    async def on_credentials_expired(user):
+    async def on_credentials_expired(user, _names):
         """Capture expired-credential callback invocations."""
         await _original_sleep(0)
         outcomes.append(("credentials", user.id))
@@ -1049,7 +1155,7 @@ async def test_daily_alert_run_keeps_send_and_delay_order(
         )
         return 0
 
-    async def on_credentials_expired(user):
+    async def on_credentials_expired(user, _names):
         """Capture expired-credential callback invocations."""
         await _original_sleep(0)
         timeline.append(("credentials", user.id))
@@ -1118,7 +1224,7 @@ async def test_daily_alert_auth_http_5xx_does_not_request_relogin() -> None:
         await _original_sleep(0)
         return 0
 
-    async def on_credentials_expired(user: User) -> int:
+    async def on_credentials_expired(user: User, _names: list[str]) -> int:
         """Capture expired-credential callback invocations."""
         await _original_sleep(0)
         credential_notices.append(user.id)

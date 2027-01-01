@@ -421,6 +421,25 @@ async def test_pending_refresh_respects_newer_credentials_and_deletion(
     service.http.request.assert_awaited_once()
 
 
+async def test_expiry_notice_skips_stored_credentials_until_login(backend_database):
+    service = auth_service(NS(request=AsyncMock()))
+    user = await User.create(id=108)
+    account = await Account.create(
+        puuid="expired", user=user, username="Old#NA", auth_blob="invalid-ciphertext"
+    )
+    # The caller may still have the account from before the notice was sent.
+    await account.persisted_row().update(expiry_notice_sent=True)
+
+    assert not (await service.ensure(account)).success
+    assert not (await service.refresh(account, force=True)).success
+    with pytest.raises(AuthenticationRequiredError):
+        await service.auth_headers(account)
+    service.http.request.assert_not_awaited()
+
+    assert (await _redeem_login(service, user.id, account.puuid)).success
+    assert (await service.ensure(account)).success
+
+
 @pytest.mark.usefixtures("database")
 @pytest.mark.parametrize("operation", ["ensure", "refresh", "auth_headers"])
 async def test_unreadable_credentials_are_recoverable_and_preserved(operation):
@@ -1417,7 +1436,9 @@ async def test_relogin_of_logged_out_account_respects_active_account_limit() -> 
 async def test_logged_out_account_can_relogin_below_active_limit() -> None:
     """Verify an existing logged-out row reuses its slot after authentication."""
     user = await User.create(id=303)
-    await Account.create(puuid="relogin", user=user, username="Old#NA", auth_blob=None)
+    await Account.create(
+        puuid="relogin", user=user, username="Old#NA", expiry_notice_sent=True
+    )
     service = auth_service()
 
     result = await _redeem_login(service, 303, "relogin")
@@ -1426,6 +1447,7 @@ async def test_logged_out_account_can_relogin_below_active_limit() -> None:
     assert await Account.filter(user_id=303).count() == 1
     saved = await Account.get(puuid="relogin")
     assert saved.auth_blob is not None
+    assert not saved.expiry_notice_sent
     assert saved.username == "relogin#NA"
 
 
@@ -1557,8 +1579,6 @@ def test_jwt_decode_and_expiry() -> None:
     assert decode_jwt("broken") == {}
 
 
-@pytest.mark.usefixtures("database")
-@pytest.mark.asyncio
 def test_login_url_is_reused_until_its_nonce_expires(monkeypatch):
     """Reopening /login inside the ten-minute lifetime returns the same URL."""
     now = [1000.0]

@@ -12,7 +12,12 @@ from weakref import WeakValueDictionary
 from ..config import Settings
 from ..models import Account
 from ..monitoring import account_label
-from .auth import AuthService, pd_url, request_with_claims_repair
+from .auth import (
+    AuthenticationRequiredError,
+    AuthService,
+    pd_url,
+    request_with_claims_repair,
+)
 from .catalog import (
     BUDDY_ITEM_TYPE_ID,
     FLEX_ITEM_TYPE_ID,
@@ -173,6 +178,8 @@ class ShopService:
         stay exempt from user quotas.
         """
         async with self._account_lock(account.puuid):
+            if getattr(account, "expiry_notice_sent", False):
+                raise AuthenticationRequiredError("Riot login is required")
             cached = self._cache.get(account.puuid)
             cache_expires = getattr(cached, "cache_expires", None)
             if cached and cache_expires is not None:

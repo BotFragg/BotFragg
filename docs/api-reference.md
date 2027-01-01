@@ -658,19 +658,19 @@ Send a user's matching skins with an account-specific button for each.
 
 DM the selected account's daily shop and report delivery success.
 
-### `async def _credentials_expired(self, user: User) -> int`
+### `async def _credentials_expired(self, user: User, names: list[str]) -> int`
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
 [Source](../src/cogs/tasks.py#L459)
 
-Notify a user that credentials expired and return the delivery failure count.
+List the affected Riot accounts in one private login reminder.
 
 ### `async def version_refresh(self) -> None`
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L489)
+[Source](../src/cogs/tasks.py#L494)
 
 Refresh the Riot client version, the catalog, and the game metadata.
 
@@ -678,7 +678,7 @@ Refresh the Riot client version, the catalog, and the game metadata.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L509)
+[Source](../src/cogs/tasks.py#L514)
 
 Measure log delivery, preserving the queue after Discord failures.
 
@@ -686,7 +686,7 @@ Measure log delivery, preserving the queue after Discord failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L514)
+[Source](../src/cogs/tasks.py#L519)
 
 Take the next code-block message body from buffered log lines.
 
@@ -694,7 +694,7 @@ Take the next code-block message body from buffered log lines.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L529)
+[Source](../src/cogs/tasks.py#L534)
 
 Restore a failed batch without dropping newer buffered log lines.
 
@@ -702,7 +702,7 @@ Restore a failed batch without dropping newer buffered log lines.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L543)
+[Source](../src/cogs/tasks.py#L548)
 
 Send buffered log lines to Discord and requeue them after delivery failures.
 
@@ -710,7 +710,7 @@ Send buffered log lines to Discord and requeue them after delivery failures.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L598)
+[Source](../src/cogs/tasks.py#L603)
 
 Publish Discord, database, and scheduled-job health for Docker and operators.
 
@@ -718,7 +718,7 @@ Publish Discord, database, and scheduled-job health for Docker and operators.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L649)
+[Source](../src/cogs/tasks.py#L654)
 
 Rotate the bot's presence through the shuffled status texts.
 
@@ -726,7 +726,7 @@ Rotate the bot's presence through the shuffled status texts.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L659)
+[Source](../src/cogs/tasks.py#L664)
 
 Return the next text, cycling activity types so each stays balanced.
 
@@ -734,7 +734,7 @@ Return the next text, cycling activity types so each stays balanced.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L671)
+[Source](../src/cogs/tasks.py#L676)
 
 Shuffle each type's texts and choose a fresh rotating type order.
 
@@ -742,7 +742,7 @@ Shuffle each type's texts and choose a fresh rotating type order.
 
 **Scope:** `src/cogs/tasks.py` · `TasksCog`
 
-[Source](../src/cogs/tasks.py#L693)
+[Source](../src/cogs/tasks.py#L698)
 
 Wait for Discord readiness before starting any background job.
 
@@ -750,7 +750,7 @@ Wait for Discord readiness before starting any background job.
 
 **Scope:** `src/cogs/tasks.py` · `module`
 
-[Source](../src/cogs/tasks.py#L698)
+[Source](../src/cogs/tasks.py#L703)
 
 Register the background-task cog with the bot.
 
@@ -2458,6 +2458,18 @@ Generalize learned skin prices to all observed storefront items.
 
 Rename the price table and add an item type to support bundle items.
 
+## `src/migrations/0018_add_expiry_notice_sent.py`
+
+Remember delivered Riot session expiry notices across daily runs.
+
+### `class Migration(migrations.Migration)`
+
+**Scope:** `src/migrations/0018_add_expiry_notice_sent.py` · `module`
+
+[Source](../src/migrations/0018_add_expiry_notice_sent.py#L7)
+
+Start existing accounts with no recorded expiry notice.
+
 ## `src/migrations/__init__.py`
 
 Tortoise migration package for the BotFragg database schema.
@@ -2498,7 +2510,7 @@ Scope access to this account's original owner and creation time.
 
 **Scope:** `src/models/entities.py` · `Account`
 
-[Source](../src/models/entities.py#L53)
+[Source](../src/models/entities.py#L54)
 
 Index the owner column used by every account lookup.
 
@@ -2506,7 +2518,7 @@ Index the owner column used by every account lookup.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L59)
+[Source](../src/models/entities.py#L60)
 
 Store a skin alert belonging to one linked Riot account.
 
@@ -2514,7 +2526,7 @@ Store a skin alert belonging to one linked Riot account.
 
 **Scope:** `src/models/entities.py` · `Alert`
 
-[Source](../src/models/entities.py#L62)
+[Source](../src/models/entities.py#L63)
 
 Scope access to this alert and its account's original identity.
 
@@ -2522,7 +2534,7 @@ Scope access to this alert and its account's original identity.
 
 **Scope:** `src/models/entities.py` · `Alert`
 
-[Source](../src/models/entities.py#L79)
+[Source](../src/models/entities.py#L80)
 
 Prevent duplicate alerts for the same account and skin.
 
@@ -2530,7 +2542,7 @@ Prevent duplicate alerts for the same account and skin.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L85)
+[Source](../src/models/entities.py#L86)
 
 Record the live offer window an account was already alerted about.
 
@@ -2541,7 +2553,7 @@ alert within the same offer window does not repeat the notification.
 
 **Scope:** `src/models/entities.py` · `AlertNotification`
 
-[Source](../src/models/entities.py#L99)
+[Source](../src/models/entities.py#L100)
 
 Keep one live offer marker per account and skin.
 
@@ -2549,7 +2561,7 @@ Keep one live offer marker per account and skin.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L105)
+[Source](../src/models/entities.py#L106)
 
 Store a completed command and its optional guild and channel context.
 
@@ -2557,7 +2569,7 @@ Store a completed command and its optional guild and channel context.
 
 **Scope:** `src/models/entities.py` · `CommandInvocation`
 
-[Source](../src/models/entities.py#L116)
+[Source](../src/models/entities.py#L117)
 
 Index creation time so retention can prune old analytics efficiently.
 
@@ -2565,7 +2577,7 @@ Index creation time so retention can prune old analytics efficiently.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L122)
+[Source](../src/models/entities.py#L123)
 
 Map each configured Discord channel to its persistent status message.
 
@@ -2573,7 +2585,7 @@ Map each configured Discord channel to its persistent status message.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L129)
+[Source](../src/models/entities.py#L130)
 
 Store the singleton maintenance mode and its operator audit details.
 
@@ -2581,7 +2593,7 @@ Store the singleton maintenance mode and its operator audit details.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L139)
+[Source](../src/models/entities.py#L140)
 
 Retain an operator-published announcement for private delivery.
 
@@ -2589,7 +2601,7 @@ Retain an operator-published announcement for private delivery.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L148)
+[Source](../src/models/entities.py#L149)
 
 Record that a Discord user has read a specific announcement.
 
@@ -2597,7 +2609,7 @@ Record that a Discord user has read a specific announcement.
 
 **Scope:** `src/models/entities.py` · `DevAnnouncementRead`
 
-[Source](../src/models/entities.py#L156)
+[Source](../src/models/entities.py#L157)
 
 Allow one read marker per user and announcement with indexed lookups.
 
@@ -2605,7 +2617,7 @@ Allow one read marker per user and announcement with indexed lookups.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L163)
+[Source](../src/models/entities.py#L164)
 
 Store the current ban state for one Discord user or server.
 
@@ -2613,7 +2625,7 @@ Store the current ban state for one Discord user or server.
 
 **Scope:** `src/models/entities.py` · `ModerationTarget`
 
-[Source](../src/models/entities.py#L175)
+[Source](../src/models/entities.py#L176)
 
 Keep one state row per target.
 
@@ -2621,7 +2633,7 @@ Keep one state row per target.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L181)
+[Source](../src/models/entities.py#L182)
 
 Retain an append-only ban or unban audit entry.
 
@@ -2629,7 +2641,7 @@ Retain an append-only ban or unban audit entry.
 
 **Scope:** `src/models/entities.py` · `ModerationEvent`
 
-[Source](../src/models/entities.py#L192)
+[Source](../src/models/entities.py#L193)
 
 Index the target and time used by history lookups.
 
@@ -2637,7 +2649,7 @@ Index the target and time used by history lookups.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L198)
+[Source](../src/models/entities.py#L199)
 
 Store an owner-managed custom regex rule that bans linked users.
 
@@ -2645,7 +2657,7 @@ Store an owner-managed custom regex rule that bans linked users.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L210)
+[Source](../src/models/entities.py#L211)
 
 Store one deduplicated storefront offer observation for public insights.
 
@@ -2653,7 +2665,7 @@ Store one deduplicated storefront offer observation for public insights.
 
 **Scope:** `src/models/entities.py` · `ShopOfferObservation`
 
-[Source](../src/models/entities.py#L226)
+[Source](../src/models/entities.py#L227)
 
 Deduplicate offers per shop window and index time-based queries.
 
@@ -2661,7 +2673,7 @@ Deduplicate offers per shop window and index time-based queries.
 
 **Scope:** `src/models/entities.py` · `module`
 
-[Source](../src/models/entities.py#L235)
+[Source](../src/models/entities.py#L236)
 
 Store the latest standard VP price observed for a skin or bundle item.
 
@@ -2957,7 +2969,7 @@ Return distinct Discord IDs that own at least one alert.
 
 [Source](../src/services/alerts.py#L211)
 
-Return the accounts of one bounded user batch in creation order.
+Return accounts eligible for daily checks in creation order for one user batch.
 
 ### `async def account_ids_with_alerts(account_ids: list[str]) -> set[str]`
 
@@ -3188,7 +3200,7 @@ owner.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L325)
+[Source](../src/services/auth.py#L326)
 
 Serialize credential checks for an account and return its usable auth state.
 
@@ -3196,7 +3208,7 @@ Serialize credential checks for an account and return its usable auth state.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L339)
+[Source](../src/services/auth.py#L340)
 
 Check token lifetime and repair or refresh credentials while holding its lock.
 
@@ -3204,7 +3216,7 @@ Check token lifetime and repair or refresh credentials while holding its lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L371)
+[Source](../src/services/auth.py#L372)
 
 Refresh one account's Riot tokens under its per-account lock.
 
@@ -3212,7 +3224,7 @@ Refresh one account's Riot tokens under its per-account lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L385)
+[Source](../src/services/auth.py#L386)
 
 Refresh tokens with version-checked persistence to protect concurrent updates.
 
@@ -3220,7 +3232,7 @@ Refresh tokens with version-checked persistence to protect concurrent updates.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L497)
+[Source](../src/services/auth.py#L498)
 
 Persist a returned token without repeating its exchange after a DB outage.
 
@@ -3228,7 +3240,7 @@ Persist a returned token without repeating its exchange after a DB outage.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L517)
+[Source](../src/services/auth.py#L518)
 
 Share transient failure cooldowns under the caller's account lock.
 
@@ -3236,7 +3248,7 @@ Share transient failure cooldowns under the caller's account lock.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L548)
+[Source](../src/services/auth.py#L549)
 
 Remove the selected account's Riot tokens while coordinating with refreshes.
 
@@ -3244,7 +3256,7 @@ Remove the selected account's Riot tokens while coordinating with refreshes.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L561)
+[Source](../src/services/auth.py#L562)
 
 Clear credentials only if the stored auth version still matches the caller.
 
@@ -3252,7 +3264,7 @@ Clear credentials only if the stored auth version still matches the caller.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L569)
+[Source](../src/services/auth.py#L570)
 
 Return fresh Riot authorization headers or raise when login is required.
 
@@ -3260,7 +3272,7 @@ Return fresh Riot authorization headers or raise when login is required.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L597)
+[Source](../src/services/auth.py#L600)
 
 Fetch and persist an entitlement token, optionally refreshing on absence.
 
@@ -3268,7 +3280,7 @@ Fetch and persist an entitlement token, optionally refreshing on absence.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L642)
+[Source](../src/services/auth.py#L645)
 
 Release abandoned login attempts after their ten-minute lifetime.
 
@@ -3276,7 +3288,7 @@ Release abandoned login attempts after their ten-minute lifetime.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L651)
+[Source](../src/services/auth.py#L654)
 
 Fetch the Riot game name and tag line associated with an access token.
 
@@ -3284,7 +3296,7 @@ Fetch the Riot game name and tag line associated with an access token.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L668)
+[Source](../src/services/auth.py#L671)
 
 Request an entitlement token and surface transient Riot failures.
 
@@ -3292,7 +3304,7 @@ Request an entitlement token and surface transient Riot failures.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L693)
+[Source](../src/services/auth.py#L696)
 
 Resolve the VALORANT shard affinity associated with an ID token.
 
@@ -3300,7 +3312,7 @@ Resolve the VALORANT shard affinity associated with an ID token.
 
 **Scope:** `src/services/auth.py` · `AuthService`
 
-[Source](../src/services/auth.py#L715)
+[Source](../src/services/auth.py#L718)
 
 Build the Riot authentication user agent from the latest client build.
 
@@ -3308,7 +3320,7 @@ Build the Riot authentication user agent from the latest client build.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L725)
+[Source](../src/services/auth.py#L728)
 
 Validate token response fields before using or persisting credentials.
 
@@ -3316,7 +3328,7 @@ Validate token response fields before using or persisting credentials.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L740)
+[Source](../src/services/auth.py#L743)
 
 Decode a JWT payload for claim lookup without performing signature validation.
 
@@ -3324,7 +3336,7 @@ Decode a JWT payload for claim lookup without performing signature validation.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L753)
+[Source](../src/services/auth.py#L756)
 
 Return the token's Unix expiry time, or zero when it cannot be decoded.
 
@@ -3332,7 +3344,7 @@ Return the token's Unix expiry time, or zero when it cannot be decoded.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L761)
+[Source](../src/services/auth.py#L764)
 
 Map missing and LATAM/Brazil affinities to Riot's North America API host.
 
@@ -3340,7 +3352,7 @@ Map missing and LATAM/Brazil affinities to Riot's North America API host.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L766)
+[Source](../src/services/auth.py#L769)
 
 Build a regional VALORANT player-data URL for one API path.
 
@@ -3348,15 +3360,23 @@ Build a regional VALORANT player-data URL for one API path.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L771)
+[Source](../src/services/auth.py#L774)
 
 Raised when a Riot request cannot proceed without a new user login.
+
+### `def __init__(self, message: str, *, account: Account | None = None) -> None`
+
+**Scope:** `src/services/auth.py` · `AuthenticationRequiredError`
+
+[Source](../src/services/auth.py#L777)
+
+Identify the session Riot rejected, including a failed refresh.
 
 ### `def bad_claims(response: HTTPResult) -> bool`
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L775)
+[Source](../src/services/auth.py#L783)
 
 Return whether Riot rejected the stored entitlement token.
 
@@ -3364,7 +3384,7 @@ Return whether Riot rejected the stored entitlement token.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L784)
+[Source](../src/services/auth.py#L792)
 
 Send authenticated requests together, refreshing once when claims are rejected.
 
@@ -3375,7 +3395,7 @@ several times when Riot rejects every concurrent request.
 
 **Scope:** `src/services/auth.py` · `module`
 
-[Source](../src/services/auth.py#L813)
+[Source](../src/services/auth.py#L821)
 
 Send an authenticated request, refreshing once when Riot rejects its claims.
 
@@ -5090,7 +5110,7 @@ Normalize authenticated VALORANT shop, featured bundle, and wallet data.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L49)
+[Source](../src/services/shop.py#L54)
 
 Represent a skin offer with its standard price and optional discount.
 
@@ -5098,7 +5118,7 @@ Represent a skin offer with its standard price and optional discount.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L60)
+[Source](../src/services/shop.py#L65)
 
 Represent one accessory and its Kingdom Credit price.
 
@@ -5106,7 +5126,7 @@ Represent one accessory and its Kingdom Credit price.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L68)
+[Source](../src/services/shop.py#L73)
 
 Represent one account-specific item and its exact bundle offer pricing.
 
@@ -5114,7 +5134,7 @@ Represent one account-specific item and its exact bundle offer pricing.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L79)
+[Source](../src/services/shop.py#L84)
 
 Represent one currently featured bundle from an account's storefront.
 
@@ -5122,7 +5142,7 @@ Represent one currently featured bundle from an account's storefront.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L92)
+[Source](../src/services/shop.py#L97)
 
 Hold account-specific shop offers and separate display/cache expiries.
 
@@ -5130,7 +5150,7 @@ Hold account-specific shop offers and separate display/cache expiries.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L106)
+[Source](../src/services/shop.py#L111)
 
 Retrieve and normalize Riot storefronts and wallet balances.
 
@@ -5138,7 +5158,7 @@ Retrieve and normalize Riot storefronts and wallet balances.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L109)
+[Source](../src/services/shop.py#L114)
 
 Bind dependencies and initialize storefront data and per-account locks.
 
@@ -5146,7 +5166,7 @@ Bind dependencies and initialize storefront data and per-account locks.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L129)
+[Source](../src/services/shop.py#L134)
 
 Return the shared in-process lock used for one account's shop requests.
 
@@ -5154,7 +5174,7 @@ Return the shared in-process lock used for one account's shop requests.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L133)
+[Source](../src/services/shop.py#L138)
 
 Remove an account's cached storefront after coordinating with active fetches.
 
@@ -5162,7 +5182,7 @@ Remove an account's cached storefront after coordinating with active fetches.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L139)
+[Source](../src/services/shop.py#L144)
 
 Clear every cached storefront under its account lock.
 
@@ -5170,7 +5190,7 @@ Clear every cached storefront under its account lock.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L148)
+[Source](../src/services/shop.py#L153)
 
 Release expired storefronts, including accounts no longer queried.
 
@@ -5178,7 +5198,7 @@ Release expired storefronts, including accounts no longer queried.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L163)
+[Source](../src/services/shop.py#L168)
 
 Return a fresh or unexpired cached storefront for the linked account.
 
@@ -5189,7 +5209,7 @@ stay exempt from user quotas.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L223)
+[Source](../src/services/shop.py#L230)
 
 Fetch, repair claims, normalize all shop offers, and cache the result.
 
@@ -5197,7 +5217,7 @@ Fetch, repair claims, normalize all shop offers, and cache the result.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L342)
+[Source](../src/services/shop.py#L349)
 
 Parse Night Market offers and flag any entry the catalog could not resolve.
 
@@ -5205,7 +5225,7 @@ Parse Night Market offers and flag any entry the catalog could not resolve.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L380)
+[Source](../src/services/shop.py#L387)
 
 Parse featured bundles and their account-specific item pricing.
 
@@ -5213,7 +5233,7 @@ Parse featured bundles and their account-specific item pricing.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L447)
+[Source](../src/services/shop.py#L454)
 
 Request one regional storefront with a shared transient failure cooldown.
 
@@ -5221,7 +5241,7 @@ Request one regional storefront with a shared transient failure cooldown.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L480)
+[Source](../src/services/shop.py#L487)
 
 Return VP, Radianite, and Kingdom Credit balances for an account.
 
@@ -5229,7 +5249,7 @@ Return VP, Radianite, and Kingdom Credit balances for an account.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L509)
+[Source](../src/services/shop.py#L516)
 
 Resolve the storefront's accessory rewards and their Kingdom Credit prices.
 
@@ -5237,7 +5257,7 @@ Resolve the storefront's accessory rewards and their Kingdom Credit prices.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L536)
+[Source](../src/services/shop.py#L543)
 
 Extract the raw single-item store offers across Riot response shapes.
 
@@ -5245,7 +5265,7 @@ Extract the raw single-item store offers across Riot response shapes.
 
 **Scope:** `src/services/shop.py` · `ShopService`
 
-[Source](../src/services/shop.py#L543)
+[Source](../src/services/shop.py#L550)
 
 Build a skin-offer-to-VP-price lookup from the storefront payload.
 
@@ -5253,7 +5273,7 @@ Build a skin-offer-to-VP-price lookup from the storefront payload.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L558)
+[Source](../src/services/shop.py#L565)
 
 Raised when Riot does not return a usable storefront or wallet.
 
@@ -5261,7 +5281,7 @@ Raised when Riot does not return a usable storefront or wallet.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L562)
+[Source](../src/services/shop.py#L569)
 
 Parse an integer only when it meets the requested minimum.
 
@@ -5269,7 +5289,7 @@ Parse an integer only when it meets the requested minimum.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L573)
+[Source](../src/services/shop.py#L580)
 
 Treat malformed optional mappings as absent.
 
@@ -5277,7 +5297,7 @@ Treat malformed optional mappings as absent.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L578)
+[Source](../src/services/shop.py#L585)
 
 Keep only mapping entries from an optional Riot list.
 
@@ -5285,7 +5305,7 @@ Keep only mapping entries from an optional Riot list.
 
 **Scope:** `src/services/shop.py` · `module`
 
-[Source](../src/services/shop.py#L587)
+[Source](../src/services/shop.py#L594)
 
 Return a price only when the source entry explicitly uses VALORANT Points.
 

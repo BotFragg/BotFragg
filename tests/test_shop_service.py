@@ -493,6 +493,16 @@ async def test_malformed_wallet_is_unavailable(balances):
         await shop.wallet(NS(puuid="synthetic", region="na"))
 
 
+async def test_marked_account_cannot_use_a_cached_shop():
+    service = make_shop({})
+    account = NS(puuid="marked", expiry_notice_sent=True)
+    service._cache[account.puuid] = ShopData([], [], [], 4_000_000_000, None)
+    with pytest.raises(AuthenticationRequiredError):
+        await service.storefront(account)
+    service.auth.auth_headers.assert_not_awaited()
+    service.http.request.assert_not_awaited()
+
+
 async def test_cached_shop_is_served_during_auth_outage() -> None:
     """Verify that an unexpired storefront is served when Riot auth is unavailable."""
 
